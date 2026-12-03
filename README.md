@@ -104,7 +104,7 @@ This project’s git remote may be somewhere other than GitHub. Pages runs on a 
 1. Create a public GitHub repository and push the `main` branch to it.
 2. In the repository, open **Settings → Pages → Build and deployment**, and set **Source** to **GitHub Actions**.
 3. The workflow in `.github/workflows/pages.yml` runs `python3 scripts/build.py` and publishes `dist/`.
-4. The site will be at `https://<user>.github.io/<repo>/`. Relative links already work there. Leave `basePath` empty.
+4. The site will be at `https://<user>.github.io/<repo>/`. This repository’s `site.config.json` sets `basePath` to `/sumerian-tablet-drafts` so asset links match `https://fettpett1.github.io/sumerian-tablet-drafts/`. For a different repository name, change `basePath` to `/<repo>` before building.
 
 To publish without Actions, build locally and push the *contents* of `dist/` to a `gh-pages` branch, then set Pages to deploy from that branch.
 
