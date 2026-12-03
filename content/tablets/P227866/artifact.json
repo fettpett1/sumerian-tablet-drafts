@@ -1,0 +1,176 @@
+{
+  "id": 227866,
+  "condition_description": "Tablet, fragment",
+  "designation": "CBS 02137",
+  "findspot_comments": "Nippur, upper stratum of Tablet Hill, E. of Shatt.",
+  "museum_no": "CBS 02137",
+  "artifact_preservation": "fragment",
+  "created_by": 820,
+  "seals": [],
+  "composites": [
+    {
+      "id": 152565,
+      "composite_no": "Q000047",
+      "artifact_id": 227866,
+      "composite": {
+        "id": 481702,
+        "composite_no": "Q000047",
+        "designation": "CDLI Lexical 000047 (OB Nippur Lu2) composite",
+        "dates_referenced": "00.00.00.00",
+        "artifact_comments": "composite text",
+        "created_by": 820,
+        "artifact_type_comments": "composite text"
+      }
+    }
+  ],
+  "impressions": [],
+  "witnesses": [],
+  "inscription": {
+    "id": 2126956,
+    "artifact_id": 227866,
+    "atf": "&P227866 = CBS 02137\n#atf: use lexical\n#link: def A = Q000047 = OB Nippur Lu\n@obverse\n@column 1\n1. sagiax(|SILA3.SZU.GABA.A|)#\n>>A 118\n2. sagiax(|SILA3.SZU.GABA.A|)#-gal\n>>A 119\n3. sagiax(|SILA3.SZUDU8.A|)#-tur\n>>A 120\n4. sagiax(|SILA3.SZUDU8.A|)#-lugal\n>>A 121\n5. sagiax(|SILA3.SZU.GABA.A|)#-nam-dumu-na\n>>A 123\n6. sagiax(|SILA3.SZU.GABA.A|)#-nam-en-na\n>>A 123a\n7. sagiax(|SILA3.SZU.GABA.A|)#-nam-eresz-a\n>>A 124\n8. sagiax(|SILA3.SZU.GABA.A|)#-ugnim#\n>>A 127\n9. en#-nu#-ug3#-ga#-nu-um\n>>A 128\n10. en#-nu#-ug3#-a\n>>A 129\n11. [i3]-du8\n>>A 130\n12. [i3-du8]-gal#\n>>A 131\n13. [i3-du8]-e2\n>>A 133\n$ broken\n@reverse\n@column 1\n$ broken\n1'. sukkal#-i3#-du8#\n>>A 7\n2'. sukkal#-[kasz4]\n>>A 8 ?\n3'. sukkal#-lu2#-[kasz4]\n>>A 9\n4'. sukkal#-mar#-[tu]\n>>A 10\n5'. sukkal#-ensi2(|PA.TE.SI|)#\n>>A 11\n6'. sukkal#-[sanga]\n>>A 12 ?\n7'. zabar(|UD.KA.BAR#|)#-dab5#\n>>A 13\n8'. GAL#-unken#-na#\n>>A 14\n9'. gal#-zu#-unken#-[na]\n>>A 15\n10'. ki#-ad-gi4#-[gi4]\n>>A 16\n11'. gu2-za-la2#\n>>A 17\n12'. ra#-bi#-si2#-[ka3-tum]\n>>A 18\n13'. ra#-bi#-si2#-ka3#-[tum]\n>>A 19\n14'. qa2#-nu-um a2-zi#-da\n>>A 20\n@column 2\n$ broken\n1'. [gu2-en]-na#\n>>A 27\n2'. ensi2(|PA.TE.SI|)#\n>>A 28\n3'. sanga#\n>>A 29\n4'. um#-mi#-a#\n>>A 30\n5'. x-[...]\n6'. sza3#-tam#\n7'. sza3#-tam-lugal#\n>>A 32\n8'. sza3#-tam#-e2#-gal#\n>>A 33\n9'. sza3#-tam#-ka2#-e2#-gal#\n>>A 34\n10'. sza3#-tam#-ka2?#-gal#\n>>A 35\n11'. sza3#-tam#-e2#-uzu#\n>>A 36\n12'. sza3-tam#-e2#-usz#-bar#\n>>A 37\n13'. sza3-tam-e2#-kuruszda#\n>>A 38\n14'. sza3-tam-e2#-kuruszda#\n>>A 39\n15'. sza3#-tam# x\n>>A ?\n@column 3\n$ n lines traces\n1'. [dub]-sar#-[...]\n>>A ?\n2'. dub#-sar#-[...]\n>>A ?\n3'. dub#-sar#-[...]\n>>A ?\n4'. dub#-[sar-x]\n>>A ?\n5'. dub#-[sar-x]\n>>A ?\n6'. dub#-sar#-[...]\n>>A ?\n7'. dub#-sar#-gal2?#-tak4#-a#\n>>A 56\n8'. dub#-sar#-a#-ru#-a#\n>>A 57\n9'. dub#-sar#-kuru7#-ak#\n>>A 58\n10'. dub#-sar#-umun2#-ak#\n>>A 59\n11'. dub#-sar#-a#-sza3#-ga#\n>>A 61\n12'. sa12#-du5#\n>>A 62\n13'. nir#-gal2?#\n>>A 63\n@column 4\n$ broken\n1'. kindagal(|GAL.(GAD&GAD.GAR&GAR)|)#\n>>A 73\n2'. kindagal(|GAL.(GAD&GAD.GAR&GAR)|)#\n>>A 74\n3'. [GAL]-KAK#\n>>A 75\n4'. tiru(|GAL.TE|)#\n>>A 76\n5'. x-x\n>>A ?\n6'. [dumu]-e2#-gal#-la#\n>>A 79\n7'. lugal#-a#-ra#-us2#-sa#\n>>A 80\n8'. szar2#-a-ab-du7#\n>>A 81\n9'. esz3-a-ab-du7\n>>A 82\n10'. szu#-i\n>>A 83\n11'. szu#-i-lugal\n>>A 84\n",
+    "transliteration": " sagiax(|SILA3.SZU.GABA.A|)# \n sagiax(|SILA3.SZU.GABA.A|)#-gal \n sagiax(|SILA3.SZUDU8.A|)#-tur \n sagiax(|SILA3.SZUDU8.A|)#-lugal \n sagiax(|SILA3.SZU.GABA.A|)#-nam-dumu-na \n sagiax(|SILA3.SZU.GABA.A|)#-nam-en-na \n sagiax(|SILA3.SZU.GABA.A|)#-nam-eresz-a \n sagiax(|SILA3.SZU.GABA.A|)#-ugnim# \n en#-nu#-ug3#-ga#-nu-um \n en#-nu#-ug3#-a \n [i3]-du8 \n [i3-du8]-gal# \n [i3-du8]-e2 \n sukkal#-i3#-du8# \n sukkal#-[kasz4] \n sukkal#-lu2#-[kasz4] \n sukkal#-mar#-[tu] \n sukkal#-ensi2(|PA.TE.SI|)# \n sukkal#-[sanga] \n zabar(|UD.KA.BAR#|)#-dab5# \n GAL#-unken#-na# \n gal#-zu#-unken#-[na] \n ki#-ad-gi4#-[gi4] \n gu2-za-la2# \n ra#-bi#-si2#-[ka3-tum] \n ra#-bi#-si2#-ka3#-[tum] \n qa2#-nu-um a2-zi#-da \n [gu2-en]-na# \n ensi2(|PA.TE.SI|)# \n sanga# \n um#-mi#-a# \n x-[...] \n sza3#-tam# \n sza3#-tam-lugal# \n sza3#-tam#-e2#-gal# \n sza3#-tam#-ka2#-e2#-gal# \n sza3#-tam#-ka2?#-gal# \n sza3#-tam#-e2#-uzu# \n sza3-tam#-e2#-usz#-bar# \n sza3-tam-e2#-kuruszda# \n sza3-tam-e2#-kuruszda# \n sza3#-tam# x \n [dub]-sar#-[...] \n dub#-sar#-[...] \n dub#-sar#-[...] \n dub#-[sar-x] \n dub#-[sar-x] \n dub#-sar#-[...] \n dub#-sar#-gal2?#-tak4#-a# \n dub#-sar#-a#-ru#-a# \n dub#-sar#-kuru7#-ak# \n dub#-sar#-umun2#-ak# \n dub#-sar#-a#-sza3#-ga# \n sa12#-du5# \n nir#-gal2?# \n kindagal(|GAL.(GAD&GAD.GAR&GAR)|)# \n kindagal(|GAL.(GAD&GAD.GAR&GAR)|)# \n [GAL]-KAK# \n tiru(|GAL.TE|)# \n x-x \n [dumu]-e2#-gal#-la# \n lugal#-a#-ra#-us2#-sa# \n szar2#-a-ab-du7# \n esz3-a-ab-du7 \n szu#-i \n szu#-i-lugal ",
+    "transliteration_clean": " sagiaxSILA3.SZU.GABA.A \n sagiaxSILA3.SZU.GABA.A-gal \n sagiaxSILA3.SZUDU8.A-tur \n sagiaxSILA3.SZUDU8.A-lugal \n sagiaxSILA3.SZU.GABA.A-nam-dumu-na \n sagiaxSILA3.SZU.GABA.A-nam-en-na \n sagiaxSILA3.SZU.GABA.A-nam-eresz-a \n sagiaxSILA3.SZU.GABA.A-ugnim \n en-nu-ug3-ga-nu-um \n en-nu-ug3-a \n i3-du8 \n i3-du8-gal \n i3-du8-e2 \n sukkal-i3-du8 \n sukkal-kasz4 \n sukkal-lu2-kasz4 \n sukkal-mar-tu \n sukkal-ensi2PA.TE.SI \n sukkal-sanga \n zabarUD.KA.BAR-dab5 \n GAL-unken-na \n gal-zu-unken-na \n ki-ad-gi4-gi4 \n gu2-za-la2 \n ra-bi-si2-ka3-tum \n ra-bi-si2-ka3-tum \n qa2-nu-um a2-zi-da \n gu2-en-na \n ensi2PA.TE.SI \n sanga \n um-mi-a \n x-... \n sza3-tam \n sza3-tam-lugal \n sza3-tam-e2-gal \n sza3-tam-ka2-e2-gal \n sza3-tam-ka2-gal \n sza3-tam-e2-uzu \n sza3-tam-e2-usz-bar \n sza3-tam-e2-kuruszda \n sza3-tam-e2-kuruszda \n sza3-tam x \n dub-sar-... \n dub-sar-... \n dub-sar-... \n dub-sar-x \n dub-sar-x \n dub-sar-... \n dub-sar-gal2-tak4-a \n dub-sar-a-ru-a \n dub-sar-kuru7-ak \n dub-sar-umun2-ak \n dub-sar-a-sza3-ga \n sa12-du5 \n nir-gal2 \n kindagalGAL.GAD&GAD.GAR&GAR \n kindagalGAL.GAD&GAD.GAR&GAR \n GAL-KAK \n tiruGAL.TE \n x-x \n dumu-e2-gal-la \n lugal-a-ra-us2-sa \n szar2-a-ab-du7 \n esz3-a-ab-du7 \n szu-i \n szu-i-lugal ",
+    "transliteration_for_search": "  sagiax SILA3 SZU GABA A  \n  sagiax SILA3 SZU GABA A gal  \n  sagiax SILA3 SZUDU8 A tur  \n  sagiax SILA3 SZUDU8 A lugal  \n  sagiax SILA3 SZU GABA A nam dumu na  \n  sagiax SILA3 SZU GABA A nam en na  \n  sagiax SILA3 SZU GABA A nam eresz a  \n  sagiax SILA3 SZU GABA A ugnim  \n  en nu ug3 ga nu um  \n  en nu ug3 a  \n  i3 du8  \n  i3 du8 gal  \n  i3 du8 e2  \n  sukkal i3 du8  \n  sukkal kasz4  \n  sukkal lu2 kasz4  \n  sukkal mar tu  \n  sukkal ensi2 PA TE SI  \n  sukkal sanga  \n  zabar UD KA BAR dab5  \n  GAL unken na  \n  gal zu unken na  \n  ki ad gi4 gi4  \n  gu2 za la2  \n  ra bi si2 ka3 tum  \n  ra bi si2 ka3 tum  \n  qa2 nu um a2 zi da  \n  gu2 en na  \n  ensi2 PA TE SI  \n  sanga  \n  um mi a  \n  x  \n  sza3 tam  \n  sza3 tam lugal  \n  sza3 tam e2 gal  \n  sza3 tam ka2 e2 gal  \n  sza3 tam ka2 gal  \n  sza3 tam e2 uzu  \n  sza3 tam e2 usz bar  \n  sza3 tam e2 kuruszda  \n  sza3 tam e2 kuruszda  \n  sza3 tam x  \n  dub sar  \n  dub sar  \n  dub sar  \n  dub sar x  \n  dub sar x  \n  dub sar  \n  dub sar gal2 tak4 a  \n  dub sar a ru a  \n  dub sar kuru7 ak  \n  dub sar umun2 ak  \n  dub sar a sza3 ga  \n  sa12 du5  \n  nir gal2  \n  kindagal GAL GAD GAD GAR GAR  \n  kindagal GAL GAD GAD GAR GAR  \n  GAL KAK  \n  tiru GAL TE  \n  x x  \n  dumu e2 gal la  \n  lugal a ra us2 sa  \n  szar2 a ab du7  \n  esz3 a ab du7  \n  szu i  \n  szu i lugal  ",
+    "is_atf2conll_diff_resolved": true,
+    "is_latest": true
+  },
+  "publications": [],
+  "material_colors": [],
+  "material_aspects": [],
+  "materials": [
+    {
+      "id": 469569,
+      "artifact_id": 227866,
+      "material_id": 1,
+      "material": {
+        "id": 1,
+        "material": "clay"
+      }
+    }
+  ],
+  "languages": [
+    {
+      "id": 69527,
+      "artifact_id": 227866,
+      "language_id": 5,
+      "language": {
+        "id": 5,
+        "sequence": 3,
+        "language": "Sumerian",
+        "protocol_code": "sux-x-emegir",
+        "inline_code": "sux"
+      }
+    }
+  ],
+  "genres": [
+    {
+      "id": 83588,
+      "artifact_id": 227866,
+      "genre_id": 4,
+      "comments": "Obv: OB Lú; Rev: OB Lú Exercise tablet (Sum. ideogram).  Rev. OB Proto lu. Obv. Forer. Hh I-II/ana itti#u? Jon Taylor: this is P-Lu2: sagi (written without SILA//3). 1   #u-du//8-a 2   #u-du//8-a-gal 3   #u-du//8-a-tur 4   #u-du//8-a-lugal 5   #u-du//8-a-na-TUR?-na 6   #u-du//8",
+      "genre": {
+        "id": 4,
+        "genre": "Lexical"
+      }
+    }
+  ],
+  "external_resources": [
+    {
+      "id": 454118,
+      "artifact_id": 227866,
+      "external_resource_id": 93,
+      "external_resource_key": "517321",
+      "external_resource": {
+        "id": 93,
+        "external_resource": "Penn Museum",
+        "base_url": "https://www.penn.museum/collections/object.php?irn=",
+        "project_url": "https://www.penn.museum/",
+        "abbrev": "Penn"
+      }
+    },
+    {
+      "id": 454119,
+      "artifact_id": 227866,
+      "external_resource_id": 254,
+      "external_resource_key": "CBS.2137",
+      "external_resource": {
+        "id": 254,
+        "external_resource": "Electronic Babylonian Library",
+        "base_url": "https://www.ebl.lmu.de/fragmentarium/",
+        "project_url": "https://www.ebl.lmu.de/",
+        "abbrev": "eBL"
+      }
+    },
+    {
+      "id": 454120,
+      "artifact_id": 227866,
+      "external_resource_id": 64,
+      "external_resource_key": "P227866",
+      "external_resource": {
+        "id": 64,
+        "external_resource": "Digital Corpus of Cuneiform Lexical Texts",
+        "base_url": "http://oracc.org/dcclt/",
+        "project_url": "http://oracc.museum.upenn.edu/dcclt",
+        "abbrev": "DCCLT"
+      }
+    },
+    {
+      "id": 454121,
+      "artifact_id": 227866,
+      "external_resource_id": 79,
+      "external_resource_key": "P227866",
+      "external_resource": {
+        "id": 79,
+        "external_resource": "Ancient Records of Middle Eastern Polities",
+        "base_url": "https://www.armep.gwi.uni-muenchen.de/#documents/",
+        "project_url": "https://www.armep.gwi.uni-muenchen.de",
+        "abbrev": "ARMEP"
+      }
+    }
+  ],
+  "dates": [],
+  "collections": [
+    {
+      "id": 101478,
+      "artifact_id": 227866,
+      "collection_id": 429,
+      "collection": {
+        "id": 429,
+        "collection": "Penn Museum, Philadelphia, Pennsylvania, USA",
+        "collection_url": "https://www.penn.museum",
+        "collection_actor": "Educational institution",
+        "collection_holding": "Museum",
+        "collection_actor_status": "Group",
+        "collection_holding_status": "Extant",
+        "country_iso": "USA",
+        "region_gadm": "USA.39_1",
+        "district_gadm": "USA.39.51_1",
+        "location_longitude_wgs1984": -75.1916,
+        "location_latitude_wgs1984": 39.9493,
+        "glow_id": 56,
+        "license_attribution": "Penn Museum",
+        "license_comment": "https://www.penn.museum/about-collections/rights-and-permissions"
+      }
+    }
+  ],
+  "artifact_type": {
+    "id": 4,
+    "artifact_type": "tablet",
+    "parent_id": 27
+  },
+  "period": {
+    "id": 18,
+    "sequence": 19,
+    "period": "Old Babylonian (ca. 1900-1600 BC)",
+    "name": "Old Babylonian",
+    "time_range": "ca. 1900-1600 BC"
+  },
+  "provenience": {
+    "id": 22,
+    "provenience": "Nippur (mod. Nuffar)",
+    "location_id": 369,
+    "place_id": 102,
+    "region_id": 8
+  }
+}

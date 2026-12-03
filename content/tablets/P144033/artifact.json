@@ -1,0 +1,184 @@
+{
+  "id": 144033,
+  "designation": "SAT 2, 0833",
+  "museum_no": "YBC 00367",
+  "dates_referenced": "Amar-Suen.04.03.00 (us2 year)",
+  "created_by": 820,
+  "seals": [],
+  "composites": [],
+  "impressions": [],
+  "witnesses": [],
+  "inscription": {
+    "id": 2284021,
+    "artifact_id": 144033,
+    "atf": "&P144033 = SAT 2, 0833 \n#atf: lang sux \n@tablet \n@obverse \n1. 1(u) sze gur lugal \n2. kiszib3 {d}szara2-za-me \n3. 1(u) sze gur \n4. kiszib3 lu2-bala-saga \n5. 1(u) sze gur \n6. kiszib3 lugal-e2-mah-e \n@reverse \n1. mu-sza \n2. 2(asz) 2(barig) gur {d}szara2-za-me \n3. szunigin 3(u) 2(asz) 2(barig) sze gur \n4. e2-kikken gibil-ta \n5. iti sze-kar-ra-gal2-la \n6. mu us2-sa gu-za {d}en-lil2-la2 ba-dim2 \n \n",
+    "transliteration": " 1(u) sze gur lugal  \n kiszib3 {d}szara2-za-me  \n 1(u) sze gur  \n kiszib3 lu2-bala-saga  \n 1(u) sze gur  \n kiszib3 lugal-e2-mah-e  \n mu-sza  \n 2(asz) 2(barig) gur {d}szara2-za-me  \n szunigin 3(u) 2(asz) 2(barig) sze gur  \n e2-kikken gibil-ta  \n iti sze-kar-ra-gal2-la  \n mu us2-sa gu-za {d}en-lil2-la2 ba-dim2  ",
+    "transliteration_clean": " 1u sze gur lugal  \n kiszib3 {d}szara2-za-me  \n 1u sze gur  \n kiszib3 lu2-bala-saga  \n 1u sze gur  \n kiszib3 lugal-e2-mah-e  \n mu-sza  \n 2asz 2barig gur {d}szara2-za-me  \n szunigin 3u 2asz 2barig sze gur  \n e2-kikken gibil-ta  \n iti sze-kar-ra-gal2-la  \n mu us2-sa gu-za {d}en-lil2-la2 ba-dim2  ",
+    "transliteration_for_search": "  1 u sze gur lugal  \n  kiszib3 d szara2 za me  \n  1 u sze gur  \n  kiszib3 lu2 bala saga  \n  1 u sze gur  \n  kiszib3 lugal e2 mah e  \n  mu sza  \n  2 asz 2 barig gur d szara2 za me  \n  szunigin 3 u 2 asz 2 barig sze gur  \n  e2 kikken gibil ta  \n  iti sze kar ra gal2 la  \n  mu us2 sa gu za d en lil2 la2 ba dim2  ",
+    "is_atf2conll_diff_resolved": true,
+    "is_latest": true
+  },
+  "publications": [
+    {
+      "id": 276980188,
+      "entity_id": 144033,
+      "publication_id": 49586,
+      "exact_reference": "833",
+      "publication_type": "primary",
+      "publication_comments": "Barley from the old mill",
+      "table_name": "artifacts",
+      "publication": {
+        "id": 49586,
+        "designation": "SAT 2",
+        "bibtexkey": "Sigrist2000SAT2",
+        "year": "2000",
+        "entry_type_id": 2,
+        "address": "Bethesda, Maryland",
+        "number": "2",
+        "publisher": "CDL Press",
+        "title": "Texts from the Yale Babylonian collections. Part 1",
+        "series": "Sumerian Archival Texts"
+      }
+    }
+  ],
+  "material_colors": [],
+  "material_aspects": [],
+  "materials": [
+    {
+      "id": 445171,
+      "artifact_id": 144033,
+      "material_id": 1,
+      "material": {
+        "id": 1,
+        "material": "clay"
+      }
+    }
+  ],
+  "languages": [
+    {
+      "id": 51818,
+      "artifact_id": 144033,
+      "language_id": 5,
+      "language": {
+        "id": 5,
+        "sequence": 3,
+        "language": "Sumerian",
+        "protocol_code": "sux-x-emegir",
+        "inline_code": "sux"
+      }
+    }
+  ],
+  "genres": [
+    {
+      "id": 59863,
+      "artifact_id": 144033,
+      "genre_id": 1,
+      "comments": " ",
+      "genre": {
+        "id": 1,
+        "genre": "Administrative"
+      }
+    }
+  ],
+  "external_resources": [
+    {
+      "id": 382207,
+      "artifact_id": 144033,
+      "external_resource_id": 1,
+      "external_resource_key": "049016",
+      "external_resource": {
+        "id": 1,
+        "external_resource": "Database of Neo-Sumerian Texts",
+        "base_url": "http://bdtns.cesga.es/",
+        "project_url": "http://bdtns.cesga.es/",
+        "abbrev": "BDTNS"
+      }
+    },
+    {
+      "id": 382208,
+      "artifact_id": 144033,
+      "external_resource_id": 4,
+      "external_resource_key": "BC-015108",
+      "external_resource": {
+        "id": 4,
+        "external_resource": "Yale Babylonian Collection",
+        "base_url": "https://collections.peabody.yale.edu/search/Record/YPM-",
+        "project_url": "https://babylonian-collection.yale.edu/",
+        "abbrev": "YBC"
+      }
+    },
+    {
+      "id": 382209,
+      "artifact_id": 144033,
+      "external_resource_id": 254,
+      "external_resource_key": "YBC.367",
+      "external_resource": {
+        "id": 254,
+        "external_resource": "Electronic Babylonian Library",
+        "base_url": "https://www.ebl.lmu.de/fragmentarium/",
+        "project_url": "https://www.ebl.lmu.de/",
+        "abbrev": "eBL"
+      }
+    }
+  ],
+  "dates": [
+    {
+      "id": 43488,
+      "artifact_id": 144033,
+      "date_id": 186,
+      "date": {
+        "id": 186,
+        "day_no": "00",
+        "month_id": 35,
+        "month_no": "03",
+        "year_id": 9,
+        "ruler_id": 40
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": 77072,
+      "artifact_id": 144033,
+      "collection_id": 6,
+      "collection": {
+        "id": 6,
+        "collection": "Yale Babylonian Collection, New Haven, Connecticut, USA",
+        "collection_url": "https://babylonian-collection.yale.edu",
+        "description": "<p>Founded in 1911, the&nbsp;<a href=\"https://babylonian-collection.yale.edu/\" target=\"_blank\">Yale Babylonian&nbsp;Collection</a>&nbsp;is a center of teaching and research. Located on the third floor of the Sterling Memorial Library, the&nbsp;collection&nbsp;houses over 45,000 artifacts. While the bulk of the&nbsp;collection&nbsp;is comprised of inscribed artifacts such as cuneiform tablets, it also houses many other artifacts from the ancient Near East, most notably cylinder and stamp seals, but also clay figurines, stone sculpture, and so forth.&nbsp;It is one of the largest&nbsp;collections&nbsp;of seals and textual material from ancient Mesopotamia in North America and ranks among the leading&nbsp;collections&nbsp;in the world.&nbsp;A complete reference library, a seminar room, and work space for visiting scholars invites researchers worldwide to conduct their research on primary materials.&nbsp;The&nbsp;Collection&nbsp;aims to preserve, publish, and make available for everyone the artifacts it houses. In 2017 the Yale Babylonian&nbsp;Collection&nbsp;became formally affiliated with the&nbsp;<a href=\"https://peabody.yale.edu/\" target=\"_blank\">Yale Peabody Museum of Natural History</a>&nbsp; This affiliation has opened up improved avenues for public exhibitions, as well as easy online dissemination of&nbsp;collection&nbsp;materials.&nbsp;</p>\r\n\r\n<p>Through generous support from the Council of Library and Information Resources (CLIR) and the National Endowment of the Humanities, two major digitization efforts are currently under way: By 2022 the entire&nbsp;collection&nbsp;of cuneiform artifacts will be digitized using high-resolution HDR photography. Approximately 25 % will also be captured employing a Reflectance Transformation Imaging (RTI) camera dome, which was built by the Electronics and Computer Science Department at&nbsp;the University of Southampton. The second tier of the digitization project focuses on the cylinder and stamp seals. The cylinder seals are captured using a Betterlight system and Oxford&rsquo;s SIANE seal imaging kit.&nbsp;&nbsp;</p>\r\n\r\n<p>Our current catalogue lists&nbsp;<a href=\"/search/?collection=Yale\" target=\"_blank\">34,754</a>&nbsp;items, a number that certainly will increase over time as new items previously uncatalogued will be added. Starting in 2022,&nbsp;textual sources will be transliterated and translated in a major effort to make the&nbsp;collection&nbsp;even more accessible for researchers worldwide. Apart from the CDLI, all images are available on the&nbsp;<a href=\"https://collections.peabody.yale.edu/search/Search/Advanced?collection=Anthropology&amp;searchText2=BC&amp;searchField2=CatalogNumber&amp;matchTerms=AND\" target=\"_blank\">Peabody Museum&rsquo;s search portal</a>. Smaller sub-corpora will be shared with further online projects.&nbsp;</p>\r\n\r\n<p>Find out more:&nbsp;</p>\r\n\r\n<p><a href=\"https://babylonian-collection.yale.edu/beginnings\" target=\"_blank\">History of the&nbsp;Collection</a></p>\r\n\r\n<p><a href=\"https://peabody.yale.edu/\" target=\"_blank\">Peabody Museum of Natural History</a></p>\r\n\r\n<p><a href=\"https://collections.peabody.yale.edu/search/Search/Advanced?collection=Anthropology&amp;searchText2=BC&amp;searchField2=CatalogNumber&amp;matchTerms=AND\" target=\"_blank\">Peabody Museum Search Portal</a></p>\r\n",
+        "is_pinned": true,
+        "collection_actor": "Educational institution",
+        "collection_holding": "Collection",
+        "collection_actor_status": "Group",
+        "collection_holding_status": "Extant",
+        "country_iso": "USA",
+        "region_gadm": "USA.7_1",
+        "district_gadm": "USA.7.5_1",
+        "location_longitude_wgs1984": -72.9281,
+        "location_latitude_wgs1984": 41.3112,
+        "glow_id": 54,
+        "license_id": "CC0-1.0",
+        "license_attribution": "Yale Babylonian Collection at the Yale Peabody Museum"
+      }
+    }
+  ],
+  "artifact_type": {
+    "id": 4,
+    "artifact_type": "tablet",
+    "parent_id": 27
+  },
+  "period": {
+    "id": 15,
+    "sequence": 16,
+    "period": "Ur III (ca. 2100-2000 BC)",
+    "name": "Ur III",
+    "time_range": "ca. 2100-2000 BC"
+  },
+  "provenience": {
+    "id": 154,
+    "provenience": "Umma (mod. Tell Jokha)",
+    "location_id": 238,
+    "place_id": 71,
+    "region_id": 8
+  }
+}
