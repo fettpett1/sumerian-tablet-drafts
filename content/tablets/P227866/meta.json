@@ -1,9 +1,17 @@
 {
-  "p": "P227866",
-  "designation": "CBS 2137",
-  "categories": [
-    "School Work",
-    "Scholarly/Lexical Texts"
-  ],
-  "cdli": "https://cdli.earth/P227866"
+ "designation": "CBS 02137",
+ "museum_no": "CBS 02137",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "Obv: OB Lú; Rev: OB Lú Exercise tablet (Sum. ideogram).  Rev. OB Proto lu. Obv. Forer. Hh I-II/ana itti#u? Jon Taylor: this is P-Lu2: sagi (written without SILA//3). 1   #u-du//8-a 2   #u-du//8-a-gal 3   #u-du//8-a-tur 4   #u-du//8-a-lugal 5   #u-du//8-a-na-TUR?-na 6   #u-du//8"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": []
 }

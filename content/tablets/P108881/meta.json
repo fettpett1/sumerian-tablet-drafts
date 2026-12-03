@@ -1,8 +1,24 @@
 {
-  "p": "P108881",
-  "designation": "DAS 114",
-  "categories": [
-    "Accounts & Inventories"
-  ],
-  "cdli": "https://cdli.earth/P108881"
+ "designation": "DAS 114",
+ "museum_no": "AO 27351",
+ "dates_referenced": "Amar-Suen.09.09.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Louvre Museum, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "DAS",
+   "114",
+   "primary"
+  ]
+ ]
 }

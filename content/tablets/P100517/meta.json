@@ -1,8 +1,24 @@
 {
-  "p": "P100517",
-  "designation": "Aleppo 185",
-  "categories": [
-    "Labor Records"
-  ],
-  "cdli": "https://cdli.earth/P100517"
+ "designation": "Aleppo 185",
+ "museum_no": "NMSA 4197",
+ "dates_referenced": "Šulgi.46.09.11",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "National Museum of Syria, Aleppo, Syria"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Aleppo",
+   "185",
+   "primary"
+  ]
+ ]
 }

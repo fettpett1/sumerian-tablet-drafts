@@ -42,6 +42,7 @@ CATEGORIES = [
 ]
 
 FIELD_ORDER = [
+    "CDLI",
     "Period",
     "Provenience",
     "Genre",
@@ -49,10 +50,14 @@ FIELD_ORDER = [
     "Museum no.",
     "Dimensions",
     "Date",
+    "Date (CDLI)",
     "Publications",
     "Confidence",
     "Categories",
 ]
+
+# Local file pointers, not catalog text. The photographs are shown in the gallery.
+SKIP_FIELDS = {"Images", "One-line description", "Description"}
 
 HEADING = re.compile(r"^##\s+(P\d+)\s+[—–-]\s+(.+?)\s*$")
 FIELD = re.compile(r"^-\s+([^:]+):\s*(.*)$")
@@ -149,12 +154,35 @@ def render_markdown(source: str) -> str:
     return "\n".join(blocks)
 
 
+def tablet_description(tablet: dict) -> str:
+    fields = tablet["fields"]
+    return fields.get("One-line description") or fields.get("Description") or tablet["designation"]
+
+
+def first_url(value: str) -> str:
+    match = re.search(r"https://[^\s)]+", value or "")
+    return match.group(0) if match else ""
+
+
+def link_urls(value: str) -> str:
+    parts: list[str] = []
+    last = 0
+    for match in re.finditer(r"https://[^\s)]+", value or ""):
+        parts.append(esc(value[last:match.start()]))
+        url = match.group(0)
+        parts.append(f'<a href="{esc(url)}">{esc(url)}</a>')
+        last = match.end()
+    parts.append(esc((value or "")[last:]))
+    return "".join(parts)
+
+
 def parse_translations(path: Path) -> tuple[str, list[dict]]:
     lines = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n").split("\n")
     intro: list[str] = []
     tablets: list[dict] = []
     current: dict | None = None
-    mode = "intro"  # intro | fields | fence | notes
+    mode = "intro"  # intro | fields | body | fence | notes
+    section = ""
     fence_lang = ""
     fence_buf: list[str] = []
     notes_buf: list[str] = []
@@ -172,7 +200,8 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
         heading = HEADING.match(line)
         if heading and mode != "fence":
             finish()
-            notes_buf.clear()
+            notes_buf = []
+            section = ""
             current = {
                 "p": heading.group(1),
                 "designation": heading.group(2).strip(),
@@ -180,6 +209,9 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
                 "atf": "",
                 "translation": "",
                 "notes": "",
+                "notes_heading": "Notes",
+                "atf_heading": "Transliteration",
+                "translation_heading": "Tentative translation",
                 "categories": [],
             }
             mode = "fields"
@@ -189,31 +221,59 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
             continue
         if mode == "fence":
             if line.startswith("```"):
-                key = "atf" if fence_lang in ("atf", "transliteration") else "translation"
-                if fence_lang in ("translation", "english"):
-                    key = "translation"
-                current[key] = "\n".join(fence_buf).strip("\n")
+                text = "\n".join(fence_buf).strip("\n")
+                kind = section
+                if fence_lang in ("atf", "transliteration"):
+                    kind = "atf"
+                elif fence_lang in ("translation", "english"):
+                    kind = "translation"
+                if kind not in ("atf", "translation"):
+                    kind = "translation" if current["atf"] else "atf"
+                current[kind] = text
                 fence_buf = []
-                mode = "notes"
+                mode = "body"
             else:
                 fence_buf.append(line)
             continue
+        if line.startswith("### "):
+            title = line[4:].strip()
+            low = title.casefold()
+            if "note" in low:
+                section = "notes"
+                current["notes_heading"] = title
+                mode = "notes"
+            elif "transliterat" in low:
+                section = "atf"
+                current["atf_heading"] = title
+                mode = "body"
+            elif "translat" in low:
+                section = "translation"
+                current["translation_heading"] = title
+                mode = "body"
+            else:
+                mode = "notes"
+                notes_buf.append(line)
+            continue
         fence = FENCE.match(line)
-        if fence and mode in ("fields", "notes"):
+        if fence and mode in ("fields", "body", "notes"):
             mode = "fence"
             fence_lang = (fence.group(1) or "").lower()
             fence_buf = []
             continue
         if mode == "fields":
-            field = FIELD.match(line)
-            if field:
-                current["fields"][field.group(1).strip()] = field.group(2).strip()
-                continue
-            if line.strip():
+            raw = line.strip()
+            if raw.startswith("- "):
+                body = raw[2:].replace("**", "").strip()
+                if ":" in body:
+                    key, value = body.split(":", 1)
+                    current["fields"][key.strip()] = value.strip()
+                    continue
+            if raw:
                 mode = "notes"
                 notes_buf.append(line)
             continue
-        notes_buf.append(line)
+        if mode == "notes":
+            notes_buf.append(line)
 
     if mode == "fence":
         raise SystemExit("translations.md ends inside a fenced block")
@@ -240,9 +300,17 @@ def normalize_categories(raw: str) -> list[str]:
 
 
 def confidence_level(value: str) -> str:
-    word = (value or "").strip().split()[0].strip(".:").casefold() if value else ""
-    if word in ("high", "medium", "low"):
-        return word
+    text = (value or "").strip().casefold()
+    if text.startswith("medium-high"):
+        return "medium-high"
+    if text.startswith("low-medium"):
+        return "low-medium"
+    if text.startswith("high"):
+        return "high"
+    if text.startswith("medium"):
+        return "medium"
+    if text.startswith("low"):
+        return "low"
     return "unknown"
 
 
@@ -414,17 +482,18 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
         if key == "Categories":
             rendered = " ".join(cats) if cats else esc(value)
         elif key == "CDLI":
-            continue
+            rendered = link_urls(value)
         elif key == "Confidence":
             rendered = f'<span class="badge {level}">{esc(label)}</span>'
         else:
             rendered = esc(value)
         rows.append(f"<dt>{esc(key)}</dt><dd>{rendered}</dd>")
     for key, value in fields.items():
-        if key in seen or key in ("CDLI", "Description"):
+        if key in seen or key in SKIP_FIELDS:
             continue
-        rows.append(f"<dt>{esc(key)}</dt><dd>{esc(value)}</dd>")
-    description = fields.get("Description", "")
+        rendered = link_urls(value) if key == "CDLI" else esc(value)
+        rows.append(f"<dt>{esc(key)}</dt><dd>{rendered}</dd>")
+    description = tablet_description(tablet)
     notes = render_markdown(tablet["notes"]) if tablet["notes"] else "<p>No notes.</p>"
     artifact = tablet["cdli"]
     return f"""
@@ -443,11 +512,11 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
   {gallery}
   <p class="credit">Photograph and transliteration: <a href="{esc(artifact)}">CDLI artifact {esc(tablet["p"])}</a>, from the <a href="https://cdli.earth/">Cuneiform Digital Library Initiative</a>.</p>
   <dl class="meta">{"".join(rows)}</dl>
-  <h2>Transliteration</h2>
+  <h2>{esc(tablet.get("atf_heading") or "Transliteration")}</h2>
   <pre class="translit">{esc(tablet["atf"]) or "No transliteration in translations.md."}</pre>
-  <h2>Tentative translation</h2>
+  <h2>{esc(tablet.get("translation_heading") or "Tentative translation")}</h2>
   <pre class="translation">{esc(tablet["translation"]) or "No translation in translations.md."}</pre>
-  <h2>Notes</h2>
+  <h2>{esc(tablet.get("notes_heading") or "Notes")}</h2>
   <div class="prose">{notes}</div>
 </div>
 """
@@ -487,7 +556,7 @@ def index_body(site: Site, tablets: list[dict], depth: int) -> str:
     {thumb}
     <div>
       <p class="card-kicker">{esc(tablet["p"])} · {esc(tablet["designation"])}</p>
-      <h2>{esc(tablet["fields"].get("Description", tablet["designation"]))}</h2>
+      <h2>{esc(tablet_description(tablet))}</h2>
       <p class="card-meta">{esc(meta)}</p>
       <p class="tags">{tags} <span class="badge {level}">{esc(label)}</span></p>
     </div>
@@ -521,7 +590,7 @@ def category_body(site: Site, name: str, tablets: list[dict], depth: int) -> str
                     else '<span class="thumb-fallback">No photo</span>'
                 )
                 + f'<div><p class="card-kicker">{esc(tablet["p"])} · {esc(tablet["designation"])}</p>'
-                + f'<h2>{esc(tablet["fields"].get("Description", ""))}</h2></div></a></article>'
+                + f'<h2>{esc(tablet_description(tablet))}</h2></div></a></article>'
             )
         listing = f'<div class="catalog">{"".join(cards)}</div>'
     if tablets:
@@ -568,7 +637,7 @@ def main() -> None:
         if tablet["p"] in seen:
             raise SystemExit(f"duplicate section for {tablet['p']}")
         seen.add(tablet["p"])
-        cdli = tablet["fields"].get("CDLI", f"https://cdli.earth/{tablet['p']}")
+        cdli = first_url(tablet["fields"].get("CDLI", "")) or f"https://cdli.earth/{tablet['p']}"
         tablet["cdli"] = cdli
         folder = TABLETS / tablet["p"]
         meta_path = folder / "meta.json"
@@ -653,7 +722,7 @@ def main() -> None:
             ),
         )
     for tablet in prepared:
-        description = tablet["fields"].get("Description", tablet["designation"])
+        description = tablet_description(tablet)
         write(
             DIST / "tablets" / tablet["p"] / "index.html",
             site.page(
@@ -676,9 +745,22 @@ def main() -> None:
             missing.append(f"{tablet['p']} photograph")
         page = DIST / "tablets" / tablet["p"] / "index.html"
         text = page.read_text(encoding="utf-8")
-        for needle in ("Unreviewed draft", "https://cdli.earth/", tablet["cdli"], tablet["p"]):
-            if needle not in text:
-                missing.append(f"{tablet['p']} page missing {needle}")
+        for needle in (
+            "Unreviewed draft",
+            "https://cdli.earth/",
+            tablet["cdli"],
+            tablet["p"],
+            tablet_description(tablet),
+            tablet["fields"].get("Confidence", ""),
+            tablet["translation"].strip(),
+            tablet["notes"].strip(),
+        ):
+            if needle and needle not in text and esc(needle) not in text:
+                missing.append(f"{tablet['p']} page missing {needle[:80]!r}")
+    about = (DIST / "about" / "index.html").read_text(encoding="utf-8")
+    for needle in ("400 random artifact IDs", "not checked by a specialist", "Caveats"):
+        if needle not in about:
+            missing.append(f"about page missing {needle!r}")
     for name in CATEGORIES:
         page = (DIST / "categories" / slugify(name) / "index.html").read_text(encoding="utf-8")
         if not grouped.get(name) and "No tablets yet." not in page:

@@ -42,8 +42,10 @@ Then visit `http://127.0.0.1:43123/`.
     - Dimensions: not recorded by CDLI
     - Date: …
     - Publications: …
-    - Confidence: Low
-    - Categories: Receipts & Transactions; Labor Records
+- **Confidence: Medium-high**
+- Categories: Receipts & Transactions; Labor Records
+
+The description field may be named `One-line description`. A confidence line may be wrapped in `**bold**`. Unlabeled fences under `### Transliteration` and `### Tentative translation` are read as the transliteration and the English.
 
     ```atf
     &P123456 = …
@@ -58,7 +60,7 @@ Then visit `http://127.0.0.1:43123/`.
 
 `Categories` is a semicolon-separated list. Names must match the fixed list below. If the line is missing, or a name is not on the list, the tablet is filed under **Other**. A tablet may have more than one category.
 
-`Confidence` should start with `High`, `Medium`, or `Low`. That word becomes the badge.
+`Confidence` is shown in full on the badge, including labels such as `Medium-high` or `High (except one word)`.
 
 The introduction at the top of `translations.md`, everything before the first `## P…` heading, is the About page. Put the selection note and the caveats there.
 

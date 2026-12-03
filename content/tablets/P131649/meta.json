@@ -1,8 +1,24 @@
 {
-  "p": "P131649",
-  "designation": "TCL 2, 5560",
-  "categories": [
-    "Receipts & Transactions"
-  ],
-  "cdli": "https://cdli.earth/P131649"
+ "designation": "TCL 02, 5560",
+ "museum_no": "AO 05560",
+ "dates_referenced": "Šulgi.45.06.00 (us2-us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Louvre Museum, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TCL 2",
+   "5560",
+   "primary"
+  ]
+ ]
 }

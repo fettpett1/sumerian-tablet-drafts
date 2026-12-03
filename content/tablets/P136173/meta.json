@@ -1,8 +1,34 @@
 {
-  "p": "P136173",
-  "designation": "UDT 42",
-  "categories": [
-    "Accounts & Inventories"
+ "designation": "UDT 042",
+ "museum_no": "NBC 00042",
+ "dates_referenced": "Amar-Suen.01.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Fs Hirsch = WZKM 86, p.143-150",
+   "p. 148",
+   "citation"
   ],
-  "cdli": "https://cdli.earth/P136173"
+  [
+   "UDT",
+   "042",
+   "primary"
+  ],
+  [
+   "CBCY 3",
+   "p. 007, NBC 00042",
+   "citation"
+  ]
+ ]
 }

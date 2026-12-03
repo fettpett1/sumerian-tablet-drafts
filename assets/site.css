@@ -276,13 +276,14 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
   font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
   padding: 0.2rem 0.45rem;
   border-radius: 3px;
 }
 .badge.high { background: var(--high-bg); color: var(--high-ink); }
-.badge.medium { background: var(--med-bg); color: var(--med-ink); }
+.badge.medium, .badge.medium-high { background: var(--med-bg); color: var(--med-ink); }
+.badge.low-medium { background: #f6e4d4; color: #6a3418; }
 .badge.low { background: var(--low-bg); color: var(--low-ink); }
 .badge.unknown { background: #eee; color: #333; }
 

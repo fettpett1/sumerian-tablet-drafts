@@ -1,8 +1,32 @@
 {
-  "p": "P324355",
-  "designation": "CUSAS 3, 782",
-  "categories": [
-    "Receipts & Transactions"
+ "designation": "CUSAS 03, 0782",
+ "museum_no": "CUNES 49-15-349",
+ "height": "67.0",
+ "width": "54.0",
+ "thickness": "25.0",
+ "dates_referenced": "Ibbi-Suen.02.04.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Garšana (mod. uncertain)",
+ "genres": [
+  [
+   "Administrative",
+   " Shu-Ninisina received a variety of waterproofed leather goods from Adad-illat."
+  ]
+ ],
+ "collections": [
+  "Department of Near Eastern Studies, Cornell University, Ithaca, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 3",
+   "782",
+   "primary"
   ],
-  "cdli": "https://cdli.earth/P324355"
+  [
+   "CUSAS 6, p.405-454",
+   "p. 432",
+   "history"
+  ]
+ ]
 }

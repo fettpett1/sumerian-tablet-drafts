@@ -1,9 +1,34 @@
 {
-  "p": "P221384",
-  "designation": "TSA 23",
-  "categories": [
-    "Labor Records",
-    "History & Royal Inscriptions"
+ "designation": "TSA 23",
+ "museum_no": "MRAH O.0001",
+ "dates_referenced": "Urukagina_l.01.00.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Musées royaux d’Art et d’Histoire, Brussels, Belgium"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TSA",
+   "no. 23",
+   "primary"
   ],
-  "cdli": "https://cdli.earth/P221384"
+  [
+   "ASJ 6, p.33-53",
+   "p. 33-53",
+   "citation"
+  ],
+  [
+   "RIAA (1925)",
+   "016",
+   "history"
+  ]
+ ]
 }

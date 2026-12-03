@@ -1,8 +1,26 @@
 {
-  "p": "P325361",
-  "designation": "CUSAS 1, 36",
-  "categories": [
-    "Accounts & Inventories"
-  ],
-  "cdli": "https://cdli.earth/P325361"
+ "designation": "CUSAS 01, 036",
+ "museum_no": "CUNES 51-01-114",
+ "height": "75.0",
+ "width": "47.0",
+ "thickness": "17.0",
+ "period": "Uruk III (ca. 3200-3000 BC)",
+ "provenience": "uncertain (mod. uncertain)",
+ "genres": [
+  [
+   "Administrative",
+   " animals, including equids"
+  ]
+ ],
+ "collections": [
+  "Department of Near Eastern Studies, Cornell University, Ithaca, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 1",
+   "36",
+   "primary"
+  ]
+ ]
 }
