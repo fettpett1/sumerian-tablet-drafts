@@ -1,0 +1,25 @@
+{
+ "designation": "Aleppo 073",
+ "museum_no": "NMSA 4187",
+ "dates_referenced": "00.00.00.00",
+ "provenience_comments": "20111230 corrected firth",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Letter",
+   " "
+  ]
+ ],
+ "collections": [
+  "National Museum of Syria, Aleppo, Syria"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Aleppo",
+   "073",
+   "primary"
+  ]
+ ]
+}

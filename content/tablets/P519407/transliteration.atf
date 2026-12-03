@@ -1,0 +1,44 @@
+&P519407 = RIME 2.01.04.add59, ex. 001
+#atf: lang akk 
+@object plaque 
+@obverse 
+@column 1 
+1. 1(asz@c) szul-{d}nagar-pa-e3 
+2. _ensi2_ 
+3. umma{ki} 
+4. ir3-gum-ma 
+5. {d}na-ra-am-{d}suen 
+6. _lugal_ 
+$ rest broken 
+@column 2 
+1. _ki-sur-ra_ 
+2. a-na {d}nin-hur-sag 
+3. u-ki2-in 
+4. _abba2-abba2_ 
+5. _iri{ki}-iri{ki}_ 
+6. e3-da-a-szum 
+$ rest broken 
+@reverse 
+@column 1 
+$ beginning broken 
+1'. [_abba2?-abba2?_] 
+# or _ensi2-ensi2_ 
+2'. [umma{ki}] 
+3'. adab#{ki} 
+4'. tal#-la-ni{ki} 
+5'. ib-ra-at{ki} 
+6'. pa2-szi2-me{ki} 
+7'. szu-ut ma-ha-ar-su-nu 
+8'. _BULUG4-GI_ 
+$ erasure 
+@column 2 
+$ beginning broken 
+1'. [szul-{d}nagar-pa-e3] 
+2'. _ensi2#_ 
+3'. umma{ki} 
+4'. lugal-sza3 
+5'. _ensi2_ 
+6'. adab{ki} 
+7'. in sa-ba{ki} _BULUG4-GI_ 
+8'. i-s,a-da 
+
