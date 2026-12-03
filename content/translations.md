@@ -56,6 +56,11 @@ Filters as in batch 2: CDLI catalogue language = Sumerian only, an ATF translite
 - **Confidence: High**
 - Categories: Receipts & Transactions
 
+### Plain English
+```
+Fourteen shekels of silver were delivered as repaid arrears of the overseer of the millers of the ereš-diŋir priestess of Lugal-Marda, by way of Lu-kalla the cupbearer. Puzur-Erra received the silver in Tummal. The month is Akiti, the sixth month of the Drehem calendar. The year is the year after the year Simurrum and Lullubum were destroyed for the ninth time, the 45th year of King Šulgi. The left edge records the weight as 14 shekels of silver.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P131649 = TCL 02, 5560 
@@ -110,6 +115,11 @@ Confidence raised from Medium-high to High. Left-edge nig2 ki-la2 now 'weight' (
 - Images: /workspace/sumerian-tablets/P325361/P325361.jpg, /workspace/sumerian-tablets/P325361/P325361_d.jpg  (_l = lineart, _d = detail photo)
 - **Confidence: Low-medium**
 - Categories: Accounts & Inventories
+
+### Plain English
+```
+This is not written in sentences. It counts animals. On the front there are 2 of one unidentified kind, 1 of another, and a broken entry, then 5 female donkeys, 1 of an unidentified kind, perhaps 2 three-year-olds, 2 two-year-olds, and 5 young animals of one year, a subtotal of 15. The back sums the same animals as 18 donkeys in three different ways: 18 donkeys under an office or person whose title is not translated; 2 plus 16 of two unidentified categories; and 2 of the first of those categories, 15 female donkeys, and 1 male donkey. A separate line of 10 sheep does not fit this pattern and is left unexplained.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -175,6 +185,11 @@ Confidence raised from Low to Low-medium. KIŠ identified as the donkey sign (En
 - Images: /workspace/sumerian-tablets/P324355/P324355.jpg  (_l = lineart, _d = detail photo)
 - **Confidence: Medium**
 - Categories: Receipts & Transactions
+
+### Plain English
+```
+Šu-Ninisina the barber received, from Adad-illat, two fine garments of an uncertain black-head type, two pairs of multicoloured felt boots for Šu-Kabta, one pair of sandals in dyed leather that may be turquoise-green, a pair of perhaps reddish felt for Šu-Kabta, one pair of cloth sandals for Šu-Kabta with the rest of that line broken, one further pair of sandals with the description broken, and two sashes set with the same dyed material, perhaps associated with a person named Duba. The tablet carries a seal impression. The month is Ubi-gu, the fourth month. The year is the one in which the priest of Inanna of Uruk was chosen by omen, the 2nd year of King Ibbi-Suen. The seal names Šu-Ninisina, son of Ibšu, the rest of the father’s name uncertain, servant of Šu-Kabta.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -242,6 +257,11 @@ tug2 du8-a changed from 'fulled cloth' to 'felt' (ePSD2 tugdua, high). du8-ši-a
 - **Confidence: High**
 - Categories: Accounts & Inventories
 
+### Plain English
+```
+There are three sealed lots of 10 gur of barley, under Šara-zame, Lu-balasaga, and Lugal-emahe, the first of them in the royal gur. Muša is named, and Šara-zame has a further 2 gur 2 barig. The total is 32 gur 2 barig of barley from the new mill house. The month is Šekaragala. The year is the year after the throne of Enlil was fashioned, the 4th year of King Amar-Suen.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P144033 = SAT 2, 0833 
@@ -299,6 +319,19 @@ Confidence raised from 'High (except one word)' to High. Previously untranslated
 - Images: /workspace/sumerian-tablets/P136173/P136173.jpg, /workspace/sumerian-tablets/P136173/P136173_l.jpg  (_l = lineart, _d = detail photo)
 - **Confidence: Medium**
 - Categories: Accounts & Inventories
+
+### Plain English
+```
+This is a wool account for three districts. Each district lists wool weighed by the great stone, a surcharge at a fixed rate per talent, the amount added, the total weighed out, and what was still owed. The deficits include wool owed by shepherds, sheep that may be from the stockyard, lambs not plucked last year, wool of fat-tailed sheep still on hand, and sheep of the chief herdsmen.
+
+At Girsu, for the shepherds and Lu-Ningirsu, 280 talents 35 minas were weighed. Adding 27 talents 57 minas, at a stated rate of 5 and 5/6 minas and 2½ shekels per talent, gives 308 talents 32 minas weighed out. The deficit is 12 talents 50 and 1/3 minas.
+
+At Kinunir and Nigin, 30 talents 8 minas plus 3 talents 3 minas, at 6 minas 4 shekels per talent, gives 33 talents 11 minas. The wool still owed is 7 talents 56 and 1/3 minas.
+
+At Guabba, 304 talents 37 minas plus 27 talents 2 minas, at 5 minas 19½ shekels per talent, gives 331 talents 39 minas. The deficit is 6 talents 48 minas, and unplucked lambs account for 21 talents 32 and 2/3 minas.
+
+The grand totals are perhaps 673 talents 22 minas weighed out, 29 talents 52 and 2/3 minas of wool still owed, 36 talents 3 and 1/3 minas of lamb wool, 1 talent 58 minas still owed for the stockyard sheep, and 741 talents 15 minas overall. The year is the year Amar-Suen became king, his first year.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -403,6 +436,11 @@ Confidence lowered from Medium-high to Medium because of remaining grand-total p
 - **Confidence: High**
 - Categories: Accounts & Inventories
 
+### Plain English
+```
+Three armed men each received 2 sila of beer, 2 sila of bread, and 2 shekels of oil. A shekel here is a small capacity measure, one sixtieth of a sila, about a thirtieth of a litre. The men are Kalkala, perhaps En-ugin-e, and Ursasa. The month is Mušudu, the ninth month at Girsu. The year is the one in which the priestess of Nanna at Gaeš was installed, the 9th year of King Amar-Suen.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P108881 = DAS 114 
@@ -458,6 +496,19 @@ Confidence stays High. Oil shekels identified as capacity units (~1/30 litre). Y
 - Images: /workspace/sumerian-tablets/P227866/P227866.jpg  (_l = lineart, _d = detail photo)
 - **Confidence: Medium-high**
 - Categories: School Work; Scholarly/Lexical Texts
+
+### Plain English
+```
+This is a list of job titles, one name to a line, not a continuous text. It includes a cupbearer, a chief cupbearer, a junior cupbearer, a royal cupbearer, the cupbearer of the crown prince, the cupbearer of the en-priest, the cupbearer of the ereš priestess, and the cupbearer of the army, then a watchman in two spellings, a doorkeeper, a chief doorkeeper, and a house doorkeeper.
+
+It goes on to secretaries or ministers of the doorkeeper, perhaps, of the couriers, of the courier, of the Amorites, of the governor, and of the temple administrator, then an official called the bronze-holder, a chief of the assembly and a counsellor whose usual translations are not secure, an expert of the assembly, a chair-bearer, a commissioner named twice, again with an insecure translation, and an obscure title, reed of the right side.
+
+Next come the governor of Nippur, if that reading is right, the governor, the temple administrator, the master craftsman, a broken title, and government auditors of the king, the palace, the palace gate, perhaps the great gate, the larder, the weaving house, and the fattening house, the last named twice.
+
+Then six broken scribe titles, one obscure scribe title, a scribe of votive offerings, perhaps a scribe of the inspection, a scribe of craft or knowledge, a field scribe, a cadastral official whose translation is conventional, and perhaps a trusted official.
+
+It ends with an official who may be the chief barber, named twice, a broken title, a courtier, a palace servant, a bodyguard, an official whose title is only conventional, another profession, a barber, and the royal barber.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -639,6 +690,11 @@ Confidence now Medium-high overall (rare titles still flagged). 'Follower of the
 - **Confidence: Medium-high**
 - Categories: Labor Records
 
+### Plain English
+```
+Seven hired workers cut reeds, 20 sar each, and were paid 5 sila of barley each. The area belonged to Ur-Enlila, and the foreman was Ur-nigar. Inspected on the 11th day at the E-mah field. Sealed by Lugal-kuzu. Month: Lisi. Year: Kimaš, Hurti and their land were destroyed in one day (the 46th year of King Šulgi).
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P100517 = Aleppo 185 
@@ -699,6 +755,11 @@ Confidence stays Medium-high. 'Day 11' reading upheld; the '11 days' alternative
 - **Confidence: Medium-high**
 - Categories: Receipts & Transactions
 
+### Plain English
+```
+Nur-ili received 1 and 2/3 sila of fish oil and 2 sila of big cheese. The month is Dumuzi, the twelfth month at Umma. The year is the one in which Simurrum was destroyed. That short year name could be the 3rd year of King Ibbi-Suen or the 25th year of King Šulgi.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P113242 = MVN 01, 209 
@@ -746,6 +807,19 @@ Confidence stays Medium-high. 'Big milk' changed to 'big cheese(s)' (Sallaberger
 - Images: /workspace/sumerian-tablets/P221384/P221384.jpg, /workspace/sumerian-tablets/P221384/P221384_l.jpg  (_l = lineart, _d = detail photo)
 - **Confidence: Medium**
 - Categories: Labor Records; History & Royal Inscriptions
+### Plain English
+```
+Teams of men were set to dig a canal. In the first round the crews number 13, 13, 10, 13, 8, 9, and 10, each man responsible for 4 cubits, two smaller lengths, and 4 fingers. Each crew’s total length is recorded with its leader: Ur-Šerda, Inimdu, U-u, Dam-dingirmu, Šeš-ludu, Emelamsu, and Inimmanizi. Together that is 76 men and 30 ninda, 4 cubits, and one smaller length of canal work, described as the brothers who were standing, though that last phrase is uncertain.
+
+A second round uses the same leaders for 72 and a half men, at 3 cubits each. The draft reckons their work as 217 and a half cubits, while the total written on the tablet is one reed short of that, and treats the difference as a scribal or reading problem. These are described, uncertainly, as the brothers who were seated.
+
+Further short lengths are assigned one by one to plough leaders, perhaps a bird-catcher, Di-Utu, the farmer of the stationed field, a gardener, workshop men, a boatman, a potter, the swineherd Lugal-pa’e, Zamu in an uncertain post, a forester, Lu-šinig, perhaps a shepherd of the breeding females, a shepherd of wool sheep, the cowherds Dingir-šešmu and Lu-kurebigi, the oxherd Ur-Dumuzi, fishermen of sweet water, men of Amargiri, brewers, storekeepers, scribes, overseers of the textile workers, Malga, Šeštur in a low-confidence social status, the fuller Ur-šul, a cleaner, En-ku the animal fattener, the doorkeeper Ur-du, Kinum the chief oil-maker, Urni the man of hot water, En-ušure the man of the treasury, a cook, a cupbearer, a secretary, and Lugal-dalla the temple administrator of Pasira.
+
+Those individual allotments total 40 ninda, 3 reeds, and 1 cubit. The grand total is 90 ninda, two smaller lengths, and 5 fingers. The canal called Ningirsu is trusted from Nippur was dug. Urukagina, king of Lagaš, at the tail end of the Ubur field, had it built for him by En-iggal the official. It is year 1.
+```
+
+### Transliteration (CDLI ATF)
+```
 &P221384 = TSA 23 
 #atf: lang sux 
 @tablet 
@@ -913,6 +987,11 @@ Confidence raised from Low-medium to Medium. Rate per man corrected to 4 cubits,
 - **Category: Accounts & Inventories; Receipts & Transactions**
 - **Confidence: Medium-high**
 
+### Plain English
+```
+The tablet disburses 3 grain-fed oxen that may be first quality, 28 more grain-fed oxen, 1 grain-fed cow, 11 oxen, 4 cows, then three broken sheep or goat entries of 44, 10, and 10, and 56 nanny goats. The edge totals are 47 cattle and 120 sheep, so the broken lines have to be sheep or goats. They were issued for the eššeš festival of the new moon, when 30 days of the month had passed, from Šulgi-ayamu, as the rotating provincial obligation of Šarakam, governor of Girsu. Lu-Baba took charge of them. The month is Maš-da-gu, the first month. The year is the one in which the high priest of Inana of Uruk was installed, the 5th year of King Amar-Suen.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P390138 = LB 3072 
@@ -983,6 +1062,11 @@ Confidence stays Medium-high. Formulary, totals and year confirmed. 'sag gu4' qu
 - **Category: Accounts & Inventories**
 - **Confidence: High**
 
+### Plain English
+```
+One sheep of the lowest grain-fed grade and one grass-fed sheep, both read here as dead, were brought into the palace. The expenditure is from Kalam-henagi, on the 6th day of the month Šešda-gu, the second month. The year is the second year after Kimaš was destroyed, the 48th year of King Šulgi.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P390102 = LB 3034 
@@ -1033,6 +1117,11 @@ Confidence stays High after the year-name fix. Year corrected from Šulgi 47 to 
 - Selected by: plain random draw
 - **Category: Receipts & Transactions**
 - **Confidence: Medium**
+
+### Plain English
+```
+One ban, about 10 litres, of barley rations by the royal measure went to Ur-Šara and Aba-sa, under the seal of Lugal-ukkene, from old barley of the palace at the King’s Canal. Aba-sa could instead be read as a phrase rather than a name. The month is Dal, the fifth month at Umma. The year is the year after Simurrum and Lullubum were destroyed for the ninth time, the 45th year of King Šulgi. The seal names an ox-overseer, son of Lugal-nig, the rest of both names broken, and it is not certain that the seal owner is Lugal-ukkene.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1088,6 +1177,11 @@ Confidence stays Medium. Seal title changed from 'overseer of the oxen-drivers' 
 - Selected by: plain random draw
 - **Category: Legal Texts**
 - **Confidence: Medium**
+
+### Plain English
+```
+Uṣi-pušqam son of Kakum and Enlil-sipa son of Lu-ursaggal claimed that they had given Ilšu-muballiṭ son of Hili-abzu two thirds of a mina of silver for a partnership, perhaps 15 shekels each. Ilšu-muballiṭ answered that they had not given him the partnership silver. The assembly of Nippur told the claimants to prove it. They could not, so the assembly assigned Ilšu-muballiṭ an oath at the gate of Ninurta. He did not swear. Because he did not swear, he paid the claimants a broken number of shekels, described uncertainly as released at the gate of the god. They then swore by the king that they would not claim against each other over the partnership in future. The witnesses are the judge Ahuni son of Lugal-banda, Bur-Adad son of Lu-Iškur, Puzur-Damu son of Ur-Enlila, Nanna-manšum son of Udumu, Iddin-Išum son of perhaps Warad-Enlil, and the scribe Dingir-danumea. The month is broken. The year is the one in which King Enlil-bani made a golden sceptre for Enlil. Two seals name Uṣi-pušqam son of Kakum, the father’s name partly broken, and Enlil-sipa son of Lu-ursaggal.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1187,6 +1281,11 @@ Confidence stays Medium. Year name corrected from a golden 'throne?/statue?' to 
 - Selected by: plain random draw
 - **Category: Accounts & Inventories; Labor Records**
 - **Confidence: Medium-high**
+
+### Plain English
+```
+Sixty-six boys received graded amounts, understood as barley rations though the tablet never names the commodity. Thirty-two got 2 ban each, about 20 litres, thirty-one got 1 ban 5 sila, about 15 litres, and three got 1 ban, about 10 litres. The names are listed in groups. Part of the list is from the house of the musicians, and one group heading is broken. The issue is from the governor of Umma, by way of Inim-Nanna. The month is Akiti in the Umma calendar. The year is the one in which the high priest of Inana was installed, the 5th year of King Amar-Suen.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1322,6 +1421,11 @@ Confidence stays Medium-high. Commodity inferred as '(barley) rations' (medium; 
 - **Category: Labor Records**
 - **Confidence: High**
 
+### Plain English
+```
+Twenty workmen were inspected on the first day, in the granary. Their foremen were Ipa’e with 2, Ur-gigir the temple administrator with 3, Šeškalla with 3, Abbagina with 1, Lugal-kuzu with 1, Da’agi with 1, Ur-Enlila with 1, Ur-mes with 4, Lugal-ukkene with 1, and A’abba with 3. The month is Pa’u’e, the eleventh month at Umma. The year is the one in which the high priest of Eridu was installed, the 8th year of King Amar-Suen.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P128680 = SA 066 
@@ -1388,6 +1492,11 @@ Confidence raised from Medium to High. The 'heaping up (grain)' alternative is d
 - **Category: Receipts & Transactions**
 - **Confidence: Medium**
 
+### Plain English
+```
+Iddin-Adad delivered 11 shekels of silver and 72 copper pegs or nails, their exact name uncertain, weighing 1 mina 3 shekels. Out of that, Lugal-šala received the 72 copper pieces at the same weight. The month is Dal. The year is the one in which King Šu-Suen dealt with the land of Zabšali, his 7th year.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P102992 = AUCT 1, 146 
@@ -1447,6 +1556,11 @@ Confidence stays Medium. gag-gesz-DU marked '(unverified)' (no ePSD2 entry found
 - **Confidence: High (identification and text via CDLI composite Q000482 and ETCSL 2.5.5.2)**
 - Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
 
+### Plain English
+```
+Both faces carry the same school line: the most seemly offshoot of kingship. On one face the first word is broken. In the longer poem these words belong to a praise of Lipit-Eštar, proud king and enthroned prince.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P410979 = CDLI Literary 000482, ex. 65 
@@ -1487,6 +1601,11 @@ Confidence stays High. Line-by-line check against ETCSL c.2.5.5.2 confirmed no d
 - Selected by: genre-targeted draw
 - **Category: Religion & Mythology**
 - **Confidence: Low**
+
+### Plain English
+```
+Almost everything on this tablet is broken. A few line-ends survive, then phrases about daylight put in order, the fifty divine powers, joy, the holy uzga shrine, an en priest who approaches a perhaps bright heaven, the holy purification rites, and the gipar, the home of the en priestess. The back begins broken, has a blank space, and the rest is broken.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1553,6 +1672,11 @@ Confidence stays Low. Composition still unidentified; a tentative thematic paral
 - **Category: Religion & Mythology**
 - **Confidence: Medium (restorations and sense guided by the ETCSL composite; several lines drift from ETCSL or show tablet variants)**
 - Parallel source: ETCSL composition 2.5.4.11, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.4.11
+
+### Plain English
+```
+Where the clay is broken, the missing openings are marked as broken. The poem says: broken, young woman Inana, daughter of Suen, who makes the divine powers of the land surpass all and achieves everything; who seizes the divine powers in heaven and gathers the divine powers on earth; who proceeds proudly, her head reaching the sky; whose radiance, like a fire lit far off, perhaps makes the night secure. No god can stand as her rival. For Inana: to make heaven shake and the earth tremble, perhaps to hold the four corners in her hand, and to act as their great lady. In battle and combat, to shout and perhaps to wreak carnage. Her heroism is to butt all at once like a wild bull, to make the earth drink the blood of enemies like water and pile up their corpses, to give their overwhelmed troops into captivity and make them serve, to make the people go up from below and the numerous people change their place, and to turn light into darkness and darkness into light. Enlil and Ninlil gave these powers to holy Inana. The rest of the front and the whole back are lost.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1624,6 +1748,11 @@ Confidence lowered from Medium-high to Medium because several lines drifted from
 - Selected by: plain random draw (seed 20261208)
 - **Category: Receipts & Transactions; Legal Texts**
 - **Confidence: Medium**
+
+### Plain English
+```
+Ur-Šulpa’e the silversmith received from Lu-kalla silver that was to be returned to Inim-ma-dingir the merchant. The amount is described, uncertainly, as interest for 2 years, and the whole sum is 1 mina less 3 shekels, that is 57 shekels. The witnesses are Ur-Nungal, perhaps Ur-Šara the overseer of the troops, Lu-uršaga, Lugal-nesage, and Ku-Ninura. The month is Dal, the fifth month at Umma. The year is the one in which the boat of Enki was caulked, the 2nd year of King Šu-Suen.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1701,6 +1830,11 @@ Confidence stays Medium. English of obv. 1 changed from 'from the interest of 2 
 - **Category: Receipts & Transactions; Accounts & Inventories**
 - **Confidence: High**
 
+### Plain English
+```
+On day 3 Ur-mes took charge of 20 two-year-old cows from Inta’ea. The month is Ezem-mah, the ninth month of the Drehem calendar before Šu-Suen’s third year. The year is the one in which Huhnuri was destroyed, the 7th year of King Amar-Suen. The edge repeats the number 20.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P135159 = TRU 395 
@@ -1757,6 +1891,11 @@ Confidence stays High. No change to the translation of the animals or the year (
 - Selected by: plain random draw (seed 20261208)
 - **Category: Legal Texts**
 - **Confidence: Medium-high**
+
+### Plain English
+```
+Lu-igisa bought from Rim-Sin one sar of empty house plot beside the house of Ili-ennam, and paid him 9 shekels of silver as the full price. Rim-Sin swore by Nanna, Utu, and King Sumu-el that in future he would not say “My house.” If he does, he must pay one third of a mina, 20 shekels, of silver. If a claim arises, he will answer it. The witnesses are Ili-ennam, Nidnuša, perhaps Danni-šid, Abba-duga, and Iddin-Sin. The month is Še-sag-ku, the twelfth month of the Larsa calendar. The year is the year after the army was smitten, the 12th year of King Sumu-el. The seal perhaps names Rim-Sin, son of Urnia.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1866,6 +2005,11 @@ Confidence stays Medium-high. Year note corrected: Sumu-el 12 is the only listed
 - **Category: Receipts & Transactions**
 - **Confidence: High**
 
+### Plain English
+```
+On day 10 Šulgi-iriĝu received from Tahišatal one dead female lamb, a hybrid of a mountain sheep. The month is Ezem-mah, the ninth month of the Drehem calendar before Šu-Suen’s third year. The year is the one in which the priest of Eridu was installed, the 8th year of King Amar-Suen. The edge says one sheep.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P303502 = BPOA 7, 2730 
@@ -1922,6 +2066,11 @@ Confidence stays High. English of obv. 1 changed from 'offspring of a mountain s
 - Selected by: plain random draw (seed 20261208)
 - **Category: Labor Records**
 - **Confidence: Medium-high**
+
+### Plain English
+```
+Nine hundred sar of earth were cut, perhaps by breaking up the soil, at a rate of 15 sar per worker-day, and 395 sar were hoed at 5 sar per worker-day. This was the labour of the ox-drivers. The foreman was Agugu, and the tablet is the sealed document of Ur-Utu. The year is the one in which the boat of Enki was caulked, the 2nd year of King Šu-Suen. The seal names Ur-Utu, son of Alla, the secretary.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -1992,6 +2141,11 @@ Confidence raised from Medium to Medium-high. Rates of 15 and 5 sar are now trea
 - **Category: History & Royal Inscriptions**
 - **Confidence: High**
 
+### Plain English
+```
+Sîn-kāšid, the mighty man, king of Uruk, king of the Amnanum, and provider of the Eanna, built the palace of his kingship when he built the Eanna.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P342785 = RIME 4.04.01.04, ex. add66 
@@ -2051,6 +2205,11 @@ Confidence stays High. The unverified 'conventional' gloss of u2-a is replaced b
 - Selected by: plain random draw (seed 20261208)
 - **Category: Receipts & Transactions; Accounts & Inventories**
 - **Confidence: High**
+
+### Plain English
+```
+On day 10 Nalu took charge, from Abbasaga, of 3 grain-fed sheep, 1 sheep, 1 aslum sheep, 1 fat-tailed sheep, and 4 lambs, 10 animals in all. The month is Akiti, the sixth month of the Drehem calendar before Šu-Suen’s third year. The year is the one in which the priest of Inana was installed, the 5th year of King Amar-Suen. The edge repeats 10.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -2116,6 +2275,11 @@ Confidence stays High. Totals, year (AS 5b) and the translation are unchanged. A
 - **Category: Letters**
 - **Confidence: Low**
 
+### Plain English
+```
+This is a letter, and most of it is broken. It begins perhaps “to Abbakala” and then “say.” The next line is left untranslated: ki zu-ad-da-ni, it is one. The notes offer two readings of that line, the place of Zu-Addani is one, or a person named Ki-zu-Addani, it is one person. Then perhaps Nur-Šara, and the rest of the line is broken. On the back there is perhaps a place and a chariot, then broken lines, one of them perhaps mentioning a neck, and a last broken line.
+```
+
 ### Transliteration (CDLI ATF)
 ```
 &P109065 = DAS 351 
@@ -2174,6 +2338,15 @@ Confidence stays Low. Obv. 3 is no longer translated as 'at the place of Zuadda(
 - **Category: Religion & Mythology**
 - **Confidence: Medium (sense guided by ETCSL; many small variants)**
 - Parallel source: ETCSL composition 2.2.4, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.2.4
+
+### Plain English
+```
+The city is asked how long its brickwork will look upward in tears. Its lord, the great mountain Enlil, called Mullil, has taken the lament off the brickwork and made the city’s mood favourable. Father Enlil, lord of all lands, commanded that the city be restored, and mother Ninlil laid prayers before him. The brickwork of Nippur had asked him to steady the trembling and to rebuild its house and its women’s quarters. After he decided, Enlil removed the distress he himself had turned on the city. He brought back joy and daylight, promised choice beer and syrup poured out to overflowing, and said it was time to stop the lament. He told the city, which had been living as if no one were there, that Nippur had placated his holy heart and that he had returned. He decreed a great fate and a long reign for the true city and for Nippur, the second of those names broken on the tablet.
+
+He commanded him, identified in the parallel text as Išme-Dagan, that the Ekur, a broken name, should shine like the day. In the Ki-ur, also broken, he brought in daylight like true daylight rising, and perhaps a shrine. Ninlil decreed the city’s fate in the Ĝaĝišua. Enlil and Ninlil founded daises in the Ekur, perhaps dined there, and enjoyed choice beer. They planned to settle the people securely, brought the devastated people back, and gathered children who had been turned away from their mothers. The people perhaps go with the city to their strongholds. The great mountain Enlil has returned to the shrine Nippur.
+
+This is the seventh section of the poem. A short refrain says: how you suffer, and how exhaustion wears your heart down. It is perhaps the refrain of that section. The next line opens the following section: at your feet, Sumer and Akkad are to be restored. The rest of the tablet is blank.
+```
 
 ### Transliteration (CDLI ATF)
 ```
@@ -2338,6 +2511,11 @@ Confidence stays Medium (still guided by ETCSL, with many small variants). The d
 - **Category: School Work; History & Royal Inscriptions**
 - **Confidence: High (identification via CDLI composite Q000482 and ETCSL c.2.5.5.2 l. 45)**
 - Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+### Plain English
+```
+Both faces of this round school tablet carry the same line. Nuska, perhaps called the prince, the chief minister, is your helper in all matters. A published translation of the same line says that chief minister Nuska is your aid in all matters.
+```
 
 ### Transliteration (CDLI ATF)
 ```

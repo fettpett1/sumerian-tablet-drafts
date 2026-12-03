@@ -286,6 +286,20 @@ h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
   padding: 0.75rem 1rem 0.9rem;
   margin: 0 0 1.2rem;
 }
+.plain-english {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.9rem 1rem 1rem;
+  margin: 1.2rem 0;
+}
+.plain-english h2 { margin-top: 0; }
+.plain-kicker {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--clay);
+  margin: 0 0 0.5rem;
+}
+.plain-english p { margin: 0.45rem 0; }
 .revision-box h2 {
   font-family: var(--sans);
   font-size: 0.95rem;

@@ -68,6 +68,8 @@ The introduction at the top of `translations.md`, everything before the first `#
 
 A `### Revised after review …` section after the notes is shown as a dated revision box on the tablet page. The translation stays labeled as an unreviewed draft.
 
+`### Plain English` is optional. Put an everyday retelling in a fenced block under that heading, with no line numbers or sign names. The build shows it after the photographs and before the transliteration, labeled as part of the unreviewed draft. If a tablet has no Plain English section, that block is left off the page.
+
 Rebuild with `python3 scripts/build.py`.
 
 ## Categories

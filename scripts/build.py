@@ -212,6 +212,7 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
                 "fields": {},
                 "atf": "",
                 "translation": "",
+                "plain": "",
                 "notes": "",
                 "notes_heading": "Notes",
                 "atf_heading": "Transliteration",
@@ -234,7 +235,9 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
                     kind = "atf"
                 elif fence_lang in ("translation", "english"):
                     kind = "translation"
-                if kind not in ("atf", "translation"):
+                elif fence_lang == "plain" or section == "plain":
+                    kind = "plain"
+                if kind not in ("atf", "translation", "plain"):
                     kind = "translation" if current["atf"] else "atf"
                 current[kind] = text
                 fence_buf = []
@@ -245,7 +248,10 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
         if line.startswith("### "):
             title = line[4:].strip()
             low = title.casefold()
-            if low.startswith("revised"):
+            if low.startswith("plain"):
+                section = "plain"
+                mode = "body"
+            elif low.startswith("revised"):
                 section = "revision"
                 current["revision_heading"] = title
                 mode = "revision"
@@ -533,6 +539,15 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
             f' Parallel translation: {link_urls(parallel)}, '
             'from the <a href="https://etcsl.orinst.ox.ac.uk/">Electronic Text Corpus of Sumerian Literature (ETCSL)</a>.'
         )
+    plain_html = ""
+    if tablet.get("plain", "").strip():
+        plain_html = (
+            '<section class="plain-english">'
+            "<h2>Plain English</h2>"
+            '<p class="plain-kicker">Unreviewed draft. The same translation, in everyday sentences.</p>'
+            f'<div class="prose">{render_markdown(tablet["plain"])}</div>'
+            "</section>"
+        )
     revision_html = ""
     if tablet.get("revision"):
         revision_html = (
@@ -557,6 +572,7 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
   <p class="lede">{esc(description)}</p>
   <p class="tags">{"".join(cats)}</p>
   {gallery}
+  {plain_html}
   <p class="credit">Photograph and transliteration: <a href="{esc(artifact)}">CDLI artifact {esc(tablet["p"])}</a>, from the <a href="https://cdli.earth/">Cuneiform Digital Library Initiative</a>.{parallel_credit}</p>
   <dl class="meta">{"".join(rows)}</dl>
   <h2>{esc(tablet.get("atf_heading") or "Transliteration")}</h2>
