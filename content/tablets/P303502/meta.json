@@ -1,0 +1,27 @@
+{
+ "designation": "BPOA 07, 2730",
+ "museum_no": "NCBT 01454",
+ "height": "18.0",
+ "width": "18.0",
+ "thickness": "10.0",
+ "dates_referenced": "Amar-Suen.08.09.10",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Newell Collections of Babylonian Tablets, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BPOA 7",
+   "2730",
+   "primary"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "designation": "NYPL 358",
+ "museum_no": "NYPLC 319",
+ "height": "50.0",
+ "width": "41.0",
+ "thickness": "20.0",
+ "dates_referenced": "Šū-Suen.02.05.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "New York Public Library, New York, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "AOS 32",
+   "KK26",
+   "history"
+  ],
+  [
+   "NYPL",
+   "358",
+   "primary"
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "designation": "BIN 07, 106",
+ "museum_no": "NBC 05330",
+ "height": "83.0",
+ "width": "42.0",
+ "thickness": "24.0",
+ "dates_referenced": "Sumu-el.12.12.00 (us2 year)",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Larsa (mod. Tell as-Senkereh)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BIN 7",
+   "106",
+   "primary"
+  ],
+  [
+   "CBCY 2",
+   "p. 16, NBC 5330",
+   "citation"
+  ],
+  [
+   "YNER 4",
+   "18",
+   "history"
+  ]
+ ]
+}

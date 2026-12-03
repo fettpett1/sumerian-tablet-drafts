@@ -1,0 +1,32 @@
+{
+ "designation": "TRU 395",
+ "museum_no": "ICP 0395",
+ "height": "31.0",
+ "width": "27.0",
+ "thickness": "16.0",
+ "dates_referenced": "Amar-Suen.07.09.03",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institut Catholique, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ASJ 7, p.165-188",
+   "p. 183",
+   "collation"
+  ],
+  [
+   "TRU",
+   "395",
+   "primary"
+  ]
+ ]
+}

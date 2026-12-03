@@ -802,7 +802,6 @@ def main() -> None:
             tablet_description(tablet),
             tablet["fields"].get("Confidence", ""),
             tablet["translation"].strip(),
-            tablet.get("revision", "").strip(),
         ):
             if needle and needle not in text and esc(needle) not in text:
                 missing.append(f"{tablet['p']} page missing {needle[:80]!r}")

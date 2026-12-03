@@ -21,6 +21,27 @@ Prepared 2026-12-03 (America/Chicago). Same filters as batch 1: language = Sumer
 
 **Revised 2026-12-03 (America/Chicago)** after a review by Cuneiform Scholar (notes in `/workspace/cuneiform-reference/reviews/batch2.md`). Translations, glosses, year names and confidence ratings below incorporate those corrections. Open problems are still flagged. Where a change could not be verified independently this session, it is marked as a reviewer suggestion. Each tablet has a short 'Revised after review' note. ePSD2 checks that failed at drafting (SSL) were done in review and, where noted, re-checked here with `curl -k`.
 
+# Batch 4: ten untranslated Sumerian tablets from CDLI — tentative translations
+
+Prepared 2026-12-03 (America/Chicago). This was requested as "batch 3". The folder /workspace/sumerian-tablets/batch3/ already holds a different 10-tablet batch drafted by Cuneiform Scholar (P110158 ... P010263, staged for the site), so this set is written to batch4/ to avoid overwriting it.
+
+Filters as in batch 2: CDLI catalogue language = Sumerian only, an ATF transliteration exists, the ATF has no '#tr.' translation line, and a photo exists at /dl/photo/. All 30 earlier P-numbers (batches 1-2 and the scholar's batch 3; list in excluded_30.txt) were excluded. None recurred.
+
+**Selection method:**
+- **7 plain random:** 400 random artifact IDs drawn uniformly from 1-529,999 (Python random.sample, seed 20261208, sample_random.py = batch-1 sample.py unchanged). 30 of 400 qualified (random_draw.log); the first 7 in draw order were used: P122896, P135159, P292798, P303502, P130844, P342785, P123951. One of these (P342785, a Sîn-kāšid inscription) is a royal inscription by chance.
+- **1 letter:** Pool = all CDLI search results for genre = 'Letter', language = Sumerian (1,162 IDs, letter_pool.json, genre_pool.py). Shuffled with seed 20261209 and checked in order until 1 qualified (7 checks; genre_sample4.py, letter_draw.log): P109065.
+- **2 literary/royal:** Pool = genre 'Literary' (6,818) + 'Royal Inscription' (49), Sumerian (6,865 IDs, litroy_pool.json). Shuffled with seed 20261210 and checked until 2 qualified (30 checks; litroy_draw.log): P256219, P410608.
+- Images and data downloaded with fetch.py (batch-2 fetch.py with the new ID list).
+
+**Lessons applied from the Cuneiform Scholar's library and reviews** (/workspace/cuneiform-reference/): ePSD2 and ORACC lemmatizations checked live with curl -k (cited per tablet); year names checked on the CDLI wiki pages (Amar-Suen, Šu-Suen, Sumu-el); month names given with their calendar and number where a source states it; sexagesimal place values (gesz'u = 600, gesz2 = 60); ETCSL used line by line, with tablet variants listed and nothing imported from ETCSL's English that the Sumerian does not say; arithmetic checked where totals exist; unverified glosses marked as such. ORACC lemmatization is treated as a strong hint, not proof.
+
+**Sources used:** CDLI artifact data, ATF and photos; ORACC ePSD2 glossary and Ur III corpus lemmatizations; CDLI wiki year-name and calendar pages; ETCSL c./t.2.2.4 and 2.5.5.2; and, as cited in the review, ETCSRI Q002241, Attinger 2023, Firth CDLJ 2016:1, Cohen 1993, Ozaki CDLB 2024:5, Charpin RA 111 (2017), and the CDLI Ur III month table. Saved copies of pages fetched at drafting are in refs/.
+
+**Caveats:** 'No translation' means none on CDLI. Some are published (see Publications). All English is my own tentative work from CDLI's transliterations, not checked by a specialist. Where an ETCSL parallel was used, that is stated. Metadata is exactly as returned by CDLI; dimensions are listed only where CDLI gives them.
+
+
+**Revised 2026-12-03 (America/Chicago)** after a review by Cuneiform Scholar (notes in `/workspace/cuneiform-reference/reviews/batch4.md`). Translations, glosses, year names and confidence ratings below incorporate those corrections. Open problems are still flagged. Where a change could not be verified independently this session, it is marked as a reviewer suggestion. Each tablet has a short 'Revised after review' note. The methodology.md checklist (sections A–H) was re-run on the revised draft. BDTNS records could not be cited (scripted search failed; a browser is needed).
+
 ## P131649 — TCL 02, 5560
 - CDLI: https://cdli.earth/artifacts/131649 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/131649)
 - One-line description: Ur III silver receipt from Puzriš-Dagan (Drehem): repaid arrears delivered by a priestess's household, received at Tummal.
@@ -1588,3 +1609,766 @@ The ATF header labels it 'ETCSL 2.5.4.10', but CDLI's genre note says 2.05.04.11
 
 ### Revised after review (2026-12-03)
 Confidence lowered from Medium-high to Medium because several lines drifted from ETCSL or needed tablet-variant notes. Restored '[proceeds proudly]'; recorded im-zal vs im-ma-zal; noted ATF nam-nim vs composite nam-nin; added ETCSL's 'to wreak carnage (?)'; 'aged wild bull' to 'wild bull/cow'; 'scattered troops' to 'overwhelmed(?)' + 'to make them serve'; 'land change hands' to 'numerous people change their place' (tablet has the šar2 variant).
+
+## P122896 — NYPL 358
+- CDLI: https://cdli.earth/artifacts/122896 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/122896)
+- One-line description: Ur III Umma witnessed receipt: Ur-Šulpa’e the silversmith receives from Lu-kalla 57 shekels of the merchant Inim-ma-dingir’s silver, to be returned to him; a clause mentions interest for 2 years.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: NYPLC 319 (New York Public Library, New York, New York, USA)
+- Dimensions: 50.0 x 41.0 x 20.0 mm (H x W x T)
+- Date (CDLI): Šū-Suen.02.05.00
+- Publications: AOS 32 KK26 (history); NYPL 358 (primary)
+- Images: /workspace/sumerian-tablets/batch4/P122896/P122896.jpg, /workspace/sumerian-tablets/batch4/P122896/P122896_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: Receipts & Transactions; Legal Texts**
+- **Confidence: Medium**
+
+### Transliteration (CDLI ATF)
+```
+&P122896 = NYPL 358 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [x] gin2 ku3 mu 2(disz) masz-ta 
+2. ku3 inim-ma-dingir dam-gar3 
+3. ku3-bi 1(disz) ma-na la2 3(disz) gin2 
+4. inim-ma-dingir-ra 
+5. gi4-gi4-de3 
+6. ki lu2-kal-la-ta 
+7. ur-{d}szul-pa-e3 ku3-dim2 szu ba-ti 
+@reverse 
+1. igi ur-{d}nun-gal-sze3 
+2. igi ur-{d}szara2? nu-banda3 erin2-na-sze3 
+3. igi lu2-ur4-sza3-ga-sze3 
+4. igi lugal-nesag-e-sze3 
+5. igi ku3-{d}nin-ur4-ra-sze3 
+6. iti dal 
+# some text moved to next line 
+7. mu ma2 {d}en-ki ba-ab-du8
+```
+
+### Tentative translation
+```
+Obv. 1. [x] shekels of silver, (as) interest(?) for 2 years (mu 2(diš) maš-ta),
+2. silver of Inim-ma-dingir, the merchant (dam-gar3);
+3. its silver (in all): 1 mina less 3 shekels (= 57 shekels),
+4-5. to return (gi4-gi4-de3) to Inim-ma-dingir,
+6. from Lu-kalla
+7. Ur-Šulpa’e, the silversmith (ku3-dim2), received.
+Rev. 1. Before Ur-Nungal;
+2. before Ur-Šara(?), overseer (nu-banda3) of the troops;
+3. before Lu-urša(g)a;
+4. before Lugal-nesage;
+5. before Ku-Ninura.
+6. Month: Dal (Umma month 5).
+7. Year: "the boat of Enki was caulked" (= Šu-Suen 2).
+```
+
+### Notes / uncertain words
+Metrology: Ur III silver weight (1 mina = 60 shekels). Parallel source: ORACC Ur III lemmatization of this tablet (oracc.museum.upenn.edu/epsd2/admin/ur3/P122896, fetched 2026-12-03 with curl -k). BDTNS was not cited: a scripted search returned no usable record (reviewer; a browser is needed). AOS 32 KK26, which cites this tablet, was not consulted.
+
+Glosses follow the ORACC lemmatization: maš 'interest (on a loan)', damgar 'merchant, trader', gi4 'to turn, return', kugdim 'gold or silver smith', nubanda 'overseer, captain', lal 'less (= minus sign)'. ePSD2 lists maš [INTEREST] "interest (on a loan); an irrigation tax; fee", written maš₂ or maš, so the MAŠ spelling is recorded (reviewer, ePSD2).
+
+'mu 2(diš) maš-ta' is taken as '(as) interest(?) for 2 years'. The syntax is unclear (Medium-low). The exact string has no other hit in the ORACC Ur III corpus (reviewer), so there is no direct parallel to fix the meaning.
+
+The 57-shekel breakdown is unknown. The tablet does not say how the total is made up, and the broken number in obv. 1 is not legible on the line art (P122896_l.jpg); the left edge is lost. At the standard Ur III silver rate of 20 % a year (1 shekel per 5; lexicon.md, P121569), principal + 2 years' simple interest = 1.4 × P, and 57 / 1.4 ≈ 40.71; compounded, 57 / 1.44 ≈ 39.58. Neither is a whole or usual fractional shekel amount. One year at 20 % fits exactly (47½ + 9½ = 57). So either [x] in obv. 1 is a separate item and 57 is not principal + interest, or the rate or term differs. (Arithmetic: High; any breakdown: Low. Do not state a breakdown.)
+
+Year: short form of Šu-Suen 2b, 'Šu-Suen ... made/caulked the boat of Enki, ibex of the abzu' (CDLI wiki year_names_shu-suen). 3a is 'mu us2-sa ma2 dara3-abzu {d}en-ki ba-ab-du8 ba-dim2'. The passive ba-ab-du8 of this tablet is the wording of the 3a formula without us2-sa. The short form without us2-sa is conventionally ŠS 2, and CDLI's date field (Šū-Suen.02.05) agrees. A dropped us2-sa (= ŠS 3) cannot be excluded from the wording alone. Middle Chronology: ŠS 2 ≈ 2034 BC (MC; Sallaberger & Schrakamp 2015, Šu-Suen 2035–2027) [ref via scholarship-review.md §5; reviewer].
+
+Month dal = Umma month 5 (High): the CDLI wiki ur_iii_calendars lists the Umma months in order, with dal in fifth place (še-sag11-ku5, sig4-ĝeš-i3-šub-ba-ĝar, še-kar-ra-ĝal2-la, nesag, dal).
+
+The igi PN-še3 witness list makes this a witnessed (quasi-legal) transaction, so it is filed under two categories (Receipts & Transactions; Legal Texts).
+
+**Scholarly disagreement (short year form).** The conventional identification is ŠS 2 (wiki 2b; CDLI date field). A dropped us2-sa would make it ŠS 3 (wiki 3a). Our choice: ŠS 2, with the alternative noted (reviewer; scholarship-review.md disagreement 11).
+
+### Revised after review (2026-12-03)
+Confidence stays Medium. English of obv. 1 changed from 'from the interest of 2 years' to '(as) interest(?) for 2 years'; the syntax is flagged as unclear. The 57-shekel breakdown is now marked unknown, with a 20 % arithmetic note (2 years does not yield a usual principal; 1 year would fit 47½ + 9½). Year kept as the ŠS 2 short form, with the 3a (dropped us2-sa) alternative and an MC date (≈ 2034 BC) added. Month dal = Umma 5 confirmed from the wiki month list. One-line description no longer states that the 57 shekels include two years' interest.
+
+## P135159 — TRU 395
+- CDLI: https://cdli.earth/artifacts/135159 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/135159)
+- One-line description: Ur III Drehem receipt: 20 two-year-old cows from Inta’ea, taken in charge by Ur-mes on day 3.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: ICP 0395 (Institut Catholique, Paris, France)
+- Dimensions: 31.0 x 27.0 x 16.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.07.09.03
+- Publications: ASJ 7, p.165-188 p. 183 (collation); TRU 395 (primary)
+- Images: /workspace/sumerian-tablets/batch4/P135159/P135159.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: Receipts & Transactions; Accounts & Inventories**
+- **Confidence: High**
+
+### Transliteration (CDLI ATF)
+```
+&P135159 = TRU 395 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(u) ab2 mu 2(disz) 
+2. u4 3(disz)-kam 
+3. ki in-ta-e3-a-ta 
+4. ur-mes# 
+5. i3-dab5 
+@reverse 
+1. iti ezem-mah# 
+2. mu hu-uh2-nu-ri{ki} ba-hul 
+@left 
+1. 2(u)
+```
+
+### Tentative translation
+```
+Obv. 1. 20 two-year-old cows (ab2 mu 2),
+2. day 3,
+3. from Inta’ea
+4. Ur-mes
+5. took charge (i3-dab5).
+Rev. 1. Month: Ezem-mah (month 9 in the pre-Šu-Suen 3 Drehem calendar).
+2. Year: "Huhnuri was destroyed" (= Amar-Suen 7).
+Left edge: 20.
+```
+
+### Notes / uncertain words
+Metrology: animal count (no capacity or weight units). Parallel source: ORACC Ur III lemmatization of this tablet. BDTNS was not cited (scripted search unavailable; reviewer).
+
+Standard Drehem formula (ki PN-ta, PN i3-dab5; reference library formulae.md). ORACC lemmatizes ab 'cow', dab 'to seize, take, hold', and Huhnuri as a settlement. The year 'mu hu-uh2-nu-ri{ki} ba-hul' is a short form of Amar-Suen 7b, which lists Bitum-rabium, Jabru, their territories and Huhnuri (CDLI wiki amar-suen_year-names). 8a is 'year after Huhnuri was destroyed', so the short form here = AS 7, matching CDLI's date field Amar-Suen.07.09.03 (High).
+
+Ezem-mah = month 9 in the pre-Šu-Suen 3 Drehem calendar (High). The CDLI wiki ur_iii_calendars says Drehem šu-eš5-ša was month 8 before the reforms in Šu-Suen's 3rd year, and a2-ki-ti was month 6 before ŠS 3 and month 7 after it. Firth (CDLJ 2016:1 §1.2) shows that before the ŠS 3 reform še-sag11-ku5 was month 12 at Drehem and became month 1 afterwards. So ezem-mah (after šu-eš5-ša) = 9 before ŠS 3 and 10 after. AS 7 is before the reform, so 9 is correct. The CDLI month table (cdli-gh.github.io/ur3months) has separate Drehem columns for '< ŠS3' and 'ŠS3' (reviewer).
+
+The edge total (20) matches line 1. CDLI also lists a collation in ASJ 7, p. 183.
+
+### Revised after review (2026-12-03)
+Confidence stays High. No change to the translation of the animals or the year (AS 7 = short form of 7b). Ezem-mah is now identified as month 9 in the pre-Šu-Suen 3 Drehem calendar (Firth CDLJ 2016:1; CDLI wiki ur_iii_calendars), replacing the draft's note that a month-number list had not been found.
+
+## P292798 — BIN 07, 106
+- CDLI: https://cdli.earth/artifacts/292798 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/292798)
+- One-line description: Old Babylonian Larsa sale: Lu-igisa buys a 1-sar empty house lot from Rim-Sin (a private person) for 9 shekels of silver; oath by Nanna, Utu and King Sumu-el, 20-shekel penalty, warranty against claims.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Larsa (mod. Tell as-Senkereh)
+- Genre: Administrative
+- Museum no.: NBC 05330 (Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 83.0 x 42.0 x 24.0 mm (H x W x T)
+- Date (CDLI): Sumu-el.12.12.00 (us2 year)
+- Publications: BIN 7 106 (primary); CBCY 2 p. 16, NBC 5330 (citation); YNER 4 18 (history)
+- Images: /workspace/sumerian-tablets/batch4/P292798/P292798.jpg, /workspace/sumerian-tablets/batch4/P292798/P292798_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: Legal Texts**
+- **Confidence: Medium-high**
+
+### Transliteration (CDLI ATF)
+```
+&P292798 = BIN 07, 106  
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) sar kislah 
+2. a2 e2 i3-li2-en-nam 
+3. e2 ri-im-{d}suen 
+4. ki ri-im-{d}suen 
+5. {disz}lu2-igi-sa6 
+6. in-szi-sa10 
+7. 9(disz) gin2 ku3-babbar 
+8. sam2 til-la-ni-sze3 
+9. in-na-la2 
+10. u4-kur2-sze3 u4 nu-me-a-ak 
+11. ri-im-{d}suen 
+12. e2-mu nu-ub-be2-a 
+@reverse 
+1. mu {d}nanna {d}utu 
+2. u3 su2-mu-dingir in-pa3 
+3. tukum-bi 
+4. e2-mu na-ab-be2-a 
+5. 1/3(disz) ma-na ku3-babbar 
+6. i3-la2-e 
+7. u3 tukum-bi 
+8. inim-gar-ra ba-an-tuku 
+9. in-na-ib-gi4-gi4 
+10. igi i3-li2-en-nam 
+11. igi ni-id-nu-sza 
+12. igi dan-ni-szi-id# 
+13. igi ab-ba-du10-ga 
+14. igi i-din-{d}suen 
+15. iti sze-sag11-ku5 
+16. mu us2-sa ugnim#  
+@seal 1 
+1. ri#?-im#?-{d#}suen#? 
+2. dumu ur-ni!-ia
+```
+
+### Tentative translation
+```
+Obv. 1. 1 sar of empty house lot (kislah),
+2. beside the house of Ili-ennam,
+3. the house (plot) of Rim-Sin —
+4. from Rim-Sin
+5. Lu-igisa
+6. bought it (in-szi-sa10).
+7. 9 shekels of silver
+8. as its full price (sam2 til-la-ni-sze3)
+9. he weighed out to him.
+10. In future (u4-kur2-še3), in days to come (u4 nu-me-a-ak, lit. 'of days that are not (yet)'),
+11. Rim-Sin
+12. will not say "My house!",
+Rev. 1-2. he swore by Nanna, Utu and Sumu-el.
+3. If
+4. he says "My house!",
+5-6. he shall weigh out 1/3 mina (= 20 shekels) of silver.
+7. And if
+8. a claim (inim-gar-ra) arises,
+9. he will answer it for him (in-na-ib-gi4-gi4).
+10. Before Ili-ennam;
+11. before Nidnuša;
+12. before Danni-šid(?);
+13. before Abba-duga;
+14. before Iddin-Sin.
+15. Month: Še-sag-ku5 (Larsa month 12; Nippur-based Southern-Mesopotamian calendar).
+16. Year after (the year) the army (of Kiš was smitten) (mu us2-sa ugnim, abbreviated) (= Sumu-el 12).
+Seal 1: Rim-Sin(?), son of Urnia.
+```
+
+### Notes / uncertain words
+Metrology: Old Babylonian area (1 sar ≈ 36 m², given only as a reader's aid; metrology.md) and silver weight (9 shekels; penalty 1/3 mina = 20 shekels). No online edition of this tablet was found; the ATF is from CDLI. Published BIN 7 106; YNER 4 18; CBCY 2, p. 16 (per CDLI); none consulted.
+
+ePSD2 (checked 2026-12-03 with curl -k): kislah 'threshing floor; uncultivated, uninhabited, cleared land; empty house lot' (234×); sam tila 'full price'; inim ŋar 'to sue, to make a legal claim'. The first witness, Ili-ennam, is also the neighbour named in obv. 2.
+
+The seller Rim-Sin is a private person (High). The oath is 'mu {d}nanna {d}utu u3 su2-mu-dingir in-pa3', so the reigning king is Sumu-el. King Rim-Sin I of Larsa reigned decades later (a later oath parallel, TCL 10 50, swears 'u3 ri-im-{d}suen lugal', with lugal, under that king). The seal gives a patronymic, 'dumu ur-ni!-ia', whereas King Rim-Sin was the son of Kudur-mabuk [ref]. The name Rim-Sin, 'gift of Sîn', was a common private name [ref] (reviewer).
+
+Year: 'mu us2-sa ugnim#' is heavily abbreviated. On the CDLI wiki list (year_names_sumu-el) the only Sumu-el name of the form 'mu us2-sa ugnim …' is year 12: 'mu us2-sa ugnim kiš{ki} ĝeš tukul ba-an-dab5 / ba-an-sig3' (year after the army of Kiš was smitten). The other army years have their own following names (year 4 → 5 has its own name; 5 → 6; 15 → 16). Year 13 is 'mu us2-sa-a-bi ugnim …', which this tablet does not write. Sumu-el 12 therefore is the only listed 'year after … army' name (Medium-high). Alternative unlisted variants cannot be excluded, and ugnim is damaged. That identification fits CDLI's date field Sumu-el.12.12. Middle Chronology: Sumu-el 12 ≈ 1883 BC (MC; Sumu-el 1894–1866 BC) [ref; reviewer].
+
+**Scholarly disagreement (short year form).** The conventional identification is Sumu-el 12. An unlisted variant or a further damaged writing cannot be excluded (reviewer; scholarship-review.md disagreement 11). Our choice: Sumu-el 12, with that caveat.
+
+'u4-kur2-še3 u4 nu-me-a-ak' is a stock Larsa formula meaning 'in future, in days to come' (Medium). Charpin, RA 111 (2017), on YBC 11121 i 4' (page not noted): 'la combinaison u₄-kúr-šè u₄-nu-me-a-ak est d'une grande banalité dans le royaume de Larsa à l'époque OB' (reviewer). Parallels: TCL 10 50 obv. 13 (identical); RA 73 74–75 (P479257) rev. 1 (u4 kur2-sze3 u4-nu-me-a-ka). Grammar: Attinger 2023 s.v. me, nu-me-a 'quoique n'étant pas, sans être' (with Krebernik, dubsar 17, 2020, 139 ff.; reviewer). So u4 nu-me-a(-ak) = '(of) the day(s) not being', i.e. the not-yet-existing future. The -ak is a genitive; the precise syntax (genitive of what) is [not verified].
+
+in-na-ib-gi4-gi4 (rev. 9) is read as the seller's warranty to answer any third-party claim (Medium-high). A parallel Larsa sale (RA 73 74–75, P479257) writes 'inim gal2-la … ba-ni-ib-gi4-gi4' in the same slot (reviewer).
+
+Seal: I could not improve on CDLI's reading. The photo (P292798.jpg) shows faint rollings, and the line art hatches most of line 1; line 2 is 'dumu ur-ni-ia'. Kept as 'Rim-Sin(?), son of Urnia' exactly as CDLI marks it. Context supports the restoration because the seller's seal is the one expected on an OB sale document (Medium; diplomatic practice per Charpin 2017 [general, page not checked]; reviewer).
+
+Month še-sag11-ku5 = Larsa month 12 (Medium-high). Larsa used the Nippur-based 'Southern-Mesopotamian' calendar, in which the harvest month is 12 (Cohen 1993, 'Overview' and 'Larsa' chapter; reviewer). Cohen treats še-sag-ku5 and še-kin-ku5 as variant spellings at Umma, and Nippur's še-sag11-ku5 = 12 (CDLI month table). Caveat: Cohen notes there are no Larsa tablets dated before the Isin calendar spread, and a Sumu-el-period Larsa month list was not found (reviewer; [not verified] here).
+
+### Revised after review (2026-12-03)
+Confidence stays Medium-high. Year note corrected: Sumu-el 12 is the only listed 'mu us2-sa ugnim …' year; the draft's suggestion that it could refer to the years after 4 or 5 is withdrawn, with unlisted variants and the damaged ugnim still flagged, plus an MC date (≈ 1883 BC). 'u4-kur2-še3 u4 nu-me-a-ak' is now glossed as the stock Larsa formula 'in future, in days to come' (Charpin 2017; Attinger 2023 nu-me-a). The seller Rim-Sin is confirmed as a private person (oath by Sumu-el; seal patronymic vs Kudur-mabuk). Warranty supported by the RA 73 parallel. Seal left as CDLI's queried reading; it is not legible on the photo. Month 12 now cited from the Southern-Mesopotamian calendar (Cohen 1993), not only from CDLI's date field.
+
+## P303502 — BPOA 07, 2730
+- CDLI: https://cdli.earth/artifacts/303502 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/303502)
+- One-line description: Ur III Drehem receipt of a dead animal: one female lamb, a mountain-sheep hybrid, died on day 10; received by Šulgi-iriĝu from Tahišatal.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: NCBT 01454 (Newell Collections of Babylonian Tablets, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 18.0 x 18.0 x 10.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.08.09.10
+- Publications: BPOA 7 2730 (primary)
+- Images: /workspace/sumerian-tablets/batch4/P303502/P303502.jpg, /workspace/sumerian-tablets/batch4/P303502/P303502_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Transliteration (CDLI ATF)
+```
+&P303502 = BPOA 7, 2730 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) kir11 a-udu hur-sag 
+2. ba-usz2 u4 1(u)-kam 
+3. ki tah-sza-tal-ta 
+@reverse 
+1. {d}szul-gi-iri-mu 
+2. szu ba-ti 
+3. iti ezem-mah 
+4. mu en eridu{ki} ba-hun 
+@left 
+1. 1(disz) udu
+```
+
+### Tentative translation
+```
+Obv. 1. 1 female lamb, mountain-sheep hybrid (kir11 a udu hur-sag, lit. '(of) the semen of a mountain sheep'),
+2. dead (ba-usz2), day 10,
+3. from Tahišatal
+Rev. 1. Šulgi-iriĝu
+2. received.
+3. Month: Ezem-mah (month 9 in the pre-Šu-Suen 3 Drehem calendar).
+4. Year: "the en-priest(ess) of Eridu was installed" (= Amar-Suen 8).
+Left edge: 1 sheep.
+```
+
+### Notes / uncertain words
+Metrology: animal count. Parallel source: ORACC Ur III lemmatization of this tablet (admin/ur3/P303502). BDTNS was not cited (scripted search unavailable; reviewer).
+
+ORACC lemmas: kir 'female lamb', a 'semen, sperm', udu 'sheep', hursaŋ 'mountain, foothills', uš 'to die'. The phrase is taken as 'mountain-sheep hybrid' (Medium-high), literally '(of) the semen of a mountain sheep'. Ozaki 2024 §3.4 (CDLB 2024:5): by analogy with 'maš2 a dara3', 'ud5 a dara4', 'gu4 a am' (domestic animal + a + wild male), 'A.LU hur-saĝ … should be read as a udu hur-saĝ … Beyond doubt, "water" here means "semen"', so these animals 'must have been hybrids'. He also documents deliberate crossbreeding ('…-e ak-de3', §4) (reviewer). The same phrase occurs elsewhere in the ORACC Ur III corpus: '1 sila4 a udu hur-sag' (ASJ 19 202 08), '1 sila4 ga a udu hur-sag' (SA 001b), '2 udu a udu hur-sag' (CUSAS 40-2 488), and '1 kir11 a-udu hur-sag' in TLB 3 127 (P134268) (reviewer).
+
+**Scholarly disagreement (A.LU / a udu hur-sag).** (a) a udu = 'semen of (mountain) sheep' → hybrid: Ozaki 2024; Evosheep 2023 ('sheep (of) mountain sheep sperm … hybrid'). (b) a-lu = a breed or characteristic of sheep, or a ram: CAD A/1 374 s.v. alu A ('a fine breed of sheep'); PSD A/1 106 a-lu A 'meaning unknown'; ePSD1 alu 'ram'; Cohen, Annotated Sumerian Dictionary (2024) '(breed or characteristic of sheep)'. All of these are as quoted by Ozaki §2 (reviewer). (c) Fertility of the hybrids is also disputed: Evosheep says they were fertile (breeding rams 'udu a-udu hur-sag ĝeš-du3', PDT 2 1052 iii 24); Ozaki says 'whether these hybrids could leave their offspring remains unknown'. Our choice: 'mountain-sheep hybrid', with the a-lu 'breed' reading noted.
+
+Year: Amar-Suen 8b (en eridu ba-hun; reference library year-names.md; CDLI wiki 8b names the en-priestess Ennungalanna). The date (AS 8, month 9, day 10) matches CDLI's date field (High). Ezem-mah = month 9 in the pre-Šu-Suen 3 Drehem calendar (see P135159; Firth CDLJ 2016:1; CDLI wiki). ORACC's automatic lemma tags ba-hun as huŋ 'to hire'; in year names it means 'was installed'. The edge total is 1 sheep.
+
+### Revised after review (2026-12-03)
+Confidence stays High. English of obv. 1 changed from 'offspring of a mountain sheep' to 'mountain-sheep hybrid' (Ozaki CDLB 2024:5), with the literal 'semen of a mountain sheep' kept in parentheses. A Scholarly disagreement note now flags the a-lu 'breed or ram' reading (CAD, PSD, ePSD1, Cohen ASD 2024) and the disputed fertility of the hybrids (Evosheep vs Ozaki). Month ezem-mah is specified as month 9 in the pre-ŠS 3 calendar.
+
+## P130844 — Syracuse 293
+- CDLI: https://cdli.earth/artifacts/130844 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/130844)
+- One-line description: Ur III Umma field-work record: 900 sar of earth 'cut' at 15 sar per worker-day and 395 sar of hoeing at 5 sar per worker-day by the ox-drivers, foreman Agugu, sealed by Ur-Utu.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: SUL 373 (Syracuse University Library, Syracuse, New York, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.02.00.00
+- Publications: TENUS 293 (primary)
+- Images: /workspace/sumerian-tablets/batch4/P130844/P130844.jpg, /workspace/sumerian-tablets/batch4/P130844/P130844_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: Labor Records**
+- **Confidence: Medium-high**
+
+### Transliteration (CDLI ATF)
+```
+&P130844 = Syracuse 293 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(gesz'u) 5(gesz2) sar 
+2. sahar ku5-ra2 1(u) 5(disz)-ta 
+3. 6(gesz2) 3(u) 5(disz) sar 
+4. al 5(disz) sar-ta 
+@reverse 
+1. a2 sza3-gu4-ka 
+2. ugula a-gu-gu 
+3. kiszib3 ur-{d}utu 
+$ 1 line blank 
+4. mu ma2 {d}en-ki ba-ab-du8 
+@seal 1 
+1. ur-{d}utu 
+2. dumu al-la sukkal
+```
+
+### Tentative translation
+```
+Obv. 1. 900 sar (1(gesz'u) 5(gesz2) sar):
+2. earth 'cut' (sahar ku5-ra2; exact operation unclear, perhaps breaking up the soil), at 15 sar per worker-day;
+3. 395 sar (6(gesz2) 3(u) 5(disz) sar):
+4. hoeing (al), at 5 sar per worker-day.
+Rev. 1. Labour of the ox-drivers (a2 sza3-gu4-ka);
+2. foreman: Agugu;
+3. sealed document of Ur-Utu.
+4. Year: "the boat of Enki was caulked" (= Šu-Suen 2).
+Seal: Ur-Utu, son of Alla, the sukkal (secretary).
+```
+
+### Notes / uncertain words
+Metrology: Ur III area in sar (not volume). Parallel source: ORACC Ur III lemmatization of this tablet (admin/ur3/P130844). BDTNS was not cited (scripted search unavailable; reviewer).
+
+Numerals: 1(gesz'u) = 600 and 1(gesz2) = 60 (sign-readings.md), so obv. 1 = 600 + 300 = 900 and obv. 3 = 360 + 35 = 395. Implied labour (not written on the tablet): 900/15 = 60 and 395/5 = 79 worker-days, 139 in all.
+
+The 15 and 5 sar figures are rates per worker-day, measured as area (High for the type of rate). Hoeing rates in this exact format are explicitly per man per day: 'al ak guruš-e u4 1(diš)-a 8(diš) sar-ta' (ITT 5 06942), 'N guruš u4 1(diš)-še3 al 7(diš) / 6(diš) sar-ta' (ITT 5 08233). 'al 5(diš) sar-ta' itself occurs at Umma (Banca d'Italia 2/2 38 r 4; ITT 3 05196 o 4). Search 'sar-ta al': 1176 hits; typical al rates are 2–10 sar (reviewer).
+
+A volume reading is impossible (High). Ur III earth-moving by volume is rated in shekels (1/60 of a volume-sar) per man-day: 'N sar sahar guruš-e 7(diš) 1/2(diš) gin2-ta' / '1(u) gin2-ta' (BPOA 1 0779; BPOA 6 1183; Syracuse 144; Nisaba 15 0073; search 'gin2-ta sahar', 19 hits), i.e. 1/8–1/6 sar ≈ 2–3 m³. A rate of 15 volume-sar ≈ 270 m³ per man-day is impossible, so the 15 sar here is area. Another area-type parallel is '3(geš2) 2(u) sar u2 kul? sahar 1(u) sar-ta' (Nisaba 23 138 r 2) (reviewer).
+
+The exact operation named 'sahar ku5-ra2' is uncertain (Low-medium). The string occurs only on this tablet in ORACC (search 'sahar ku5-ra2', 8 hits: the other 7 are all 'kab2-ku5-ra2 sahar si-ga', 'filling earth at the weir/regulator'; kab2-ku5 alone has 758 hits) (reviewer). ORACC lemmas: sahar 'soil, earth', kud 'to separate, cut off', al 'hoe, pickax', šagud 'ox driver', sukkal 'secretary, civil servant'. ePSD2 also lists kiŋ u sahar 'earth work'.
+
+**Collation point (Low):** check whether obv. 2 really begins with SAHAR or with a damaged kab2-ku5 phrase. The line art (P130844_l.jpg) seems to begin with a multi-wedge sign compatible with SAHAR, but it is too small to decide (reviewer).
+
+Year: short form of Šu-Suen 2b (see P122896; Medium-high). A dropped us2-sa (= ŠS 3, wiki 3a) cannot be excluded from the wording alone. CDLI dates it Šū-Suen.02.00.00. Middle Chronology: ŠS 2 ≈ 2034 BC (MC; Sallaberger & Schrakamp 2015) [ref; reviewer]. No month is given.
+
+**Scholarly disagreement (short year form).** Conventional identification ŠS 2, with the ŠS 3 (dropped us2-sa) alternative noted. Our choice: ŠS 2, as in the CDLI date field.
+
+### Revised after review (2026-12-03)
+Confidence raised from Medium to Medium-high. Rates of 15 and 5 sar are now treated as per-worker-day area rates (parallels such as ITT 5 06942), and the volume reading is withdrawn as impossible (Ur III volume digging is rated in shekels of a sar per man-day). 'sahar ku5-ra2' is flagged as a hapax whose exact operation is unclear ('perhaps breaking up the soil'); a collation note asks whether obv. 2 might be a damaged kab2-ku5 phrase. Year kept as the ŠS 2 short form, with the 3a alternative and an MC date added.
+
+## P342785 — RIME 4.04.01.04, ex. add066
+- CDLI: https://cdli.earth/artifacts/342785 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/342785)
+- One-line description: Early Old Babylonian clay-tablet copy of a Sîn-kāšid inscription (RIME 4.4.1.4, ETCSRI Q002241): the king of Uruk and of the Amnanum built his royal palace when he built the Eanna.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display (witness)
+- Museum no.: NYPLC 495 (New York Public Library, New York, New York, USA)
+- Dimensions: 105.0 x 62.0 x 27.0 mm (H x W x T)
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed
+- Images: /workspace/sumerian-tablets/batch4/P342785/P342785.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Transliteration (CDLI ATF)
+```
+&P342785 = RIME 4.04.01.04, ex. add66 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a e2-an-na 
+6. u4 e2-an-na 
+@reverse 
+1. mu-du3-a# 
+2. e2-gal 
+3. nam-lugal-la-ka-ni 
+4. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of the Amnanum,
+5. provider (u2-a) of the Eanna:
+6. when (u4) the Eanna
+Rev. 1. he built,
+2-3. the palace of his kingship (e2-gal nam-lugal-la-ka-ni)
+4. he built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI composite Q002241, 'Sin-kašid 04 (RIME 4.04.01.04 composite)', https://oracc.museum.upenn.edu/etcsri/Q002241. ETCSRI lists this very exemplar among its sources ('[EX004] RIME 4.04.01.04, ex. add066'). RIME 4 (Frayne 1990) itself was not consulted; the translation of u2-a and the composite wording are taken via ETCSRI, which follows RIME 4 [ref; reviewer]. CDLI lists no publication; ETCSRI catalogues it as an 'add' exemplar (presumably added after RIME 4 was published; [not verified]). The draft's 'Early Old Babylonian … provenience not listed' is kept; ETCSRI places the composite at Uruk.
+
+The tablet matches the 10-line composite line for line (obv. 1–6 = ll. 1–6, rev. 1–4 = ll. 7–10) (High). Spelling notes: CDLI '{d}suen-ga-szi-id' vs ETCSRI '{d}suen-ka3-ši-id' is the same GA sign (ka₃ = GA), and 'nita kal-ga' vs 'kalag-ga' is the same KAL sign. These are transliteration choices, not variants. Formula: 'nita kal-ga' mighty man; 'lugal am-na-nu-um' king of the Amnanum (an Amorite tribal group). 'u4 ... mu-du3-a' is a subordinate 'when ...' clause. The photo (P342785.jpg) shows a small tablet with six lines on the obverse and four on the reverse, matching the ATF.
+
+'u2-a' = 'provider' is confirmed (High). ETCSRI (following RIME 4) translates the composite: 'When Sin-kašid, the powerful man, king of Unug, king of Amnanum, provider of the E-ana, built the E-ana, then he (also) built his royal palace'. Attinger 2023: u2-a s. 'pourvoyeur' (litt. 'nourriture eau'). ePSD2 has nam-u2-a 'status as provider, provisioner' (namua) (reviewer).
+
+**Scholarly disagreement (u2-a).** (a) A noun 'provider', lit. 'food (and) water': Attinger 2023; ETCSRI/RIME. (b) A headless genitive 'the one of the plant / of the fodder (food)': G. Selz, ASJ 17 (1995) 273 n. 101; AOAT 253 (1998) 301 n. 93 (as cited by Attinger n. 5093; reviewer). Attinger objects that one would expect u2-k, not u2-a-k, and that u2-a ends in a vowel. Our choice: 'provider', the reading of RIME, ETCSRI and Attinger.
+
+### Revised after review (2026-12-03)
+Confidence stays High. The unverified 'conventional' gloss of u2-a is replaced by ETCSRI Q002241 (which lists this exact exemplar, ex. add066) and Attinger 2023 ('pourvoyeur'). A Scholarly disagreement note records Selz's alternative (headless genitive 'the one of the plant/food'; ASJ 17, 1995; AOAT 253, 1998). Spelling differences vs ETCSRI (ga/ka3, kal-ga/kalag-ga) are identified as the same signs, not variants. RIME 4 itself remains unconsulted and is cited via ETCSRI.
+
+## P123951 — OIP 121, 221
+- CDLI: https://cdli.earth/artifacts/123951 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/123951)
+- One-line description: Ur III Drehem receipt: 10 sheep and lambs (fattened, aslum, fat-tailed) from Abbasaga, taken in charge by Nalu on day 10.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: OIM A04822 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: 28.0 x 25.0 x 13.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.05.06.10
+- Publications: OIP 121 221 (primary)
+- Images: /workspace/sumerian-tablets/batch4/P123951/P123951.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw (seed 20261208)
+- **Category: Receipts & Transactions; Accounts & Inventories**
+- **Confidence: High**
+
+### Transliteration (CDLI ATF)
+```
+&P123951 = OIP 121, 221 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 3(disz) udu niga 
+2. 1(disz) udu 
+3. 1(disz) udu a-lum 
+4. 1(disz) gukkal 
+5. 4(disz) sila4 
+6. u4 1(u)-kam 
+@reverse 
+1. ki ab-ba-sa6-ga-ta 
+2. na-lu5 i3-dab5 
+3. iti a2-ki-ti 
+4. mu en-unu6-gal {d}inanna ba-hun 
+@left 
+1. 1(u)
+```
+
+### Tentative translation
+```
+Obv. 1. 3 grain-fed sheep (udu niga),
+2. 1 sheep,
+3. 1 aslum sheep (udu a-lum),
+4. 1 fat-tailed sheep (gukkal),
+5. 4 lambs,
+6. day 10,
+Rev. 1. from Abbasaga
+2. Nalu
+3. took charge.
+4. Month: Akiti (month 6 in the pre-Šu-Suen 3 Drehem calendar).
+5. Year: "the en-priest(ess) of Inana was installed" (= Amar-Suen 5).
+Left edge: 10.
+```
+
+### Notes / uncertain words
+Metrology: animal count. Parallel source: ORACC Ur III lemmatization of this tablet (admin/ur3/P123951). BDTNS was not cited (scripted search unavailable; reviewer).
+
+Total checks: 3+1+1+1+4 = 10 = left edge (High). ORACC lemmas: niga '(to be) fattened', aslum 'a sheep' (written aslumx(A.LUM)), gukkal 'fat-tailed sheep', sila 'lamb'. Abbasaga and Nalu are lemmatized as personal names. The year is Amar-Suen 5b (year-names.md); CDLI dates it Amar-Suen.05.06.10 (High). Akiti = Drehem month 6 before Šu-Suen 3 (CDLI wiki ur_iii_calendars: 'The sixth month before Shu-Suen's third year'; High). AS 5 is before the ŠS 3 calendar reform (see P135159).
+
+The breed sense of aslum is not specified in the ePSD2 gloss, so it is left untranslated, as 'aslum sheep'.
+
+**Scholarly disagreement (aslum / A.LUM), optional.** ePSD2 reads aslum 'a sheep' (aslumx(A.LUM)). CAD A/1 takes (UDU.)A.LUM as an Akkadian loan *alu*, 'a fine breed of sheep', perhaps the maned sheep. PSD separates a-lum from a-lu (as quoted by Ozaki CDLB 2024:5 §2.1; reviewer). Our choice: leave 'aslum sheep' untranslated.
+
+### Revised after review (2026-12-03)
+Confidence stays High. Totals, year (AS 5b) and the translation are unchanged. Akiti is now specified as month 6 in the pre-Šu-Suen 3 Drehem calendar. An optional Scholarly disagreement note records CAD's *alu* 'fine breed' reading of A.LUM beside ePSD2 aslum; the English still leaves the word untranslated.
+
+## P109065 — DAS 351
+- CDLI: https://cdli.earth/artifacts/109065 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/109065)
+- One-line description: Ur III Girsu letter-order fragment addressed to Abbakala (“say to ...”); the request itself is too broken to follow.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Letter
+- Museum no.: AO 27540 (Louvre Museum, Paris, France)
+- Dimensions: not listed
+- Date (CDLI): --.--.00.00
+- Publications: DAS 351 (primary)
+- Images: /workspace/sumerian-tablets/batch4/P109065/P109065.jpg, /workspace/sumerian-tablets/batch4/P109065/P109065_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: genre-targeted draw (Letter pool, seed 20261209)
+- **Category: Letters**
+- **Confidence: Low**
+
+### Transliteration (CDLI ATF)
+```
+&P109065 = DAS 351 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [...] ab-ba-kal-la# 
+2. u3-na-a-du11 
+3. ki zu-ad-da-ni 1(disz)-am3 
+4. [nu?]-ur2?-{d}szara2 x x KA 
+@reverse 
+1. ki#? {gesz}gigir [x] 
+2. NI [...] 
+3. x BI gu2 x-kam 
+4. [...]
+```
+
+### Tentative translation
+```
+Obv. 1. [To ...] Abbakala
+2. say:
+3. ki zu-ad-da-ni(?): it is one (1(disz)-am3) ...
+4. Nur(?)-Šara ... ...
+Rev. 1. place(?) ... chariot ([gesz]gigir) [...]
+2. ... [...]
+3. ... neck(?) (gu2) ...-kam
+4. [...]
+```
+
+### Notes / uncertain words
+Parallel source: ORACC Ur III text https://oracc.museum.upenn.edu/epsd2/admin/ur3/P109065. BDTNS was not cited (scripted search unavailable; reviewer). The tablet is published as DAS 351 (B. Lafont, Documents administratifs sumériens provenant du site de Tello conservés au Musée du Louvre, Paris 1985) [ref]; that copy was not consulted. Museum no.: Louvre AO 27540.
+
+The opening 'PN u3-na-a-du11' ('to PN say:') is the standard Ur III letter-order formula (formulae.md; ORACC lemmatizes u3-na-a-du11 as dug 'to speak'). ORACC also lemmatizes Abbakala and Nu-ur2-Šara as personal names, and gigir as 'chariot'.
+
+'ki zu-ad-da-ni 1(disz)-am3' cannot be decided (Low). 'zu-ad-da' occurs nowhere else in the ORACC Ur III corpus (1 hit = this line). Ad-da-ni is attested as a personal name ('1(diš) ad-da-ni', CUSAS 3 322 and 562, AUCT 1 381; 'a-tu ad-da-ni', NATN 920) (reviewer). '1(diš)-am3' with the enclitic copula is 'it is one' (grammar.md G5, Zólyomi 2017 §8.1; parallel 'kab2-ku5-bi 1(diš)-am3', 'its weir is one', ITT 5 06864) (reviewer). There is no -ta, so 'ki PN-ta' ('from PN') is not what is written. 'ki' may be 'place (of)', or the first sign of a name.
+
+Possible renderings: (a) 'the place of Zu-Addani(?) is one (single)'; (b) 'Ki-zu-Addani(?) (PN): it is one (person)'. The English leaves the string uninterpreted as 'ki zu-ad-da-ni(?): it is one' and does not translate 'Zuadda(ni)' as a place.
+
+The reverse cannot be read further on the photo (High for 'nothing more legible on this image'). The reverse is heavily abraded, and the line art is mostly hatching; nothing is visible beyond the CDLI ATF (reviewer). The original (Louvre AO 27540) or the DAS 351 copy could still help.
+
+### Revised after review (2026-12-03)
+Confidence stays Low. Obv. 3 is no longer translated as 'at the place of Zuadda(ni)(?)'. It is now left as 'ki zu-ad-da-ni(?): it is one', with both options in the notes: (a) 'the place of Zu-Addani(?) is one'; (b) 'Ki-zu-Addani(?) (PN): it is one (person)'. 'zu-ad-da' is a hapax in ORACC Ur III; Addani is a known personal name; 1(diš)-am3 is the enclitic copula. The reverse still cannot be read further on the photo or line art.
+
+## P256219 — CDLI Literary 000381, ex. 030
+- CDLI: https://cdli.earth/artifacts/256219 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/256219)
+- One-line description: Old Babylonian Nippur tablet (tablet & envelope) with lines 181-214 of the Lament for Nippur: the 7th kirugu (Enlil relents; Nippur and the Ekur restored), its ĝišgiĝal, and the first line of the 8th.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary (ETCSL 2.02.04 Lament for Nippur (witness) Nippur Lament; 24x13 lines)
+- Museum no.: UM 29-15-419 + UM 29-15-419b (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: none listed
+- Images: /workspace/sumerian-tablets/batch4/P256219/P256219.jpg  (_l = lineart, _d = detail photo)
+- Selected by: genre-targeted draw (Literary + Royal Inscription pool, seed 20261210)
+- **Category: Religion & Mythology**
+- **Confidence: Medium (sense guided by ETCSL; many small variants)**
+- Parallel source: ETCSL composition 2.2.4, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.2.4
+
+### Transliteration (CDLI ATF)
+```
+&P256219 = UM 29-15-419 + UM 29-15-419b 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. sze#-eb en3-sze3 er2-ra a-sze-er-ra i-bi2 mi#-ni#-ib-zi-zi#-zi 
+>>Q000381 181 
+2. a2-sze u3-mu-un-zu kur gal {d}mu-ul-lil2 an ki#-a dirig-ga 
+>>Q000381 182 
+3. sze-eb-zu a-sze-er ib2-ta-an#-e3-a ur5#-zu in#-sa6#-ge# 
+>>Q000381 183 
+4. i3-ne-esz2 uru2 u3-mu-un-zu arhusz# sza3#-ne#-sza4 za-a-ar# ma-ra-an-tuku-a 
+>>Q000381 184 
+5. a-a {d}mu-ul-lil2 u3-mu-un-zu# kur-kur-ra-ka gur-ru-za bi2-in-du11-ga 
+>>Q000381 185 
+6. ama gal {d}nin-lil2-le a-ra-zu-a u3-gul mu-ni-in-gar-ra 
+>>Q000381 186 
+7. nibru{ki} sag sag3-ge-bi gar-ra sze-eb in-na-an-du11-ga-a 
+>>Q000381 187 
+8. e2!(GA2)-gu10 du3-ma-ab ama5#-gu10 sig9-ma-ab in-na-an-du11-ga-a 
+>>Q000381 188 
+9. sza3-ba-ni-a ad i-ni-in-gi4-esz-a e-ne-eg3 bi2-in-esz-a 
+>>Q000381 189 
+10. {d}mu-ul-lil2 e-ne-eg3 zi du11-ga-ni-a in-na#-gen-na 
+>>Q000381 190 
+11. e2 zi ag2 ha-lam-ma ba-e-a-ak-a sa6-ga-asz i-ni-in-ku4-ra 
+>>Q000381 191 
+12. ag2 ur5-ra-ra e-ra-ni-ib2-gi4-a e-ne ib2-ta!(AB)-an-ed3-de3 
+>>Q000381 192 
+13. sig9-ga-bi mu-un-du3-un-na-gin7 hul2 u4 mi-ni-in-ku4-ra 
+>>Q000381 193 
+14. za-pa-ag2 kurun2 lal3 dirig-sze3 bala-bala-e na-ag2-sze3 bi2-ib-tar-re 
+>>Q000381 194 
+15. ib2-si u4 en3-sze3 er2 gul-e e-ne e-ra-an-du11-ga 
+>>Q000381 195 
+16. ag2 mu-lu nu-tuku-gin7 ba-til3-le-na-asz na-ag2-zu in-tar#-ra 
+>>Q000381 196 
+17. uru2-gu10 sza3 ku3-gu10 mu-e-szi-hug za-a-ar ma-ra-an-gur-ra-am3# 
+>>Q000381 197 
+18. nibru{ki} sza3 ku3-gu10 mu-e-szi-hug za-a-ar ma-ra-an-gur-ra-am3 
+>>Q000381 198 
+19. uru2# zi# na#-ag2 gal-zu in-tar-re bala-zu in-su3-u4-da 
+>>Q000381 199 
+20. [nibru{ki}] na#-ag2 gal-zu in-tar-re bala-zu in-su3-u4-da 
+>>Q000381 200 
+21. [e2-kur-ra] u4-gin7# kar2#-kar2#-ka e-ne in-na-an-du11-ga 
+>>Q000381 201 
+22. [ki-ur3]-ra# u4 zi-gin7# e3#-a# x esz3 u4# ma#-ra#-an#-[ku4-ra] 
+>>Q000381 202 
+@reverse 
+1. [{d}nin]-lil2#-le ga2-gesz#-szu2-a#-ka# na-ag2#-zu in#-[tar-ra] 
+>>Q000381 203 
+2. [{d}en]-lil2# {d}nin-lil2-le e2-kur-ra bara2 mu#-[ni-in-ri-esz-a] 
+>>Q000381 204 
+3. [sza3-bi]-a# u2 mi-ni-ib-su3-su3-de3 kurun2 mi-ni-[in-dug3-ge-esz-a] 
+>>Q000381 205 
+4. sag#-ge6# ki-tusz#-ba gi-ne2-de3 ad-bi mu-un-gi4#-esz#-a 
+>>Q000381 206 
+5. ug3# sug#-za3#-ge4 ba-ab-gu7-a-asz za-a-ar ma-ra-ab-lah4 
+>>Q000381 207 
+6. dumu ama-ni ba-da-an-gur-re-esz-a gu2 mu-un-gar-re-esz 
+# several erased signs 
+>>Q000381 208 
+7. nam-lu2-ulu3 ki-sag-gal2-la-ba ba-e-de3-re7-esz-a 
+>>Q000381 209 
+8. esz3 nibru{ki} kur gal {d}mu-ul-lil2-le za-a-ar ma-ra-an-gur-ra-am3!# 
+>>Q000381 210 
+9. ki-ru-gu2 imin-kam-ma-am3 
+>>Q000381 211 
+10. ur5-zu a-gin7 i3-tab#! sza3 sag3 a-gin7 i3-kusz2#-u3#-de3-en 
+>>Q000381 212 
+11. gesz-gi4-gal2 ki-ru-gu2-da-kam 
+>>Q000381 213 
+12. a2!-sze me-ri-zu-a ki-en-gi ki-uri# ki-bi gi4-gi4-da 
+>>Q000381 214 
+$ double ruling 
+$ rest blank
+```
+
+### Tentative translation
+```
+(Line numbers are ETCSL c.2.2.4 = CDLI composite Q000381.)
+181 (obv. 1). How long will the brickwork lift its eyes upward in tears and lamentation?
+182-183 (2-3). Now your lord, the great mountain Mullil (Enlil), surpassing in heaven and earth, has removed lament from your brickwork; he has made your mood favourable.
+184 (4). Now, city, your lord, who felt compassion and pity for you,
+185 (5). father Mullil, your lord of all lands, who commanded that you be restored,
+186 (6). and the great mother Ninlil, who laid prayers and supplications before him there,
+187-188 (7-8). and the brickwork of Nibru, which said to him 'Steady the trembling!' and 'Build my house, restore my women's quarters!',
+189 (9). — when he had taken counsel within himself and decided the matter,
+190 (10). Mullil, who found his true word of command agreeable,
+191 (11). who entered with favour the true house that had suffered destruction,
+192 (12). — he himself removes what he had turned upon you in distress.
+193 (13). Just as he had silenced you, (so) he made joy and daylight enter again;
+194 (14). he decreed as your fate the sound of choice beer and syrup poured out to overflowing.
+195 (15). 'Enough! It is time to stop the lament,' he himself said to you.
+196 (16). Because you had been living in neglect (lit. 'like something without anyone'), he who decreed your fate (said):
+197 (17). 'My city, you have placated my holy heart towards you.' He has returned to you!
+198 (18). 'Nibru, you have placated my holy heart towards you.' He has returned to you!
+199 (19). True city, he has decreed your great fate and made your reign long!
+200 (20). [Nibru], he has decreed your great fate and made your reign long!
+201 (21). He himself commanded him (= Išme-Dagan, per ETCSL) that [the Ekur] should shine like the day;
+202 (22). [In the Ki-ur], like true daylight, rising … (x) shrine(?) …, he has brought daylight in for you.
+203 (rev. 1). Ninlil has decreed your fate in the Ĝaĝišua.
+204 (2). Enlil and Ninlil founded daises in the Ekur;
+205 (3). there they dined(?) (variant u2 ... su3-su3-de3, unclear) and enjoyed choice beer;
+206 (4). they took counsel to make the black-headed people secure in their dwellings.
+207 (5). The people who had been devastated they brought back to you;
+208 (6). they gathered together the children turned away from their mothers.
+209 (7). The populace goes with you(?) to their strongholds;
+210 (8). Shrine Nibru, the great mountain Mullil has returned to you!
+211 (9). It is the 7th kirugu (section).
+212 (10). How you suffer! How exhaustion wears your heart down!
+213 (11). It is the ĝišgiĝal of(?) the kirugu.
+214 (12). Now, at your feet, Sumer and Akkad are to be restored ...
+(double ruling; rest blank)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL c.2.2.4 and t.2.2.4 (local copies in refs/). The standard edition is S. Tinney, The Nippur Lament (Philadelphia 1996) [ref, not consulted]. The tablet matches ETCSL lines 181-214 line for line, ending at l. 214 with a double ruling.
+
+The one-line description of the first draft ('end of the 6th kirugu and start of the 7th') was wrong. ETCSL places the 6th kirugu at l. 178 and its ĝišgiĝal at 179-180. Lines 181-211 are therefore the whole 7th kirugu (l. 211 'ki-ru-gu2 7-kam-ma-am3' closes it), 212-213 are its ĝišgiĝal, and 214 opens the 8th section (8th kirugu at l. 244) (High; reviewer).
+
+My English closely follows the ETCSL translation (t.2.2.4), which renders lines in blocks, so line-level wording is my own split of ETCSL's sentences, adjusted for tablet variants. ePSD2: kirugu 'a division notation in certain literary compositions'; ŋešgiŋal 'a musical refrain'. The Mullil and u3-mu-un spellings are Emesal forms. Rev. 1 '[{d}nin]-lil2' and other bracketed words are restorations from the composite. CDLI records it as a 'tablet & envelope' with no publication. Category remains Religion & Mythology; ETCSL's catalogue files city laments under 'Compositions with a historical background', so a second category History & Royal Inscriptions would be defensible (optional; left unchanged).
+
+**Scholarly disagreement (addressee of in-na-an-du11-ga, l. 201).** The composite names Išme-Dagan only at ll. 172, 276 and 308, never in 181-214, so leaving the name out of the Sumerian is right. But the tablet's l. 201 has in-na-an-du11-ga 'he said to him' (dative -na-). ETCSL (following Tinney 1996 [ref, not consulted]) identifies that 'him' with Išme-Dagan (antecedent at composite l. 172): 'Enlil himself has commanded Išme-Dagan that the E-kur should shine like the day'. ETCSL does the same at l. 214 ('they command Išme-Dagan'), where the composite has only the infinitive gi4-gi4-da; no name is added there. A strictly literal rendering would leave 'him' unresolved. Our choice: keep 'him' and add the name in brackets with 'per ETCSL' (Medium-high; reviewer).
+
+Variants against the composite (from the ATF; not all checked on the photo):
+- 183 (obv. 3) in-sa6-ge for in-sag9-ga.
+- 184 (obv. 4) word order arhuš šag4-ne-ša4.
+- 185 (obv. 5) u3-mu-un-zu kur-kur-ra-ka ('your lord of all lands') vs composite u3-mu-un kur-kur-ra-ke4; the English adds 'your'.
+- 187 (obv. 7) gar-ra (no -ab) … in-na-an-du11-ga-a vs ĝar-ra-ab … -ga-am3.
+- 188 (obv. 8) the two nouns are swapped (tablet e2!(GA2) du3 / ama5 sig9; composite ama5 du3 / e2 sig9); the English follows the tablet.
+- 189 (obv. 9) e-ne-eg3 bi2-in-esz-a vs e-ne-ej3-bi bi2-in-dug4-ga.
+- 190 (obv. 10) in-na-gen-na vs in-de3-a-ĝen-na.
+- 195 (obv. 15) er2 gul-e for gul-la.
+- 199-200 in-tar-re vs in-tar-ra-am3. The tablet's form looks marû ('decrees'; methodology D, grammar.md G3). Low; noted only, and the English keeps 'has decreed'.
+- 202 (obv. 22) u4 zi-gin7 e3-a x esz3 u4 ma-ra-an-[ku4-ra] vs composite ud zid ba-an-e3-am3 ud ma-ra-ni-in-kur9-ra-am3. The English now follows the tablet ('like true daylight, rising … (x) shrine(?) …'), not ETCSL's 'steady daylight shines'.
+- 204 (rev. 2) {d}nin-lil2-le vs -bi.
+- 205 (rev. 3) u2 … su3-su3-de3 for sug4-sug4-ge-eš (kept 'dined(?)'; ETCSL 'They dined there and enjoyed choice beer').
+- 207 (rev. 5) ba-ab-lah4 for ma-ra-an-lah4-e-eš.
+- 208 (rev. 6) erased signs.
+- 209 (rev. 7) ba-e-de3-re7-eš for mu-e-de3-re7-eš.
+- 213 (rev. 11) ĝeš-gi4-ĝal2 ki-ru-gu2-da-kam vs composite ĝeš-gi4-ĝal2-bi-im; translated 'it is the ĝišgiĝal of(?) the kirugu', not 'its ĝišgiĝal'.
+
+### Revised after review (2026-12-03)
+Confidence stays Medium (still guided by ETCSL, with many small variants). The description is corrected: this is the whole 7th kirugu, its ĝišgiĝal, and the first line of the 8th, not the end of the 6th and start of the 7th. Line 201 now keeps the dative 'to him' and adds '(= Išme-Dagan, per ETCSL)' in brackets, with a Scholarly disagreement note (ETCSL/Tinney vs an unresolved 'him'). Line 185 adds 'your' (tablet u3-mu-un-zu). Line 202 follows the tablet ('like true daylight…') instead of ETCSL's 'steady daylight shines'. Line 213 is 'the ĝišgiĝal of(?) the kirugu', not 'its ĝišgiĝal'. The variants list now includes 185, 189, 190, 199-200 (marû in-tar-re, noted only), 202, 204 and 213, and says the two nouns (not the two commands) are swapped in l. 188.
+
+## P410608 — CDLI Literary 000482, ex. 060
+- CDLI: https://cdli.earth/artifacts/410608 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/410608)
+- One-line description: Old Babylonian round school tablet: line 45 of the praise poem Lipit-Eštar B, written once on each face: Nuska the chief minister is Lipit-Eštar’s helper.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Literary (CUSAS 42: Lipit-Eštar B l. 45 | ETCSL 2.05.05.02 Lipit-Ishtar B ('Tetrad no. 1') (witness))
+- Museum no.: CUNES 49-08-133 (Department of Near Eastern Studies, Cornell University, Ithaca, New York, USA)
+- Dimensions: 73.0 x 74.0 x 28.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: CUSAS 42 627 (primary); Gadotti, Alhena, & Kleinerman, Alexandra, forthcoming (history)
+- Images: /workspace/sumerian-tablets/batch4/P410608/P410608.jpg  (_l = lineart, _d = detail photo)
+- Selected by: genre-targeted draw (Literary + Royal Inscription pool, seed 20261210)
+- **Category: School Work; History & Royal Inscriptions**
+- **Confidence: High (identification via CDLI composite Q000482 and ETCSL c.2.5.5.2 l. 45)**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+### Transliteration (CDLI ATF)
+```
+&P410608 = CDLI Literary 000482, ex. 60 
+#atf: lang sux 
+@tablet 
+@obverse  
+1-2. {d#}nusku# nun#? sukkal# mah# a2#-tah# inim#-ma#-zu  
+>>Q000482 045 
+@reverse 
+1-2. {d#}nusku# nun#? sukkal mah a2#-tah inim#-ma!-zu! 
+>>Q000482 045
+```
+
+### Tentative translation
+```
+Obverse (lines 1-2, = composite line 45): Nuska, the prince(?), the chief minister, (is) your helper in all matters.
+Reverse (lines 1-2, = composite line 45): (the same).
+(ETCSL's block translation of lines 40-50 renders l. 45 'Chief minister Nuska is your aid in all matters.')
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL c.2.5.5.2 l. 45 and t.2.5.5.2 (local copies in refs/); CDLI composite Q000482. CUSAS 42 627 commentary was not consulted.
+
+ETCSL composite l. 45 is '{d}nuska sukkal-mah a2-tah inim-ma-zu-um'. The tablet (both faces) has '{d#}nusku# nun#? sukkal# mah# a2#-tah# inim#-ma#-zu', with an extra 'nun?' ('prince') and without the final -um. The missing -um is the 3sg enclitic copula /am/, not 2sg 'you are'. Composite '… a2-tah inim-ma-zu-um' = -zu 'your' + /am/ → -zu-um, 'is your helper'. The same pattern is in l. 44 'maškim kalag-ga-zu-um' ('is your mighty commissioner'); the 2sg is '-me-en' in l. 46 (pad3-da-me-en). Copula: Zólyomi 2017 §8.1 (grammar.md G5) (High; reviewer). Dropping the copula on a school extract does not change the sense.
+
+'a2-tah inim-ma-zu': Attinger 2023 cites exactly this line: a2-taḫ enim-ma-k 'aide, soutien dans (toutes) les circonstances' ou 'aide/soutien dans les affaires', Lipit-Eštar B 45 (reviewer). English: 'Nuska, the prince(?), the chief minister, (is) your helper in all matters' (High). ePSD2: atah 'helper'; sukkalmah 'an official', conventionally 'chief minister / grand vizier' (conventional rendering, flagged as such; lexicon.md).
+
+'nun?' is not in the ETCSL composite, and the photo (P410608.jpg) is too worn to confirm it. It is kept as '(prince?)' in brackets, marked as a reading by the CUSAS 42 editors via CDLI. Low that it really is nun (reviewer).
+
+Categorized under School Work and History & Royal Inscriptions as royal praise poetry for Lipit-Eštar of Isin; it is not a royal inscription in the strict sense. ETCSL's catalogue places 'Royal praise poetry' (2.5, Isin dynasty) in its section of compositions with a historical background (reviewer; checked there). This is the same type of round Cornell school tablet as P410979 (batch 2), from the same CUSAS 42 group (here no. 627).
+
+### Revised after review (2026-12-03)
+Confidence stays High (identification via the composite and ETCSL l. 45). The missing -um is now identified as the 3sg copula 'is', not 'you are'. The English is 'Nuska, the prince(?), the chief minister, (is) your helper in all matters', following Attinger 2023 on this line. 'nun?' is kept in brackets as a CUSAS 42/CDLI reading, marked Low and unverifiable on the photo. The dual category is kept, with the note that this is a royal praise poem, not a royal inscription.
