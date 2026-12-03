@@ -66,6 +66,8 @@ The description field may be named `One-line description`. A confidence line may
 
 The introduction at the top of `translations.md`, everything before the first `## P…` heading, is the About page. Put the selection note and the caveats there.
 
+A `### Revised after review …` section after the notes is shown as a dated revision box on the tablet page. The translation stays labeled as an unreviewed draft.
+
 Rebuild with `python3 scripts/build.py`.
 
 ## Categories

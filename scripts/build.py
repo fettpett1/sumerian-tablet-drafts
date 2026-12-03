@@ -186,12 +186,14 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
     fence_lang = ""
     fence_buf: list[str] = []
     notes_buf: list[str] = []
+    revision_buf: list[str] = []
 
     def finish() -> None:
         nonlocal current
         if current is None:
             return
         current["notes"] = "\n".join(notes_buf).strip()
+        current["revision"] = "\n".join(revision_buf).strip()
         current["categories"] = normalize_categories(
             current["fields"].get("Categories") or current["fields"].get("Category") or ""
         )
@@ -214,9 +216,12 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
                 "notes_heading": "Notes",
                 "atf_heading": "Transliteration",
                 "translation_heading": "Tentative translation",
+                "revision": "",
+                "revision_heading": "",
                 "categories": [],
             }
             mode = "fields"
+            revision_buf = []
             continue
         if current is None:
             intro.append(line)
@@ -240,7 +245,11 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
         if line.startswith("### "):
             title = line[4:].strip()
             low = title.casefold()
-            if "note" in low:
+            if low.startswith("revised"):
+                section = "revision"
+                current["revision_heading"] = title
+                mode = "revision"
+            elif "note" in low:
                 section = "notes"
                 current["notes_heading"] = title
                 mode = "notes"
@@ -257,7 +266,13 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
                 notes_buf.append(line)
             continue
         fence = FENCE.match(line)
-        if fence and mode in ("fields", "body", "notes"):
+        if fence and mode == "notes" and not current["atf"] and "#atf:" in "\n".join(notes_buf):
+            # A closing fence whose opening marker was missing. The buffer is the transliteration.
+            current["atf"] = "\n".join(notes_buf).strip("\n")
+            notes_buf = []
+            mode = "body"
+            continue
+        if fence and mode in ("fields", "body", "notes", "revision"):
             mode = "fence"
             fence_lang = (fence.group(1) or "").lower()
             fence_buf = []
@@ -273,6 +288,9 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
             if raw:
                 mode = "notes"
                 notes_buf.append(line)
+            continue
+        if mode == "revision":
+            revision_buf.append(line)
             continue
         if mode == "notes":
             notes_buf.append(line)
@@ -515,12 +533,21 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
             f' Parallel translation: {link_urls(parallel)}, '
             'from the <a href="https://etcsl.orinst.ox.ac.uk/">Electronic Text Corpus of Sumerian Literature (ETCSL)</a>.'
         )
+    revision_html = ""
+    if tablet.get("revision"):
+        revision_html = (
+            '<aside class="revision-box">'
+            f'<h2>{esc(tablet.get("revision_heading") or "Revised after review")}</h2>'
+            f'<div class="prose">{render_markdown(tablet["revision"])}</div>'
+            "</aside>"
+        )
     return f"""
 <div class="wrap">
   <aside class="draft-banner" role="note">
     <strong>Unreviewed draft.</strong>
     This English translation is machine-assisted and has not been checked by a specialist. Do not cite it as a scholarly edition.
   </aside>
+  {revision_html}
   {parallel_html}
   <p class="page-kicker">{esc(tablet["p"])}</p>
   <div class="tablet-head">
@@ -761,6 +788,8 @@ def main() -> None:
             missing.append(f"{tablet['p']} transliteration")
         if not tablet["translation"].strip():
             missing.append(f"{tablet['p']} translation")
+        if not tablet.get("revision", "").strip():
+            missing.append(f"{tablet['p']} revision note")
         if not tablet["copied"]["photos"]:
             missing.append(f"{tablet['p']} photograph")
         page = DIST / "tablets" / tablet["p"] / "index.html"
@@ -773,10 +802,12 @@ def main() -> None:
             tablet_description(tablet),
             tablet["fields"].get("Confidence", ""),
             tablet["translation"].strip(),
-            tablet["notes"].strip(),
+            tablet.get("revision", "").strip(),
         ):
             if needle and needle not in text and esc(needle) not in text:
                 missing.append(f"{tablet['p']} page missing {needle[:80]!r}")
+        if "Revised after review" not in text:
+            missing.append(f"{tablet['p']} missing revision box")
         parallel = tablet["fields"].get("Parallel source", "").strip()
         if parallel:
             if "Electronic Text Corpus of Sumerian Literature" not in text:
