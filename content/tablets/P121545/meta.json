@@ -1,0 +1,25 @@
+{
+ "designation": "NATN 848",
+ "museum_no": "UM 55-21-112",
+ "excavation_no": "2N-T0640",
+ "dates_referenced": "Šulgi.42.09.00 (Reichskalender)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Administrative",
+   " Receipt of barley seed in ?; Drehem calendar; 5x6 lines; 3.9x3.6"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet & envelope",
+ "pubs": [
+  [
+   "NATN",
+   "848",
+   "primary"
+  ]
+ ]
+}

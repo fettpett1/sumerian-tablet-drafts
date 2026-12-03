@@ -1,0 +1,30 @@
+{
+ "designation": "YOS 04, 301",
+ "museum_no": "YBC 01387",
+ "dates_referenced": "Ibbi-Suen.01.05.00, Ibbi-Suen.01.06.00, Ibbi-Suen.01.07.00, Ibbi-Suen.01.08.00, Ibbi-Suen.01.09.00, Ibbi-Suen.01.10.00, Ibbi-Suen.01.11.00, Ibbi-Suen.01.12.00",
+ "accounting_period": "Ibbi-Suen.01.05.00 to Ibbi-Suen.01.12.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Fs Reiner (pp. 37-56)",
+   "045",
+   "citation"
+  ],
+  [
+   "YOS 4",
+   "301",
+   "primary"
+  ]
+ ]
+}

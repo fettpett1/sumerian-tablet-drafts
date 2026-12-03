@@ -1,0 +1,25 @@
+{
+ "designation": "NATN 872",
+ "museum_no": "UM 55-21-133",
+ "excavation_no": "2N-T0689",
+ "dates_referenced": "Ibbi-Suen.06.12.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Legal",
+   " Receipt of silver loan with interest; 5x5 lines; 4.3x3.7"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "NATN",
+   "872",
+   "primary"
+  ]
+ ]
+}
