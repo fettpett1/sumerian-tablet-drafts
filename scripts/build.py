@@ -192,7 +192,9 @@ def parse_translations(path: Path) -> tuple[str, list[dict]]:
         if current is None:
             return
         current["notes"] = "\n".join(notes_buf).strip()
-        current["categories"] = normalize_categories(current["fields"].get("Categories", ""))
+        current["categories"] = normalize_categories(
+            current["fields"].get("Categories") or current["fields"].get("Category") or ""
+        )
         tablets.append(current)
         current = None
 
@@ -479,7 +481,7 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
             continue
         seen.add(key)
         value = fields[key]
-        if key == "Categories":
+        if key in ("Categories", "Category"):
             rendered = " ".join(cats) if cats else esc(value)
         elif key == "CDLI":
             rendered = link_urls(value)
@@ -491,17 +493,35 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
     for key, value in fields.items():
         if key in seen or key in SKIP_FIELDS:
             continue
-        rendered = link_urls(value) if key == "CDLI" else esc(value)
+        rendered = link_urls(value) if key in ("CDLI", "Parallel source") else esc(value)
         rows.append(f"<dt>{esc(key)}</dt><dd>{rendered}</dd>")
     description = tablet_description(tablet)
     notes = render_markdown(tablet["notes"]) if tablet["notes"] else "<p>No notes.</p>"
     artifact = tablet["cdli"]
+    parallel = fields.get("Parallel source", "").strip()
+    parallel_html = ""
+    parallel_credit = ""
+    if parallel:
+        parallel_html = (
+            '<aside class="parallel-notice" role="note">'
+            "<strong>Published English already exists for this composition.</strong> "
+            "CDLI has no translation of this copy. The draft below used a published parallel, "
+            'which should be credited alongside the <a href="https://cdli.earth/">Cuneiform Digital Library Initiative (CDLI)</a>: '
+            f"{link_urls(parallel)}. "
+            'That parallel is from the <a href="https://etcsl.orinst.ox.ac.uk/">Electronic Text Corpus of Sumerian Literature (ETCSL)</a>.'
+            "</aside>"
+        )
+        parallel_credit = (
+            f' Parallel translation: {link_urls(parallel)}, '
+            'from the <a href="https://etcsl.orinst.ox.ac.uk/">Electronic Text Corpus of Sumerian Literature (ETCSL)</a>.'
+        )
     return f"""
 <div class="wrap">
   <aside class="draft-banner" role="note">
     <strong>Unreviewed draft.</strong>
     This English translation is machine-assisted and has not been checked by a specialist. Do not cite it as a scholarly edition.
   </aside>
+  {parallel_html}
   <p class="page-kicker">{esc(tablet["p"])}</p>
   <div class="tablet-head">
     <h1>{esc(tablet["designation"])}</h1>
@@ -510,7 +530,7 @@ def tablet_body(site: Site, tablet: dict, copied: dict[str, list[str]], depth: i
   <p class="lede">{esc(description)}</p>
   <p class="tags">{"".join(cats)}</p>
   {gallery}
-  <p class="credit">Photograph and transliteration: <a href="{esc(artifact)}">CDLI artifact {esc(tablet["p"])}</a>, from the <a href="https://cdli.earth/">Cuneiform Digital Library Initiative</a>.</p>
+  <p class="credit">Photograph and transliteration: <a href="{esc(artifact)}">CDLI artifact {esc(tablet["p"])}</a>, from the <a href="https://cdli.earth/">Cuneiform Digital Library Initiative</a>.{parallel_credit}</p>
   <dl class="meta">{"".join(rows)}</dl>
   <h2>{esc(tablet.get("atf_heading") or "Transliteration")}</h2>
   <pre class="translit">{esc(tablet["atf"]) or "No transliteration in translations.md."}</pre>
@@ -757,8 +777,22 @@ def main() -> None:
         ):
             if needle and needle not in text and esc(needle) not in text:
                 missing.append(f"{tablet['p']} page missing {needle[:80]!r}")
+        parallel = tablet["fields"].get("Parallel source", "").strip()
+        if parallel:
+            if "Electronic Text Corpus of Sumerian Literature" not in text:
+                missing.append(f"{tablet['p']} missing ETCSL credit")
+            if "etcsl.orinst.ox.ac.uk" not in text:
+                missing.append(f"{tablet['p']} missing ETCSL link")
     about = (DIST / "about" / "index.html").read_text(encoding="utf-8")
-    for needle in ("400 random artifact IDs", "not checked by a specialist", "Caveats"):
+    for needle in (
+        "400 random artifact IDs",
+        "not checked by a specialist",
+        "Caveats",
+        "Batch 2",
+        "Sources used",
+        "2.5.5.2",
+        "2.5.4.11",
+    ):
         if needle not in about:
             missing.append(f"about page missing {needle!r}")
     for name in CATEGORIES:

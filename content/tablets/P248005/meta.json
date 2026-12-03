@@ -1,0 +1,31 @@
+{
+ "designation": "CDLI Literary 000461, ex. 001",
+ "museum_no": "HMA 9-01914",
+ "height": "59.0",
+ "width": "55.0",
+ "thickness": "20.0",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": null,
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 2.05.04.11 Ishme-Dagan K (witness) "
+  ]
+ ],
+ "collections": [
+  "Hearst Museum of Anthropology, University of California at Berkeley, Berkeley, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "JCS 28 (pp. 101-106)",
+   "105",
+   "history"
+  ],
+  [
+   "Romer, SKIZ",
+   "p. 2 15",
+   "history"
+  ]
+ ]
+}

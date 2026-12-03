@@ -60,6 +60,8 @@ The description field may be named `One-line description`. A confidence line may
 
 `Categories` is a semicolon-separated list. Names must match the fixed list below. If the line is missing, or a name is not on the list, the tablet is filed under **Other**. A tablet may have more than one category.
 
+`- Parallel source:` is optional. When a tablet’s English was guided by a published translation that CDLI does not carry, put that source on this line, name and URL together. The tablet page then shows a notice and credits that source alongside CDLI. Example: `ETCSL composition 2.5.4.11, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.4.11`.
+
 `Confidence` is shown in full on the badge, including labels such as `Medium-high` or `High (except one word)`.
 
 The introduction at the top of `translations.md`, everything before the first `## P…` heading, is the About page. Put the selection note and the caveats there.
