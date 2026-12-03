@@ -725,7 +725,7 @@ Confidence stays Medium-high. 'Big milk' changed to 'big cheese(s)' (Sallaberger
 - Images: /workspace/sumerian-tablets/P221384/P221384.jpg, /workspace/sumerian-tablets/P221384/P221384_l.jpg  (_l = lineart, _d = detail photo)
 - **Confidence: Medium**
 - Categories: Labor Records; History & Royal Inscriptions
- = TSA 23 
+&P221384 = TSA 23 
 #atf: lang sux 
 @tablet 
 @obverse 
