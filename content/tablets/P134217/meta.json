@@ -1,0 +1,29 @@
+{
+ "designation": "TLB 03, 076",
+ "museum_no": "LB 0607",
+ "dates_referenced": "Amar-Suen.02.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "de Liagre Böhl Collection, Netherlands Institute for the Near East, Leiden, The Netherlands"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TLB 3",
+   "76",
+   "primary"
+  ],
+  [
+   "OrAnt 15, p.329-332",
+   "p. 330",
+   "collation"
+  ]
+ ]
+}

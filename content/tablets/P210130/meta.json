@@ -1,0 +1,25 @@
+{
+ "designation": "BPOA 06, 0060",
+ "museum_no": "YBC 13464",
+ "dates_referenced": "Amar-Suen.06.08.00 ?",
+ "cdli_comments": "20100514 englund: u4-KU-a-ke4 ba-ab-szesz4",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet & envelope",
+ "pubs": [
+  [
+   "BPOA 6",
+   "60",
+   "primary"
+  ]
+ ]
+}

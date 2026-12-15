@@ -1,0 +1,27 @@
+{
+ "designation": "HSS 68, 254",
+ "museum_no": "SM 1911.10.117",
+ "height": "129.0",
+ "width": "84.0",
+ "thickness": "21.0",
+ "dates_referenced": "--.--.--.--",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " SM catalogue: account of animals"
+  ]
+ ],
+ "collections": [
+  "Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "HSS 68",
+   "254",
+   "primary"
+  ]
+ ]
+}

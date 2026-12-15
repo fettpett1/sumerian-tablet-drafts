@@ -1,0 +1,34 @@
+{
+ "designation": "RIME 1.14.15.01, ex. 09",
+ "museum_no": "CBS 09644",
+ "dates_referenced": "Lugalkisalsi.00.00.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Official or display",
+   "witness votive inscription"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "Vessel",
+ "pubs": [
+  [
+   "RIME 1",
+   "14.15.01, ex. 09",
+   "primary"
+  ],
+  [
+   "BE 1/2",
+   "086b",
+   "history"
+  ],
+  [
+   "FAOS 5/2",
+   "Lugalkisalsi 1",
+   "history"
+  ]
+ ]
+}

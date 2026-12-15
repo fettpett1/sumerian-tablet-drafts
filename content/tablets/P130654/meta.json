@@ -1,0 +1,24 @@
+{
+ "designation": "Syracuse 103",
+ "museum_no": "SUL 206",
+ "dates_referenced": "Šulgi.44.13.00 (intercalated)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Syracuse University Library, Syracuse, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TENUS",
+   "103",
+   "primary"
+  ]
+ ]
+}

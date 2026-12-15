@@ -1,0 +1,32 @@
+{
+ "designation": "BPOA 07, 2027",
+ "museum_no": "NBC 03107",
+ "height": "38.0",
+ "width": "35.0",
+ "thickness": "15.0",
+ "dates_referenced": "Šū-Suen.01.05.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CBCY 3",
+   "p. 135, NBC 03107",
+   "citation"
+  ],
+  [
+   "BPOA 7",
+   "2027",
+   "primary"
+  ]
+ ]
+}

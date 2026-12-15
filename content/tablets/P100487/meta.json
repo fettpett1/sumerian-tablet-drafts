@@ -1,0 +1,25 @@
+{
+ "designation": "Aleppo 155",
+ "museum_no": "NMSA 4188",
+ "dates_referenced": "Šulgi.39.01.00",
+ "provenience_comments": "20111230 corrected firth",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "National Museum of Syria, Aleppo, Syria"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Aleppo",
+   "155",
+   "primary"
+  ]
+ ]
+}

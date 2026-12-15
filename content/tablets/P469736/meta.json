@@ -1,0 +1,29 @@
+{
+ "designation": "Nisaba 34, 0571",
+ "museum_no": "RBC 00621",
+ "dates_referenced": "00.00.10.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "J. Rosen Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Mayr, PhD diss",
+   null,
+   "history"
+  ],
+  [
+   "YRBC",
+   "571",
+   "primary"
+  ]
+ ]
+}

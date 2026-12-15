@@ -1,0 +1,25 @@
+{
+ "designation": "SAT 3, 1451",
+ "museum_no": "YBC 11722",
+ "dates_referenced": "Šū-Suen.04.08.10, Šū-Suen.04.08.20",
+ "accounting_period": "Šū-Suen.04.08.10 to Šū-Suen.04.08.20",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "SAT 3",
+   "1451",
+   "primary"
+  ]
+ ]
+}

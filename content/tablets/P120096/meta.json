@@ -1,0 +1,32 @@
+{
+ "designation": "MVN 18, 735",
+ "museum_no": "MM 1125",
+ "height": "42.0",
+ "width": "36.0",
+ "thickness": "16.0",
+ "dates_referenced": "Šū-Suen.01.09.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Montserrat Museum, Barcelona, Spain"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MVN 18",
+   "735",
+   "primary"
+  ],
+  [
+   "AuOr. Suppl. 11",
+   "735",
+   "history"
+  ]
+ ]
+}

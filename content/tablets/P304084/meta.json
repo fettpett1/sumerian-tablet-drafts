@@ -1,0 +1,32 @@
+{
+ "designation": "Nisaba 27, 161",
+ "museum_no": "NCBT 02047",
+ "height": "32.0",
+ "width": "29.0",
+ "thickness": "13.0",
+ "dates_referenced": "Šū-Suen.03.05.18",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   "messenger text "
+  ]
+ ],
+ "collections": [
+  "Newell Collections of Babylonian Tablets, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Nisaba 27",
+   "161",
+   "primary"
+  ],
+  [
+   "Yale Messenger",
+   "139",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "designation": "AUCT 1, 946 = AUCT 3, 282",
+ "museum_no": "AUAM 73.0429",
+ "dates_referenced": "Šū-Suen.05.11.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "AUCT 1",
+   "946",
+   "primary"
+  ],
+  [
+   "AUCT 3",
+   "282",
+   "history"
+  ]
+ ]
+}

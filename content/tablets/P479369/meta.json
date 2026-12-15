@@ -1,0 +1,29 @@
+{
+ "designation": "NABU 2015/062",
+ "museum_no": "SBen 22",
+ "dates_referenced": "Šū-Suen.03.05.00 (us2 year) ?",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Garšana (mod. uncertain)",
+ "genres": [
+  [
+   "Account",
+   "fish account "
+  ]
+ ],
+ "collections": [
+  "anonymous, Victoria, Australia"
+ ],
+ "type": "tablet & envelope",
+ "pubs": [
+  [
+   "NABU 2015/062",
+   null,
+   "primary"
+  ],
+  [
+   "RA 110 (pp. 23-34)",
+   "025-026 02",
+   "history"
+  ]
+ ]
+}
