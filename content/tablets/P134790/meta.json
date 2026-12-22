@@ -1,0 +1,27 @@
+{
+ "designation": "TRU 026",
+ "museum_no": "ICP 0026",
+ "height": "40.0",
+ "width": "33.0",
+ "thickness": "18.0",
+ "dates_referenced": "Šulgi.44.02.18",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institut Catholique, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TRU",
+   "26",
+   "primary"
+  ]
+ ]
+}

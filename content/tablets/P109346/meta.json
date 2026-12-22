@@ -1,0 +1,25 @@
+{
+ "designation": "Fs Jones 216",
+ "museum_no": "FLP 0558",
+ "dates_referenced": "Amar-Suen.03.01.00, Amar-Suen.03.11.00",
+ "accounting_period": "Amar-Suen.03.01.00 to Amar-Suen.03.11.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Free Library of Philadelphia, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Fs Jones 216",
+   null,
+   "primary"
+  ]
+ ]
+}

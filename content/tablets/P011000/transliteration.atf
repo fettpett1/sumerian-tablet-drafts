@@ -1,0 +1,22 @@
+&P011000 = WF 043
+#version: 0.1
+#atf: lang sux
+@tablet
+@obverse
+@column 1
+1. 5(iku@c) GAN2
+2. me-mah-nu-sa2
+3. 5(iku@c) abzu-ki-du10
+4. 1(esze3@c) 3(iku@c) gal5-la2
+5. 2(iku@c) a-da-DUR2
+@column 2
+1. 5(iku@c) {d}anzu
+2. engar
+$ rest of column blank
+@reverse
+@column 1
+1. an-sze3-gu2
+2. 1(bur3@c) 1(esze3@c) 2(iku@c) GAN2
+3. lum-ma
+@column 2
+$ column blank

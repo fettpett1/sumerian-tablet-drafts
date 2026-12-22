@@ -1,0 +1,25 @@
+{
+ "designation": "StBibFran 4 2",
+ "museum_no": "StBi 00708",
+ "dates_referenced": "Amar-Suen.08.00.00, Amar-Suen.09.00.00, Šū-Suen.01.00.00",
+ "accounting_period": "Amar-Suen.08.00.00 to Šū-Suen.01.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Studium Biblicum Franciscanum Archaeological Museum, Jerusalem"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "StBibFran 4",
+   "2",
+   "primary"
+  ]
+ ]
+}

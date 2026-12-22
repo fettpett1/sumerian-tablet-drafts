@@ -1,0 +1,35 @@
+{
+ "designation": "RTC 406",
+ "museum_no": "AO 02513",
+ "dates_referenced": "00.00.02.08, 00.00.02.11",
+ "accounting_period": "00.00.02.08 to 00.00.02.11",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Louvre Museum, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "DAS",
+   "253",
+   "history"
+  ],
+  [
+   "RA 3 (pp. 118-146)",
+   "132 06 = first six lines",
+   "citation"
+  ],
+  [
+   "RTC",
+   "406",
+   "primary"
+  ]
+ ]
+}

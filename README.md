@@ -102,7 +102,53 @@ In this order, including categories that have no tablet yet:
 24. Household Goods & Furniture
 25. Food & Provisions
 26. Lexical & School Texts
-27. Other
+27. Accounts
+28. Accounts & Balances
+29. Agriculture & Irrigation
+30. Agriculture (grain transport)
+31. Agriculture (land allotment)
+32. Agriculture (plow teams)
+33. Boats
+34. Building
+35. Building & Dedication
+36. Deliveries
+37. Deliveries (mu-kux)
+38. Expenditures
+39. Food & Provisions (barley)
+40. Grain & Flour
+41. Labor
+42. Labor & Wages
+43. Leather
+44. Legal Texts (sale)
+45. Legal/Administrative procedure
+46. Livestock (equids)
+47. Livestock (wild animals)
+48. Oaths
+49. Prosopography
+50. Rations & Allotments
+51. Rations (barley)
+52. Raw Materials
+53. Religion & Cult
+54. Religion & Cult (festivals)
+55. Religion & Cult (royal ancestor cult)
+56. Religion & Cult (temple household)
+57. Royal Household
+58. Royal Inscriptions
+59. Royal Inscriptions / Votive
+60. School & Scribal Life
+61. Seals
+62. Seals (envelope)
+63. Silver
+64. Slavery
+65. Temple administration
+66. Textiles (wool)
+67. Trade & Merchants
+68. Transport (boats)
+69. Travel
+70. Wild animals
+71. Wisdom & Proverbs
+72. Women's household (e2-munus)
+73. Other
 
 The list lives in `CATEGORIES` in `scripts/build.py`. Empty categories get a page that says “No tablets yet.” The home page can filter by the same list, and the header menu links to each category page.
 

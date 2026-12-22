@@ -1,0 +1,32 @@
+{
+ "designation": "RIME 3/2.01.03.16, ex. 06",
+ "museum_no": "IM 046207",
+ "excavation_no": "W 17715",
+ "height": "370.0",
+ "width": "385.0",
+ "dates_referenced": "Amar-Suen.00.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Uruk (mod. Warka)",
+ "genres": [
+  [
+   "Official or display",
+   "witness votive inscription"
+  ]
+ ],
+ "collections": [
+  "National Museum of Iraq, Baghdad, Iraq"
+ ],
+ "type": "socket",
+ "pubs": [
+  [
+   "AUWE 6",
+   "Taf. 3, no. 26",
+   "history"
+  ],
+  [
+   "RIME 3/2",
+   ".01.03.16, ex. 06",
+   "primary"
+  ]
+ ]
+}

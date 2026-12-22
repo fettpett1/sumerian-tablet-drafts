@@ -1,0 +1,32 @@
+{
+ "designation": "HLC 285 (pl. 050)",
+ "museum_no": "OIM A31945",
+ "height": "35.0",
+ "width": "31.0",
+ "thickness": "15.0",
+ "dates_referenced": "Amar-Suen.08.02.12",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "HLC",
+   "HLC 285 (pl. 050)",
+   "primary"
+  ],
+  [
+   "ASJ 2, p.197-224",
+   "p. 205",
+   "collation"
+  ]
+ ]
+}

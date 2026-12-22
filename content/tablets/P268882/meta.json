@@ -1,0 +1,39 @@
+{
+ "designation": "CDLI Literary 000754, ex. 006",
+ "museum_no": "CBS 05903 + CBS 13865 + N 1796 + N 2990",
+ "cdli_comments": "P268882 leadP268882 lead",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 5.01.01 Edubba A (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 11",
+   "010",
+   "history"
+  ],
+  [
+   "OIP 15",
+   "069 (CBS 13865)",
+   "history"
+  ],
+  [
+   "JAOS 69 (pp. 199-215)",
+   "200",
+   "history"
+  ],
+  [
+   " OrNS 13 (pp. 288-320)",
+   "pp.312ff.",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "designation": "CDLI Literary 000782, ex. 036",
+ "museum_no": "OIM A30246",
+ "excavation_no": "3N-T0460",
+ "cdli_comments": "Etcsl 5.6.1 suggests quasi-join with 3N-T0543Etcsl 5.6.1 suggests quasi-join with 3N-T0543",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 5.06.01 Instructions of Shuruppak (witness) Instructions of Shuruppak"
+  ]
+ ],
+ "collections": [
+  "Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Alster, Shuruppak",
+   "027, pl. XIII-XIV",
+   "history"
+  ]
+ ]
+}

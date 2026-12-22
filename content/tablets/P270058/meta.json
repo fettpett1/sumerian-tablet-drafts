@@ -1,0 +1,35 @@
+{
+ "designation": "FAOS 09/2, Ur 02",
+ "museum_no": "CBS 16211",
+ "excavation_no": "U 06156",
+ "dates_referenced": "--.00.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Votive",
+   "votive Royal Inscription; dedication of the bowl;"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "bowl",
+ "pubs": [
+  [
+   "UET 1",
+   "0066",
+   "history"
+  ],
+  [
+   "ETCSRI Unattributed Ur III 1047add",
+   null,
+   "history"
+  ],
+  [
+   "FAOS 9/2",
+   "Ur 02",
+   "primary"
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "designation": "TUT 303",
+ "museum_no": "VAT 02591",
+ "dates_referenced": "Amar-Suen.03.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OrAnt 13, p.199-210",
+   "p. 210",
+   "collation"
+  ],
+  [
+   "SVS 1/1",
+   "303",
+   "history"
+  ],
+  [
+   "TUT",
+   "303",
+   "primary"
+  ]
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "designation": "UCP 09-02-2, 011",
+ "museum_no": "HMA 9-02772",
+ "height": "23.0",
+ "width": "21.0",
+ "thickness": "11.0",
+ "dates_referenced": "Amar-Suen.02.11.28",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " receipt of barley"
+  ]
+ ],
+ "collections": [
+  "Hearst Museum of Anthropology, University of California at Berkeley, Berkeley, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "UCP 9/2",
+   "Part II, 11",
+   "primary"
+  ]
+ ]
+}

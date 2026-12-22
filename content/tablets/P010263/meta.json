@@ -1,0 +1,64 @@
+{
+ "designation": "OIP 099, 327",
+ "museum_no": "IM 070263",
+ "excavation_no": "AbS-T 0171",
+ "period": "ED IIIa (ca. 2600-2500 BC)",
+ "provenience": "uncertain (mod. Abu Salabikh)",
+ "genres": [
+  [
+   "Literary",
+   " Lugalbanda and Ninsun."
+  ]
+ ],
+ "collections": [
+  "National Museum of Iraq, Baghdad, Iraq"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "JCS 20 (pp. 73-88)",
+   "1966, 085",
+   "citation"
+  ],
+  [
+   "OIP 99",
+   "327",
+   "primary"
+  ],
+  [
+   "OIP 99",
+   "p. 91",
+   "citation"
+  ],
+  [
+   "JCS 41 (pp. 069-086)",
+   null,
+   "history"
+  ],
+  [
+   "OrAnt 20 (pp. 81-97 & 305)",
+   "087",
+   "citation"
+  ],
+  [
+   "JEOL 47, p.73-89",
+   null,
+   "history"
+  ],
+  [
+   "Bing 1977",
+   null,
+   "citation"
+  ],
+  [
+   "Wilcke 1987-1990, 130-131",
+   null,
+   "citation"
+  ],
+  [
+   "Alster 1992, 063",
+   null,
+   "citation"
+  ]
+ ]
+}

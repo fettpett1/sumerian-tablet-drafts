@@ -1,0 +1,34 @@
+{
+ "designation": "NATN 024",
+ "museum_no": "CBS 07938",
+ "dates_referenced": "Amar-Suen.01.09.24",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Administrative",
+   " Receipt; wages in dates for hired worker"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet & envelope",
+ "pubs": [
+  [
+   "NATN",
+   "24",
+   "primary"
+  ],
+  [
+   "BiMes 6 (pp. 41-54)",
+   "42",
+   "history"
+  ],
+  [
+   "JCS 39 (pp. 197-240)",
+   "222f, n. 39",
+   "history"
+  ]
+ ]
+}

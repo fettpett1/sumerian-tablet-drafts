@@ -1,0 +1,29 @@
+{
+ "designation": "BIN 05, 257",
+ "museum_no": "NBC 03576",
+ "dates_referenced": "Amar-Suen.04.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BIN 5",
+   "257",
+   "primary"
+  ],
+  [
+   "CBCY 3",
+   "159, NBC 03576",
+   "citation"
+  ]
+ ]
+}

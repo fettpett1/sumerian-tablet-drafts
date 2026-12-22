@@ -1,0 +1,37 @@
+{
+ "designation": "RIME 2.01.04.add59, ex. 001",
+ "museum_no": "IM --",
+ "height": "97.0",
+ "width": "96.0",
+ "dates_referenced": "Naramsin.00.00.00",
+ "cdli_comments": "Square clay plaque, perforated.",
+ "period": "Old Akkadian (ca. 2340-2200 BC)",
+ "provenience": "uncertain (mod. uncertain)",
+ "genres": [
+  [
+   "Royal Inscription",
+   " "
+  ]
+ ],
+ "collections": [
+  "National Museum of Iraq, Baghdad, Iraq"
+ ],
+ "type": "plaque",
+ "pubs": [
+  [
+   "Fs Sommerfeld (pp. 409-416)",
+   "p.409-416",
+   "primary"
+  ],
+  [
+   "FMTLAB",
+   "2",
+   "history"
+  ],
+  [
+   "JCS 77, p.197-204",
+   "p.197-204",
+   "history"
+  ]
+ ]
+}

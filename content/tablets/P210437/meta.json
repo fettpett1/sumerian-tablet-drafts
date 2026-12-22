@@ -1,0 +1,25 @@
+{
+ "designation": "BPOA 06, 0657",
+ "museum_no": "YBC 14376",
+ "dates_referenced": "Šū-Suen.01.12.09, Šū-Suen.01.12.10",
+ "accounting_period": "Šū-Suen.01.12.09 to Šū-Suen.01.12.10",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BPOA 6",
+   "657",
+   "primary"
+  ]
+ ]
+}

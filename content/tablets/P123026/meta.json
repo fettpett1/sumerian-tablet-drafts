@@ -1,0 +1,29 @@
+{
+ "designation": "OTR 091",
+ "museum_no": "CULC 261",
+ "dates_referenced": "00.00.07.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Columbia University Library, New York, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 16",
+   "31",
+   "history"
+  ],
+  [
+   "OTR",
+   "91",
+   "primary"
+  ]
+ ]
+}

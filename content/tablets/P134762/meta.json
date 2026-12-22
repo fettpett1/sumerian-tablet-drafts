@@ -1,0 +1,47 @@
+{
+ "designation": "Trouvaille 89",
+ "museum_no": "MRAH O.0058",
+ "height": "41.0",
+ "width": "36.0",
+ "thickness": "13.0",
+ "dates_referenced": "00.00.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Letter",
+   " "
+  ]
+ ],
+ "collections": [
+  "Musées royaux d’Art et d’Histoire, Brussels, Belgium"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Trouvaille",
+   "89",
+   "primary"
+  ],
+  [
+   "Limet, TSU",
+   "5",
+   "history"
+  ],
+  [
+   "TCS 1",
+   "320",
+   "history"
+  ],
+  [
+   "TCS 1",
+   "320",
+   "citation"
+  ],
+  [
+   "RIAA (1925)",
+   "058",
+   "history"
+  ]
+ ]
+}

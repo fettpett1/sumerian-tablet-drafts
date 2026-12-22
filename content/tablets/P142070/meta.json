@@ -1,0 +1,25 @@
+{
+ "designation": "YOS 04, 006",
+ "museum_no": "YBC 01107",
+ "dates_referenced": "Ibbi-Suen.01.12.00, Ibbi-Suen.02.03.00",
+ "accounting_period": "Ibbi-Suen.01.12.00 to Ibbi-Suen.02.03.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Legal",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "YOS 4",
+   "6",
+   "primary"
+  ]
+ ]
+}

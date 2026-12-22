@@ -1,0 +1,27 @@
+{
+ "designation": "BJRL 64, 110 63",
+ "museum_no": "JRL 0956",
+ "height": "40.0",
+ "width": "32.0",
+ "thickness": "19.0",
+ "dates_referenced": "Šulgi.44.02m.00 (intercalated) =? Šulgi.45.02.00 ",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "John Rylands Library, University of Manchester, Manchester, UK"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BJRL 64, p.87-116",
+   "110 63",
+   "primary"
+  ]
+ ]
+}

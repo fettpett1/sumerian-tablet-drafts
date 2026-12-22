@@ -1,0 +1,29 @@
+{
+ "designation": "MVN 09, 033",
+ "museum_no": "EAH 00034",
+ "dates_referenced": "Amar-Suen.02.00.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "EBH",
+   "p. 376:EAH 34",
+   "history"
+  ],
+  [
+   "MVN 9",
+   "033",
+   "primary"
+  ]
+ ]
+}

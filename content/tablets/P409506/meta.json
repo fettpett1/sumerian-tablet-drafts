@@ -1,0 +1,27 @@
+{
+ "designation": "Nisaba 32, 045",
+ "museum_no": "CUNES 48-06-515",
+ "height": "43.0",
+ "width": "41.0",
+ "thickness": "15.0",
+ "dates_referenced": "Šū-Suen.02.13.00 (intercalated)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Department of Near Eastern Studies, Cornell University, Ithaca, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Nisaba 32",
+   "45",
+   "primary"
+  ]
+ ]
+}

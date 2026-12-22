@@ -1,0 +1,27 @@
+{
+ "designation": "TRU 355",
+ "museum_no": "ICP 0355",
+ "height": "45.0",
+ "width": "40.0",
+ "thickness": "16.0",
+ "dates_referenced": "Šū-Suen.02.01.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institut Catholique, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TRU",
+   "355",
+   "primary"
+  ]
+ ]
+}

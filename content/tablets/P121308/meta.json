@@ -1,0 +1,29 @@
+{
+ "designation": "NATN 610",
+ "museum_no": "UM 29-13-972",
+ "dates_referenced": "Ibbi-Suen.02.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Legal",
+   " Slave sale; seal; 9x15 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "NATN",
+   "610",
+   "primary"
+  ],
+  [
+   "FAOS 17",
+   "no. 42",
+   "history"
+  ]
+ ]
+}

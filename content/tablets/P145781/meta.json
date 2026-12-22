@@ -1,0 +1,29 @@
+{
+ "designation": "TCS 1, 346",
+ "museum_no": "YBC 01726",
+ "dates_referenced": "Šū-Suen.01.08.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Letter",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Michalowski Letters",
+   "217",
+   "history"
+  ],
+  [
+   "TCS 1",
+   "346",
+   "primary"
+  ]
+ ]
+}

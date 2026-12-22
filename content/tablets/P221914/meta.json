@@ -1,0 +1,29 @@
+{
+ "designation": "Nik 1, 145",
+ "museum_no": "Erm 14145",
+ "dates_referenced": "Lugalanda.02.00.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "State Hermitage Museum, St. Petersburg, Russian Federation"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Nik 1",
+   "145",
+   "primary"
+  ],
+  [
+   "FAOS 15/1",
+   "Nik 145",
+   "history"
+  ]
+ ]
+}
