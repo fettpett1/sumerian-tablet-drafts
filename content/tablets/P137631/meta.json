@@ -1,0 +1,25 @@
+{
+ "designation": "UET 3, 1306",
+ "museum_no": "UM 47-29-371",
+ "excavation_no": "U 03888",
+ "dates_referenced": "Ibbi-Suen.07.06.16 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "UET 3",
+   "1306",
+   "primary"
+  ]
+ ]
+}

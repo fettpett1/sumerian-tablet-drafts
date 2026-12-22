@@ -1,0 +1,34 @@
+{
+ "designation": "Orient 16, 106 169",
+ "museum_no": "WML 51.63.100",
+ "dates_referenced": "--.--.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Letter",
+   " "
+  ]
+ ],
+ "collections": [
+  "World Museum Liverpool, Liverpool, UK"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MCS 4",
+   "18 11",
+   "history"
+  ],
+  [
+   "Orient 16 (pp. 1-110)",
+   "p. 106 169",
+   "primary"
+  ],
+  [
+   "TCS 1",
+   "156",
+   "history"
+  ]
+ ]
+}

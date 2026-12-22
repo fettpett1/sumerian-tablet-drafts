@@ -1,0 +1,32 @@
+{
+ "designation": "BPOA 07, 1715",
+ "museum_no": "NBC 02681",
+ "height": "38.0",
+ "width": "40.0",
+ "thickness": "14.0",
+ "dates_referenced": "Šulgi.45.07.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CBCY 3",
+   "p. 112, NBC 02681",
+   "citation"
+  ],
+  [
+   "BPOA 7",
+   "1715",
+   "primary"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "designation": "TSA 43",
+ "museum_no": "MRAH O.0011",
+ "dates_referenced": "Lugalanda.01.00.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": null,
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Musées royaux d’Art et d’Histoire, Brussels, Belgium"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TSA",
+   "no. 43",
+   "primary"
+  ],
+  [
+   "RIAA (1925)",
+   "026",
+   "history"
+  ]
+ ]
+}

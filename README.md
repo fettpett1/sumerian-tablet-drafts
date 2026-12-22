@@ -66,7 +66,7 @@ The description field may be named `One-line description`. A confidence line may
 
 The introduction at the top of `translations.md`, everything before the first `## P…` heading, is the About page. Put the selection note and the caveats there.
 
-A `### Revised after review …` section after the notes is shown as a dated revision box on the tablet page. The translation stays labeled as an unreviewed draft.
+A `### Revised after review …` section after the notes is shown as a dated revision box on the tablet page. If a tablet has no such section, the box is left off. The translation stays labeled as an unreviewed draft.
 
 `### Plain English` is optional. Put an everyday retelling in a fenced block under that heading, with no line numbers or sign names. The build shows it after the photographs and before the transliteration, labeled as part of the unreviewed draft. If a tablet has no Plain English section, that block is left off the page.
 
@@ -85,7 +85,24 @@ In this order, including categories that have no tablet yet:
 7. History & Royal Inscriptions
 8. Letters
 9. Legal Texts
-10. Other
+10. Royal & Votive Inscriptions
+11. Literary
+12. Offerings & Cult
+13. Livestock
+14. Textiles
+15. Metals
+16. Tools & Equipment
+17. Cereals & Foodstuffs
+18. Agriculture
+19. Agriculture (orchards)
+20. Agriculture (irrigation)
+21. Fish & Fishing (?)
+22. Letters & Orders
+23. Labor & Personnel
+24. Household Goods & Furniture
+25. Food & Provisions
+26. Lexical & School Texts
+27. Other
 
 The list lives in `CATEGORIES` in `scripts/build.py`. Empty categories get a page that says “No tablets yet.” The home page can filter by the same list, and the header menu links to each category page.
 

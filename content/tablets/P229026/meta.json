@@ -1,0 +1,38 @@
+{
+ "designation": "OIP 011, 196",
+ "museum_no": "CBS 06444",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "Obv: OB Hh2  (reed, vessels, clay, leather, metal: Hh 8-12); Rev: list of PN's ( "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "PBS 11/1",
+   "p.87 (unpubl. dupl)",
+   "history"
+  ],
+  [
+   "OIP 11",
+   "196",
+   "primary"
+  ],
+  [
+   "MSL 7",
+   "209 V5)",
+   "history"
+  ],
+  [
+   "ZA 101 (pp. 246–73)",
+   "261",
+   "citation"
+  ]
+ ]
+}

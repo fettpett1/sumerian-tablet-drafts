@@ -1,0 +1,28 @@
+{
+ "designation": "MSL 07, 198 V07",
+ "museum_no": "UM 29-13-076",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "Obv: OB Hh2  (reed, vessels, clay, leather, metal: Hh 8-12); Rev: OB Hh1 (gi_: H School exercise; Forerunner Hh X; rev: Forerunner Hh 3; Obv. DUG; rev. gi#? Largish writing, but no item identified."
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MSL 7",
+   "198 V07",
+   "primary"
+  ],
+  [
+   "Veldhuis EEN",
+   "p. 335",
+   "history"
+  ]
+ ]
+}

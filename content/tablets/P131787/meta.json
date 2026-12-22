@@ -1,0 +1,29 @@
+{
+ "designation": "Tavolette 002",
+ "museum_no": "MAT 619",
+ "dates_referenced": "Šulgi.48.11.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Museo di Antichità di Torino, Turin, Italy"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TCNU",
+   "619",
+   "history"
+  ],
+  [
+   "Boson, TCS",
+   "2",
+   "primary"
+  ]
+ ]
+}

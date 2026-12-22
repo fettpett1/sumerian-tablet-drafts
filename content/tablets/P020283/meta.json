@@ -1,0 +1,27 @@
+{
+ "designation": "VS 25, 077",
+ "museum_no": "VAT 04670",
+ "height": "57.0",
+ "width": "57.0",
+ "thickness": "23.0",
+ "dates_referenced": "Lugalanda.02.00.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "VS 25",
+   "77",
+   "primary"
+  ]
+ ]
+}

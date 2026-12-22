@@ -1,0 +1,29 @@
+{
+ "designation": "RIME 3/1.01.06.04, ex. 423",
+ "museum_no": "CBS 09124",
+ "dates_referenced": "Ur-Baba.00.00.00",
+ "period": "Lagash II (ca. 2200-2100 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "cone",
+ "pubs": [
+  [
+   "RIME 3/1",
+   "01.06.04, ex. 423",
+   "primary"
+  ],
+  [
+   "FAOS 9/1",
+   "p. 145, Urbaba 7 O [1991]",
+   "history"
+  ]
+ ]
+}

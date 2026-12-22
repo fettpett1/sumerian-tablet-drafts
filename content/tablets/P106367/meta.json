@@ -1,0 +1,30 @@
+{
+ "designation": "BIN 03, 560",
+ "museum_no": "NBC 03137",
+ "dates_referenced": "Šū-Suen.02.09.00, Šū-Suen.02.11.00",
+ "accounting_period": "Šū-Suen.02.09.00 to Šū-Suen.02.11.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BIN 3",
+   "560",
+   "primary"
+  ],
+  [
+   "CBCY 3",
+   "137, NBC 03137",
+   "citation"
+  ]
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "designation": "RIME 3/2.01.01.05, ex. 03",
+ "museum_no": "BM 119275",
+ "excavation_no": "U 03081",
+ "height": "298.0",
+ "width": "298.0",
+ "thickness": "57.0",
+ "dates_referenced": "Ur-Namma.00.00.00",
+ "provenience_comments": "Excavated by Sir Leonard Woolley; Acquired by the British Museum in 1927.",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "brick",
+ "pubs": [
+  [
+   "RIME 3/2",
+   "01.01.05, ex. 03",
+   "primary"
+  ],
+  [
+   "UET 1",
+   "0041b",
+   "history"
+  ],
+  [
+   "CBI",
+   "015",
+   "citation"
+  ]
+ ]
+}

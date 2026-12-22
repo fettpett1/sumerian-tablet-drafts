@@ -1,0 +1,32 @@
+{
+ "designation": "HSS 04, 115",
+ "museum_no": "SM 1899.02.301",
+ "height": "43.0",
+ "width": "36.0",
+ "thickness": "18.0",
+ "dates_referenced": "Amar-Suen.02.06.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " SM catalogue: receipt for silver; e2.gal.la ba.an.ku4; in gaesh"
+  ]
+ ],
+ "collections": [
+  "Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "STH 2 = HSS 4",
+   "115",
+   "primary"
+  ],
+  [
+   "RA 057 (pp. 193-200)",
+   "193 27",
+   "history"
+  ]
+ ]
+}

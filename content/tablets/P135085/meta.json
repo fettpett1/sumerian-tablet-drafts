@@ -1,0 +1,28 @@
+{
+ "designation": "TRU 321",
+ "museum_no": "ICP 0321",
+ "height": "33.0",
+ "width": "30.0",
+ "thickness": "16.0",
+ "dates_referenced": "Amar-Suen.04.02.01 ?, Amar-Suen.04.03.00 ?",
+ "accounting_period": "Amar-Suen.04.02.01 ? to Amar-Suen.04.03.00 ?",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " szesz.da.gu7 Nanna"
+  ]
+ ],
+ "collections": [
+  "Institut Catholique, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TRU",
+   "321",
+   "primary"
+  ]
+ ]
+}

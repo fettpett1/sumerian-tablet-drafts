@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000347, ex. 073",
+ "museum_no": "CMAA 022-C0002L",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "uncertain (mod. uncertain)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.04.03 Dumuzi’s Dream (witness) "
+  ]
+ ],
+ "collections": [
+  "California Museum of Ancient Art, Los Angeles, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ZA 096 (pp. 1-30)",
+   "4-5",
+   "history"
+  ]
+ ]
+}

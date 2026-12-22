@@ -1,0 +1,27 @@
+{
+ "designation": "Georgica 1.3.1",
+ "museum_no": "OIM A02854",
+ "height": "44.0",
+ "width": "43.0",
+ "thickness": "18.0",
+ "dates_referenced": "Šulgi.46.11.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Georgica",
+   "1.3.1",
+   "primary"
+  ]
+ ]
+}

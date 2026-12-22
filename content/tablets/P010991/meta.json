@@ -1,0 +1,33 @@
+{
+ "designation": "WF 034",
+ "museum_no": "VAT 12437",
+ "period": "ED IIIa (ca. 2600-2500 BC)",
+ "provenience": "Shuruppak (mod. Fara)",
+ "genres": [
+  [
+   "Administrative",
+   " field purchase."
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "WF",
+   "034",
+   "primary"
+  ],
+  [
+   "SRU",
+   "3",
+   "history"
+  ],
+  [
+   "OIP 104",
+   "116",
+   "history"
+  ]
+ ]
+}

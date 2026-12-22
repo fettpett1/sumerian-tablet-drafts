@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000340, ex. 008",
+ "museum_no": "N 3551",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.03.03 Inanna and Shukalletuda (witness) Inanna and Shukalletuda"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Inanna and Shukalletuda",
+   "093 An, pl.1",
+   "history"
+  ]
+ ]
+}

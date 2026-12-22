@@ -1,0 +1,37 @@
+{
+ "designation": "AnOr 07, 043",
+ "museum_no": "MM 0147",
+ "height": "38.0",
+ "width": "36.0",
+ "thickness": "18.0",
+ "dates_referenced": "Šū-Suen.07.10.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Montserrat Museum, Barcelona, Spain"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MVN 18",
+   "43",
+   "history"
+  ],
+  [
+   "AuOr. Suppl. 11",
+   "43",
+   "history"
+  ],
+  [
+   "AnOr 7",
+   "43",
+   "primary"
+  ]
+ ]
+}

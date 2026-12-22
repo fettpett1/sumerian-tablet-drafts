@@ -1,0 +1,43 @@
+{
+ "designation": "AnOr 07, 282",
+ "museum_no": "MM 0068",
+ "height": "82.0",
+ "width": "74.0",
+ "thickness": "32.0",
+ "dates_referenced": "Šulgi.45.00.00, Šulgi.46.00.00 (us2 year)",
+ "accounting_period": "Šulgi.45.00.00 to Šulgi.46.00.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Montserrat Museum, Barcelona, Spain"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OrAnt 22, p.73-118",
+   "p. 106",
+   "collation"
+  ],
+  [
+   "MVN 18",
+   "282",
+   "history"
+  ],
+  [
+   "AuOr. Suppl. 11",
+   "282",
+   "history"
+  ],
+  [
+   "AnOr 7",
+   "282",
+   "primary"
+  ]
+ ]
+}

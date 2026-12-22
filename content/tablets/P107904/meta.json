@@ -1,0 +1,29 @@
+{
+ "designation": "CST (JRL) 389",
+ "museum_no": "JRL 0389",
+ "dates_referenced": "Amar-Suen.08.11.17",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "John Rylands Library, University of Manchester, Manchester, UK"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CST (JRL)",
+   "389",
+   "primary"
+  ],
+  [
+   "MVN 12",
+   "p. 111",
+   "collation"
+  ]
+ ]
+}

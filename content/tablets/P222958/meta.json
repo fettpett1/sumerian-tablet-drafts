@@ -1,0 +1,36 @@
+{
+ "designation": "RIME 1.15.add038.01, ex. 01",
+ "museum_no": "MRAH O.0709",
+ "height": "31.0",
+ "width": "50.0",
+ "dates_referenced": "--.00.00.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": null,
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "Musées royaux d’Art et d’Histoire, Brussels, Belgium"
+ ],
+ "type": "mace",
+ "pubs": [
+  [
+   "RA 010 (pp. 101-102)",
+   "101sq. no. 2",
+   "history"
+  ],
+  [
+   "RIME 1",
+   "15.add038.01, ex. 01",
+   "primary"
+  ],
+  [
+   "RIAA (1925)",
+   "015",
+   "history"
+  ]
+ ]
+}

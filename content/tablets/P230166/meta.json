@@ -1,0 +1,23 @@
+{
+ "designation": "EEN 321, CBS 06686",
+ "museum_no": "CBS 06686",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "Obv: OB Hh1 (gi_: Hh 3-7); Rev: tu-ta-ti Obv. gi#, rev. TUTATI."
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Veldhuis EEN",
+   "p. 321, CBS 6686",
+   "primary"
+  ]
+ ]
+}

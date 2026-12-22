@@ -1,0 +1,38 @@
+{
+ "designation": "PBS 11/1, p.86 and pl. 37",
+ "museum_no": "CBS 06390",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "Obv: OB Hh1 (gi_: Hh 3-7); Rev: list of PN's (unidentified/general) Acc. to Chiera preserved part is obv. More probably it is reverse, with columns running from left to right. (True!) Obv. has traces of a pupil's copy of a gi# list. Two layers of clay on pupil's side, both inscribed!"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "PBS 11/1",
+   "p.86 and pl. 37",
+   "primary"
+  ],
+  [
+   "OIP 11",
+   "p.15 (unpub. dup.)",
+   "citation"
+  ],
+  [
+   "ZA 101 (pp. 246–73)",
+   "261",
+   "citation"
+  ],
+  [
+   "Veldhuis EEN",
+   "p. 323",
+   "history"
+  ]
+ ]
+}

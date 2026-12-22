@@ -1,0 +1,30 @@
+{
+ "designation": "TMH NF 1-2, 280 + 328",
+ "museum_no": "HS 1280 + HS 1328",
+ "dates_referenced": "Šū-Suen.05.03.00 (us2 year)",
+ "cdli_comments": "P134590 leadP134590 lead",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Hilprecht Collection, University of Jena, Jena, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TMH NF 1-2",
+   "280 + 328",
+   "primary"
+  ],
+  [
+   "OrAnt 15, p.317-328",
+   "p. 323",
+   "collation"
+  ]
+ ]
+}

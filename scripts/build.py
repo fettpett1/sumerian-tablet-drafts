@@ -38,6 +38,23 @@ CATEGORIES = [
     "History & Royal Inscriptions",
     "Letters",
     "Legal Texts",
+    "Royal & Votive Inscriptions",
+    "Literary",
+    "Offerings & Cult",
+    "Livestock",
+    "Textiles",
+    "Metals",
+    "Tools & Equipment",
+    "Cereals & Foodstuffs",
+    "Agriculture",
+    "Agriculture (orchards)",
+    "Agriculture (irrigation)",
+    "Fish & Fishing (?)",
+    "Letters & Orders",
+    "Labor & Personnel",
+    "Household Goods & Furniture",
+    "Food & Provisions",
+    "Lexical & School Texts",
     "Other",
 ]
 
@@ -804,7 +821,7 @@ def main() -> None:
             missing.append(f"{tablet['p']} transliteration")
         if not tablet["translation"].strip():
             missing.append(f"{tablet['p']} translation")
-        if not tablet.get("revision", "").strip():
+        if tablet.get("revision_heading") and not tablet.get("revision", "").strip():
             missing.append(f"{tablet['p']} revision note")
         if not tablet["copied"]["photos"]:
             missing.append(f"{tablet['p']} photograph")
@@ -821,7 +838,7 @@ def main() -> None:
         ):
             if needle and needle not in text and esc(needle) not in text:
                 missing.append(f"{tablet['p']} page missing {needle[:80]!r}")
-        if "Revised after review" not in text:
+        if tablet.get("revision") and "Revised after review" not in text:
             missing.append(f"{tablet['p']} missing revision box")
         parallel = tablet["fields"].get("Parallel source", "").strip()
         if parallel:

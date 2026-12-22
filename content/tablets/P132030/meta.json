@@ -1,0 +1,29 @@
+{
+ "designation": "Tavolette 245",
+ "museum_no": "MAT 358",
+ "dates_referenced": "Amar-Suen.07.03.07",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Museo di Antichità di Torino, Turin, Italy"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TCND",
+   "358",
+   "history"
+  ],
+  [
+   "Boson, TCS",
+   "245",
+   "primary"
+  ]
+ ]
+}

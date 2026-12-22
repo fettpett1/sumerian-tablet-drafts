@@ -1,0 +1,27 @@
+{
+ "designation": "CUSAS 35, 416",
+ "museum_no": "MS 4929",
+ "height": "67.0",
+ "width": "45.0",
+ "thickness": "23.0",
+ "provenience_comments": "CUSAS 35: Umma region",
+ "period": "ED IIIa (ca. 2600-2500 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Schøyen Collection, Oslo, Norway"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 35",
+   "416",
+   "primary"
+  ]
+ ]
+}

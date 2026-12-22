@@ -1,0 +1,31 @@
+{
+ "designation": "RIME 3/1.01.07.037, ex. 0010",
+ "museum_no": "BM 090792a",
+ "height": "229.0",
+ "width": "191.0",
+ "dates_referenced": "Gudea.00.00.00",
+ "period": "Lagash II (ca. 2200-2100 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "brick",
+ "pubs": [
+  [
+   "RIME 3/1",
+   "01.07.037, ex. 0010",
+   "primary"
+  ],
+  [
+   "CBI",
+   "006",
+   "citation"
+  ]
+ ]
+}
