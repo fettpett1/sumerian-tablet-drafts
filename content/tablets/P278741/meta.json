@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000398, ex. 007",
+ "museum_no": "N 3733",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 2.04.02.04 Šulgi D (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Shulgi3hymns",
+   "p. 70",
+   "history"
+  ]
+ ]
+}

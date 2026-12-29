@@ -1,0 +1,35 @@
+{
+ "designation": "RIME 3/2.01.01.11, ex. 152",
+ "museum_no": "UM 35-01-150a",
+ "excavation_no": "U —",
+ "dates_referenced": "Ur-Namma.00.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Official or display",
+   "witness Royal Inscription; Urnammu 25; building of Etemenniguru for Nanna; dups.\r\nCBS19704,13148,\r\nUM33-35-194,195,35-1-149,150b,151,152,84-3-1; \r\ncf.Hallo, HUCA 33, p.27; Karki\r\n10 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "cone",
+ "pubs": [
+  [
+   "RIME 3/2",
+   ".01.01.11, ex. 152",
+   "primary"
+  ],
+  [
+   "StOr 58",
+   "pp. 13f.",
+   "history"
+  ],
+  [
+   "FAOS 9/2",
+   "p. 121 UM 35-01-150a",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "designation": "RIME 1.14.20.01, ex. 38",
+ "museum_no": "CBS 09637 + CBS 09696",
+ "dates_referenced": "Lugalzagesi.00.00.00",
+ "cdli_comments": "P264961 leadP264961 lead",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "vase",
+ "pubs": [
+  [
+   "RIME 1",
+   "14.20.01, ex. 38",
+   "primary"
+  ],
+  [
+   "BE 1/2",
+   "pl.19",
+   "history"
+  ],
+  [
+   "FAOS 5/2",
+   "Lugalzagesi 1, A, CBS 09637",
+   "history"
+  ]
+ ]
+}

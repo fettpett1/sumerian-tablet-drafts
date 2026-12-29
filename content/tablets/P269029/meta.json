@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000583, ex. 001",
+ "museum_no": "CBS 14000",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary letter and letter-prayer",
+   "ETCSL 3.03.11 Letter from Inim-Inanna to Enlil-massu (witness) Letter; from Iniminanna to Enlilmassu; (Obv)14x(Rev)3 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "PBS 1/2",
+   "091",
+   "history"
+  ]
+ ]
+}

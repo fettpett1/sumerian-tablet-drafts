@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000702, ex. 001 & 000739, ex. 001",
+ "museum_no": "CBS 10222",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 4.19.04 Ningeshzida D (witness); ETCSL 4.30.01 Shara A (witness) Shara Hymn (bal-bal-e), Shr A.Rev.7ff: Ningizzida Song (bal-bal-e[?]; Ngz D); (Obv)11x(Rev)13 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "StOr 46 (pp. 301-322)",
+   "322",
+   "history"
+  ]
+ ]
+}

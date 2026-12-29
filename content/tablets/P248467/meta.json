@@ -1,0 +1,25 @@
+{
+ "designation": "CDLI Literary 000692, ex. 005",
+ "museum_no": "HMA 9-02981a",
+ "width": "56.0",
+ "thickness": "27.0",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": null,
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 4.14.03 Nanshe C (witness) Nanshe & birds frag + OB econ? misjoin"
+  ]
+ ],
+ "collections": [
+  "Hearst Museum of Anthropology, University of California at Berkeley, Berkeley, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "JCS 24, 177",
+   "82",
+   "history"
+  ]
+ ]
+}

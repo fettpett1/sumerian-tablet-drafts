@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000573, ex. 002",
+ "museum_no": "N 3116",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary letter and letter-prayer",
+   "ETCSL 3.03.01 Letter from Ur-saga to a King (witness) Literary Letter: Ursaga to a King; 2 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Ali letters",
+   "080",
+   "history"
+  ]
+ ]
+}

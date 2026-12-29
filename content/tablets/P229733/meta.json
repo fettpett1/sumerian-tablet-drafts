@@ -1,0 +1,27 @@
+{
+ "designation": "CDLI Literary 000821, ex. 018",
+ "museum_no": "N 6119",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 6.02.01 Proverbs from Nippur (witness) Obv: Unidentified proverb collection.; Rev: OB Hh3  (animals, uzu: Hh 13-15); Alster:   [Hh XIII] Obverse is clasified with 'minor proverb collections'."
+  ],
+  [
+   "Wisdom or proverb",
+   "ETCSL 6.02.01 Proverbs from Nippur (witness) Obv: Unidentified proverb collection.; Rev: OB Hh3  (animals, uzu: Hh 13-15); Alster:   [Hh XIII] Obverse is clasified with 'minor proverb collections'."
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Alster Proverbs",
+   "292, N 6119, pl. 102",
+   "history"
+  ]
+ ]
+}

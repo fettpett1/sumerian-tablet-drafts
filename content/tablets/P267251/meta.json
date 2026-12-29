@@ -1,0 +1,29 @@
+{
+ "designation": "OIP 015, 075",
+ "museum_no": "CBS 12613",
+ "period_comments": "*before 2000 B.C.",
+ "period": null,
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   " Dumuzi and Inanna Song (Di Q); (Obv)(i)12x(Rev)(ii)7x(iii)14x(LE)(iv)3x(v)2 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 15",
+   "075",
+   "primary"
+  ],
+  [
+   "BiOr 17 (pp. 122-152)",
+   "p.144a",
+   "history"
+  ]
+ ]
+}

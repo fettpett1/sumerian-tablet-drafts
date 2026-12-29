@@ -1,0 +1,37 @@
+{
+ "designation": "CDLI Literary 000481, ex. 037",
+ "museum_no": "CBS 10988 ",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "ETCSL 2.05.05.01 Lipit-Ishtar A ('Decad no. 02') (witness) "
+  ],
+  [
+   "Literary",
+   "ETCSL 2.05.05.01 Lipit-Ishtar A ('Decad no. 02') (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MSL 14",
+   "087 J",
+   "history"
+  ],
+  [
+   "MSL 14",
+   "087 published as 10998)",
+   "history"
+  ],
+  [
+   "PBS 5",
+   "110 Pl.62 (obv.)",
+   "history"
+  ]
+ ]
+}

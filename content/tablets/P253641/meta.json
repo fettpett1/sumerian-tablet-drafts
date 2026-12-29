@@ -1,0 +1,31 @@
+{
+ "designation": "CUSAS 32, 002",
+ "museum_no": "MS 4549/2",
+ "height": "70.0",
+ "width": "60.0",
+ "thickness": "20.0",
+ "period": "ED IIIa (ca. 2600-2500 BC)",
+ "provenience": "uncertain (mod. uncertain)",
+ "genres": [
+  [
+   "Incantation",
+   "incantations "
+  ]
+ ],
+ "collections": [
+  "Schøyen Collection, Oslo, Norway"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 32",
+   "2",
+   "primary"
+  ],
+  [
+   "Rudik, Nadezda, Fs Sommerfeld & Krebernik (2020) 630-658",
+   null,
+   "history"
+  ]
+ ]
+}

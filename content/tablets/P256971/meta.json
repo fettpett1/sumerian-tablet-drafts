@@ -1,0 +1,26 @@
+{
+ "designation": "CDLI Literary 000573, ex. 012 & 000574, ex. 017 & 000575, ex. 014",
+ "museum_no": "UM 29-16-480",
+ "height": "51.0",
+ "width": "54.0",
+ "thickness": "25.0",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary letter and letter-prayer",
+   "ETCSL 3.03.01 Letter from Ur-saga to a King (witness); ETCSL 3.03.02 Letter from Literary letters"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BPOA 9",
+   "275",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "designation": "CDLI Literary 000782, ex. 049",
+ "museum_no": "Penn —",
+ "excavation_no": "3N-T0906,255",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 5.06.01 Instructions of Shuruppak (witness) Instructions of Shuruppak"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Alster, Shuruppak",
+   "027",
+   "history"
+  ],
+  [
+   "SLFN",
+   "66, 3N-T906,255",
+   "history"
+  ]
+ ]
+}

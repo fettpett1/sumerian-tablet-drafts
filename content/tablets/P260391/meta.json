@@ -1,0 +1,28 @@
+{
+ "designation": "CDLI Literary 000482, ex. 022",
+ "museum_no": "CBS 04075",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 2.05.05.02 Lipit-Ishtar B ('Tetrad no. 1') (witness) Lipit-eshtar Hymn B; school exercise; 6 lines; purchased from D. Noorian in 1895"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "AfO 29/30 (pp. 18-45)",
+   "023",
+   "history"
+  ],
+  [
+   "JCS 30 (pp. 33-61)",
+   "060 ",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "designation": "CDLI Literary 000579, ex. 001",
+ "museum_no": "CBS 14116",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary letter and letter-prayer",
+   "ETCSL 3.03.07 Letter from Singe to Mother (witness) Literary Letter; Monkey to his Mother; (Obv)11x(Rev)2 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Ali letters",
+   "p.120",
+   "history"
+  ],
+  [
+   "PBS 1/2",
+   "093",
+   "history"
+  ],
+  [
+   "ZA 068 (pp. 163-195)",
+   "p.168",
+   "history"
+  ],
+  [
+   "M.E.Cohen, OrNS 45, p.271",
+   null,
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "designation": "CDLI Literary 000349, ex. 017",
+ "museum_no": "CBS 09804 + UM 29-13-189 + UM 29-15-035 + UM 29-15-074",
+ "cdli_comments": "P265118 leadP265118 lead",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.05.01 Nanna-Suen’s Journey to Nippur (witness) Nanna's Journey to Nippur; (i)27x(ii)30x(iii)25x(iv)31 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 15",
+   "098",
+   "history"
+  ],
+  [
+   "StPohl SM 2",
+   "039 CBS 09804+",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "designation": "CDLI Literary 000623, ex. 037",
+ "museum_no": "HMA 9-01808",
+ "height": "67.0",
+ "width": "70.0",
+ "thickness": "22.0",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Tutub (mod. Khafaje)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 4.07.02 Inanna B ('Decad no. 04') (witness) Ninmeshara frag"
+  ]
+ ],
+ "collections": [
+  "Hearst Museum of Anthropology, University of California at Berkeley, Berkeley, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "JCS 28 (pp. 101-106)",
+   "101",
+   "history"
+  ]
+ ]
+}

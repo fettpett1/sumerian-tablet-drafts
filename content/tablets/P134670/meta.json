@@ -1,0 +1,45 @@
+{
+ "designation": "CDLI Literary 000319, ex. 001",
+ "museum_no": "HS 1360",
+ "dates_referenced": "--.--.00.00",
+ "period_comments": "has usually been dated to Ur III based on writing and format",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 0.01.01 \"Ur III\" Catalogue from Nippur (N1) ? Ricahrdson 2006, 7, and Delnero 2010, 40-41: not an incipit catalogue at all but a liturgical text or list of incantations"
+  ]
+ ],
+ "collections": [
+  "Hilprecht Collection, University of Jena, Jena, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TMH NF 3",
+   "55",
+   "history"
+  ],
+  [
+   "TMH NF 1-2",
+   "360",
+   "history"
+  ],
+  [
+   "OrAnt 15, p.317-328",
+   "p. 324",
+   "collation"
+  ],
+  [
+   "OrAnt 17, p.60-61",
+   "p. 60",
+   "collation"
+  ],
+  [
+   "Kollationen",
+   "042",
+   "history"
+  ]
+ ]
+}

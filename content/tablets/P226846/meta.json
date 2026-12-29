@@ -1,0 +1,39 @@
+{
+ "designation": "RIME 3/2.01.03.12, ex. 01",
+ "museum_no": "BM 120520",
+ "excavation_no": "U 07704",
+ "height": "260.0",
+ "width": "260.0",
+ "thickness": "65.0",
+ "dates_referenced": "Amar-Suen.00.00.00",
+ "provenience_comments": "Excavated by Sir Leonard Woolley; Acquired by the British Museum in 1928.",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "uncertain (mod. Diqdiqqah)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "brick",
+ "pubs": [
+  [
+   "RIME 3/2",
+   "01.03.12, ex. 01",
+   "primary"
+  ],
+  [
+   "UET 1",
+   "0288",
+   "history"
+  ],
+  [
+   "CBI",
+   "025",
+   "citation"
+  ]
+ ]
+}

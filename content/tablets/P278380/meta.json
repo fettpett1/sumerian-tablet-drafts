@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000368, ex. 025",
+ "museum_no": "N 3340",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.08.02.02 Lugalbanda and Anzu (witness) Lugalbanda Epic II; 7 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Wilcke Lugalbandaepos",
+   "087 VV",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "designation": "CDLI Literary 000566, ex. 005",
+ "museum_no": "CBS 07072a + N 3147",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary letter and letter-prayer",
+   "ETCSL 3.02.05 Letter from Sîn-iddinam to Utu (witness) Letter from Sin-iddinam to Utu"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ASJ 18, p.31-46",
+   "p. 34",
+   "history"
+  ],
+  [
+   "AOAT 025 (pp. 209-224)",
+   "214",
+   "history"
+  ],
+  [
+   " Fs Kraus (pp. 95-109)",
+   "p. 96",
+   "history"
+  ]
+ ]
+}

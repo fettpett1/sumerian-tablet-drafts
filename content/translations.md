@@ -311,6 +311,62 @@ Filters as in batches 2-15: CDLI catalogue language = Sumerian only, an ATF tran
 
 **Caveats:** 'No translation' means none on CDLI. Published editions listed in each entry were not consulted unless stated. All English is tentative and has not been checked by a specialist. Photos were looked at but not collated sign by sign. This is an **unreviewed draft**; it has no 'Revised after review' sections yet.
 
+# Batch 17: untranslated Sumerian tablets from CDLI — tentative translations
+
+Prepared 2026-12-28/29 (America/Chicago) in the weekly Monday-night run. Batches 16 and 18 were being drawn by other agents at the same time; their folders were only read, never modified. Tablets are added one at a time as each is finished.
+
+Filters as in batches 12-15: CDLI catalogue language = Sumerian only, an ATF transliteration exists, the ATF has no '#tr.' translation line, the ATF has linguistic content (not seal-only or '$ (no linguistic content)'), and a photo exists at /dl/photo/. Before drawing, every P-number already used or cited was excluded (excluded.txt; 2,297 P-numbers at the initial draw, saved as excluded_wave1.txt). Sources: batch 1 at top level (P-folders and translations.md); every batch folder, including batches 2-15 and the concurrent batches 16 and 18, with their P-folders, translations.md, draw logs and excluded lists; and all repo snapshots under /workspace/sumerian-tablets/. The current public GitHub repo fettpett1/sumerian-tablet-drafts (branch main, tree f3995d04bc23ab08c5d4f14e1e89dabcc88557d6) matched the read-only snapshot just downloaded by batch 18; that snapshot and its 212 P-numbers were copied here (repo_snapshot/, repo_p.txt). Bare CDLI ids in draw logs were converted to P-numbers. Four bulk ETCSRI catalogue files with more than 1,000 distinct P-numbers were not counted, as in batches 14-15; exclusion lists larger than 1,000 were nevertheless included. build_excluded.py rebuilds and verifies the list. Immediately before each tablet begins, its P-number is checked again with ls and grep against other batch folders (conflict_check.log). Other batches' exclusion lists are ignored in that last check when they are merely circular copies, as are the bulk catalogue files.
+
+**Selection method:**
+- **Wave 1, royal/votive (5):** pool = batch5/royal_pool2.json (9,067 CDLI IDs with genre 'Official or display', language Sumerian), shuffled with Python random.sample, seed 2026122817 (genre_sample5.py, adapted from batch12); 25 non-excluded candidates checked (royal_draw.log): P235682, P431493, P264977, P391958, P432795.
+- **Wave 1, literary (5):** pool = batch5/lit_pool.json (6,817 IDs; batch 4's combined pool minus royal IDs), shuffled with the same seed 2026122817; 72 non-excluded candidates checked (lit_draw.log): P278203, P269029, P260391, P278380, P247905. An initial pass added a genre filter that rejected the pool's literary letters and letter-prayers (literary_initial_restricted.log). That extra filter was removed to follow batch 12, which accepted anything in the pool that passed the common filters, and the same seeded draw was repeated.
+- The two genres alternate. Later waves, if any, are recorded below the entries or in wave notes.
+- Images and data downloaded with fetch.py (adapted from batch 15 to take IDs as arguments; fetch.log).
+
+**Method:** /workspace/cuneiform-reference/methodology.md checklist A-H for every tablet:
+- CDLI ATF kept verbatim; restorations from parallel witnesses are marked in brackets.
+- Royal inscriptions checked against ETCSRI composites (ORACC JSON export saved in ../batch12/refs/etcsri_json/); literary texts against ETCSL composites and translations, ORACC literary corpus and Attinger 2023.
+- ePSD2 glossary entries checked with epsd.sh / helper.py. ORACC lemmas are hints, not proof.
+- Metrological system named where numbers occur; sums checked in native units.
+- The tablet's own wording preferred over CDLI date fields; absolute dates in the Middle Chronology (MC).
+- Disagreements flagged, confidence given per tablet, and unverified points marked [not verified].
+
+**Sources used:** CDLI artifact data, ATF, photos and line art; ORACC ETCSRI and ePSD2; ETCSL; Attinger 2023; grammar.md, lexicon.md, metrology.md, sign-readings.md, year-names.md and scholarship-review.md in /workspace/cuneiform-reference/. Saved copies are in refs/. Each entry names its own parallel sources. BDTNS was not consulted (scripted search does not work; a browser is needed).
+
+**Caveats:** 'No translation' means none on CDLI; many of these tablets witness published compositions whose composite editions include translations. Printed editions were not consulted unless an entry says so. All English is my own tentative work from CDLI's transliterations and has not been checked by a specialist. Photos are looked at but not collated sign by sign. This is an **unreviewed draft** for Cuneiform Scholar's review; it has no 'Revised after review' sections yet.
+
+## Wave 2 — selection
+
+Exclusions rebuilt before drawing (2,641 P-numbers; excluded_wave2.txt). Seed 202612281702 for both pools. Royal/votive: P452965, P460976, P464916, P388525, P432679 (29 checked; royal_draw2.log). Literary: P256996, P248467, P278147, P269105, P356311 (97 checked; lit_draw2.log). Download log: fetch_wave2.log.
+
+## Wave 3 — selection
+
+Exclusions rebuilt before drawing (2,883 P-numbers; excluded_wave3.txt). Seed 202612281703 for both pools. Royal/votive: P270719, P227527, P392577, P388393, P227147 (17 checked; royal_draw3.log). Literary: P265461, P269117, P278173, P230902, P229876 (175 checked; lit_draw3.log). Download log: fetch_wave3.log.
+
+## Wave 3 — replacement
+
+P227527 passed the CDLI catalogue-language filter, but its ATF is Akkadian (#atf: lang akk). It was skipped; its files are kept in skipped/P227527 (replacements.log). The filter in sample_random.py now also rejects ATFs whose language tag is not Sumerian. Continuing the same wave-3 royal order (seed 202612281703) gave P257549 (royal_draw3_replacement.log).
+
+## Wave 4 — selection
+
+Exclusions rebuilt before drawing (3,148 P-numbers; excluded_wave4.txt). Seed 202612281704 for both pools. Royal/votive: P429871, P432770, P234380, P226920, P265216 (21 checked; royal_draw4.log). Literary: P280746, P278544, P268980, P356451, P231091 (95 checked; lit_draw4.log). Download log: fetch_wave4.log.
+
+## Wave 5 — selection
+
+Exclusions rebuilt before drawing (3,332 P-numbers; excluded_wave5.txt). Seed 202612281705 for both pools. Royal/votive: P433165, P227132, P234790, P234455, P406165 (26 checked; royal_draw5.log). Literary: P253641, P356427, P268380, P265118, P356579 (53 checked; lit_draw5.log). Download log: fetch_wave5.log.
+
+## Wave 6 — selection
+
+Exclusions rebuilt before drawing (3,505 P-numbers; excluded_wave6.txt). Seed 202612281706 for both pools. Royal/votive: P417465, P391853, P226846, P264961, P460907 (30 checked; royal_draw6.log). Literary: P356448, P229733, P278675, P355698, P230024 (65 checked; lit_draw6.log). Download log: fetch_wave6.log.
+
+## Wave 7 — selection
+
+Exclusions rebuilt before drawing (3,672 P-numbers; excluded_wave7.txt). Seed 202612281707 for both pools. Royal/votive: P392026, P226868, P469778, P226746, P460975 (15 checked; royal_draw7.log). Literary: P278718, P134670, P227644, P278741, P256971 (187 checked; lit_draw7.log). Download log: fetch_wave7.log.
+
+## Wave 8 — selection
+
+Exclusions rebuilt before drawing (4,004 P-numbers; excluded_wave8.txt). Seed 202612281708 for both pools. Royal/votive: P417448, P226525, P391956, P391167, P264578 (21 checked; royal_draw8.log). Literary: P356240, P356244, P356320, P267251, P267276 (73 checked; lit_draw8.log). Download log: fetch_wave8.log.
+
 ## P131649 — TCL 02, 5560
 - CDLI: https://cdli.earth/artifacts/131649 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/131649)
 - One-line description: Ur III silver receipt from Puzriš-Dagan (Drehem): repaid arrears delivered by a priestess's household, received at Tummal.
@@ -20980,3 +21036,6894 @@ Glosses (ORACC, hints): ŋuruš "able-bodied male worker"; ud "day"; luhuŋa "hi
 The photo (P129028.jpg) shows an intact tablet with the left-edge total and traces of a seal impression; the line art (P129028_l.jpg) separately reproduces the left edge and the damaged seal. Not collated sign by sign.
 
 **Overall confidence: High.**
+
+## P235682 — RIME 1.14.add21.01, ex. 01
+- CDLI: https://cdli.earth/artifacts/235682 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/235682)
+- One-line description: Adab cone recording that Ur-Imma built a temple for Damgalnuna while Lugal-ayaĝu governed Adab, installed temple personnel, and received the goddess's favor.
+- Period: Old Akkadian (ca. 2340-2200 BC)
+- Provenience: Adab (mod. Bismaya)
+- Genre: Official or display
+- Museum no.: unknown ()
+- Dimensions: not listed
+- Date (CDLI): Lugalzagesi.00.00.00 ?
+- Publications: RIME 1 14.add21.01, ex. 01 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P235682/P235682.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 2026122817), wave 1
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: Medium**
+
+### Plain English
+```
+When Lugal-ayaĝu, the temple administrator of Iškur, held the office of governor of Adab, Ur-Imma, the powerful house-born slave of Damgalnuna, the powerful servant of Imma, the powerful descendant of the clan of Lugal-niĝbarag-dug, when Damgalnuna had chosen Ur-Imma in her pure heart, and had said to him, "Build my house for me!", Ur-Imma had gone to Damgalnuna had told her the matter of his heart, then Ur-Imma excavated its foundation pit from the ground, six cubits one hand-span, Ur-Imma gave to the house a nu-eš priest, a cupbearer, male and female slaves, Because of this, Damgalnuna decreed a good fate for Ur-Imma, He requested from her the life of his mother, the life of his spouse and child, the life of his brothers, Damgalnuna stood by Ur-Imma.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P235682 = RIME 1.14.add21.01, ex. 01 
+#atf: lang sux 
+@object cone 
+@surface a 
+@column 1 
+1. u4 lugal-a-mu 
+2. sanga {d}iszkur-ke4 
+3. nam-ensi2 
+4. adab{ki} in-ak-a 
+5. ur-{d}immax(|LAGABx(SIG7.ME)|) ama-tu kal-ga 
+6. {d}dam-gal-nun-na-ka-ke4 
+7. ARAD2 kal-ga {d}immax(|LAGABx(SIG7.ME)|)-ke4 
+8. |SZU2.BAD|-la kal-ga 
+9. lugal-nig2-bara4-du10 IGI-NAGAR-ke4 
+10. u4 ur-{d}immax(|LAGABx(SIG7.ME)|) {d}dam-gal-nun-na-ke4 
+11. sza3 ku3-ga-ne2 ba-an-pa3-da 
+12. e2-mu du3-ma 
+@column 2 
+1. in-na-du11-ga 
+2. ur-{d}immax(|LAGABx(SIG7.ME)|)-ke4 {d}dam-gal-nun-na-ra 
+3. inim sza3-ga-na in-na-du11-ga 
+4. in-na-gen-na 
+5. u4-ba ur-{d}immax(|LAGABx(SIG7.ME)|)-ke4 
+6. usz-bi 6(disz@t) kusz3 1(disz@t) zipah2 
+7. ki-ta im-ta-e3 
+8. ur-{d}immax(|LAGABx(SIG7.ME)|)-ke4 
+9. nu-esz3 
+10. sagi 
+11. ARAD2 geme2 
+12. e2-e ba-szum2 
+@column 3 
+1. {d}dam-gal-nun-na-ke4 
+2. bar-bi-a 
+3. ur-{d}immax(|LAGABx(SIG7.ME)|)ra 
+4. nam du10 
+5. mu-<ni>-in-tar 
+6. nam-ti ama-na 
+7. nam-ti dam dumu-na 
+8. nam-ti szesz-a-ne-ne 
+9. al im-ma-na-du11 
+10. {d}dam-gal-nun-na 
+11. ur-{d}immax(|LAGABx(SIG7.ME)|)-ra 
+12. mu-na-gub
+```
+
+### Tentative translation
+```
+i 1-4. When Lugal-ayaĝu, the temple administrator of Iškur, held the office of governor of Adab,
+i 5-6. Ur-Imma, the powerful house-born slave of Damgalnuna,
+i 7. the powerful servant of Imma,
+i 8-9. the powerful descendant(?) of the clan of Lugal-niĝbarag-dug(?),
+i 10-11. when Damgalnuna had chosen Ur-Imma in her pure heart,
+i 12 - ii 1. and had said to him, "Build my house for me!",
+ii 2-4. (and) Ur-Imma had gone to Damgalnuna (and) had told her the matter of his heart,
+ii 5-7. then Ur-Imma excavated its foundation pit from the ground, six cubits (and) one hand-span (deep).
+ii 8-12. Ur-Imma gave to the house a nu-eš priest, a cupbearer, (and) male and female slaves.
+iii 1-5. Because of this, Damgalnuna decreed a good fate for Ur-Imma.
+iii 6-9. He requested from her the life of his mother, the life of his spouse and child(ren), (and) the life of his brothers.
+iii 10-12. Damgalnuna stood by Ur-Imma.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q004253 (Lugal-ayamu 2001), https://oracc.museum.upenn.edu/etcsri/Q004253/html and the local JSON export. ETCSRI cites Biga, Fs Klein (2005) 29-38 and Steinkeller, CUSAS 17 (2011) 13; neither printed edition was consulted. No ETCSL parallel.
+
+Glosses: from ETCSRI Q004253: saŋŋa "official" (temple administrator), namensik "office of ruler", ama'atud "slave", arad "slave", šabalbal "descendant", ildum "band", pad "find/choose", uš "foundation", nu'ešak "priest", šagia "cup-bearer", geme "worker", nam + tar "decree a fate", al + dug "request" (the compound as translated by ETCSRI). The repeated -ka-ke₄ endings are genitive + case suffixes, not parts of the names (grammar.md G4).
+
+**Readings.** CDLI keeps lugal-a-mu, where ETCSRI reads lugal-aya₂-ŋu₁₀. CDLI leaves |SZU2.BAD|-la, bara4 and IGI-NAGAR unresolved; ETCSRI reads them šabalbal?-la (with a question mark), baragₓ(BAD) and ilduₓ. **Scholarly disagreement:** CDLI's ATF preserves these as sign names, while ETCSRI offers interpretive readings marked uncertain for šabalbal. I follow ETCSRI's translation of the kinship description, with question marks, because it is the edited composite; the exact reading remains uncertain.
+
+**Variants and structure.** CDLI i 11 has sza3 ku3-ga-ne2 "her pure heart"; the local ETCSRI composite has šag₄-ga-ne₂ "her heart". CDLI repeats ur-{d}immax ... -ke4 at ii 8, before the list of personnel; ETCSRI omits that repetition. CDLI iii 3 writes the dative without a hyphen (…|LAGAB…|)ra); ETCSRI separates -ra. Both keep the editorial supplement mu-<ni>-in-tar. The layout above follows CDLI. In iii 8, Attinger's spelling of šeš "brother" is ses (scholarship-review.md 1); the word identified is the same.
+
+**Grammar.** The clauses introduced by u4 end in subordinating -a and resume with u4-ba (ii 5). du3-ma is an imperative addressed to the builder (ETCSRI translation). Narrative verbs are past ḫamṭu. ba-an-pa3-da has the middle prefix ba-, mu-na-gub the ventive + dative (grammar.md G2). iii 7 dam dumu-na does not mark number explicitly; ETCSRI uses singular "spouse and child".
+
+**Measure.** Old Akkadian/Sargonic Adab; length measures. ii 6: 6(disz@t) kusz3 1(disz@t) zipah2 = 6 cubits + 1 span. ePSD2 zipah = "a unit of length, hand-span, half-cubit". Thus 6 + ½ = 6½ cubits, ≈ 3.25 m at ≈ 0.5 m per cubit (metrology.md). The text itself gives no vertical or horizontal direction; "deep" follows ETCSRI's interpretation of the excavation verb. No quantities are given for the personnel, and there is no total.
+
+**Date.** The cone has no year name. It dates itself to the governorship of Lugal-ayaĝu of Adab. CDLI's date field is Lugalzagesi.00.00.00 ?, with a question mark, and its period comment is Middle Sargonic. The text itself does not name Lugalzagesi; I prefer the ruler named on the cone. No absolute date assigned.
+
+The photo shows a large clay foundation cone with inscribed columns around its broad head. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P278203 — CDLI Literary 000566, ex. 005
+- CDLI: https://cdli.earth/artifacts/278203 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278203)
+- One-line description: Nippur tablet with two literary letter-prayers of Sîn-iddinam: on the obverse his plea to Ninisina about illness, on the reverse his plea to Utu about the destruction of Larsa.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary letter and letter-prayer
+- Museum no.: CBS 07072a + N 3147 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: ASJ 18, p.31-46 p. 34 (history); AOAT 025 (pp. 209-224) 214 (history);  Fs Kraus (pp. 95-109) p. 96 (history)
+- Images: /workspace/sumerian-tablets/batch17/P278203/P278203.jpg, /workspace/sumerian-tablets/batch17/P278203/P278203_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 2026122817), wave 1
+- **Category: Literary**
+- Parallel source: ETCSL composition 3.2.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.2.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Its king seeks evil against Larsa, As though I were not the shepherd of the land, its food offerings were not, A youth stands before me at night in a dream, from the road, He stood at my head, and looked at me with his furious eyes, He brought an oar of the river ... an evil incantation he struck me, From that day my youth has not been in order, like a seal, Because of my fear, my fear has not left me; painful illness seizes me, My illness is darkness, without light ...; a person has not seen it, The physician does not see it; a bandage does not cool me, Incantations spoken do not ... fall ... ... ... steppe, My illness, which has no sign, ... its appearance, My illness ... in the mountains in the steppe ... did not grow at my head ... no one has it, Healing my illness rests with you; let me proclaim your greatness, My mother has abandoned me since my childhood, I am one who has no mother; ... my ... does not speak to you; you are my mother.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278203 = CBS 7072A + N 3147 
+#link: def A = Q000567 
+#link: def B = Q000566 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [lugal-bi lugal larsa{ki}-sze3 nig2-hul-dib]-x i3#?-[kin-kin] 
+2. [sipa kalam-bi nu-me-en-na nidba]-ba la-ba-ab-x 
+2. [szul ga2-ra ge6 ma-mu2-da] giri3-ta mu-un-gub-be2# 
+3. [sag-ga2 im-mi-gub igi husz]-bi#? ga2-ra igi-mu-un-du8 
+4. [{gesz}gisal i7?-da tum3] tu6# hul-ma?-an-si3-[x?] 
+4. u4#?-[bi-ta nam-szul-mu si nu-sa2] kiszib-gin7? me-ba ha-[...] 
+5. ni2-[tuku-mu-ta ni2-mu la-ba]-ra#-e3 tu-ra gig mu-[an-dab5-be2-en] 
+6. tu-[ra]-mu# [kukku2 nu-zalag]-x a-gar-am3? lu2 igi nu-[mu-un-ni-in-du8-a] 
+7. a-[zu-e] igi#-bi nu-mu#-un#-du8#-[e] [tug2?]-nig2-la2 sza?-[mu-sze12-de3] 
+8. tu6#-[tu6-e] du11#-ga nu-szub-bu-de3 x [...] LI? eden gi#? 
+9. tu#-[ra]-mu# geszkim nu-tuku-a [...] igi-bi nu-x [...] 
+10. tu#-[ra-mu] x e? hur-sag-ga2 eden-na# [sag]-ga2# [nu-mu2-a lu2 nu-mu-un-tuku-tuku-e] 
+11. ti#-[la] tu-ra-mu za-da i3-gal2 [nam-mah-zu ga-am3-du11] 
+12. ama#-mu# u4 tur-ra-mu-ta ma-an-tak4-am3#? 
+13. [ama nu-tuku-me-en] x-[mu] nu-mu-ra-ab-be2 za-e ama#-[mu-me-en] 
+14. [za-e-nu] na-an-na amalu nig2-kur2-x [tuku arhusz-mu nu-mu-ra-ab-be2] 
+15. [...]-[mu nu-mu-ra]-in#-kin-kin za-e ama-inanna-mu-[...] 
+16. [lu2 ul3-la2] ur#-gi7-zu ga2-e he2-me-en kesz2-da-zu musz3 nam-ba#-[an-tum2-mu-un] 
+17. {d}da-mu dumu ki-ag2-zu aga3-us2 sag-ga2!-na {gesz}tukul szu gal2-la-ni he2-me#-[en] 
+18. [arhusz-mu hu-mu-ra-ab-be2] 
+19. tu-ra#-mu tu-ra-sze3 ba-kur2 szed9?-mu? nu-zu 
+20. an-bir9-ta u2 nu-mu-un-szum2-mu ge6-a u3 nu-ku-ku-un 
+21. ama# nig2#-u2-rum-mu ku3 {d}nin-isin2{si}-na nin arhusz he2-me-en 
+22. u3# nu#-ku sze-sza4-mu ge6-a hu-mu-ra-ab-tum2#-mu 
+23. igi# sa6#-ga-zu-sze3 u3-mu-szi-bar zi du10-ga szum3-ma-ab 
+24. buru5#?{muszen}-sze3 sur2-du3{muszen} dal-a-gin7 zi-mu al-tum3-tum3-un 
+25. [ga2]-e# igi nam#-tar#-ra-ke4 ur2-za ku4#-mu-ni-ib2 szu-ta kar-mu 
+26. [gurusz-me-en szu nam-tar-ra-ka a-nir i3-ga2-ga2 zi-mu im-mi-in-zal] 
+27. [ab2]-szilam#-a-gin7 arhusz tuku-ma-ra-ab# 
+28. [...] x-na-gin7# arhusz tuku-ma-ra-ab# 
+$ n lines broken 
+@reverse 
+1. [{d}utu lugal-mu]-x [di-ku5 mah an ki] 
+2. [sag-en3-tar] kalam#-ma# ka#-[asz] mu#-un#-bar#-bar#-[re] 
+3. [dingir zi] lu2# ti-le-de3 ki-ag2 a-ra-zu gesz-[tuku] 
+4. arhusz# [su3] sza3# gur-ru mu-un-zu-a 
+5. nig2-si ki-ag2 nig2-zi bar-tam-ma#?-ra#? [u3-na-du11] 
+6. su6#-mu2 dumu# {d}nin-gal su6 {na4}za-gin3 ba-an-x 
+7. tak4-la2 {gesz!}si-gar an ki kukku2 zalag-sze3! gar 
+8. en sag-kal asza-a-ni pa e3-a nam-mah!-a-ni za3 nu-di 
+9. ur#-sag dumu {d}nin-gal-e tu-da me sag-kesz2 ur4-ur4 
+10. dingir zi nun nam tar-tar-re a-a sag-ge6-ga lugal-mu-ur2 u2-na-de3-dah 
+11. {disz}{d}suen-i-din-nam lugal larsa{ki}-ma arad-zu na-ab-be2-a 
+12. iri-zu larsa{ki}-ma sza3-ge pa3-da-zu nig2-gig-ga im-ma-an-ak 
+13. sila dagal eszemen u4 zal-zal-la si-ga im-ma-an-si 
+14. erin2 sa6-ga-zu gu2 gar-gar-ra gi-gi-sig-ga-gin7 si-il-si#-le#-de3# ba-an-til-le-esz 
+15. gurusz-zu sze u4 a2#-ba-gin7 ab-gur10 ba-an-szab-esz gurun gibil-gin7 im-ma-an-[gur5] 
+16. un-ga2 alan im-gin7 im-ma-an-gul-lu#-usz# ni2-bi-a ba-an-til#-[le-esz] 
+17. di4-di4-la2 ur2? ama-bi-ne-ta u4 hul ba-an-da#-[kar-re-esz] 
+18. un-ga2 igi# hur#-re# musz3#-bi-a ba-an-kur2-re#-[esz] 
+19. erin2 ga-an-sza-sza# [szu bar]-ra#?-am3 kalam zi3-gin7 [mu2-mu2] 
+20. szul {d}utu iri-za# [larsa{ki}-ma lu2] kur2-gin7 bar-ta ba-e-[da-gub] 
+21. kur elam{ki}-ma# [buru5{muszen}-gin7 mah]-x lu2 ad6#-[a nu-gal2-la] 
+22. su-bir4{ki} x [dugud-da dingir-re-e]-x ni2#?-x-[ga2 nu-zu-a] 
+23. ma-da#-[bi nu-ub-ta-ba x x nu-gal2-la] 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. 1. [[Its king] seeks [evil against Larsa] ...]
+2a. [[As though I were not the shepherd of the land,] its [food offerings] were not ...]
+2b. [[A youth] stands [before me at night in a dream], (coming) from the road(?).]
+3. [[He stood at my head, and] looked at me [with] his [furious eyes].]
+4a. [[He brought an oar of the river(?)] ... an evil incantation he struck(?) me ...]
+4b. [[From that day my youth has not been in order], like a seal(?) ... [...]
+5. [[Because of] [my] fear(?), [my] fear [has not] left me; [painful] illness [seizes me].]
+6. My [illness] is [darkness, without light] ...; a person has not [seen it ...]
+7. [The physician] does not see it; a bandage [does not cool me(?)] ...
+8. [Incantations] spoken do not ... fall ... [...] ... steppe ...
+9. My [illness], which has no (diagnostic) sign, [...] its appearance ... [...]
+10. [My illness] ... in the mountains (or) in the steppe ... [[did not grow at my head(?) ... no one has it]]
+11. Healing(?) my illness rests with you; [let me proclaim your greatness].
+12. My mother has abandoned me since my childhood.
+13. [I am one who has no mother]; ... [my ...] does not speak to you; you [are my] mother.
+14. [Apart from you] ... I have [another] personal goddess(?); [no one pleads to you for mercy for me.]
+15. [...] does not [seek my ...] from you; you [are] my mother, my Inana(?) [...]
+16. [May] I [be your ...], your dog; do not cease [to be bound(?)] to me.
+17. Damu, your beloved child: may I be his personal(?) soldier, the one who holds his weapon.
+18. [May he(?) plead to you for mercy for me.]
+19. My illness has changed into (another) illness; I do not know any cooling/relief(?).
+20. From midday on, no food is given to me; at night I do not sleep.
+21. Mother, my own possession(?), holy Ninisina, may you be a merciful lady.
+22. Without sleeping, may ... carry my laments to you at night.
+23. Look upon me with your favorable eye; give me a good life.
+24. Like a falcon flying at a small bird, my life is being carried away(?).
+25. [As for me], before Fate, bring me into your lap; rescue me from (its) hand!
+26. [[I am a young man; in the hand of Fate I lament; my life has passed away.]]
+27. Like a [mother] cow, have mercy on me!
+28. Like a [...] ..., have mercy on me!
+(break)
+Rev. 1. [[To Utu, my lord] ... [exalted judge of heaven and earth],]
+2. [who cares for] the land, who renders [verdicts],
+3. [just god] who loves to keep people alive, who [heeds] supplication,
+4. who [extends] mercy, who knows how to turn the heart (to compassion),
+5. who loves justice(?), ... righteousness, [say to him];
+6. the bearded one, child of Ningal, ... a lapis-lazuli beard,
+7. who opens(?) the bolts of heaven and earth, who turns the darkness of heaven and earth into light,
+8. foremost lord, ... his ..., whose greatness is unequalled(?),
+9. hero, child born to Ningal, who collects the divine powers and binds (them) together,
+10. just god, prince who decrees all fates, father of the black-headed people, to my lord add (this message);
+11. this is what Sîn-iddinam, king of Larsa, your servant, says:
+12. In your city Larsa, which you chose in your heart, an evil thing has been done.
+13. The broad streets (and) playgrounds where days were passed have been filled with silence.
+14. Your fine troops, who had assembled, have come to an end, splitting apart like the reeds of a reed fence.
+15. Your young men have been cut down like barley harvested at its proper time; like fresh fruit they have been [plucked].
+16. My people have been destroyed like clay statues; they have perished together(?).
+17. An evil storm [carried off] the little ones from their mothers' laps.
+18. My people ... their faces have been changed.
+19. Troops ... have been set loose; the land [is ...] like flour.
+20. Young Utu, you have [stood] outside your city [Larsa], like a stranger.
+21. The land of Elam, which ... mightily [like small birds], where there are [no dead(?)] ...
+22. Subartu, ... [a heavy ...] which does not know fear [of the gods] ...
+23. [that] land [has not been divided/weakened ...] [there is nothing ...]
+(rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: CDLI's ATF links the tablet to two compositions, Q000567 (Sîn-iddinam to Ninisina; ETCSL 3.02.06 according to the parallel witness CDLI P346596) and Q000566 (Sîn-iddinam to Utu; ETCSL 3.02.05). The catalogue genre comment names only the latter. CDLI lists Peterson, The Literary Corpus of the Old Babylonian Larsa Dynasties, StMes 3 (2016) 43-48, Hallo 1976 and Brisch 2007 for the Ninisina composite; these were not read. The reverse was compared with ETCSL 3.2.05 (read through the public ETCSL Reader copy, since the ETCSL site did not respond) and ORACC ePSD2 literary Q000566. The obverse was compared with CDLI P346596 and its English translation, and with part of Hallo's translation in Context of Scripture 1.164 (search excerpt). ETCSL 3.2.06 is not present in the Reader copy.
+
+**Variations in translation.** In obv. 16-18, Hallo reads the speaker as affirming that he is the goddess's dog and Damu's soldier, and then asks the goddess to plead for mercy before Damu. The CDLI text of obv. 18, arhusz-mu hu-mu-ra-ab-be2 (wholly restored), is third person, "may ... tell you (about) mercy for me"; I therefore leave the subject open. **Scholarly disagreement on glosses:** ePSD2 gives amalu as "a priestess; cultic prostitute; goddess", whereas Attinger 2023 (amalu-k, citing this very letter, Sîniddinam-Ninisina 32 sq.) gives "protective goddess, personal goddess"; Hallo likewise translates "personal goddess". I follow Attinger and Hallo because this passage concerns the speaker's lack of a divine protector. ORACC lemmatizes arhuš as "womb" and ešemen as "rope"; ETCSL glosses them "compassion" and, in translation, renders ešemen by "merriment". I follow ETCSL in the relevant contexts (rev. 4, 13).
+
+Obv. glosses: gisal "rudder, oar", tu6 "incantation", surdu "falcon" (ePSD2); tu-ra "illness", a-zu "physician", nig2-la2 "bandage" (context and P346596). The parallel P346596 differs in several lines, e.g. obv. 24 has the small bird (fleeing) before a falcon. Several obverse lines (4a-4b, 8-10, 14-16, 24) remain uncertain [not verified]. CDLI numbers two lines as 2 and two as 4 on the obverse; these are distinguished above as a and b.
+
+Rev. glosses are from ETCSL 3.2.05 and ORACC Q000566. Rev. 5 CDLI nig2-si ki-ag2 corresponds to ETCSL nig2-si-sa2 ki ag2 "who loves justice". Rev. 8 CDLI asza-a-ni ... za3 nu-di differs from ETCSL dili-a-ni ... zag nu-sa2; the translation of the last phrase follows the parallel, so it is tentative. Rev. 18 CDLI igi hur-re differs from ETCSL ŋeštug HAR-re; left untranslated. Rev. 19 and 21-23 are too damaged for a secure translation.
+
+Grammar: the verbs of rev. 12-18 describe completed past destruction, several with ba- (middle; grammar.md G2). The wishes of obv. 16-22 use precative ḫe₂-/hu-; obv. 23-28 use imperatives or requests (grammar.md §6). u3-na-... in rev. 10 is the letter formula addressed to the messenger.
+
+No numerals or metrological quantities occur. No year name; the sender is Sîn-iddinam of Larsa, and CDLI gives no date. The two compositions are presented as the sender's own words within the literary letter formula.
+
+The photo shows both faces and edges of joined tablet fragments, with 7072A written on one edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P431493 — RIME 4.01.05.04, ex. 092
+- CDLI: https://cdli.earth/artifacts/431493 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/431493)
+- One-line description: Cone from Isin on which Lipit-Eštar, after establishing justice in Sumer and Akkad, records building the House of Justice at Namkarum.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: Isin (mod. Bahriyat)
+- Genre: Official or display
+- Museum no.: 935.01 L764a (Public Library of Cincinnati and Hamilton County, Cincinnati, Ohio, USA)
+- Dimensions: 40.0 x 120.0 x None mm (H x W x T)
+- Date (CDLI): Lipit-Ishtar.00.00.00
+- Publications: RIME 4 01.05.04, ex. 092 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P431493/P431493.jpg, /workspace/sumerian-tablets/batch17/P431493/P431493_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 2026122817), wave 1
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Lipit-Eštar, the humble shepherd of Nippur, the true farmer of Ur, the one who never ceases for Eridu, the en-priest suited to Uruk, king of Isin, king of Sumer and Akkad, the one desired by Inana — I am, When I had established justice in Sumer and Akkad, at Namkarum, the surpassing place of the gods, I built the House of Justice.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P431493 = RIME 4.01.05.04, ex. 092
+#atf: lang sux
+@object cone
+@surface a
+@column 1
+1. {d}li-pi2-it-esz18-dar
+2. sipa sun5-na
+3. nibru{ki}
+4. engar zi
+5. uri5{ki}-ma
+6. musz3 nu-tum2-mu
+7. eridu{ki}-ga
+8. en me-te
+9. unu{ki}-ga
+10. lugal i3-si-in{ki}-na
+11. lugal ki-en-gi ki-uri
+$ blank space
+@column 2
+1. sza3-ge DU-a
+2. {d}inanna-me-en
+3. u4 nig2-si-sa2
+4. ki-en-gi ki-uri-a
+5. i-ni-in-gar-ra-a
+6. nam-ga-ru-um
+7. ki-rib-ba
+8. dingir-re-e-ne-ka
+9. e2 nig2-si-sa2-a
+10. mu-du3
+$ blank space
+```
+
+### Tentative translation
+```
+i 1-3. (I,) Lipit-Eštar, the humble shepherd of Nippur,
+i 4-5. the true farmer of Ur,
+i 6-7. the one who never ceases (to care) for Eridu,
+i 8-9. the en-priest suited to Uruk,
+i 10-11. king of Isin, king of Sumer and Akkad,
+ii 1-2. the one desired by Inana — I am (he).
+ii 3-5. When I had established justice in Sumer and Akkad,
+ii 6-10. at Namkarum, the surpassing place of the gods, I built the House of Justice.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001961 (Lipit-Eštar 04), https://oracc.museum.upenn.edu/etcsri/Q001961/html, including its translation. CDLI publication: RIME 4.01.05.04, ex. 092; the printed RIME 4 was not consulted. No ETCSL parallel.
+
+Glosses (ETCSRI Q001961): sipad "shepherd", sun "humble", engar "farmer", zid "right", mete "appropriate thing", niŋsisa "justice", ŋar "place/establish", du "build". ePSD2 glosses muš tum as "to stop working" and rib as "surpassing, outstanding", and treats Namkarum as a geographic name. **Scholarly disagreement (wording):** ePSD2 gives the literal sense of muš tum, "to stop working", so the negated phrase means "one who does not cease"; ETCSRI translates the royal epithet more freely as "ceaseless provider of Eridug". I keep the literal sense, because no separate verb of providing is written.
+
+Variants: CDLI {d}li-pi2-it-esz18-dar = ETCSRI {d}li-pi₂-it-eš₄-tar₂; CDLI sza3-ge DU-a, where ETCSRI reads the polyvalent DU as de₆-a, "brought to the heart" = favorite (cf. scholarship-review.md, disagreement 3); CDLI {d}inanna = ETCSRI {d}inana; CDLI nam-ga-ru-um = ETCSRI nam-ka₃-ru-um, the same place name.
+
+Grammar: ii 2 -me-en is the first-person enclitic copula, making the whole inscription a first-person statement (grammar.md G5). u4 ... i-ni-in-gar-ra-a is a subordinated temporal clause; i- is the finite marker and mu-du3 has the ventive mu- (grammar.md G2). Both main actions are past ḫamṭu. dingir-re-e-ne-ka is genitive + locative (grammar.md G4).
+
+No numerals or measurements. No year name; CDLI dates the cone to Lipit-Eštar without a specific year. The temporal clause refers to his establishment of justice but is not itself quoted as a year name.
+
+The photo shows multiple views of a small clay cone with two inscribed fields. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P269029 — CDLI Literary 000583, ex. 001
+- CDLI: https://cdli.earth/artifacts/269029 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/269029)
+- One-line description: Literary letter from Inim-Inana to Enlil-massu, wishing him divine wisdom and informing him of silver and garments sent by Lu-gina; the letter ends with an urgent instruction.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary letter and letter-prayer
+- Museum no.: CBS 14000 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: PBS 1/2 091 (history)
+- Images: /workspace/sumerian-tablets/batch17/P269029/P269029.jpg, /workspace/sumerian-tablets/batch17/P269029/P269029_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 2026122817), wave 1
+- **Category: Literary**
+- Parallel source: ETCSL composition 3.3.11, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.3.11
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Say to Enlil-massu:, this is what Inim-Inana says:, They told me certain things, and I am exceedingly pleased, May the precious protective deity of lifetime, Lugal-šu, Nabi-Enlil and Enlil-alsa, the scholars who go before you, Ninimma, your deity, and Nisaba of broad wisdom, give you wisdom!, What was written on the clay tablet, that the city was not responding, you did not know, Two shekels of silver, one garment, two sashes, Lu-gina is sending you; accept them, Let your mother not touch the remaining share, It is urgent!
+```
+
+### Transliteration (CDLI ATF)
+```
+&P269029 = CDLI Literary 000583, ex. 001 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {disz}{d}en-lil2-mas-su u3-na-a-du11 
+>>Q000583 001 
+2. {disz}inim-{d}inanna na-ab-be2-a 
+>>Q000583 002 
+3. inim na-me ma-an-ne-esz-ma LUL-ASZ ba-hul2-le 
+>>Q000583 003 
+4. {d}lamma-u4-ti-la-a! kal-le lugal-szu2 
+>>Q000583 004 
+5. {disz}na-bi-{d}en-lil2 u3 {d}en-lil2-al-sa6 
+>>Q000583 005 
+6. um-mi-a szu igi du#-zu-ne 
+>>Q000583 006 
+7. {d}nin-imma3 dingir-zu 
+>>Q000583 007 
+8. u3 {d}nidaba gesztug2 dagal-la-ke4 
+>>Q000583 008 
+9. gesztu2 ha-ra-ab-szum2#-mu-ne 
+>>Q000583 009 
+10. nig2 im-ma ib2-sar-re-a 
+>>Q000583 010 
+11. iri szu-bi nu-gi4 al-me-a nu-e#-zu 
+>>Q000583 011 
+12. 2(disz) gin2 ku3-babbar 1(disz) tug2 2(disz) {tug2}bar-si 
+>>Q000583 012 
+13. lu2-gi-na szu mu-ra-ab-tak4#-[tak4 szu ti-ba-ab] 
+>>Q000583 013 
+@reverse 
+1. ha-la da-da ama-[zu] szu nam-bi2-te-en-te [x?] 
+>>Q000583 014 
+2. a-ma-ru-kam 
+>>Q000583 015 
+$ double ruling 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Say to Enlil-massu:
+2. this is what Inim-Inana says:
+3. They told me certain things(?), and I am exceedingly(?) pleased.
+4. May the precious protective deity of (your) lifetime(?), Lugal-šu,
+5. Nabi-Enlil and Enlil-alsa,
+6. the scholars who go before you,
+7. Ninimma, your deity,
+8. and Nisaba of broad wisdom,
+9. give you wisdom!
+10. What was written on the clay tablet,
+11. (and) that the city was not responding(?), you did not know.
+12. Two shekels of silver, one garment, (and) two sashes
+13. Lu-gina is sending you; [accept them].
+Rev. 1. Let [your] mother not touch the remaining(?) share [...]
+2. It is urgent!
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 3.3.11 (composite and translation, via ETCSL Reader) and ORACC ePSD2 literary Q000583. CDLI lists PBS 1/2 91; that publication was not consulted.
+
+Glosses (ETCSL and ORACC): um-mi-a "scholar/expert", gesztug2 "wisdom", im "clay (tablet)", sar "write", ha-la "share", bar-si "sash/garment", lamma "protective deity".
+
+**Variants and difficulties.** Obv. 3: CDLI reads LUL-ASZ, ETCSL lul-aš, literally "falsely"; ETCSL's translation paraphrases the whole as "I am pleased beyond exaggeration". inim na-me can mean "any word" or "some words"; ETCSL renders "everything". Obv. 4 is obscure; the grouping follows ETCSL, which treats lugal-szu2 as the personal name Lugal-šu. Obv. 8: ETCSL and ORACC have nin "lady" before gesztug2 dagal-la-ke4, absent from CDLI's text. Obv. 10: CDLI ib2-sar-re-a; ETCSL and ORACC im-sar-re-a. Obv. 11 is translated after ETCSL, with low confidence. Rev. 1 da-da corresponds to a word that ETCSL glosses "to leave behind"; hence "remaining". These interpretations depend on the composite [not verified independently].
+
+**Scholarly disagreement / gloss difference:** ORACC lemmatizes a-ma-ru-kam under amaru "flood". Attinger 2023 lists a-ma-ru-kam specifically as "C'est urgent!" ("It is urgent!"), and ETCSL likewise translates "It is urgent." I follow Attinger and ETCSL, since this is a closing formula of a letter.
+
+Grammar: obv. 4-9 is a single precative sentence, with the plural precative ha-ra-ab-szum2-mu-ne. Rev. 1 has prohibitive na- (grammar.md §6). The final restored szu ti-ba-ab is an imperative.
+
+**Quantity.** Old Babylonian Nippur. Obv. 12: 2(disz) gin2 ku3-babbar = 2 weight shekels of silver; 1 gin2 = 180 še, so 2 gin2 = 360 še ≈ 16.7 g (metrology.md; Attinger reads gin₂ as giĝ₄, scholarship-review.md 1). 1(disz) tug2 and 2(disz) {tug2}bar-si are counts of discrete garments: 1 + 2 = 3 garments. No total is written on the tablet.
+
+No date or year name on the tablet; CDLI lists none. The photo shows both faces and edges, with the number 14000 on an edge, matching CBS 14000. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P264977 — RIME 1.14.20.01, ex. 45
+- CDLI: https://cdli.earth/artifacts/264977 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/264977)
+- One-line description: Joined fragments of a stone vase from Nippur preserving two short passages of Lugalzagesi's inscription: his divine endowments and the Lower Sea and Tigris.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Official or display
+- Museum no.: CBS 09658 + CBS 09912 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Lugalzagesi.00.00.00
+- Publications: RIME 1 14.20.01, ex. 45 (primary); FAOS 5/2 Lugalzagesi 1, A, CBS 09658 (history)
+- Images: /workspace/sumerian-tablets/batch17/P264977/P264977.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 2026122817), wave 1
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High for preserved phrases; restored context identified**
+
+### Plain English
+```
+(beginning broken), composite: chief governor, given wisdom, Enki, named/chosen, at that time, from the sea, the lower, the Tigris.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P264977 = RIME 1.14.20.01, ex. 45 
+#atf: lang sux 
+@object vase 
+@surface a 
+@column 1 
+$ beginning broken 
+1'. [...] 
+>>Q001379 016 
+2'. [x] szum2-ma 
+>>Q001379 017 
+3'. [...]-ki 
+>>Q001379 018 
+4'. [x] pa3#-da 
+>>Q001379 019 
+$ rest broken 
+@column 2 
+$ beginning broken 
+1'. u4-ba# 
+>>Q001379 049 
+2'. a-ab-ba 
+>>Q001379 050 
+3'. sig-ta-ta# 
+>>Q001379 051 
+4'. idigna# 
+>>Q001379 052 
+$ rest broken
+```
+
+### Tentative translation
+```
+(beginning broken)
+i 1'. [...] [composite: chief governor]
+i 2'. given [wisdom]
+i 3'. (by) [En]ki
+i 4'. [named/]chosen ...
+(break)
+ii 1'. at that time,
+ii 2'. from the sea,
+ii 3'. the lower (sea),
+ii 4'. the Tigris ...
+(rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001379 (Lugal-zage-si 1), which cites FAOS 5/2, Lugalzagesi 1. CDLI lists RIME 1.14.20.01, ex. 45 and FAOS 5/2; printed editions not consulted. CDLI maps the eight lines to Q001379 lines 16-19 and 49-52, corresponding to ETCSRI i 16-19 and ii 3-6. No ETCSL parallel.
+
+Glosses: ŋeštug "wisdom", šum "give", pad "find/choose/call", ud-ba "at that time", a-ab-ba sig "Lower Sea", Idigna "Tigris" (ETCSRI Q001379 and its translation). The composite supplies [ensi₂-gal] in i 1', [ŋeštug₂] in i 2', [{d}en]-ki in i 3' and [mu] in i 4'. These epithets describe Lugalzagesi in the composite.
+
+**Textual note.** CDLI and ETCSRI both preserve the doubled ablative sig-ta-ta. ETCSRI translates the complete sentence (ii 3-11 of the composite) as making the roads passable "from the Lower Sea along the Tigris and the Euphrates to the Upper Sea". This fragment does not preserve that main verb. The spatial prepositions in English follow ETCSRI. Sig is opposed to igi-nim "upper" later in the composite (ETCSRI ii 9).
+
+Grammar: szum2-ma and pa3-da are nonfinite participles in the titular series; the ED text does not mark the tense of these phrases separately (grammar.md §6). No separate disagreement among the consulted authorities was found for the preserved phrases.
+
+No numerals or measurements. No year name on the fragment. The ruler's name is not preserved on this fragment itself; CDLI's attribution to Lugalzagesi rests on identification with the composite. CDLI dates it Lugalzagesi.00.00.00.
+
+The photo shows two joined stone fragments numbered 9912 and 9658, matching the museum numbers, with the reverse below. Not collated sign by sign.
+
+**Overall confidence: High for preserved phrases; restored context identified.**
+
+
+## P260391 — CDLI Literary 000482, ex. 022
+- CDLI: https://cdli.earth/artifacts/260391 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/260391)
+- One-line description: Short school exercise from Nippur copying twice an excerpt of Lipit-Eštar B about Nisaba's generosity to Lipit-Eštar.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 04075 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: AfO 29/30 (pp. 18-45) 023 (history); JCS 30 (pp. 33-61) 060  (history)
+- Images: /workspace/sumerian-tablets/batch17/P260391/P260391.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 2026122817), wave 1
+- **Category: Literary**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Nisaba acted generously toward you, Lipit-Eštar, you are the son of Enlil, Nisaba acted generously toward you, Lipit-Eštar, you are the son of Enlil.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P260391 = CDLI Literary 000482, ex. 22
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {d}nisaba-ke4 szu dagal ma-ra-[an-du11] 
+>>Q000482 024 
+2-3. {d}li-pi2-it-esz18-dar dumu {d}en-lil2-la2-me-en 
+>>Q000482 025 
+4. {d}nisaba-ke4 szu dagal ma-ra-an-du11 
+>>Q000482 024 
+5-6. {d}li-pi2-it-esz18-dar dumu {d}en-lil2-la2-me-en 
+>>Q000482 025 
+@reverse 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Nisaba [acted] generously(?) toward you.
+2-3. Lipit-Eštar, you are the son of Enlil.
+4. Nisaba acted generously(?) toward you.
+5-6. Lipit-Eštar, you are the son of Enlil.
+Rev.: blank.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 2.5.5.2, Lipit-Eštar B, lines 24-25 (composite and translation via ETCSL Reader). CDLI catalogue identifies the tablet as a six-line school exercise and lists AfO 29/30, 23 and JCS 30, 60; those articles were not consulted.
+
+Glosses: szu dagal + du11: šu "hand", daŋal "wide, broad" (ePSD2), dug "to say"; ETCSL 2.5.5.2:24 translates "generously bestowed". dumu "child, son"; -me-en second-person/first-person copula (grammar.md G5).
+
+**Variant.** ETCSL line 24 begins with the objects of Nisaba's gift: the measuring rod, surveyor's line, measuring rod(?), and writing board. This tablet begins only at {d}nisaba-ke4, so those objects are absent here. I translate only what the tablet preserves. The two pairs are identical as restored; only the end of obv. 1 is bracketed in CDLI.
+
+**Person.** ETCSL translates Lipit-Eštar, son of Enlil, as a second-person address. CDLI preserves only the phrase dumu {d}en-lil2-la2-me-en and omits the continuation; -me-en itself can be first or second person. I choose second person because ma-ra- contains a second-person dative and the composite addresses the king. -la2 of Enlil closes a genitive chain (grammar.md G4).
+
+**Gloss difference:** ePSD2 gives daŋal the basic meaning "wide"; ETCSL renders the compound idiomatically as generous bestowal. I follow ETCSL's idiomatic sense and mark it uncertain because the object is omitted on this excerpt.
+
+Grammar: ma-ra-an-du11 = ventive mu- + second-person dative + third-person subject + dug; past ḫamṭu (grammar.md G2-G3).
+
+No numerals or measurements (CDLI's combined line labels refer to the layout). No date or year name; CDLI lists none.
+
+The photo shows a small, roughly round tablet inscribed on one face, with 4075 marked on it; the reverse has impressions but no transcribed text. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P391958 — RIME 4.04.01.03, ex. add261
+- CDLI: https://cdli.earth/artifacts/391958 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/391958)
+- One-line description: Fragmentary clay cone of Sîn-kāšid preserving the beginning and end of his palace building inscription.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A05800 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P391958/P391958.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 2026122817), wave 1
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, (several lines broken), (the palace) of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P391958 = RIME 4.04.01.03, ex. add261 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. [{d}]suen#-ga-szi-id# 
+2. [nita] kal#-ga# 
+$ n lines broken 
+3'. [nam-lugal]-la#-ka#-[ni] 
+4'. mu#-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+1. Sîn-kāšid,
+2. [mighty man],
+(several lines broken)
+3'. (the palace) [of his king]ship
+4'. built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240 (Sin-kašid 03), https://oracc.museum.upenn.edu/etcsri/Q002240/html. CDLI lists no publication for this particular exemplar, but assigns it to RIME 4.04.01.03. Batch 14 translated another exemplar of the same inscription; this is a separate object. No ETCSL parallel.
+
+Glosses (ETCSRI Q002240): nita "male/man", kalag "strong", namlugal "kingship", egal "palace", du "build". The missing lines of the composite name him king of Uruk and Amnanum and provider of Eanna, and contain the noun e2-gal "palace". The preserved fragment itself lacks the word "palace"; parentheses mark that supplied context.
+
+Spelling: CDLI writes the king's name {d}suen-ga-szi-id; ETCSRI writes {d}suen-ka₃-ši-id. Both identify Sîn-kāšid.
+
+Grammar: nam-lugal-la-ka-ni = nam-lugal + genitive -ak + possessive -ani, "his (palace) of kingship" (grammar.md G4). mu-du3 is past ḫamṭu with ventive mu- (grammar.md G2-G3). The two consulted transcriptions agree in sense; no scholarly disagreement was found.
+
+No numerals or measurements. No year name; CDLI dates it generally to Sîn-kāšid.
+
+The photo shows several views of a broken clay cone fragment with worn writing. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278380 — CDLI Literary 000368, ex. 025
+- CDLI: https://cdli.earth/artifacts/278380 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278380)
+- One-line description: Fragment of Lugalbanda and the Anzud bird from Nippur: an oath by heaven and earth, the great divine powers of Kulaba, and Enmerkar's reproach against Inana.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 3340 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Wilcke Lugalbandaepos 087 VV (history)
+- Images: /workspace/sumerian-tablets/batch17/P278380/P278380.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 2026122817), wave 1
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.2.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.2.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+(beginning broken), He swore the life of heaven, the life of earth ...:, "The great divine powers in Kulaba, the assembled gathering, when he had put in order, within the palace, which ... like a great mountain, Enmerkar, son of Utu, spoke reproachfully against Inana ....".
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278380 = N 3340
+#atf: lang sux
+#link: def A = Q000368 = Lugalbanda and the Anzud bird
+@tablet
+@obverse
+$n lines broken
+1'. [x] x x x [...]
+>>A 288
+2'. zi# an-na zi ki#-[...]
+>>A 289
+3'. me# gal-gal kul-aba4{ki}-a# [...]
+>>A 289
+4'. unken gar-ra si sa2#-[x x]
+>>A 290
+5'. sza3 e2-gal kur gal-gin7 ki# [...]
+>>A 291
+6'. en#-me#-er-kar2 dumu [...]
+>>A 292
+7'. [x] sig# {d#}inanna# x [...]
+>>A 293
+@reverse
+$ blank
+```
+
+### Tentative translation
+```
+Obv. (beginning broken)
+1'. ... [...]
+2'. [He swore] (by) the life of heaven, (by) the life of earth [...]:
+3'. "The great divine powers in Kulaba [...]
+4'. [...] the assembled gathering, when he had put (it) in order(?),
+5'. within the palace, which [...] like a great mountain,
+6'. Enmerkar, son [of Utu],
+7'. [spoke reproachfully] against Inana [...]."
+Rev.: blank.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.2.2, Lugalbanda and the Anzud bird, lines 289-293 (composite and translation via ETCSL Reader), and ORACC ePSD2 literary Q000368. CDLI lists Wilcke, Das Lugalbandaepos, 87; not consulted.
+
+CDLI maps obv. 1' to composite line 288, which is absent from both ETCSL and ORACC composites; that line is illegible here. Obv. 2'-3' divide ETCSL 289 into two lines.
+
+Glosses (ETCSL 1.8.2.2): zi "life/breath", zi ... pad "to swear" (ETCSL translation), me "divine power/essence", unken "assembly", unken ŋar "assemble", ki us₂ "to rest upon, be adjacent", e₂-gal "palace". Obv. 5' CDLI sza3 e2-gal lacks the genitive writing of ETCSL šag₄ e₂-gal-la.
+
+Completions from ETCSL, not preserved on this fragment: 2' i3-pad3 "he swore"; 3' šu-zu ba-ra-ba-ra-e3, rendered by ETCSL "Swear that you will not let go from your hands ..."; 5' ki he2-us2-a-ba; 6' {d}utu; 7' [eme] ... ba-ni-in-gu7. CDLI's count of lost signs in 4', si sa2#-[x x], is kept as written.
+
+**Gloss difference:** ORACC lemmatizes eme sig under separate words; Attinger 2023 gives eme-sig as "critique; calumny, slander" and lists the compound eme-sig gu₇. ETCSL translates the line "berated Inana". I follow Attinger and ETCSL. No disagreement over the identity of the passage was found.
+
+ETCSL makes the oath in 289 the end of Enmerkar's speech and 290-293 a return to narration; the punctuation and closing quotation mark above follow that edition. The narrative verbs are past (grammar.md G3); ba-ni-in-gu7 has the middle prefix ba- (G2).
+
+No numerals or measurements. No date or year name; CDLI lists none.
+
+The photo shows a broken fragment inscribed on one face with N3340 marked on the edge; the reverse is blank. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P432795 — RIME 4.04.01.03, ex. add338
+- CDLI: https://cdli.earth/artifacts/432795 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/432795)
+- One-line description: Montserrat tablet carrying the complete inscription of Sîn-kāšid of Uruk recording the building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: MM 1230 (Montserrat Museum, Barcelona, Spain)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: AuOr 15, p.69-98 p. 80 MM 1230 (history)
+- Images: /workspace/sumerian-tablets/batch17/P432795/P432795.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 2026122817), wave 1
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnanum, provider of Eanna, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P432795 = RIME 4.04.01.03, ex. add338 
+#atf: lang sux 
+@tablet 
+@obverse  
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal-am-na-nu-um 
+5. u2-a e2-an-na 
+6. e2-gal 
+@reverse
+1. nam-lugal-la-ka-ni 
+2. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnanum,
+5. provider of Eanna,
+6. the palace
+Rev. 1. of his kingship
+2. built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240 (Sin-kašid 03), https://oracc.museum.upenn.edu/etcsri/Q002240/html. CDLI cites AuOr 15, p. 80, MM 1230; not consulted. This object is distinct from P391958 above, a fragmentary cone with the same inscription. No ETCSL parallel.
+
+Glosses: nita "man", kalag "strong", lugal "king", Amnanum place/group name (ePSD2 classifies Amnanum as a geographic name), ua "provisioner", Eanak "Eanna", egal "palace", namlugal "kingship", du "build" (ETCSRI Q002240).
+
+Variants: CDLI obv. 4 joins lugal-am-na-nu-um with a hyphen; ETCSRI separates lugal am-na-nu-um. I separate the title from the place name, following ETCSRI, because the parallel title in obv. 3 is lugal unu{ki}-ga (grammar.md G4). CDLI ga-szi-id = ETCSRI ka₃-ši-id. No disagreement in meaning between these sources.
+
+Grammar: e2-gal nam-lugal-la-ka-ni, "the palace of his kingship", contains the genitive -ak followed by possessive -ani. mu-du3: ventive + past ḫamṭu (grammar.md G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Sîn-kāšid.
+
+The photo clearly shows six lines on the obverse. On the reverse the museum number MM 1230 is visible, but the two reverse lines transcribed by CDLI are barely discernible in this image; the reverse translation therefore follows CDLI's ATF [not verified from the photo]. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P247905 — CDLI Literary 000623, ex. 037
+- CDLI: https://cdli.earth/artifacts/247905 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/247905)
+- One-line description: Tablet from Tutub copying lines 51-74 of Inana B (Ninmešara): Inana's power over rebellious cities, praise of the goddess, and Enheduana's lament.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Tutub (mod. Khafaje)
+- Genre: Literary
+- Museum no.: HMA 9-01808 (Hearst Museum of Anthropology, University of California at Berkeley, Berkeley, California, USA)
+- Dimensions: 67.0 x 70.0 x 22.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: JCS 28 (pp. 101-106) 101 (history)
+- Images: /workspace/sumerian-tablets/batch17/P247905/P247905.jpg, /workspace/sumerian-tablets/batch17/P247905/P247905_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 2026122817), wave 1
+- **Category: Literary**
+- Parallel source: ETCSL composition 4.7.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.7.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+The city that did not say, "The foreign land is yours,", that did not say, "It is the father who begot you,", spoke ... the holy word was spoken; let it be returned to the ground beneath your feet, From within its cattle pen, the foot, Its woman says no pleasant thing to her husband, At dead of night, she no longer takes counsel, May she not reveal the pure things of her heart to him, Impetuous wild cow, great child of Suen, lady superior to An, who can take in your domain?, of true divine powers, great lady of ladies, who came forth from a holy womb, superior to the mother who bore her, wise, intelligent, she is lady of all foreign lands, Life-force of the teeming people, let me recite your holy song!, True goddess, suited to the divine powers, what you say greatly is magnificent, Deep-hearted, true woman, bright-hearted, let me recite your divine powers to you!, Into my holy gipar I entered for you, I am the en-priestess, Enheduana, Carrying the ritual basket, I uttered rejoicing.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P247905 = JCS 28, 101
+#version: 0.1
+#atf: lang sux
+#Ninmeszara (Inana Hymn B, ETCSL 4.07.2) excerpt lines 51-74
+@tablet
+@obverse
+1. iri{ki} [kur] za la-ba-du11#-[ga-(x)]
+2. a-a ugu-zu# li#-bi2-in-[...] 
+3. inim ku3 bi2-in-du11 ki giri3-za he2#-[eb-gi4]
+4. sza3 tur3-bi-ta giri3 ha-[...]
+5. munus-be2 dam-a-ni-ta sa6#-ga# [...]
+6. gi6-u3-na ad# x-[x]-x-ib2#-gi4#-[gi4]
+7. nig2 ku3 sza3-ga-a-ni nam-mu-un-da#-bur2-[re]
+8. sun2 zi-zi dumu gal {d}suen-na
+9. nin an-ra diri-ga a-ba-a ki-za ba-an-tum3 
+10. me zi-da nin gal nin-e-ne
+11. sza3 ku3-ta e3-a ama ugu-ni-ir# diri#-ga#
+12. gal-zu igi-gal2 nin kur-kur-ra-am3
+@reverse
+1. zi-gal2 ug3 lu-a szir3 ku3-zu ga-am3-[du11]
+2. dingir# zi me tum2-ma gal-bi du11-ga-zu mah-am3#
+3. sza3 su3#-ra2 munus zi sza3 dadag me-zu ga-mu-ra-ab-du11
+4. ge6-par3 ku3-ga2 hu-mu-szi-in-ku4-re
+5. en-me-en en-he2#-du7-an-na
+6. {gi}ma-sa2-ab gur3-ru asilx(EZEN)-la2 bi2-in-du11
+7. ki-sig10-ga bi2-in-gar ga2-e nu-mu-un-til-e-en
+8. u4-de3 ba-te u4 mu-da-bil2
+9. gissu-na ba-te u18-lu-da im-ma#-[dul]
+10. ka lal3-mu szu uh3#-a ba#-[ab-du11] 
+11. nig2 ur5 sa6-sa6-mu isisz-ta [...]
+12. nam-mu {d}suen-na lugal-an#-[na]
+@left
+$ traces
+```
+
+### Tentative translation
+```
+Obv. 1. The city that did not say, "[The foreign land] is yours(?)," [...]
+2. [that] did not [say], "It is the father who begot you(?)," [...]
+3. spoke(?) ... the holy word was spoken; let it be returned to the ground beneath your feet.
+4. From within its cattle pen, the foot [...] 
+5. Its woman [says no] pleasant thing to her husband.
+6. At dead of night, she [no longer] takes counsel [...]
+7. May she not reveal the pure things of her heart to him.
+8. Impetuous(?) wild cow, great child of Suen,
+9. lady superior to An, who can take (anything) in your domain?
+10. (Lady) of true divine powers, great lady of ladies,
+11. who came forth from a holy womb, superior to the mother who bore her,
+12. wise, intelligent, she is lady of all foreign lands.
+Rev. 1. Life-force of the teeming people, let me [recite] your holy song!
+2. True goddess, suited to the divine powers, what you say greatly is magnificent.
+3. Deep-hearted, true woman, bright-hearted, let me recite your divine powers to you!
+4. Into my holy gipar I entered for [you].
+5. I am the en-priestess, Enheduana.
+6. Carrying the ritual basket, I(?) uttered rejoicing.
+7. I(?) set out a funerary offering; (as though) I were not alive.
+8. It(?) approached the daylight; the daylight scorched me(?).
+9. It(?) approached her/his shade; it was [covered] by the south wind.
+10. My honeyed mouth [became coated] with spittle.
+11. My ability to soothe the mood ... with tears [...]
+12. My fate, O Suen, (and) Lugal-A[ne] ...
+Left edge: traces.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 4.7.2, Inana B, lines 51-74 (composite and translation via ETCSL Reader); CDLI's ATF comment gives the same line range. CDLI lists JCS 28, 101; not consulted.
+
+Glosses: from ETCSL 4.7.2: tur3 "animal stall", ad ... gi4 "take counsel" (ETCSL translation), bur2 "release/reveal", diri "superior", me "divine power", zi-gal2 "life-force", ge6-par3 "gipar/cloister", ma-sa2-ab "cult basket", ki-sig10-ga "funerary offering", u18-lu "south wind". ePSD2: gissu "shade, shadow; protection", isisz "tears; lamentation". Attinger 2023 reads CDLI sun2 as a spelling related to u₃-sumun₂ "wild cow", citing this line (Innana B 58).
+
+**Variants.** Obv. 1 CDLI iri{ki} [kur] za la-ba-du11 ... differs slightly from ETCSL iri kur za-ra li-bi₂-in-dug4-ga-am3. Obv. 8 CDLI sun2 zi-zi = ETCSL u3-sumun2 zid-zid. Rev. 3 ETCSL repeats me zid me kug "true divine powers, holy divine powers"; CDLI has only me-zu. Rev. 5 CDLI lacks the final -me-en after Enheduana's name. Rev. 11 CDLI isisz-ta "with/from tears" differs from ETCSL sahar-ta "from dust"; I retain the CDLI reading. The final reverse line is incomplete as a sentence; ETCSL 75 completes it with a request to tell An.
+
+**Person and syntax.** ETCSL translates the curses of obv. 1-3 as declarative statements, whereas he2-eb-gi4 is formally precative; I render it as a wish, "let it be returned ...". In rev. 8-9, ETCSL supplies first-person subjects ("I approached ..."); the CDLI verbal forms do not clearly mark a first-person subject, so I mark the subjects with question marks. These are differences of translation rather than disagreements explicitly discussed by the sources. Precative, prohibitive and cohortative forms otherwise follow grammar.md §6; narrative forms are past (G3).
+
+No numerals or measurements. No date or year name; CDLI lists none.
+
+The photo shows both inscribed faces, with the museum number 9-1808 on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P452965 — RIME 4.04.01.02, ex. add164
+- CDLI: https://cdli.earth/artifacts/452965 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/452965)
+- One-line description: Brussels tablet with the shorter palace inscription of Sîn-kāšid, king of Uruk and Amnanum.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: MRAH O.4980 (Musées royaux d’Art et d’Histoire, Brussels, Belgium)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P452965/P452965.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281702), wave 2
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnanum, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P452965 = RIME 4.04.01.02, ex. add164 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. e2-gal 
+@reverse 
+1. nam-lugal-la-ka-ni 
+2. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnanum,
+5. the palace
+Rev. 1. of his kingship
+2. built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002239 (Sin-kašid 02), which cites King, CT 21, pl. 12; printed copy not consulted. CDLI lists no publication for this exemplar. No ETCSL parallel.
+
+Glosses (ETCSRI Q002239): nita "man", kalag "strong", lugal "king", Amnanum (geographic name in ePSD2), egal "palace", namlugal "kingship", du "build".
+
+This inscription differs from RIME 4.04.01.03 (P391958 and P432795 above) by lacking the epithet u2-a e2-an-na "provider of Eanna" (comparison of ETCSRI Q002239 and Q002240). CDLI ga-szi-id and ETCSRI ka₃-ši-id are alternative spellings of the same royal name. No disagreement in meaning was found.
+
+Grammar: nam-lugal-la-ka-ni = nam-lugal + genitive -ak + possessive -ani (grammar.md G4); mu-du3 = ventive + past ḫamṭu (G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Sîn-kāšid.
+
+The photo shows the inscribed obverse and the worn reverse; O.4980 is written on the edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P256996 — UM 29-16-508
+- CDLI: https://cdli.earth/artifacts/256996 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/256996)
+- One-line description: Nippur fragment catalogued as literary, but preserving administrative-style entries about sheep, deliveries and wool; the reverse repeats most of the obverse.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: UM 29-16-508 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P256996/P256996.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281702), wave 2
+- **Category: Literary (catalogue); administrative-style copy**
+- **Confidence: Medium**
+
+### Plain English
+```
+(beginning broken; designation of side uncertain), various sheep, enclosed plot, in order to supply the house of the en-priest of Enlil, delivery, ditto, the palace has, remainder of the account, cattle pen of the office of the en-priest, its wool: 2 talents 50 minas, within the storehouse, its wool: 3 talents 39 minas, cattle pen of the office of the en-priest and the storehouse, (beginning broken; designation of side uncertain), in order to supply, delivery, house, 6 unit lost silver, Enki, remainder of the account, cattle pen of the office of the en-priest, its wool: 2 talents 50 minas, within the storehouse, its wool: 3 talents 39 minas, cattle pen of the office of the en-priest and the storehouse, from.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P256996 = UM 29-16-508 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ (uncertain if this is the obverse) 
+$ beginning broken 
+1'. [...] x x x x udu hi-a 
+2'. [...] x BA RU ki-sar-ra 
+3'. [...] x e2 en {d}en-lil2-la2 si-si-de3 
+4'. [...] mu-kux(DU) MIN x x 
+5'. [...] x-KA e2#-gal an-tuku 
+6'. [...] x ib2-tak4 nig2-ka9 
+7'. [...] x e2-tur3 nam-EN-na 
+8'. [... siki]-bi 2(asz) gu2 5(u) ma-na 
+9'. [...] sza3#? na-kam-tum-ma 
+10'. [...] siki#-bi 3(asz) gu2 3(u) 9(disz) ma-na 
+11'. [...] gal2# e2-tur3# nam#-EN#-na# u3# na-kam-tum-ma 
+$ rest broken 
+@reverse 
+$ (uncertain if this is the reverse) 
+$ beginning broken 
+1'. [...] x x [...] si-si-de3 
+2'. [...] x x x mu#-kux(DU) e2#? x 
+3'. [...] 6(disz) x ku3-babbar 
+4'. [...] {d}en-ki 
+5'. [...] ib2#-tak4 nig2-ka9 
+6'. [...]-KA# e2-tur3 nam-EN-na 
+7'. [...] x siki-bi 2(asz) gu2 5(u) ma-na 
+8'. [...] sza3#? na-kam-tum-ma 
+9'. [...] siki#-bi 3(asz) gu2 3(u) 9(disz) ma-na 
+10'. [...] e2#-tur3# nam-EN-na u3 na-kam-tum-ma 
+11'. [...]-x-ta 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. (beginning broken; designation of side uncertain)
+1'. [...] ... various sheep
+2'. [...] ... ... enclosed plot(?)
+3'. [...] ... in order to supply the house of the en-priest of Enlil
+4'. [...] delivery, ditto ...
+5'. [...] ... the palace has(?) ...
+6'. [...] ... remainder of the account
+7'. [...] ... cattle pen of the office of the en-priest
+8'. [...] [its wool]: 2 talents 50 minas
+9'. [...] within the storehouse
+10'. [...] its wool: 3 talents 39 minas
+11'. [...] ... cattle pen of the office of the en-priest and the storehouse
+(rest broken)
+Rev. (beginning broken; designation of side uncertain)
+1'. [...] ... [...] in order to supply
+2'. [...] ... delivery, house ...
+3'. [...] 6 [unit lost] silver
+4'. [...] Enki
+5'. [...] remainder of the account
+6'. [...] ... cattle pen of the office of the en-priest
+7'. [...] ... its wool: 2 talents 50 minas
+8'. [...] within the storehouse
+9'. [...] its wool: 3 talents 39 minas
+10'. [...] cattle pen of the office of the en-priest and the storehouse
+11'. [...] from ...
+(rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: CDLI links no composite and gives no ETCSL number. No local ETCSRI or ORACC literary composite was found for this tablet. The tablet repeats essentially the same sequence on its two faces. CDLI classifies it as Literary; its content is administrative. I suggest it may be a scribal copying exercise, but that interpretation is [not verified].
+
+Glosses: udu "sheep", siki "wool", tur3 (e2 tur3) "animal stall", ibtag "remainder", nakamtum "storehouse" (ePSD2); nig2-ka9 "account, balance", nam-en "office of the en-priest" (Attinger 2023, niĝ₂-ka₉-d and nam-en); mu-kux(DU) "delivery" (scholarship-review.md, disagreement 3).
+
+**Uncertain phrases.** Obv. 2' BA RU and ki-sar-ra: ki "place" + sar could denote an enclosed plot, but I leave the interpretation uncertain [not verified]. Obv. 3' si-si-de3 "in order to fill/supply" is a terminative infinitive of si. Obv. 5' an-tuku could be a finite verb "has" or "possesses heaven"; unresolved. The phrase ib2-tak4 nig2-ka9 is taken as "remainder of the account" [not verified as a fixed formula]. obv. 7' and parallels: CDLI writes nam#-EN-na in one line and nam-EN-na elsewhere; Attinger gives two senses, the office of en-priest and a descriptive "of first quality". I use "office of the en-priest" because obv. 3' mentions the en of Enlil.
+
+**Weights.** Old Babylonian Nippur, standard Ur III/OB weight system: 1 talent (gu2) = 60 minas (ma-na); 1 mina ≈ 500 g (metrology.md). Obv. 8' = rev. 7': 2(asz) gu2 5(u) ma-na = 2 × 60 + 5 × 10 = 170 minas ≈ 85 kg. Obv. 10' = rev. 9': 3(asz) gu2 3(u) 9(disz) ma-na = 3 × 60 + 30 + 9 = 219 minas ≈ 109.5 kg. The two entries together equal 389 minas = 6 talents + 29 minas ≈ 194.5 kg; the tablet itself writes no total. I do not add the obverse and reverse together because the reverse repeats the same entries. Rev. 3': 6(disz) x ku3-babbar = 6 units of silver; the unit sign is illegible, so no conversion is made.
+
+No year name or date is preserved; CDLI lists none.
+
+The photo shows two inscribed faces and an edge marked 29-16-508. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P460976 — RIME 3/1.01.07.037, ex. add1428
+- CDLI: https://cdli.earth/artifacts/460976 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/460976)
+- One-line description: Gudea cone recording that he built and restored the Eninnu, the temple of the white Anzud, for Ningirsu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: FLP 2649.03 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P460976/P460976.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281702), wave 2
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty hero, of Enlil, Gudea, ruler, of Lagaš, made something everlasting manifest for him, his Eninnu of the white Anzud, he built for him, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P460976 = RIME 3/1.01.07.037, ex. add1428 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nin-gir2-su 
+>>Q000908 001 
+2. ur-sag kal-ga 
+>>Q000908 002 
+3. {d}en-lil2-la2-ra 
+>>Q000908 003 
+4. gu3-de2-a 
+>>Q000908 004 
+5. ensi2# 
+>>Q000908 005 
+6. lagasz{ki}-ke4 
+>>Q000908 006 
+7. nig2-du7-e pa mu-na-e3 
+>>Q000908 007 
+8. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+>>Q000908 008 
+9. mu-na-du3 
+>>Q000908 009 
+10. ki-be2 mu-na-gi4 
+>>Q000908 010 
+$ blank space
+```
+
+### Tentative translation
+```
+1. For Ningirsu,
+2. the mighty hero
+3. of Enlil,
+4. Gudea,
+5. ruler
+6. of Lagaš,
+7. made something everlasting(?) manifest for him;
+8. his Eninnu of the white Anzud
+9. he built for him,
+10. (and) restored it for him.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000908 (Gudea 037), https://oracc.museum.upenn.edu/etcsri/Q000908/html. CDLI lists no publication for this exemplar; it is assigned to RIME 3/1.01.07.037. No ETCSL parallel.
+
+Glosses (ETCSRI Q000908): ursaŋ "hero", kalag "strong", ensik "ruler", pa + e "to make manifest", du "build", ki ... gi "restore". The temple name combines e2-ninnu, anzu2 "Anzud (bird)" and babbar "white"; I follow the components written in CDLI.
+
+**Scholarly disagreement / variant reading:** CDLI transcribes line 7 as nig2-du7-e; ETCSRI Q000908 has niŋ₂-ul-e, lemmatized niŋul "an eternal, everlasting thing". Attinger 2023's concordance likewise matches conventional niĝ₂-du₇ with niĝ₂-ul. ETCSRI translates the phrase idiomatically "brought about perfection". These sources treat the same written expression differently in spelling and in rendering. I retain CDLI's transliteration and give a tentative literal rendering, noting ETCSRI's freer translation. The conventional reading du7 elsewhere can mean "suitable"; I have not collated the sign.
+
+Grammar: lines 1-3 end in dative -ra, resumed by -na- in each of the three verbs. lagasz{ki}-ke4 contains genitive -ak + ergative -e (grammar.md G4). All three verbs have ventive mu- and are past ḫamṭu (G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Gudea.
+
+The photo shows a clay cone with writing around its body and FLP 2649.03 marked on the head. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P248467 — CDLI Literary 000692, ex. 005
+- CDLI: https://cdli.earth/artifacts/248467 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/248467)
+- One-line description: Fragment preserving the opening of Nanše and the Birds: Nanše's wild goose comes out of the holy reedbeds, cries in the sky, and the goddess speaks of it.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: not listed
+- Genre: Literary
+- Museum no.: HMA 9-02981a (Hearst Museum of Anthropology, University of California at Berkeley, Berkeley, California, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: JCS 24, 177 82 (history)
+- Images: /workspace/sumerian-tablets/batch17/P248467/P248467.jpg, /workspace/sumerian-tablets/batch17/P248467/P248467_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281702), wave 2
+- **Category: Literary**
+- Parallel source: ETCSL composition 4.14.3, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.14.3
+
+- **Confidence: Medium**
+
+### Plain English
+```
+The wild goose came forth from the holy reedbed, It came forth from the holy reedbed, The wise wild goose spent the day in the midst of the sky, The wild goose cried out in the sky, Its cries are sweet; its voice is pleasing, My lady ... her wild goose with charm, The mistress, Mother Nanše, ... her wild goose with charm, "I am the mistress! My wild goose, how ...?, I am Nanše! How pleasing my wild goose is! How pleasing am I ...!", She herself, like a great wild goose, in the water, She, from heaven onto the earth, water, (rest of obverse missing; reverse missing).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P248467 = JCS 24, 177 82
+#version: 0.1
+#atf: lang sux
+#Nansze and the Birds (ETCSL 4.14.3) lines 1-12
+@tablet
+@obverse
+1. u5{muszen} gesz-gi ku3-ta nam-ta#-[e3]
+2. gisz-gi ku3-ga-ta nam-ta#-[e3]
+3. u5{muszen} ku3-zu u4 an sza3-ge mu-un-zal
+4. u5{muszen}-e an-na szeg11 mu-ni-ib2-gi4 
+5. szeg11-szeg11-bi du10-ga-am3 gu3-bi ab-sa6#?-[(x)]
+6. nin-mu u5{muszen}-a-ne2 hi-li [...]
+7. in#-nin9 ama {d}nansze# u5{muszen}-a-ne2 hi-[li ...]
+8. in#-nin9-me-en u5{muszen}-mu# [...]-gin7 [...]
+9. {d}nansze-me-en u5{muszen}-mu a-gin7# i3-sa6# [ga2]-e# a-gin7 sa6#-[...] 
+10. ni2-te-ni u5{muszen} gal-gin7 a-[a ...]
+11. e-ne an-ta ki-a [...]
+12. [... a]-e# [...]
+$ rest of obverse missing
+@reverse
+$ reverse missing
+```
+
+### Tentative translation
+```
+Obv. 1. The wild goose [came forth] from the holy reedbed.
+2. It [came forth] from the holy reedbed.
+3. The wise wild goose spent the day in the midst of the sky.
+4. The wild goose cried out in the sky.
+5. Its cries are sweet; its voice is pleasing.
+6. My lady [...] her wild goose with charm [...].
+7. The mistress, Mother Nanše, [...] her wild goose with [charm ...].
+8. "I am the mistress! My wild goose, [ho]w [...]?
+9. I am Nanše! How pleasing my wild goose is! How pleasing [am I ...]!"
+10. She herself, like a great wild goose, [in the] wat[er ...]
+11. She, from heaven onto the earth, [...]
+12. [...] wat[er ...]
+(rest of obverse missing; reverse missing)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 4.14.3, Nanše and the birds (Nanše C), lines 1-12, as identified by CDLI's ATF comment. CDLI lists JCS 24, 177, no. 82; not consulted. CDLI's genre comment describes the object as "Nanshe & birds frag + OB econ? misjoin"; the economic piece is not transcribed in this ATF.
+
+**Scholarly disagreement:** ETCSL translates u5{muszen} as "pelican (?)", marking the identification uncertain. Attinger 2023, u₅(mušen), gives "oie sauvage" ("wild goose") and cites this composition (Našše C). I follow the newer Attinger glossary, in accordance with methodology.md G, while flagging the difference.
+
+Other glosses (ETCSL 4.14.3): gesz-gi/gisz-gi "reedbed", ku3-zu "wise", u4 ... zal "spend the day", szeg11 ... gi4 "cry out", gu3 "voice", hi-li "attractiveness", in-nin9 "mistress", a-gin7 "how". ETCSL leaves the cry signs in lines 4-5 as KA×X; CDLI reads szeg11, which agrees with ETCSL's translation.
+
+Line 9: CDLI has a-gin7 i3-sa6 [ga2]-e a-gin7 sa6 [...], differing from the damaged ETCSL line (a-gin7 GIR2 kug-e ...); ETCSL's translation renders the parallel line 8 as questions ("How can ...?"). Both "how!" and "how ...?" are possible; I use exclamations with the same uncertainty. Line 10 a-[a ...]: ETCSL's word gloss labels a-a as "father", but its translation says "upon the water"; I follow the translation because the next lines continue with water.
+
+Grammar: nam-ta-[e3] has affirmative/narrative nam- and ablative -ta; the context is past narrative (ETCSL translation; grammar.md G3). Lines 8-9 -me-en is first-person copula (G5). Line 5 -am3 is the third-person copula.
+
+No numerals or measurements. No date or year name; CDLI lists none.
+
+The photo shows an upper fragment with an inscribed face and broken lower part, and another, mostly uninscribed face. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P464916 — RIME 4.01.05.04, ex. add128
+- CDLI: https://cdli.earth/artifacts/464916 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/464916)
+- One-line description: Encrusted cone, a second exemplar of Lipit-Eštar's inscription recording the building of the House of Justice at Namkarum.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: BECPL 9 (Buffalo and Erie County Public Library, Buffalo, New York, USA)
+- Dimensions: not listed
+- Date (CDLI): Lipit-Ishtar.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P464916/P464916.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281702), wave 2
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Lipit-Eštar, the humble shepherd of Nippur, the true farmer of Ur, the one who never ceases for Eridu, the en-priest suited to Uruk, king of Isin, king of Sumer and Akkad, the one desired by Inana — I am, When I had established justice in Sumer and Akkad, at Namkarum, the surpassing place of the gods, I built the House of Justice.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P464916 = RIME 4.01.05.04, ex. add128
+#atf: lang sux
+@object cone
+@surface a
+$ (encrusted surface requires conservation)
+@column 1
+1. {d}li-pi2-it-esz18-dar
+2. sipa? sun5-na
+3. nibru{ki}
+4. engar zi
+5. uri5{ki}-ma
+6. musz3 nu-tum2-mu
+7. eridu{ki}-ga
+8. en me-te?
+9. unu{ki}-ga
+10. lugal i3-si-in{ki}-na
+11. lugal ki-en-gi ki-uri
+$ blank space
+@column 2
+1. sza3-ge DU-a
+2. {d}inanna-me-en
+3. u4 nig2-si-sa2
+4. ki-en-gi ki-uri-a
+5. i-ni-gar-ra-a
+6. nam-ga-ru-um
+7. ki-rib-ba
+8. dingir-re-e-ne-ka
+9. e2 nig2-si-sa2-a
+10. mu-du3
+$ blank space
+```
+
+### Tentative translation
+```
+i 1-3. (I,) Lipit-Eštar, the humble shepherd(?) of Nippur,
+i 4-5. the true farmer of Ur,
+i 6-7. the one who never ceases (to care) for Eridu,
+i 8-9. the en-priest suited(?) to Uruk,
+i 10-11. king of Isin, king of Sumer and Akkad,
+ii 1-2. the one desired by Inana — I am (he).
+ii 3-5. When I had established justice in Sumer and Akkad,
+ii 6-10. at Namkarum, the surpassing place of the gods, I built the House of Justice.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001961 (Lipit-Eštar 04). This is a separate object from P431493 above, which carries the same composition. CDLI lists no publication for this exemplar. No ETCSL parallel.
+
+Glosses (ETCSRI Q001961): sipad "shepherd", sun "humble", engar "farmer", zid "true", mete "appropriate", niŋsisa "justice", ŋar "establish", du "build". ePSD2: muš tum "to stop working", rib "surpassing", Namkarum geographic name.
+
+Variant: ii 5 i-ni-gar-ra-a lacks the -in- written in P431493 and ETCSRI (i-ni-in-ŋar-ra-a); the meaning is unchanged. CDLI marks i 2 sipa? and i 8 me-te? as uncertain, and notes that the encrusted surface requires conservation.
+
+**Reading differences:** CDLI leaves DU in ii 1 sza3-ge DU-a unresolved; ETCSRI reads de₆-a, "favorite" (the one brought to the heart). ePSD2's literal "not stopping working" and ETCSRI's "ceaseless provider" differ in rendering; as in P431493, I keep the literal sense. CDLI nam-ga-ru-um = ETCSRI nam-ka₃-ru-um.
+
+Grammar: -me-en first-person copula (grammar.md G5); u4 ... -a temporal clause; mu-du3 ventive + past ḫamṭu (G2-G3); dingir-re-e-ne-ka genitive + locative (G4).
+
+No numerals or measurements. No year name; CDLI dates it generally to Lipit-Eštar.
+
+The photo shows a clay cone with white encrustation over much of the inscribed surface, consistent with CDLI's comment. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278147 — CDLI Literary 000512, ex. 002
+- CDLI: https://cdli.earth/artifacts/278147 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278147)
+- One-line description: Nippur fragment of a prayer to Nanna for Rīm-Sîn, preserving parts of the opening praise of the king and the closing wish for the palace.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 3089 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P278147/P278147.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281702), wave 2
+- **Category: Literary**
+- Parallel source: ETCSL composition 2.6.9.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.6.9.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Suited to holy hand-washing rites, Rīm-Sîn, purification priest of An, suited to pure prayers, one who was chosen from the holy womb, who was raised to lordship over the land, for whom the shepherdship of the black-headed people was established, into whose hand the staff that makes the land firm was placed, at whose side the crook that leads the living people was hung, as he stands before you, everything that he brings with pure hands is made pleasing for you, milk (and the products) of Ašnan, fragrant, rich produce of the land, (beginning broken), May the palace be filled with long life!, Rīm-Sîn, my king.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278147 = N 3089 
+#link: def A = Q000512 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [...] x x [...] [szu-luh ku3]-ga# tum2-ma 
+>>A 1 
+2. [{d}ri-im-{d}suen iszib an]-na siskur2# sikil-la# tum2-ma 
+>>A 2 
+3. [sza3 ku3-ta bi2]-pa3#-da nam#-en kalam-ma-sze3? mi-ni-il2#?-la 
+>>A 3 
+4. [nam-sipa sag-ge6-ga] mi-ni-in-gar-ra 
+>>A 4 
+5. [enkara(|ENxKAR2|) kalam ge-en-ge-en] szu#?-ni bi2-si-a 
+>>A 5 
+6. [szibir(|U.ENxKAR2|) un zi-gal2 lah5]-lah5#?-e za3-ga-na bi2-la2-a 
+>>A 6 
+7. [sza-ra-da-gub szu sikil-la ak-a]-ni# nig2-nam ma-ra-du10-du10 
+>>A 7 
+8. [ga {d}asznan-ma ir du10-ga] ma#-[dam] kalam#-ma#-ka# 
+>>A 8 
+$ rest broken 
+@reverse 
+$ beginning broken 
+1'. [e2-gal zi su3-u4-gal2 he2-en]-x-[ab-si] 
+>>A 84 
+2'. [{d}ri-im-{d}suen] lugal#-mu 
+>>A 85
+```
+
+### Tentative translation
+```
+Obv. 1. [...] ... [... suited] to holy [hand-washing rites],
+2. [Rīm-Sîn, purification priest of] An, suited to pure prayers,
+3. [one who was] chosen [from the holy womb], who was raised to lordship over the land,
+4. [for whom the shepherdship of the black-headed people] was established,
+5. into whose hand [the staff that makes the land firm] was placed,
+6. at whose side [the crook that leads the living people] was hung,
+7. [as he stands before you,] everything [that he] brings(?) [with pure hands] is made pleasing for you,
+8. [milk (and the products) of Ašnan, fragrant,] rich produce of the land,
+(rest broken)
+Rev. (beginning broken)
+1'. [May the palace be] filled [with long life]!
+2'. [Rīm-Sîn,] my king.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 2.6.9.5, "A prayer to Nanna for Rīm-Sîn" (Rīm-Sîn E), lines 1-8 and 84-85 (composite and translation via ETCSL Reader). CDLI lists no publication for this tablet. Most of the text on this fragment is restored by CDLI; the English brackets mark the substantially restored wording.
+
+Glosses (ETCSL 2.6.9.5): szu-luh "ritual cleansing", tum2 "suitable", iszib "type of priest", siskur2 "prayer", nam-en "high (priestly) office", il2 "raise", szibir "shepherd's crook", lah5 "lead/carry", ga "milk", ir "fragrance", ma-dam "abundant yield", zi su3-u4-gal2 "long-lasting life". ga ... {d}asznan is rendered by ETCSL as "milk and grain"; in this offering context ga is milk, and I do not read it as cheese (cf. scholarship-review.md, disagreement 7).
+
+**Readings.** CDLI reads the staff in obv. 5 as enkara(|ENxKAR2|); ETCSL reads ešgiri₂ "staff". I translate "staff" without deciding between the readings [not verified which reading is preferable]. CDLI {d}asznan corresponds to ETCSL {d}ezina₂; Attinger also prefers ezinam₂ (scholarship-review.md 1); the reference is to the grain goddess. Attinger reads išib as isib.
+
+Variants: obv. 3 ETCSL bi2-pad3-da-zu "whom you chose"; CDLI [bi2]-pa3-da. Obv. 7 CDLI ma-ra-du10-du10, with second-person dative, differs from ETCSL mi-ni-in-dug3-dug3. ETCSL renders this line "he is lavishly supplied with everything ..."; I follow this tablet's dative, "is made pleasing for you". The reverse is almost entirely restored except the final words.
+
+Grammar: obv. 3-6 are subordinated or participial clauses ending in -a; their English passive renderings follow ETCSL. Rev. 1' is precative ḫe₂- (grammar.md §6).
+
+No numerals or measurements. No year name; CDLI lists none. The king named is Rīm-Sîn.
+
+The photo shows a small fragment with N 3089 written on an edge; the reverse preserves only a little writing. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P388525 — RIME 3/1.01.07.add101, ex. 01
+- CDLI: https://cdli.earth/artifacts/388525 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/388525)
+- One-line description: Stone tablet from Girsu recording that Gudea built the Eninnu for Ningirsu and erected a stele in front of it.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: JRL 1091 (John Rylands Library, University of Manchester, Manchester, UK)
+- Dimensions: 106.0 x 63.0 x 20.0 mm (H x W x T)
+- Date (CDLI): Gudea.00.00.00
+- Publications: Iraq 62 (p. 21-63) 56, 1091 (history); RIME 3/1 .01.07.add101, ex. 01 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P388525/P388525.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281702), wave 2
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Ningirsu, mighty hero, of Enlil, his lord, Gudea, ruler, of Lagaš, his Eninnu of the white Anzud, built for him, A stele, in front of it, he erected for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P388525 = RIME 3/1.01.07.add101, ex. 01 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {d}nin-gir2-su 
+>>Q003228 001 
+2. ur-sag kal-ga 
+>>Q003228 002 
+3. {d}en-lil2-la2 
+>>Q003228 003 
+4. lugal-a-ni 
+>>Q003228 004 
+5. gu3-de2-a 
+>>Q003228 005 
+6. ensi2 
+>>Q003228 006 
+7. lagasz{ki}-ke4 
+>>Q003228 007 
+8. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+>>Q003228 008 
+@reverse 
+1. mu-na-du3 
+>>Q003228 009 
+2. na-ru2-a 
+>>Q003228 010 
+3. igi-bi-sze3 
+>>Q003228 011 
+4. mu-na-ru2 
+>>Q003228 012 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. (For) Ningirsu,
+2. mighty hero
+3. of Enlil,
+4. his lord,
+5. Gudea,
+6. ruler
+7. of Lagaš,
+8. his Eninnu of the white Anzud
+Rev. 1. built for him.
+2. A stele
+3. in front of it
+4. he erected for him.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q003228 (Gudea 101add), https://oracc.museum.upenn.edu/etcsri/Q003228/html. CDLI cites Iraq 62, 56, no. 1091, and comments "not in RIME 3/1", although the object has an RIME addendum designation. Printed publications not consulted. No ETCSL parallel.
+
+Glosses (ETCSRI Q003228): ursaŋ "hero", kalag "strong", lugal "lord, king", ensik "ruler", du "build", narua "stele", igi "front, face".
+
+**Variants between transcriptions.** CDLI rev. 2-4: na-ru2-a / igi-bi-sze3 / mu-na-ru2. ETCSRI 10-12: igi-bi-še₃ / na-ru₂-a / mu-na-du₃. Thus the order of the two middle lines differs, and ETCSRI reads the final verb as du₃. The same DU sign can represent ru₂ "to erect" or du₃ "to build" depending on context. CDLI's ru₂ makes a wordplay with na-ru2-a. I keep CDLI's order; the resulting English meaning is the same as ETCSRI's.
+
+Grammar: obv. 1-4 has no written dative ending on lugal-a-ni; the recipient is expressed by -na- in the verbs, and ETCSRI translates "For Ninĝirsu". lagasz{ki}-ke4 is genitive + ergative (grammar.md G4). Both verbs are past ḫamṭu with ventive mu- (G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Gudea.
+
+The photo shows a dark stone tablet numbered 1091, inscribed on both faces and on the edges. The transcribed ATF does not separately mark edge text. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P269105 — CDLI Literary 000365, ex. 009
+- CDLI: https://cdli.earth/artifacts/269105 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/269105)
+- One-line description: Nippur fragment of Gilgameš and Ḫuwawa A: Gilgameš reflects on death and resolves to win renown in the mountains; Utu responds with compassion.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 14094 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: OIP 16 88 (history)
+- Images: /workspace/sumerian-tablets/batch17/P269105/P269105.jpg, /workspace/sumerian-tablets/batch17/P269105/P269105_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281702), wave 2
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+(several lines broken), People were lost, Over the wall my neck, (corpses that) float in the river water, I saw, And I too shall be done likewise, A tall man ... does not reach to heaven, A broad man does not cover the mountains, Since a young man cannot pass beyond the final end of life, let me enter the mountains; let me establish my name!, Where names can be established, let me establish my name!, Where names cannot be established, let me establish the names of the gods!, Utu accepted his tears, Like a compassionate person, he showed compassion, heroes, children of a single mother, youth, (several lines broken).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P269105 = OIP 016, 088
+#atf: lang sux
+#link: def A = Q000365 = Gilgamesh and Huwawa, version A
+@tablet
+@obverse
+$ n lines broken
+1. [...] ba#-an#-[...]
+>>A 24
+2. [x x] gu2#-ga2 im#-[...]
+>>A 25
+3. [...] a i7 ib2-diri-ga igi# [...]
+>>A 26
+4. u3# ge26-e ur5-gim nam-ba-ak#-[...]
+>>A 27
+5. lu2 sukux(SUKUD)-DU an-[x] nu-mu-da-x
+>>A 28
+6. lu2 dagal-la kur-ra# la-ba-szu2-szu2
+>>A 29
+7. murgu2 gurusz til-la sag til-li-bi# la-ba-ra-an-e3-a
+>>A 30
+8. kur-ra ga-am3-ku4 mu-gu10 ga-am3-gar
+>>A 31
+@reverse
+1. ki mu gub-bu-ba-am3 mu-gu10 ga-bi2-ib-gub
+>>A 32
+2. ki mu nu-gub-bu-ba-am3 mu digir-re-e-ne ga-bi2-ib-gub
+>>A 33
+3. {d}utu er2-na [x x] szu ba-szi-in-ti
+>>A 34
+4. [x x]-a-gin7 arhusz ba-ni-in-x
+>>A 35
+5. [x x] dumu ama dili inim-[x x]
+>>A 36
+6. [...] x DU nam szul? [...]
+>>A 37
+7. [...] x x [...]
+>>A 38
+$ n lines broken
+```
+
+### Tentative translation
+```
+Obv. (several lines broken)
+1. [People were lost(?)] ... [...]
+2. [Over the wall(?)] my neck [...]
+3. [...] (corpses that) float in the river water, I [saw] [...]
+4. And I too shall be done likewise(?) [...]
+5. A tall man ... does not [reach] to heaven.
+6. A broad man does not cover the mountains.
+7. Since a young man cannot pass beyond the final end of life,
+8. let me enter the mountains; let me establish my name!
+Rev. 1. Where names can be established, let me establish my name!
+2. Where names cannot be established, let me establish the names of the gods!
+3. Utu accepted his tears [...]
+4. Like a [compassionate person(?)], he [showed] compassion.
+5. [... heroes(?),] children of a single mother, [...]
+6. [...] ... [...] ... youth(?) [...]
+7. [...] ... [...]
+(several lines broken)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.1.5, Gilgameš and Ḫuwawa A, lines 24-38, and ORACC ePSD2 literary Q000365. CDLI also seems to connect the artifact with version B (Q000366); the lines here match version A. CDLI lists OIP 16, 88; not consulted. The Gilgameš editions newer than ETCSL were not consulted.
+
+Glosses (ETCSL 1.8.1.5): gu2 "neck", i7 "river", dirig "to float/overflow" (ETCSL translation; its word gloss is "to be superior"), sukud "high", dagal "wide", szu2 "cover", murgu "back; since", til "to complete/live", ku4 "enter", mu "name", gub "to establish", er2 "tears", szu ti "accept", arhusz "compassion".
+
+Variants: obv. 3 CDLI a i7 ib2-diri-ga "water, river ... overflowing" differs from ETCSL ad6 a-a ib2-dirig-ge. Obv. 5 CDLI sukux(SUKUD)-DU, ETCSL sukux(SUKUD)-ra₂. Obv. 7 follows ETCSL's understanding of a difficult line. Rev. 3: ETCSL restores [kadra-gin7] "[as a greeting gift]"; CDLI leaves two illegible signs unrestored. Rev. 5: ETCSL has [ur-saŋ] ... 7-me-eš "seven heroes, sons of a single mother"; CDLI has inim-[...], so the number seven is not visible here. Rev. 6 preserves szul? "youth", whereas ETCSL 37 describes the eldest brother; the correspondence may differ.
+
+Grammar: obv. 4 nam-ba-ak-... is taken as affirmative/future following ETCSL ("That will happen to me too"); a prohibitive reading is formally possible, but ETCSL's context supports the former [not verified]. Obv. 8 - rev. 2: ga- cohortative, "let me". Rev. 3-4: past narrative with ba- (grammar.md G2-G3).
+
+No numerals are preserved on this fragment (the composite's numbers in lines 36-38 are lost here). CDLI date 00.00.00.00 means no specific date; no year name.
+
+The photo shows a broken tablet fragment inscribed on both faces, with 14094 written on the edges. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P432679 — RIME 4.04.01.02, ex. add114
+- CDLI: https://cdli.earth/artifacts/432679 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/432679)
+- One-line description: Montserrat tablet with the shorter inscription of Sîn-kāšid recording the building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: MM 0467 (Montserrat Museum, Barcelona, Spain)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: AuOr 15, p.69-98 p. 79 MM 467 (history)
+- Images: /workspace/sumerian-tablets/batch17/P432679/P432679.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281702), wave 2
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnanum, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P432679 = RIME 4.04.01.02, ex. add114 
+#atf: lang sux 
+@tablet  
+@obverse  
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. e2-gal 
+@reverse 
+1. nam-lugal-la#-ka#-ni 
+2. mu-du3 
+$ double ruling 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnanum,
+5. the palace
+Rev. 1. of his kingship
+2. built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002239 (Sin-kašid 02). CDLI cites AuOr 15, p. 79, MM 467; not consulted. Separate object from P452965 above, with which the ATF agrees. No ETCSL parallel.
+
+Glosses (ETCSRI Q002239): nita "man", kalag "strong", lugal "king", Amnanum (geographic name, ePSD2), egal "palace", namlugal "kingship", du "build". CDLI spells the royal name ga-szi-id; ETCSRI ka₃-ši-id. No difference in meaning.
+
+Grammar: nam-lugal-la-ka-ni contains genitive -ak and possessive -ani (grammar.md G4); mu-du3 is ventive + past ḫamṭu (G2-G3). The two reverse signs marked # are damaged but identified by CDLI.
+
+No numerals or measurements. No year name; CDLI dates it generally to Sîn-kāšid.
+
+The photo shows both inscribed faces, with 467 MM on the edge and a modern label "58?" on the reverse. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356311 — CDLI Literary 000782, ex. 049
+- CDLI: https://cdli.earth/artifacts/356311 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356311)
+- One-line description: Small Nippur fragment of the Instructions of Šuruppak, preserving line endings and beginnings about travel, fate, love, hatred and authority.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Alster, Shuruppak 027 (history); SLFN 66, 3N-T906,255 (history)
+- Images: /workspace/sumerian-tablets/batch17/P356311/P356311.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281702), wave 2
+- **Category: Literary**
+- Parallel source: ETCSL composition 5.6.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.5.6.1
+
+- **Confidence: Low for the fragment alone; Medium with the composite**
+
+### Plain English
+```
+(Translations in square brackets supply the context from ETCSL 5.6.1.), he will not be presumptuous with you, My son, ... toward the east, do not go alone on the road, your acquaintance ... should not do, to a person, do not pile up, Fate is, it makes one slip, With evil, in the high plain, A loving heart, A hateful/evil heart, Authority, The powerful, My son.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356311 = CDLI Literary 000782, ex. 049
+#atf: lang sux 
+@tablet 
+@obverse 
+@column 1 
+$ beginning broken 
+1'. [...]-sun7#-e 
+>>Q000782 164 
+2'. [...]-asz 
+>>Q000782 165 
+3'. [...]-du#-un 
+>>Q000782 166 
+4'. [...]-ak#-e 
+>>Q000782 167 
+5'. [...] lu2-ra [...]-x-e 
+>>Q000782 168 
+6'. [...]-dub#-be2 
+>>Q000782 169 
+7'. [...]-am3 
+>>Q000782 170 
+8'. [...]-an#-ze2-er 
+>>Q000782 171 
+$ rest broken 
+@column 2 
+$ beginning broken 
+1'. hul#-[...] 
+>>Q000782 200 
+2'. an-[...] 
+>>Q000782 201 
+3'. sza3 ki#-[...] 
+>>Q000782 202 
+4'. sza3 hul# [...] 
+>>Q000782 203 
+5'. nir-gal2-[...] 
+>>Q000782 204 
+6'. nir-gal2-[...] 
+>>Q000782 205 
+7'. a2-tuku# [...] 
+>>Q000782 206 
+8'. dumu-mu# [...] 
+>>Q000782 207 
+$ rest broken 
+@column 3 
+$ broken 
+@reverse 
+@column 4 
+$ broken
+```
+
+### Tentative translation
+```
+(Translations in square brackets supply the context from ETCSL 5.6.1.)
+i 1'. [... he will not] be presumptuous [with you].
+i 2'. [My son, ... toward the] [east(?)] ...
+i 3'. [do not] go [alone on the road].
+i 4'. [... your acquaintance ... should not] do [...]
+i 5'. [...] ... to a person ... [...]
+i 6'. [... do not] pile up [...]
+i 7'. [Fate is ...] ...
+i 8'. [... it makes] [one] slip(?).
+ii 1'. [With] evil [...]; 
+ii 2'. [in] the high [plain ...]
+ii 3'. A [loving] heart [...]
+ii 4'. A hateful/evil heart [...]
+ii 5'. Authority [...]
+ii 6'. Authority [...]
+ii 7'. The powerful [...]
+ii 8'. My son, [...]
+(rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 5.6.1, Instructions of Šuruppak, lines 164-171 and 200-207, following CDLI's line mapping (composite and translation via ETCSL Reader). CDLI lists Alster, Shuruppak, 27 and SLFN 66; not consulted.
+
+Glosses (ETCSL 5.6.1): sun7 "to be haughty", du "to go", dub "to heap up", nam-tar "fate", ze2-er "to tear out" (ETCSL translation: "make one slip"), hul "evil", nir-gal2 "authoritative", a2-tuku "powerful", dumu-mu "my son".
+
+The surviving signs in i 1'-4', 6'-8' are only word endings or verbal endings; without the composite they could not be translated. ETCSL supplies: i 2'-3' "My son, you should not travel alone eastwards"; i 7'-8' "Fate is a wet bank; it can make one slip"; ii 3'-4' a loving heart builds a household, a hateful heart destroys it; ii 5'-8' submit to authority and be humble before the powerful, and survive against the wicked(?). ETCSL itself marks the last line uncertain.
+
+Variant: i 5' lu2-ra; ETCSL 168 lu2-u3-ra. The preserved endings otherwise agree with ETCSL.
+
+**Reading note:** ETCSL lemmatizes the separate signs šag₄ ki aŋ₂ partly as "place" and "measure" in its word glosses, but translates the compound as "loving heart"; I follow the compound (cf. scholarship-review.md, disagreement 12, on automatic glosses). No further disagreement was identified.
+
+Grammar: several composite lines are prohibitions with na- or precative wishes with ḫe₂- (grammar.md §6); most of these prefixes are lost on this fragment.
+
+No numerals or measurements. No date; CDLI lists none.
+
+The photo shows a small fragment inscribed in two partial columns; the other face is the broken interior, marked 3N-T906, 255, matching the excavation number. Not collated sign by sign.
+
+**Overall confidence: Low for the fragment alone; Medium with the composite.**
+
+
+## P270719 — RIME 4.04.01.03, ex. add378
+- CDLI: https://cdli.earth/artifacts/270719 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/270719)
+- One-line description: Cornell cone with Sîn-kāšid's complete inscription about building his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Official or display
+- Museum no.: RMC 090 (Rare Manuscript Collections, Cornell University Library, Ithaca, New York, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: CUSAS 15 90 (history)
+- Images: /workspace/sumerian-tablets/batch17/P270719/P270719.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281703), wave 3
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnanum, provider, of Eanna, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P270719 = RIME 4.04.01.03, ex. add378 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal-am-na-nu-um 
+5. u2-a 
+6. e2-an-na 
+7. e2-gal 
+8. nam-lugal-la-ka-ni 
+9. mu-du3
+```
+
+### Tentative translation
+```
+1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnanum,
+5. provider
+6. of Eanna,
+7. the palace
+8. of his kingship
+9. built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240 (Sin-kašid 03). CDLI cites CUSAS 15, 90; not consulted. Separate object from P391958 and P432795 above. No ETCSL parallel.
+
+Glosses (ETCSRI Q002240): nita "man", kalag "strong", lugal "king", Amnanum (geographic name, ePSD2), ua "provisioner", Eanak "Eanna", egal "palace", namlugal "kingship", du "build".
+
+This cone divides u2-a e2-an-na across lines 5-6; P432795 and ETCSRI write the same phrase on one line. As on P432795, CDLI joins lugal-am-na-nu-um; I separate title and name following ETCSRI (grammar.md G4). No disagreement in meaning.
+
+Grammar: nam-lugal-la-ka-ni = genitive + possessive (grammar.md G4); mu-du3 = ventive + past ḫamṭu (G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Sîn-kāšid. The photo shows a clay cone inscribed around its sides, with 90 on its flat head. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P265461 — CDLI Literary 000702, ex. 001 & 000739, ex. 001
+- CDLI: https://cdli.earth/artifacts/265461 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/265461)
+- One-line description: Nippur tablet containing the end of a balbale song to Šara, son of Inana, followed by the beginning of a song to Ningišzida.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 10222 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: StOr 46 (pp. 301-322) 322 (history)
+- Images: /workspace/sumerian-tablets/batch17/P265461/P265461.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281703), wave 3
+- **Category: Literary**
+- Parallel source: ETCSL composition 4.30.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.30.1
+
+- **Confidence: Medium**
+
+### Plain English
+```
+(beginning broken), may ... be set right, Exalted radiance, princely, Šara, your song is fitting for you, Šara, your divine powers are most precious; Father An, who begot you, The mother who bore you, holy Inana, holy ... has seated you with her, she is the nu-gig priestess, you, she called you by a good name, in your ... joyfully, he dwells; the lord shines forth in its midst, of An/heaven, Šara, good, holy, offering prayer, a native citizen, boasting, ... holy, From the shrine Emaḫ he comes forth like daylight, It is a balbale song of Šara, raising ..., authoritative one of holy An, on the lofty dais raising, being present, lord Ningišzida, lord, the Anuna, gods of the earth, Ningišzida, the Anuna, gods of the earth, Princely son, An has given you power, Ningišzida, An has given you power, the Anuna.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P265461 = CBS 10222 
+#atf: lang sux 
+#Q000739 = ETCSL 4.30.1 
+#Q000702 = ETCSL 4.19.4 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. x x x [...] si# hu#-mu#-[...] 
+>>Q000739 030 
+2'. si mah-e KA nun [...] 
+>>Q000739 031 
+3'. {d}szara2 szir3-zu me-te-asz szi-im#-mi#-[ib-gal2] 
+>>Q000739 032 
+4'. {d}szara2 me-zu kal-kal a-a an u3-tu-zu# [...] 
+>>Q000739 033 
+5'. ama ugu#-zu ku3 {d}inanna#-[ke4] 
+>>Q000739 034 
+6'. [x] x x ku3-ga dur2 sza-mu-u8-de3-gar# 
+>>Q000739 035 
+7'. [...]-x-da nu-u8-gig-ga-am3 
+>>Q000739 036 
+8'. [...] x am3-mi-ni-in-DU-en 
+>>Q000739 037 
+9'. [...] mu# du10-ga mi-ri-in-sa4 
+>>Q000739 038 
+10'. [...] x-za hul2-bi 
+>>Q000739 039 
+11'. [...] sza-mu-un-ti en sza3-ba dalla i3-e3 
+>>Q000739 040 
+@reverse 
+1. [x x] an#-na-ke4 x x mu x x x x 
+>>Q000739 041 
+2. [{d}]szara2# HAR-re x [...] x-en 
+>>Q000739 042 
+3. x du10 ku3-ga u3-gul gar x [(x)] x x x-ga 
+>>Q000739 043 
+4. [x] dumu-gi7 gal-di x ku3 x x 
+>>Q000739 044 
+5. esz3# e2-mah-ta u4-de3-esz i-im-e3 
+>>Q000739 045 
+6. [bala]-bala-e {d}szara2-kam 
+>>Q000739 046 
+$ single ruling 
+7. [x x] il2 nir-gal2 an ku3-ga bara2 mah-a IM il2# [x] x 
+>>Q000702 001 
+8. x [x] x gal2-la en {d}nin-gesz-zi-da-ke4 en x [...] 
+>>Q000702 002 
+9. KA [x] x {d}a-nun-ke4-ne dingir ki-a [...] 
+>>Q000702 003 
+10. {d}nin-gesz-zi-da da-nun-ke4-ne dingir ki#-[a ...] 
+>>Q000702 004 
+11. dumu nun an-ne2 a2 ma-ra-an-szum2 x [...] 
+>>Q000702 005 
+12. {d}nin-gesz-zi-da a2 an-ne2 ma-ra-[an-szum2] [...] 
+>>Q000702 006 
+13. [... {d}a]-nun-ke4-ne [...] 
+>>Q000702 007 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. (beginning broken)
+1'. ... [...] may ... be set right(?) [...]
+2'. Exalted radiance, princely [...] ...
+3'. Šara, your song [is] fitting [for you].
+4'. Šara, your divine powers are most precious; Father An, who begot you, [...]
+5'. The mother who bore you, holy [Inana],
+6'. [...] ... holy ... has seated you(?) with her.
+7'. [...] ... she is the nu-gig priestess.
+8'. [...] ... ... you [...]
+9'. [...] ... she called you by a good name.
+10'. [...] ... in your ... joyfully
+11'. [...] he dwells; the lord shines forth in its midst.
+Rev. 1. [...] of An/heaven ... ...
+2. Šara, ... [...] ...
+3. ... good, holy, offering prayer ... ...
+4. [...] a native citizen(?), boasting(?), ... holy ...
+5. From the shrine Emaḫ he comes forth like daylight.
+6. It is a balbale song of Šara.
+(ruling)
+7. [...] raising [...], authoritative one of holy An, on the lofty dais raising ... [...]
+8. ... being present, lord Ningišzida, lord ... [...]
+9. ... ... the Anuna, gods of the earth [...]
+10. Ningišzida, the Anuna, gods of the earth [...]
+11. Princely son, An has given you power ... [...]
+12. Ningišzida, An [has given] you power [...]
+13. [...] the [A]nuna [...]
+(rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 4.30.1 (Šara A), lines 30-46, and ETCSL 4.19.4 (Ningišzida D), lines 1-7; composite texts and translations via ETCSL Reader. CDLI lists StOr 46, 322; not consulted.
+
+Glosses (ETCSL): si "brilliance", szir3 "song", me-te "fitting", me "divine power", kal "precious/rare", dur2 gar "to sit", nu-u8-gig "high-status woman", mu ... sa4 "to call by name", dalla e3 "shine forth", u3-gul "prayer" (also Attinger 2023), esz3 "shrine", a2 "power/arm", szum2 "give". ePSD2: balbale = a literary subscript.
+
+**Reading differences:** rev. 4 CDLI dumu-gi7 = ETCSL dumu-gir₁₅, rendered by ETCSL as "princely son"; ETCSL glosses the word "citizen". ETCSL translates gal-di as "grandiloquent" and its word gloss gives "important". I translate closer to the word glosses and keep question marks. Rev. 10 CDLI writes da-nun-ke4-ne; ETCSL reads {d}a-nun-ke4-ne, which I follow.
+
+**Ambiguous sign DU:** obv. 8' am3-mi-ni-in-DU-en; ETCSL also leaves DU unresolved and translates only "She has let you &X;&X;". I leave it untranslated (cf. scholarship-review.md, disagreement 3). Rev. 7 IM is likewise unresolved.
+
+Grammar: obv. 4'-11' and rev. 11-12 are mainly past narrative; ša- is an affirmative prefix. Rev. 6 -kam is the copular subscript (grammar.md G5). ETCSL's title for the second composition marks "balbale (?)" as uncertain.
+
+No numerals or measurements. No date; CDLI lists none.
+
+The photo shows a dark fragment inscribed on both faces, with 10222 on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P257549 — RIME 3/1.01.07.037, ex. add1178
+- CDLI: https://cdli.earth/artifacts/257549 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/257549)
+- One-line description: Gudea cone from Girsu, another exemplar of his inscription on building and restoring Ningirsu's temple Eninnu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: Anonymous 257549 (anonymous)
+- Dimensions: 111.0 x None x None mm (H x W x T)
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P257549/P257549.jpg, /workspace/sumerian-tablets/batch17/P257549/P257549_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: replacement royal/votive draw from batch5/royal_pool2.json (seed 202612281703), wave 3; replaces P227527
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty hero, of Enlil, Gudea, ruler, of Lagaš, made something everlasting manifest for him, his Eninnu of the white Anzud, he built for him, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P257549 = RIME 3/1.01.07.037, ex. 1178 
+#atf: lang sux 
+@object cone 
+@surface a 
+@column 1 
+1. {d}nin-gir2-su 
+>>Q000908 001 
+2. ur-sag kal-ga 
+>>Q000908 002 
+3. {d}en-lil2-la2-ra 
+>>Q000908 003 
+4. gu3-de2-a 
+>>Q000908 004 
+5. ensi2 
+>>Q000908 005 
+6. lagasz{ki}-ke4 
+>>Q000908 006 
+7. nig2-du7-e pa mu-na-e3 
+>>Q000908 007 
+8. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+>>Q000908 008 
+@column 2 
+1. mu-na-du3 
+>>Q000908 009 
+2. ki-be2 mu-na-gi4 
+>>Q000908 010 
+$ blank space
+```
+
+### Tentative translation
+```
+i 1. For Ningirsu,
+i 2. the mighty hero
+i 3. of Enlil,
+i 4. Gudea,
+i 5. ruler
+i 6. of Lagaš,
+i 7. made something everlasting(?) manifest for him;
+i 8. his Eninnu of the white Anzud
+ii 1. he built for him,
+ii 2. (and) restored it for him.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000908 (Gudea 037), https://oracc.museum.upenn.edu/etcsri/Q000908/html. CDLI lists no publication for this exemplar; it is assigned to RIME 3/1.01.07.037. This is a separate object from P460976 above; their wording is identical. No ETCSL parallel.
+
+Glosses (ETCSRI Q000908): ursaŋ "hero", kalag "strong", ensik "ruler", pa + e "to make manifest", du "build", ki ... gi "restore". The temple name combines e2-ninnu, anzu2 "Anzud (bird)" and babbar "white"; I follow the components written in CDLI.
+
+**Scholarly disagreement / variant reading:** CDLI transcribes line 7 as nig2-du7-e; ETCSRI Q000908 has niŋ₂-ul-e, lemmatized niŋul "an eternal, everlasting thing". Attinger 2023's concordance likewise matches conventional niĝ₂-du₇ with niĝ₂-ul. ETCSRI translates the phrase idiomatically "brought about perfection". These sources treat the same written expression differently in spelling and in rendering. I retain CDLI's transliteration and give a tentative literal rendering, noting ETCSRI's freer translation. The conventional reading du7 elsewhere can mean "suitable"; I have not collated the sign.
+
+Grammar: lines 1-3 end in dative -ra, resumed by -na- in each of the three verbs. lagasz{ki}-ke4 contains genitive -ak + ergative -e (grammar.md G4). All three verbs have ventive mu- and are past ḫamṭu (G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Gudea.
+
+The photo shows several views of a clay cone inscribed in columns. Here the last two lines form a separate second column, unlike the continuous numbering on P460976. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P269117 — CDLI Literary 000579, ex. 001
+- CDLI: https://cdli.earth/artifacts/269117 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/269117)
+- One-line description: Humorous literary letter from Ugubi, whose name means 'monkey', complaining to his mother about sitting behind a door in Eridu and eating no fresh food.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary letter and letter-prayer
+- Museum no.: CBS 14116 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Ali letters p.120 (history); PBS 1/2 093 (history); ZA 068 (pp. 163-195) p.168 (history); M.E.Cohen, OrNS 45, p.271 (history)
+- Images: /workspace/sumerian-tablets/batch17/P269117/P269117.jpg, /workspace/sumerian-tablets/batch17/P269117/P269117_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281703), wave 3
+- **Category: Literary**
+- Parallel source: ETCSL composition 3.3.7, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.3.7
+
+- **Confidence: High to Medium**
+
+### Plain English
+```
+Traveler, traveler! To my mother, say:, this is what Ugubi says:, Ur is the joyful city of Nanna, Eridu the abundant city of Enki, As for me, I sit behind the door of the chief musician's house, Longing consumes me, May I not die because of this!, The bread is not fresh; the beer is not fresh, Send me a runner!, It is urgent!
+```
+
+### Transliteration (CDLI ATF)
+```
+&P269117 = CDLI Literary 000579, ex. 001 
+#atf: lang sux 
+@tablet
+@obverse
+1. lu2 di lu2 di ama-mu-ra# 
+>>Q000579 001 
+2. u3-na-du11 
+>>Q000579 002 
+3. ugu{gu5}-bi na-be2-a 
+>>Q000579 003 
+4. uri2{ki} iri giri17-zal {d}nanna-kam 
+>>Q000579 004 
+5. eridu{ki} iri he2-gal2 {d}en-ki-ga-ka 
+>>Q000579 005 
+6-7. ge26-e egir {gesz}ig e2 nar-gal-ka al-tusz-en# 
+>>Q000579 006 
+8. igi#-tum3-la2 mu-gu7-en 
+>>Q000579 007 
+9. nam-ba-da-usz2-en# 
+>>Q000579 008 
+10-11. ninda ba-ra#-gibil#-[la2] kasz ba-ra-gibil#-[la2] 
+>>Q000579 009 
+@reverse
+1. lu2 kasx(DU){kas}-e szu tak4-ma-ab# 
+>>Q000579 010 
+2. a-ma-ru-kam 
+>>Q000579 011 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Traveler, traveler! To my mother
+2. say:
+3. this is what Ugubi ("Monkey") says:
+4. Ur is the joyful city of Nanna;
+5. Eridu (is) the abundant city of Enki.
+6-7. As for me, I sit behind the door of the chief musician's house.
+8. Longing consumes me.
+9. May I not die because of this!
+10-11. The bread is not fresh; the beer is not fresh.
+Rev. 1. Send me a runner!
+2. It is urgent!
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 3.3.07 and ORACC ePSD2 literary Q000579. CDLI lists Ali, PBS 1/2 93, ZA 68, 168 and Cohen, OrNS 45, 271; none of these printed editions was consulted.
+
+**Gloss differences:** ORACC lemmatizes igitumla as "spy?"; ETCSL glosses it as "coveting" and translates "longing"; Attinger 2023 gives igi-tum₃-la₂ as "tearfulness, whining" and "envy, coveting", with a note on the construction with gu₇ "to eat". I follow ETCSL and Attinger, "longing consumes me". ORACC lemmatizes a-ma-ru-kam under amaru "flood"; Attinger 2023 defines the expression as "C'est urgent!", followed here and in ETCSL.
+CDLI's catalogue calls the sender both "Singe" (French for monkey) and "Ugubi". ETCSL keeps the name Ugubi; Attinger 2023, ugu₄-bi, defines the common noun as "monkey". I keep the name and indicate its meaning.
+
+Other glosses: lu2 di "traveler", giri17-zal "joy", he2-gal2 "abundance", ig "door", nar-gal "chief musician", tusz "sit", ninda "bread", kasz "beer", gibil "fresh, new" (ETCSL 3.3.07; ePSD2 convention kasz, scholarship-review.md, disagreement 4). Rev. 1 CDLI lu2 kasx(DU){kas}-e, literally a person of running, "runner"; ETCSL reads lu2 du kaskal-e, a person going on the road. ETCSL translates both as "messenger".
+
+Grammar: obv. 6-7 al-tusz-en is stative with al-; obv. 9 nam- is prohibitive, "may I not die" (grammar.md G2, §6). Rev. 1 is an imperative. Obv. 5-7: e2 nar-gal-ka closes a genitive chain (G4); obv. 5 is taken as the location of the following sentence, following ETCSL.
+
+No numerals or measurements. No date; CDLI lists none.
+
+The photo shows a small tablet with most writing on the obverse and two lines on the reverse; 14116 is written on an edge. Not collated sign by sign.
+
+**Overall confidence: High to Medium.**
+
+
+## P392577 — RIME 4.04.01.03, ex. 106
+- CDLI: https://cdli.earth/artifacts/392577 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/392577)
+- One-line description: Chicago cone with the complete palace inscription of Sîn-kāšid of Uruk.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A35240 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: RIME 4 04.01.03, ex. 106 (primary); StLouis 009 (history); BiOr 18 (pp. 4-14) p. 11, no. 3 (history)
+- Images: /workspace/sumerian-tablets/batch17/P392577/P392577.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281703), wave 3
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnanum, provider of Eanna, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P392577 = RIME 4.04.01.03, ex. add301 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a e2-an-na 
+6. e2-gal 
+7. nam-lugal-la-ka-ni 
+8. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnanum,
+5. provider of Eanna,
+6. the palace
+7. of his kingship
+8. built.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240 (Sin-kašid 03). CDLI lists RIME 4.04.01.03, ex. 106, while the first line of the ATF itself gives ex. add301; both refer to the same composition. CDLI also cites StLouis 009 and BiOr 18, p. 11; printed sources not consulted. Separate object from the other exemplars in this batch. No ETCSL parallel.
+
+Glosses (ETCSRI Q002240): nita "man", kalag "strong", lugal "king", Amnanum (geographic name, ePSD2), ua "provisioner", Eanak "Eanna", egal "palace", namlugal "kingship", du "build". Apart from the spelling ga-szi-id versus ETCSRI ka₃-ši-id, the text agrees with ETCSRI. No disagreement in meaning.
+
+Grammar: nam-lugal-la-ka-ni contains genitive -ak and possessive -ani (grammar.md G4); mu-du3 is ventive + past ḫamṭu (G2-G3).
+
+No numerals or measurements. No year name; CDLI dates it generally to Sîn-kāšid. The photo shows a small clay cone with A35240 written on it. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278173 — CDLI Literary 000573, ex. 002
+- CDLI: https://cdli.earth/artifacts/278173 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278173)
+- One-line description: Nippur fragment preserving only the opening address of Ur-saga's literary letter to a king.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary letter and letter-prayer
+- Museum no.: N 3116 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Ali letters 080 (history)
+- Images: /workspace/sumerian-tablets/batch17/P278173/P278173.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281703), wave 3
+- **Category: Literary**
+- Parallel source: ETCSL composition 3.3.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.3.1
+
+- **Confidence: High**
+
+### Plain English
+```
+To my king, the bull with sparkling eyes, who wears a lapis-lazuli beard, say:.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278173 = CDLI Literary 000573, ex. 002
+#atf: lang sux
+@tablet
+@obverse
+1. lugal gu4 igi gun3 su6 {na4}za-[gin3 la2-mu-ur2]
+>>Q000573 001 
+2. u3-na-[a-du11]
+>>Q000573 002 
+$ rest broken
+@reverse
+$ beginning broken
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. To [my] king, the bull with sparkling eyes, [who wears] a [lapis-]lazuli beard,
+2. [say]:
+(rest broken)
+Rev.: (beginning broken); blank space.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 3.3.01, Letter from Ur-saga to a king, lines 1-2 (composite and translation via ETCSL Reader). CDLI lists Ali, letters 80; not consulted. Ur-saga's own name is not preserved on this fragment; the identification comes from the composition.
+
+Glosses (ETCSL 3.3.01): lugal "king", gu4 "bull", igi "eye", gun3 "multicoloured" (ETCSL translation: "sparkling"), su6 "beard", zagin "lapis lazuli", la2 "to hang, wear", dug "to say".
+
+Variant: this fragment writes lugal gu4 igi gun3; ETCSL combines manuscript variants gu4 / am / wa-... shown as gud, am and alim, and its translation lists "bull", "wild bull" and "bison (?)". This fragment supports "bull". The possessive "my" belongs to the restored ending [la2-mu-ur2].
+
+Grammar: the restored dative ending -ur2 closes the whole noun phrase in line 1; line 2 is the standard letter imperative to the messenger (ETCSL 3.3.01:1-2).
+
+No numerals or measurements. No date; CDLI lists none. The king is not named.
+
+The photo shows a fragment with little writing on the obverse and a largely blank reverse; N 3116 is written on the upper edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P388393 — RIME 4.01.04.05, ex. add30
+- CDLI: https://cdli.earth/artifacts/388393 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/388393)
+- One-line description: Cone of Išme-Dagan recording his exemption of Nippur from taxes and military service and his building and naming of the great wall of Isin.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: Anonymous 388393 (anonymous)
+- Dimensions: 45.0 x 105.0 x None mm (H x W x T)
+- Date (CDLI): Išme-Dagan.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P388393/P388393.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281703), wave 3
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Išme-Dagan, mighty man, king of Isin, king of the four quarters, when he removed the tax burden of Nippur, the city beloved of Enlil, withdrew its troops from campaign, he built the great wall of Isin, The name of that wall is: "Išme-Dagan is strong with Enlil.".
+```
+
+### Transliteration (CDLI ATF)
+```
+&P388393 = RIME 4.01.04.05, ex. add30
+#atf: lang sux
+@object cone
+@surface a
+@column 1
+1. {d}isz-me-{d}da-gan
+2. nita kal-ga
+3. lugal i3-si-in{ki}-na
+4. lugal an-ub-da limmu2-ba-ke4
+5. u4 nibru{ki}
+6. iri ki-ag2 {d}en-lil2-la2
+7. gu2-bi mu-un-du8
+$ blank space
+@column 2
+1. erin2-bi kaskal-ta ba-ra-an-zi-ga-a
+2. bad3-gal i3-si-in{ki}-na
+3. mu-un-du3
+4. bad3-ba
+5. {d}isz-me-{d}da#-gan#
+6. {d}en-lil2-da# a2-an-gal
+7. mu-bi-im
+$ blank space
+```
+
+### Tentative translation
+```
+i 1. Išme-Dagan,
+i 2. mighty man,
+i 3. king of Isin,
+i 4. king of the four quarters,
+i 5-7. when he removed the tax burden of Nippur, the city beloved of Enlil,
+ii 1. (and) withdrew its troops from (military) campaign,
+ii 2-3. he built the great wall of Isin.
+ii 4-7. The name of that wall is: "Išme-Dagan is strong with Enlil."
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001949 (Išme-Dagan 05). CDLI lists no publication for this exemplar; it is assigned to RIME 4.01.04.05. No ETCSL parallel.
+
+Glosses (ETCSRI Q001949): nita kalag "mighty man", anubda limmu "four quarters", ki aŋ "love", gun "tax/load" (ePSD2: gun "load; yield; rent, tax, tribute"), duh "loosen", erin "people, troops", kaskal "road, campaign", zig "rise, remove", bad gal "great wall", aŋal "strong", mu "name".
+
+**Reading variant:** CDLI i 7 writes gu2-bi; ETCSRI writes gun₂-bi. I follow ETCSRI's interpretation "taxes", which fits the verb du8 "to release". ETCSRI divides the first column's lines 6-7 into three lines and joins part of ii 1 differently, but the wording is otherwise the same. ETCSRI renders kaskal-ta ba-ra-an-zi-ga-a as exemption from military service; I give a slightly more literal rendering.
+
+Grammar: the temporal clauses begin with u4 (i 5); ii 1 ends in subordinating -a. ba-ra-an-zi-ga-a contains ba- and ablative elements (grammar.md G2). mu-un-du3 is past ḫamṭu. ii 7 mu-bi-im is a copular naming formula (G5). i 4 and several city names contain genitives (G4).
+
+**Number:** i 4 limmu2-ba = four (quarters); no measurement or arithmetic.
+
+No year name; CDLI dates it generally to Išme-Dagan.
+
+The photo shows a clay cone inscribed in two columns. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P230902 — CDLI Lexical 000001, ex. 050 & Literary 000821, ex. 41
+- CDLI: https://cdli.earth/artifacts/230902 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/230902)
+- One-line description: Joined Nippur fragments carrying a lexical list of rodents, mongooses and a turtle from Old Babylonian Ura 3; CDLI also links the object to an untranscribed proverb collection.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary; Wisdom or proverb
+- Museum no.: N 4047 + N 4846 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: BPOA 9 268 (N 4846) (history); JAOS 120 (pp. 383-399) 398 (history)
+- Images: /workspace/sumerian-tablets/batch17/P230902/P230902.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281703), wave 3
+- **Category: Lexical (drawn from the literary pool)**
+
+- **Confidence: Medium**
+
+### Plain English
+```
+I: traces (CDLI comment: probably entries with nim), field mouse, rodent with speckled eyes/face, destructive rodent (a small pest), destructive rodent (reduplicated form), rodent that breaks ... measuring vessels, mongoose, or rodent in general, ninka-mašmaš, a kind of rodent, turtle or tortoise.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P230902 = N 4047 
+#atf: use lexical 
+@tablet 
+@reverse 
+@column 1 
+$ 1 column traces 
+#probably nim items 
+@column 2 
+1'. [...] a-[...] 
+>>Q000001 366 
+2'. pesz2 igi gun3# 
+>>Q000001 367 
+3'. pesz2 nig2-gilim-ma 
+>>Q000001 368 
+4'. pesz2 nig2-gilim-gilim-ma 
+>>Q000001 369 
+5'. pesz2 MA? sila3 gaz-gaz 
+>>Q000001 370 
+6'. {d}nin-ka5(LUL) 
+>>Q000001 371 
+7'. {d}nin-ka5(LUL)-masz-masz 
+>>Q000001 372 
+8'. [...]-|KAxX|-na# 
+>>Q000001 373
+```
+
+### Tentative translation
+```
+Rev. i: traces (CDLI comment: probably entries with nim).
+Rev. ii 1'. [...] [field mouse(?)] ...
+2'. rodent with speckled eyes/face
+3'. destructive rodent (a small pest)
+4'. destructive rodent (reduplicated form)
+5'. rodent that breaks ... measuring vessels
+6'. mongoose, or rodent in general
+7'. ninka-mašmaš, a kind of rodent
+8'. [...] turtle or tortoise(?)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC DCCLT Q000001 (OB Nippur Ura 03), lines 366-373, and DCCLT P230902. CDLI's metadata also link the tablet to ETCSL 6.02.01 / Q000821 (Proverbs from Nippur), but the ATF transcribes only the lexical reverse; no proverb on this tablet could therefore be translated. CDLI lists BPOA 9, 268 and JAOS 120, 398; not consulted. This object came from batch5/lit_pool.json and is catalogued by CDLI as Literary and Wisdom; its transcribed content is nevertheless lexical.
+
+Glosses: DCCLT Q000001; ePSD2 peš "a large mouse"; Attinger 2023 peš₂ "(big) edible mouse", and peš₂-niĝ₂-gilim-ma "a small harmful rodent", literally a mouse that causes damage.
+
+**Variants and reading differences.** ii 1': DCCLT 366 peš₂-a-šag₄-ga "field mouse"; CDLI preserves only a-[...], so the completion is uncertain. ii 5': CDLI pesz2 MA? sila3 gaz-gaz; DCCLT peš₂-dugsila₃-gaz-gaz "meat measuring vessel rodent". I do not resolve MA?; the two readings may represent different signs [not verified]. ii 6'-7': CDLI {d}nin-ka5(LUL); DCCLT composite {d}nin-ka₆, glossed "mongoose or rodents in general". This is a difference in reading index between the transcriptions (cf. scholarship-review.md, disagreement 6); I keep CDLI's transliteration and use DCCLT's gloss. ii 8': DCCLT 373 niŋ₂-bun₂-na "turtle or tortoise"; CDLI has [...]-|KAxX|-na, consistent with that restoration.
+
+Grammar: lexical noun list without finite main verbs.
+
+Metrology: Old Babylonian Nippur. sila3 in ii 5' is a measuring vessel; only this use of the word occurs, with no numeral. In Ur III/OB, 1 sila ≈ 1 litre (metrology.md), irrelevant to a lexical animal name beyond identifying the vessel. No quantities.
+
+No date; CDLI lists none.
+
+The photo shows two faces of a small fragment, with N4047 on an edge. Both faces appear to bear writing; CDLI transcribes only the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P227147 — RIME 3/2.01.01.11, ex. 152
+- CDLI: https://cdli.earth/artifacts/227147 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/227147)
+- One-line description: Fragment of a cone on which Ur-Namma records building the Etemenniguru for Nanna at Ur.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Official or display
+- Museum no.: UM 35-01-150a (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Ur-Namma.00.00.00
+- Publications: RIME 3/2 .01.01.11, ex. 152 (primary); StOr 58 pp. 13f. (history); FAOS 9/2 p. 121 UM 35-01-150a (history)
+- Images: /workspace/sumerian-tablets/batch17/P227147/P227147.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281703), wave 3
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Nanna, the fearsome calf of An, the firstborn son of Enlil, his master, Ur-Namma, the mighty man, king of Ur, built his Etemenniguru for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P227147 = RIME 3/2.01.01.11, ex. 152
+#atf: lang sux 
+@object cone  
+@surface a 
+1. {d}nanna# 
+2. amar banda3{da} an-[na] 
+3. dumu-sag# 
+4. {d}en-lil2-[la2] 
+5. lugal-a-ni 
+6. ur-{d}namma# 
+7. nita# kal-ga# 
+8. lugal uri5#[{ki}]-ma-ke4# 
+9. e2#-temen#-ni2#-gur3#-ni 
+10. mu#-na-du3#
+```
+
+### Tentative translation
+```
+1-5. For Nanna, the fearsome calf of An, the firstborn son of Enlil, his master,
+6-8. Ur-Namma, the mighty man, king of Ur,
+9-10. built his Etemenniguru for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000939 (Ur-Namma 11), which agrees with CDLI P227147. ETCSRI reads amar ban₃-da "fierce calf"; CDLI amar banda3{da}. ePSD2 gives both "junior" and "wild, fierce" for banda₃. **Disagreement:** ETCSRI translates "fierce calf of An"; "young calf of An" is lexically possible too, given ePSD2's meanings. I follow ETCSRI's sense with "fearsome". ETCSRI reads nita kalag-ga where CDLI writes nita kal-ga; same words.
+
+Grammar: anticipatory nominal chain 1-5 resumes in the dative infix of mu-na-du3 (mu-na-n-du3); -ke4 in lugal uri5{ki}-ma-ke4 is genitive -ak + ergative -e. Possessive -ni in line 9 refers to Nanna, according to ETCSRI's "his E-temen-ni-guru". The temple name can be understood as "House, foundation platform that bears awe" [not verified]; I leave it untranslated.
+
+Metrology: none; no quantities are present.
+
+No year name; CDLI dates the object to Ur-Namma (Ur III, ca. 2100-2000 BC, Middle Chronology).
+
+The photo shows several views of a clay cone fragment, broken across the inscribed body, consistent with the damaged ends of lines 2 and 4. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P229876 — CDLI Literary 000482, ex. 017
+- CDLI: https://cdli.earth/artifacts/229876 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/229876)
+- One-line description: Nippur fragment of Lipit-Eštar B praising the king for sparing condemned people and establishing justice in Sumer and Akkad.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 06943 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: JCS 30 (pp. 33-61) 034 J  (history)
+- Images: /workspace/sumerian-tablets/batch17/P229876/P229876.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281703), wave 3
+- **Category: Literary**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+He/you knew how to keep a person alive from a heavy punishment, from the mouth of destruction, The powerful person does not commit robbery against him/anyone, The strong person does not make the weak person an oppressed one, He established justice in Sumer and Akkad ... body.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P229876 = CDLI Literary 000482, ex. 17 
+#atf: lang sux 
+@tablet 
+@obverse 
+@column 1 
+$ beginning broken 
+1'-3'. [nam-tag] dugud# [ka] garasz2#-kam [lu2 ti]-le mu-ni-in#-zu 
+>>Q000482 035 
+4'-5'. a2#-tuku sa-gaz nu-mu-un#-szi#-ak#-[e] 
+>>Q000482 036 
+6'-7'. kal-ga si#-ga szaga-sze3 nu-mu#-un#-[ak-e] 
+>>Q000482 037 
+8'-9'. nig2-si-sa2 ki-en#-gi# ki#-[uri-a] mu#-ni#-gar# x [...] 
+>>Q000482 038 
+# x is su of following line of composition? 
+>>Q000482 039 
+$ rest broken 
+@column 2 
+$ broken 
+@reverse 
+@column 1 
+$ broken 
+@column 2 
+$ beginning broken 
+$ (to be done) 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. i 1'-3'. [He/you] knew how to [keep a person alive] [from a heavy punishment], from the mouth of destruction.
+4'-5'. The powerful person does not commit robbery against him/anyone(?).
+6'-7'. The strong person does not [make] the weak person an oppressed one.
+8'-9'. He established justice in Sumer and [Akkad] ... [body ...].
+Obv. ii and reverse: not transcribed.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 2.5.5.2, Lipit-Eštar B, lines 35-39. CDLI lists JCS 30, 33-61, 34 J; not consulted. Restorations in the ATF are CDLI's.
+
+Glosses: ePSD2 Sagaz "robber, murderer; robbery"; šaŋa "(to be) afflicted, oppressed"; garaš "catastrophe". ETCSL glosses garac2 as destruction and translates the passage as freeing someone "from the severe punishment, from the jaws of destruction".
+
+**Person.** ETCSL translates the whole passage as a second-person address: "you know how to free ... you have established justice". The finite forms on this tablet, mu-ni-in-zu and mu-ni-gar, carry no second-person marking; they can be intransitive first/second person or transitive third person. I render them literally and give the second-person alternative for the first sentence, marking the uncertainty.
+
+**Variants.** 4'-5' sa-gaz agrees with ETCSL's segmented sa gaz. The terminative -szi- in nu-mu-un-szi-ak is not represented in ETCSL's English; I mark the presumed target as uncertain. 7': CDLI szaga-sze3; ETCSL ce29-ec2 = še29-eš2, a spelling of the same word. 8'-9': CDLI marks the unidentified x as possibly su, the first sign of the following composite line su kalam-ma mu-dug3 "it made the flesh of the Land pleasant", and refers to Q000482 039.
+
+The scribe wrote each verse of the composition on more than one physical line. CDLI marks the reverse ii as still to be done.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a worn tablet fragment with several cracks and traces of writing on both sides, consistent with CDLI's untranscribed reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+
+## P429871 — RIME 4.04.01.02, ex. add068
+- CDLI: https://cdli.earth/artifacts/429871 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/429871)
+- One-line description: Tablet from Uruk recording Sîn-kāšid's construction of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: Uruk (mod. Warka)
+- Genre: Official or display
+- Museum no.: StBi 00717 (Studium Biblicum Franciscanum Archaeological Museum, Jerusalem)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P429871/P429871.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281704), wave 4
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, the palace of his kingship, built, That is: Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, built his royal palace.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P429871 = RIME 4.04.01.02, ex. add68 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. e2-gal 
+6. nam-lugal-la-ka-ni 
+@reverse 
+1. mu#-du3 
+$ double ruling 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1-4. Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum,
+5-6. the palace of his kingship
+Rev. 1. built.
+That is: Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, built his royal palace.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q002239 (Sin-kašid 02). This is another witness of the same composition as P270719 in this batch, translated separately as its own object.
+
+Variants: CDLI writes the king's name {d}suen-ga-szi-id; ETCSRI writes {d}suen-ka₃-ši-id. CDLI unu{ki}-ga and kal-ga correspond to ETCSRI unug{ki}-ga and kalag-ga. These are differences of transliteration convention; the reading of the name as Sîn-kāšid is agreed. The final verb is CDLI's mu#-du3, with a damaged mu.
+
+Grammar: e2-gal nam-lugal-la-ka-ni = e2-gal nam-lugal-ak-ani, "his palace of kingship", with genitive -ak and possessive -ani. The ergative subject is unmarked in writing. mu-du3 is a ventive ḫamṭu form with an unwritten third-person agent. Amnanum is left as a proper name, as in ETCSRI.
+
+Metrology: no quantities. No year name; CDLI dates the tablet to Sîn-kāšid, Early Old Babylonian (ca. 2000-1900 BC, MC).
+
+The photo shows a well-preserved six-line obverse and a reverse with a short first line, the double ruling, and blank space below, consistent with the ATF. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P280746 — CDLI Literary 000347, ex. 051
+- CDLI: https://cdli.earth/artifacts/280746 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/280746)
+- One-line description: Nippur fragment of Dumuzid's Dream in which Utu gives Dumuzid gazelle hands and feet so that he escapes the demons.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 7000 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Alster, Dumuzi 047 H', pl. XVI, N 7000 (history)
+- Images: /workspace/sumerian-tablets/batch17/P280746/P280746.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281704), wave 4
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.4.3, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.4.3
+
+- **Confidence: Medium**
+
+### Plain English
+```
+My ...; let me carry it away there, he accepted, after he had placed, to ... he carried his life away, to me?
+```
+
+### Transliteration (CDLI ATF)
+```
+&P280746 = N 7000
+#atf: lang sux
+#link: def A = Q000347 = Dumuzid's dream
+@tablet
+@obverse
+1. [...]-mu# ga-ba-szi-de6
+>>A 173
+2. [...] [szu ba-szi]-in-ti
+>>A 174
+3. [...] [u3-mu]-ni#-in-se3
+>>A 176
+4. [...] [u3-mu]-ni#-in-se3
+>>A 177
+5. [...]-esz#? zi#-ni ba-szi-in-de6
+>>A 179
+6. [...]-ma#-an-ze2#?-[...] x
+>>A 180
+$ n lines broken
+@reverse
+$ blank
+```
+
+### Tentative translation
+```
+Obv. 1. [...] my [...]; let me carry [it] away there.
+2. [...] [he accepted].
+3. [...] [after he had placed (changed?) ...]
+4. [...] [after he had placed (changed?) ...]
+5. [to ...] he carried his life away.
+6. [...] ... to me? ...
+Rest broken. Reverse blank.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.4.3, Dumuzid's dream, lines 173-181. CDLI lists Alster, Dumuzi 047 H'; not consulted. In the composite, Dumuzid asks Utu to let him carry his life to Ku-bireš-dildareš; Utu accepts his tears as a gift, changes his hands and feet into those of a gazelle, and Dumuzid escapes. The left halves of all six lines are lost here, so the translation above renders only the preserved or CDLI-restored portions; the names and objects come from the composite.
+
+Glosses: ETCSL glosses zi as "life (breath)", de6 as "to carry", szu ti as "to approach" (composite translation "accepted"), and sig10 as "to place".
+
+**Variants and line alignment.** CDLI links its line 6 to composite line 180 (ETCSL 180: the demons searched for him but did not find him). The preserved traces [...]-ma-an-ze2?-[...] x do not match ETCSL 180; they resemble ETCSL 181 ja2-nam-ma-an-ze2-en, an exhortation meaning "come on". I therefore flag CDLI's alignment as uncertain [not verified]. ETCSL 173 has zi-ju10 "my life"; CDLI preserves only [...]-mu#, consistent with that first-person possessive. Line 5 [...]-esz#? is consistent with the terminative ending of the place name. CDLI writes se3 in lines 3-4 where ETCSL writes sig10, the same verb "to place".
+
+Grammar: ga-ba-szi-de6 is a first-person cohortative (ga-); u3-mu-ni-in-se3 has the anterior/conditional prefix u3-; ba-szi-in-de6 has terminative -szi- pointing to the destination.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a fragment inscribed only on its right-hand surviving portion, with N7000 written on the edge and on the uninscribed reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P432770 — RIME 4.04.01.02, ex. add131
+- CDLI: https://cdli.earth/artifacts/432770 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/432770)
+- One-line description: Montserrat tablet of unknown provenience recording Sîn-kāšid's building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: MM 1205 (Montserrat Museum, Barcelona, Spain)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: AuOr 15, p.69-98 p. 79 MM 1205 (history)
+- Images: /workspace/sumerian-tablets/batch17/P432770/P432770.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281704), wave 4
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P432770 = RIME 4.04.01.02, ex. add131 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. [e2]-gal# 
+@reverse 
+1. nam#-lugal#-la#-ka#-ni# 
+2. mu-du3  
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Sîn-kāšid,
+2. the mighty man,
+3. king of Uruk,
+4. king of Amnanum,
+5. [the pal]ace
+Rev. 1. of his kingship
+2. built.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q002239 (Sin-kašid 02). Same composition as P429871 and P270719, but this tablet divides the text differently: only five lines are on the obverse, and the sixth composite line begins the reverse.
+
+The wording agrees with ETCSRI. CDLI uses the transliteration {d}suen-ga-szi-id, kal-ga and unu{ki}; ETCSRI uses {d}suen-ka₃-ši-id, kalag-ga and unug{ki}. These conventions do not change the translation. The first sign of obv. 5 is restored.
+
+Grammar: e2-gal nam-lugal-la-ka-ni contains genitive -ak and possessive -ani: "the palace of his kingship". mu-du3 = ventive mu- + du3 in the ḫamṭu; the transitive agent is not written.
+
+Metrology: no quantities. No year name; CDLI assigns the tablet to Sîn-kāšid, Early Old Babylonian (ca. 2000-1900 BC, MC).
+
+The photo shows the obverse bottom broken through the fifth line and a worn reverse bearing two lines and the museum number MM 1205. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278544 — CDLI Literary 000365, ex. 072
+- CDLI: https://cdli.earth/artifacts/278544 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278544)
+- One-line description: Nippur fragment of Gilgameš and Ḫuwawa A: the journey to the cedar forest, and Enkidu's description of Ḫuwawa followed by Gilgameš's encouragement.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 3516 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: ZA 80 (pp. 165-203) 198 (history); ZA 81 (pp. 165-233) 165-233 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P278544/P278544.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281704), wave 4
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+His ... ... poured/cast, he set his foot there, of the boxwood trees ... strikes/fells, they went with, of a lion, eagle's talons, indeed they will bring/guide, cedar; his heart did not find it, cedar; his heart found it, seek, he is striking/felling, he fastened/built ... for, stood, he answers, you did not ... him; you do not seize your heart, he/it seizes, is of, of, thrusting/pushing, approaching with, ride/travel, teeth; may she laugh, weep, sink/drown, cover, I/you, traces.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278544 = ZA 80, 196 
+#atf: lang sux
+#link: def A = Q000365 = Gilgamesh and Huwawa, version A
+@tablet
+@obverse
+$ n lines broken
+1. [...]-ga2-ka-ni [...]-de2
+>>A 55
+2. [...] giri3#-ni bi2-in-gub
+>>A 56
+3. [...] {gisz#}taszkarin-na-ka [...]-sag3-ge
+>>A 57
+4. [...]-re7#-esz-am3 [...]
+>>A 58
+5. [...]-ga2# umbin hu-ri2-in-na
+>>A 59
+6. [...] hu#-mu-ni-in-tum2-tum2-mu
+>>A 60
+7. [...]-eren sza3-ga-ni nu-mu-ni-in-pa3 
+>>A 61
+8. [...]-eren sza3-ga-ni mu-ni-in-pa3
+>>A 62
+9. [...]-kin
+>>A 63
+10. [...] al-sag3-ge
+>>A 64
+11. [...] x# x# bi2-du3 [...]-a-sze3
+>>A 65
+12. [...]-gub
+>>A 66
+$ n lines broken
+@reverse
+$ n lines broken
+1. [...]-gi4#-gi4
+>>A 97
+2. [...]-a# sza3 nu-mu-ni-dab5-be2-en
+>>A 98
+3. [...]-ni#-dab5-be2
+>>A 99
+4. [...]-la#-kam
+>>A 100
+5. [...]-ka
+>>A 101
+6. [...]-du7#-da
+>>A 102
+7. [...]-da#-te-ge26-e-da
+>>A 103
+8. [...]-u5
+>>A 104
+9. [...]-zu2 he2-li9-li9
+>>A 105
+10. [...]-sze8#-sze8
+>>A 106
+11. [...]-su#
+>>A 107
+12. [...]-da#
+>>A 108
+13. [...]-szu2#
+>>A 109
+14. [...]-en#
+>>A 110
+15. [...] x [...] x
+>>A 111
+16. [...] x
+>>A 112
+```
+
+### Tentative translation
+```
+Obv. 1. [...] his [...] [...] poured/cast
+2. [...] he set his foot there.
+3. [...] of the boxwood trees [...] strikes/fells
+4. [...] they went with [...]
+5. [...] of [a lion], eagle's talons
+6. [...] indeed they will bring/guide
+7. [...] cedar; his heart did not find it.
+8. [...] cedar; his heart found it.
+9. [...] seek
+10. [...] he is striking/felling.
+11. [...] ... he fastened/built [...] for [...]
+12. [...] stood.
+
+Rev. 1. [...] he answers.
+2. [...] you did not [...] him; you do not seize [your] heart.
+3. [...] he/it seizes [...]
+4. [...] is of [...]
+5. [...] of [...]
+6. [...] thrusting/pushing [...]
+7. [...] approaching with [...]
+8. [...] ride/travel
+9. [...] teeth; may she laugh.
+10. [...] weep
+11. [...] sink/drown(?)
+12. [...] ... 
+13. [...] cover(?)
+14. [...] I/you
+15-16. traces
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.1.5, Gilgameš and Ḫuwawa A. CDLI lists ZA 80, 198 and ZA 81, 165-233; not consulted. The ATF header cites ZA 80, 196, while CDLI's catalogue gives 198.
+
+Context from the composite (not fully preserved here): Gilgameš orders weapons cast and trees felled in a shaded grove; Utu's seven helpers guide him; at the seventh mountain range he finds the cedar he wants. On the reverse, Enkidu describes Ḫuwawa and proposes to return to the city; Gilgameš answers with sayings about mutual help.
+
+Glosses: ePSD2 taškarin "box tree, boxwood"; other glosses from ETCSL. ETCSL's glossary gives hašhur as "apple (tree)", while its translation says "apricot trees"; that word is lost on this tablet.
+
+**Variants.** Obv. 1 ends [...]-ga2-ka-ni [...]-de2, whereas ETCSL 55 has a2 nam-ur-saj-ni im-ma-ni-de2-de2; the preserved -ga2-ka-ni suggests a genitive phrase, possibly differing from ETCSL. Obv. 3 has singular [...]-sag3-ge against ETCSL im-ma-ni-sag3-sag3. Between composite lines 61 and 62, ETCSL records alternative sequences for the intervening mountain ranges; on this tablet only one negative line is transcribed before the positive discovery, which may reflect a shortened copy. Obv. 11 bi2-du3 does not appear in the damaged ETCSL line 65.
+
+Rev. 2-3: CDLI rev. 2 sza3 nu-mu-ni-dab5-be2-en; rev. 3 has [...]-ni-dab5-be2 without the final -en, whereas ETCSL 99 has mu-ni-dab5-be2-en. Literally "to seize the heart" is idiomatic; ETCSL renders it "vex". Rev. 6-9 and 11-14 are endings only. In particular, rev. 14 -[en] differs from ETCSL 110 nu-te-en-te-en and could preserve part of that reduplicated verb.
+
+Grammar: obv. 7-8 are a negative/positive pair with pa3 "to find". hu- in obv. 6 and he2- in rev. 9 are precative/affirmative prefixes.
+
+Metrology: no numerals are preserved on this fragment; the ordinal mountain numbers occur only in the composite. No date or year name.
+
+The photo shows a narrow fragment with two inscribed faces, one of which tapers where the lower reverse breaks away, consistent with the largely lost final lines. The museum number N3516 is written on an uninscribed-looking surface. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P234380 — RIME 3/1.01.07.048, ex. 065
+- CDLI: https://cdli.earth/artifacts/234380 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/234380)
+- One-line description: British Museum cone fragment recording Gudea's construction of the Eĝidru for Ningirsu; most of the text is restored.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Official or display
+- Museum no.: BM 090879 (was BM 012007) (British Museum, London, UK)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: RIME 3/1 .01.07.048, ex. 065 (primary); Fs Owen p.143-158 p. 152-156 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P234380/P234380.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281704), wave 4
+- **Category: Royal inscription**
+- **Confidence: Medium**
+
+### Plain English
+```
+For Ningirsu, the mighty warrior of Enlil, his master, Gudea, ruler of Lagaš, the man who built Ningirsu's Eninnu, built for him his Eĝidru, his house of seven corners/niches.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P234380 = RIME 3/1.01.07.048, ex. 65 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nin#-[gir2-su] 
+2. ur-sag# [kal-ga] 
+3. {d}en#-[lil2-la2] 
+4. lugal-[a-ni] 
+5. gu3-de2#-[a] 
+6. ensi2# 
+7. lagasz#[{ki}] 
+8. lu2 [e2-ninnu] 
+9. {d}nin#-[gir2-su-ka] 
+10. in-[du3-a] 
+11. e2-[PA e2 ub 7(asz@c)-a-ni] 
+12. mu#-[na-du3] 
+$ blank space
+```
+
+### Tentative translation
+```
+1-4. For Nin[girsu], [the mighty] warrior of En[lil], [his] master,
+5-7. Gude[a], ruler of Lagaš,
+8-10. the man who [built Ningirsu's Eninnu],
+11-12. [built for him his Eĝidru, his house of seven corners/niches].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000915 (Gudea 048). Restorations are those of CDLI and agree with ETCSRI; they constitute most of the inscription.
+
+Reading differences: CDLI leaves the temple name as e2-[PA ...]; ETCSRI reads e₂-ŋidru, "house of the sceptre". CDLI writes the numeral 7(asz@c); ETCSRI writes imin. ETCSRI translates ub as "niches", while its gloss gives "corner"; I retain both possibilities.
+
+Grammar: lines 1-4 are an anticipatory beneficiary resumed by the dative -na- in mu-na-du3. Lines 8-10 lu2 ... in-du3-a are a relative construction, literally "the man who built ...". The possessive -a-ni in line 11 is taken by ETCSRI as referring to Ningirsu.
+
+Metrology: the only numeral, seven, is entirely restored and counts architectural corners/niches; no measurement system applies.
+
+No year name; CDLI dates the object to Gudea, Lagash II (ca. 2200-2100 BC, MC).
+
+The photo shows a cone head with a broken shaft, and the inscription is broken along its right side, matching CDLI's extensive restorations. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P268980 — CDLI Literary 000583, ex. 003
+- CDLI: https://cdli.earth/artifacts/268980 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/268980)
+- One-line description: Nippur copy of a variant version of Inim-Inana's letter to Enlil-massu, followed by the opening of Inanaka's letter to Nintinuga.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary letter and letter-prayer
+- Museum no.: CBS 13986 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P268980/P268980.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281704), wave 4
+- **Category: Literary letter**
+- Parallel source: ETCSL composition 3.3.11, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.3.11
+
+- **Confidence: Low**
+
+### Plain English
+```
+Say to Enlil-massu:, this is what Inim-Inana says, They told me something, and I rejoiced falsely / beyond measure, May the precious protective goddess of one's lifetime; Lugal-šu2, Nabi-Enlil and Enlil-alsaĝ, the scholars who go before ...; Ninimma, your god/goddess, and Nisaba, the lady of broad wisdom, give you wisdom, What was written on the tablet, (and that) the city does not return anything, ... you did not know, One share left behind ... your physicians / ... — do not touch it!, It is urgent (literally: it is a flood), To Nintinuga, the faithful steward of the Ekur, the physician of the Land, say:.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P268980 = CBS 13986
+#atf: lang sux
+#link: def A = Q000583 = Inim-Inana to Enlil-massu
+#link: def B = Q000582 = Inanaka to the goddess Nintinuga
+@tablet
+1. {disz}{d}en-lil2-mas-su-ra u3-na-du11
+>>A 1
+2. {disz}inim-{d}inanna-ke4 na-ab-be2-a
+>>A 2
+3. inim na-me ma-an-ne-esz-ma LUL-ASZ ba-hul2-en
+>>A 3
+4. {d}lamma-u4-ti-la-a kal-la 
+>>A 4
+5. {disz}lugal-szu2
+>>A 4
+6. na-bi-{d}en-lil2 u3 {d}en-lil2-al-sa6
+>>A 5
+7. um-mi-a szu igi du-ke4-ne
+>>A 6
+8. {d}nin-imma3 dingir-zu u3 {d}nidaba nin gesztug2 dagal-ke4 gesztug2 ha-ra-ab-szum2-mu-ne
+>>A 7
+>>A 8
+>>A 9
+9. nig2 im-ma im-sar-re-a iri szu-bi nu-gi4 al-a nu-e-zu-u3#
+>>A 10
+>>A 11
+10. 1(disz) hal tak4-tak4 a-zu-ne 
+>>A 14
+11. szu# nam#-bi2#-te-en-te
+>>A 14
+12. a-ma-ru-kam
+>>A 15
+13. {d}nin-tin-ug5-ga agrig zid e2-kur-ra
+>>B 1
+14. a-zu kalam-ma-ra u3-na-[du11]
+>>B 2
+```
+
+### Tentative translation
+```
+1. Say to Enlil-massu:
+2. this is what Inim-Inana says.
+3. They told me something, and I rejoiced falsely(?) / beyond measure(?).
+4-8. May the precious protective goddess of one's lifetime; Lugal-šu₂, Nabi-Enlil and Enlil-alsaĝ, the scholars who go before ...; Ninimma, your god/goddess, and Nisaba, the lady of broad wisdom, give you wisdom.
+9. What was written on the tablet, (and that) the city does not return anything(?), ... you did not know.
+10-11. One share left behind ... your physicians(?) / ... — do not touch it!
+12. It is urgent (literally: it is a flood).
+13-14. To Nintinuga, the faithful steward of the Ekur, the physician of the Land, s[ay]:
+```
+
+### Notes / uncertain words
+Parallel sources: ETCSL 3.3.11 and ORACC literary Q000583 (Inim-Inana to Enlil-massu); ETCSL 3.3.10 and ORACC Q000582 (Inanaka to Nintinuga). CDLI describes this witness as possibly a new version. No publication is listed by CDLI.
+
+**Variants from ETCSL 3.3.11.** Line 3: ba-hul2-en is clearly first person; ETCSL has ba-hul2-le. CDLI leaves LUL-ASZ uninterpreted; ETCSL transliterates lul-aš and translates "beyond exaggeration". Literally "falsely" is possible, since ETCSL glosses lul as false; I flag both. Line 4: kal-la against ETCSL kal-le. Line 7: szu igi du-ke4-ne, whereas ETCSL has cu igi du-zu-ne "who precede you"; this tablet lacks the second-person possessive. CDLI groups ETCSL 7-9 into line 8. Line 9: al-a against ETCSL al-me-a. ETCSL renders the city phrase as "the city would be unforthcoming"; the Sumerian is literally the city not returning its hand.
+
+This tablet omits ETCSL 12-13, the shipment of silver, a garment and sashes. Lines 10-11 differ substantially: CDLI has 1(disz) hal tak4-tak4 a-zu-ne, while ETCSL 14 has ha-la da13-da13 da-da ama-zu "the remaining assets ... your mother". CDLI's a-zu-ne could be read as plural a-zu "physicians", possibly influenced by the following letter; alternatively it may be a faulty copy. The ETCSL translation makes the mother the prohibited person. I leave the subject here uncertain [not verified]. The prohibition szu nam-bi2-te-en-te corresponds to ETCSL cu nam-bi2-te-en-tej3, "should not approach/touch".
+
+Grammar: standard letter formula u3-na-du11 "say to him/her" and na-ab-be2-a "what he/she says". Line 8 has precative ha- and second-person dative -ra-. ePSD2 gives agrig as "steward, housekeeper"; ETCSL translates "reliable stewardess". ETCSL renders a-ma-ru-kam idiomatically as "It is urgent."
+
+Metrology: line 10 has the count 1(disz), one share; no weight or capacity is given. The silver and textiles of ETCSL 12 are absent from this tablet.
+
+No date or year name.
+
+The photo shows one face densely inscribed and the other with a few lines at the top (CDLI metadata counts 13 and 3 lines), although CDLI's ATF numbers the text continuously. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P226920 — RIME 3/2.01.02.010, ex. 23
+- CDLI: https://cdli.earth/artifacts/226920 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226920)
+- One-line description: Complete clay cone from Girsu recording Šulgi's construction of a temple for Nanše, lady of the boundaries.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: NYPLC 150 (New York Public Library, New York, New York, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.00.00.00
+- Publications: RIME 3/2 01.02.010, ex. 23 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P226920/P226920.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281704), wave 4
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Nanše, lady of the boundaries, his lady, Šulgi, the mighty man, king of Ur, built her Ešeššešĝara for her.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226920 = RIME 3/2.01.02.10, ex. 23
+#atf: lang sux 
+@object cone 
+@obverse 
+1. {d}nansze 
+2. nin in-dub-ba 
+3. nin-a-ni 
+4. szul-gi 
+5. nita kal-ga 
+6. lugal uri5{ki}-ma-ke4 
+7. e2 szesz-szesz-gar-ra-ka-ni 
+8. mu-na-du3
+$ blank space
+```
+
+### Tentative translation
+```
+1-3. For Nanše, lady of the boundaries, his lady,
+4-6. Šulgi, the mighty man, king of Ur,
+7-8. built her Ešeššešĝara for her.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000964 (Šulgi 10). The text agrees completely. CDLI writes szesz-szesz-gar-ra and uri5{ki}; ETCSRI writes šeš-šeš-ŋar-ra and urim₅{ki}, conventional differences only. I leave the temple name untranslated, as ETCSRI does.
+
+Grammar: lines 1-3 name the beneficiary, resumed by -na- in mu-na-du3. The -ni of line 3 is Šulgi's ("his lady"); the -ni of line 7 is taken as Nanše's, following ETCSRI. Sumerian -ani does not distinguish gender. lugal uri5{ki}-ma-ke4 ends in genitive + ergative. Šulgi's name is written without the divine determinative.
+
+Metrology: no quantities. No year name; CDLI dates the cone to Šulgi, Ur III (ca. 2100-2000 BC, MC).
+
+The photo shows a complete pointed cone rotated through several views, with the inscription on one part of the body and the rest uninscribed. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356451 — CDLI Literary 000782, ex. 035
+- CDLI: https://cdli.earth/artifacts/356451 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356451)
+- One-line description: Nippur fragment of the Instructions of Šuruppak, with advice on fields and houses, quarrels, theft and other conduct.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Alster, Shuruppak 026, pl. XI (history)
+- Images: /workspace/sumerian-tablets/batch17/P356451/P356451.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281704), wave 4
+- **Category: Literary**
+- Parallel source: ETCSL composition 5.6.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.5.6.1
+
+- **Confidence: Low**
+
+### Plain English
+```
+Transgress/cross, behind you, force, my neck, you plough: it is a stake of life/breath, make; the people will surely damage it for you, you extend it; it is a place where there is a bond/crowd, bring; you will seize that man / surely that man seizes you, you, do not open/inspect; its flood, do not go/bring, for ...; the testimony/witness, placed/put, do not widen, do not kill yourself, the money chest, do not, caught, he is indeed a slave, do not ... slash/cut, ... do not, lost.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356451 = CDLI Literary 000782, ex. 035
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. [...]-ta#-bala#-[...] 
+>>Q000782 012 
+2'. [...] egir#?-zu-sza-[...] 
+>>Q000782 014 
+3'. [...] nam#-silig gu2-ga2-[...] 
+>>Q000782 015 
+4'. [...]-e-ur11 uru4{ru} zi bulug-ga-am3 
+>>Q000782 016 
+5'. [...]-du3 a-ug3-e sza-ra-eb-hul#-[...] 
+>>Q000782 017 
+6'. [...]-bi2#-ib-la2-e KESZ2-da gal2-la-am3 
+>>Q000782 018 
+7'. [...]-tum3 lu2-be sze-ba-e-dab5-be2 
+>>Q000782 019 
+8'. [...]-mu-e-x-x 
+>>Q000782 020 
+9'. [...] du8# na-an-ak uru2-bi sza-[...] 
+>>Q000782 021 
+10'. [...] nam-bi2-DU-[...] 
+>>Q000782 022 
+11'. [x]-de3# ki#-inim-bi x [...] 
+>>Q000782 023 
+$ rest broken 
+@reverse 
+$ beginning broken 
+1'. [...]-ra#-si-ga 
+>>Q000782 026 
+2'. [...]-ra#? nam-mu-dagal?-NE 
+>>Q000782 027 
+3'. [...] ni2#-zu nam-mu-usz2-e 
+>>Q000782 028 
+4'. [...] mi-si-sahar-ra nam-[...] 
+>>Q000782 029 
+5'. [...]-dab5# sag na-nam# 
+>>Q000782 030 
+6'. [...] nam-mu#-[...]-bi2#-bar-[re] 
+>>Q000782 030 
+7'. [...] nam-mu# [...] 
+>>Q000782 032 
+8'. [...] nam#-[...] 
+>>Q000782 033 
+9'. [...] 
+>>Q000782 153 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. 1'. [...] transgress/cross [...]
+2'. [...] behind you [...]
+3'. [...] force, my neck(?) [...]
+4'. [...] you plough: it is a stake(?) of life/breath(?) [...]
+5'. [...] make; the people will surely damage it for you [...]
+6'. [...] you extend it; it is a place where there is a bond/crowd.
+7'. [...] bring; you will seize that man(?) / surely that man seizes you(?).
+8'. [...] you ... 
+9'. [...] do not open/inspect; its flood [...]
+10'. [...] do not go/bring [...]
+11'. [...] for [...]; the testimony/witness [...]
+
+Rev. 1'. [...] placed/put [...]
+2'. [...] do not widen(?) ...
+3'. [...] do not kill yourself.
+4'. [...] the money chest(?), do not [...]
+5'. [...] caught, he is indeed a slave.
+6'. [...] do not [...] slash/cut [...]
+7'-8'. [...] do not [...]
+9'. lost
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 5.6.1, The instructions of Šuruppak, lines 12-33. CDLI lists Alster, Shuruppak 026, pl. XI; not consulted. ETCSL supplies the lost beginnings: do not locate or plough a field on a road, dig a well in one's field, build beside a public square, stand surety, get involved in quarrels, steal, or break into houses.
+
+Glosses: ePSD2 namsilig "force"; bulug "needle, drill; chisel; seal pin; stake; boundary". ETCSL leaves both obv. 3'-4' explanations untranslated and glosses the second part of its line 15 as meaning unknown.
+
+**Variants and alignment.** Obv. 2' egir?-zu-sza-[...] does not match ETCSL 14, which concerns buying a braying donkey. Obv. 4' uru4{ru} repeats the verb; ETCSL 16 has nam-ba-e-ur11-ru. Obv. 5' a-ug3-e against ETCSL uj3-e "people"; the initial a- may be the end of a lost word. Obv. 7' lu2-be sze-ba-e-dab5-be2 against ETCSL lu2-bi ca-ba-e-dab5-be2. ETCSL makes the other man the agent in English ("that man will have a hold on you"); the written form can be read with a second-person agent, so I mark the syntax uncertain. Obv. 11' ki-inim-bi against ETCSL lu2-ki-inim-ma.
+
+Rev. 2' does not resemble ETCSL 27. Rev. 3': CDLI reads nam-mu-usz2-e "do not kill"; ETCSL leaves BAD unresolved. Rev. 4': CDLI mi-si-sahar-ra; ETCSL mi-si-IC-ra, translated "money chest (?)". Rev. 6' is linked by CDLI to composite line 30, but ETCSL 31 has tun3 ... na-an-style prohibition nam-bi2-ib-bar-re-e, "do not cut yourself with an axe"; ETCSL 31 fits this line better. This may be a numbering difference between the composites [not verified]. Rev. 9' is blank in the ATF and is linked to composite line 153.
+
+Grammar: nam- and na-an- are prohibitive; sza-/sze- are modal prefixes.
+
+Metrology: no numerals or measures preserved. No date or year name.
+
+The photo shows a fragment inscribed on both faces, with the left side of the obverse text broken away. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P265216 — RIME 1.14.20.01, ex. 78
+- CDLI: https://cdli.earth/artifacts/265216 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/265216)
+- One-line description: Nippur fragment of a Lugalzagesi votive vase describing the town of Ki-an rejoicing and the king's offerings to Enlil.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Official or display
+- Museum no.: CBS 09928 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Lugalzagesi.00.00.00
+- Publications: RIME 1 14.20.01, ex. 78 (primary); FAOS 5/2 Lugalzagesi 1, A, CBS 09928 (history)
+- Images: /workspace/sumerian-tablets/batch17/P265216/P265216.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281704), wave 4
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: Medium**
+
+### Plain English
+```
+broken, traces, including a place-name determinative and perhaps -si; not translatable, Ki-an ... lifted its neck toward heaven, Lugalzagesi, king of Uruk ..., king of the Land, the evening and morning meals for Enlil, his master, lost.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P265216 = RIME 1.14.20.01, ex. 78 
+#atf: lang sux 
+@object vase 
+@surface a 
+@column 1 
+$ broken 
+@column 2 
+$ beginning broken 
+1'. [...] 
+>>Q001379 n 
+2'. [...] 
+>>Q001379 n 
+3'. [...] x 
+>>Q001379 n 
+4'. [...]{ki#?} 
+>>Q001379 n 
+5'. [...] 
+>>Q001379 n 
+6'. [...] 
+>>Q001379 n 
+7'. [...] 
+>>Q001379 n 
+8'. [...]-si#? 
+>>Q001379 n 
+9'. [...] x 
+>>Q001379 n 
+10'. [...] x 
+>>Q001379 n 
+$ rest broken 
+@column 3 
+$ beginning broken 
+1'. |KI.AN|#{ki#}-[x] 
+>>Q001379 092 
+2'. gu2 an#-[x] 
+>>Q001379 093 
+3'. mu-dab6#-[x] 
+>>Q001379 094 
+4'. lugal-za3#-[...] 
+>>Q001379 095 
+5'. lugal unu[{ki}-x] 
+>>Q001379 096 
+6'. lugal kalam#-[x] 
+>>Q001379 097 
+7'. |KIN.KIN|#-ma 
+>>Q001379 098 
+8'. {d}en#-[x] 
+>>Q001379 099 
+9'. lugal#-[x] 
+>>Q001379 100 
+10'. [...] 
+>>Q001379 101 
+$ rest broken
+```
+
+### Tentative translation
+```
+Col. i: broken.
+Col. ii 1'-10': traces, including a place-name determinative and perhaps -si; not translatable.
+Col. iii 1'-3'. Ki-a[n ...] lifted(?) [its] neck [toward] hea[ven].
+4'-6'. Lugalza[gesi], king of Uru[k ...], king of the La[nd ...]
+7'-9'. the evening and morning meals [for] En[lil], [his] master,
+10'. lost.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q001379 (Lugal-zage-si 1), ii 46-iii 9. Same composition as P264977 in this batch. The completions in my translation are based on ETCSRI; CDLI itself leaves the missing signs unspecified.
+
+Reading: CDLI writes |KI.AN|{ki}, |KIN.KIN|-ma; ETCSRI normalizes these as ki-an{ki} and kiŋ₂-sig kiŋ₂-nim-ma, "morning and evening meals". The final -ma on this tablet supports the same phrase. iii 3' mu-dab6-[x] corresponds to ETCSRI mu-dab6-zig3 "raised". ETCSRI uses the modern name Kian.
+
+Grammar: gu2 ... zig3, literally "to raise the neck", expresses pride or flourishing. The following sentence of the composite, not preserved here, says that the king provided food offerings and libations for Enlil at Nippur.
+
+Metrology: no quantities. No year name; CDLI dates the vase to Lugalzagesi, ED IIIb (ca. 2500-2340 BC, MC).
+
+The photo shows a curved fragment of pale stone with ruled lines and a column divider, marked 9928. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P231091 — CDLI Literary 000482, ex. 012
+- CDLI: https://cdli.earth/artifacts/231091 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/231091)
+- One-line description: Small Nippur fragment of Lipit-Eštar B concerning the powerful who no longer commit robbery.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 4671 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: 37.0 x 30.0 x 20.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: BPOA 9 177 (history)
+- Images: /workspace/sumerian-tablets/batch17/P231091/P231091.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281704), wave 4
+- **Category: Literary**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+He/you knew, The powerful person does not commit robbery against anyone, the strong person, the weak person.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P231091 = CDLI Literary 000482, ex. 12 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. [... mu]-ni#-zu#? 
+>>Q000482 035 
+2'-3'. [a2]-tuku# sa-gaz# [nu-mu]-un#-szi-ak-[e] 
+>>Q000482 036 
+4'. [kal-ga] si#-[ga] 
+>>Q000482 037 
+$ rest broken 
+@reverse 
+$ broken
+```
+
+### Tentative translation
+```
+Obv. 1'. [...] [he/you] knew(?)
+2'-3'. [The pow]erful person [does not] commit robbery against [anyone(?)]
+4'. [the strong person], the we[ak person] ...
+Rest broken. Reverse broken.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 2.5.5.2, Lipit-Eštar B, lines 35-37. P229876 preserves the same passage with slightly more text. In the composite, the king knows how to preserve a person's life from a heavy punishment, and under his rule the powerful do not rob and the strong do not oppress the weak. CDLI lists BPOA 9, 177; not consulted.
+
+Variant: 1' [mu]-ni#-zu#? omits the -in- of ETCSL mu-ni-in-zu and of P229876. The final zu is itself marked uncertain by CDLI. The catalogue note records a different preliminary reading of some signs; I follow the current ATF.
+
+ePSD2 Sagaz "robber, murderer; robbery". ETCSL translates the passage as addressing the king in the second person, although the written verb of line 35 has no explicit second-person marker. The negative marû form with terminative -szi- expresses that the action does not occur.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a very small fragment with a few large signs on one face and N4671 written on the edge; the reverse is uninscribed or broken away. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+
+## P433165 — RIME 3/1.01.07.041, ex. add409 unpublished assigned
+- CDLI: https://cdli.earth/artifacts/433165 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/433165)
+- One-line description: Carlos Museum cone fragment preserving the opening of Gudea's dedication to Ningirsu for the Eninnu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: X.3.193 (Michael C. Carlos Museum, Emory University, Atlanta, Georgia, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: Reid, forthcoming (primary)
+- Images: /workspace/sumerian-tablets/batch17/P433165/P433165.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281705), wave 5
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty warrior of Enlil, his master, Gudea, ruler.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P433165 = RIME 3/1.01.07.041, ex. add385 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. [{d}nin-gir2-su] 
+2. [ur-sag kal-ga] 
+3. {d#}en-lil2#-[la2] 
+4. lugal#-a#-[ni] 
+5. gu3#-de2#-[a] 
+6. ensi2# 
+$ rest broken
+```
+
+### Tentative translation
+```
+1-4. [For Ningirsu, the mighty warrior] of Enlil, [his] master,
+5-6. Gude[a], ruler ...
+Rest broken.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000911 (Gudea 041). The preserved signs agree with the composite. ETCSRI continues: ruler of Lagaš, he made an eternal thing appear and built and restored Ningirsu's E-ninnu-anzud-babbar. That continuation is lost here.
+
+ETCSRI glosses niŋ₂-ul as "everlasting" and translates the lost line 8 as "made an eternal thing appear"; other renderings of this common formula understand the ancient things as being made manifest [not verified]. CDLI's catalogue designation says add409, while the ATF header says add385; I retain both as recorded.
+
+Grammar: lines 1-3 contain the genitive chain "warrior of Enlil". No finite verb survives on this fragment.
+
+Metrology: no quantities. No year name; CDLI dates the cone to Gudea, Lagash II (ca. 2200-2100 BC, MC).
+
+The photo shows a small cone fragment with damaged inscription on one area only. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P253641 — CUSAS 32, 002
+- CDLI: https://cdli.earth/artifacts/253641 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/253641)
+- One-line description: Early Dynastic incantation against snakes, binding the snake's mouth and tongue, written by the temple administrator Ur-Gibil.
+- Period: ED IIIa (ca. 2600-2500 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Incantation
+- Museum no.: MS 4549/2 (Schøyen Collection, Oslo, Norway)
+- Dimensions: 70.0 x 60.0 x 20.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: CUSAS 32 2 (primary); Rudik, Nadezda, Fs Sommerfeld & Krebernik (2020) 630-658 (history)
+- Images: /workspace/sumerian-tablets/batch17/P253641/P253641.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281705), wave 5
+- **Category: Incantation**
+- **Confidence: Low**
+
+### Plain English
+```
+Incantation! ... black snake?, Abzu, Bringing forth venom, its thing ... opening the mouth, reaching the mouth of its, Snake, turn back; great dragon, turn back!, Multicolored field, The snake — it has bound the mouth for me, On its tongue it has filled small threads for me, Snake whose mouth is bound ... may it not, The temple administrator Ur-Gibil, the scribe, wrote it.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P253641 = CUSAS 32, 002 
+#atf: lang sux 
+@tablet 
+@obverse 
+@column 1 
+1. enuru#{+nu#-ru} [x x musz?] ge6 abzu# [x] 
+2. usz-e3 nig2-bi ka ba-ba 
+3. ka nigar-bi sa2 du11-ga 
+4. musz gurx(LAK051) uszum-gal gurx(LAK051) 
+5. GAN2 gun3 |AxKU3| |AxLA2| [...] x x x 
+@column 2 
+1. musz ka ma-la2 
+2. eme#-ba gu di4-di4 ma-si 
+3. musz ka la2-a |U4.KA| nam-ma-|SZUBUR+LAK589|-|SZUBUR+LAK589| 
+4. sanga ur-{d}gibil6 
+5. lu2# dub#-sar# 
+6. [in?-sar?]
+@reverse 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. i 1. Incantation! [...] black [snake?], Abzu [...]
+2. Bringing forth venom(?), its thing ... opening(?) the mouth
+3. ... reaching the mouth of its ...
+4. Snake, turn back(?); great dragon, turn back(?)!
+5. Multicolored field ... ...
+
+Obv. ii 1. The snake — it has bound(?) the mouth for me.
+2. On its tongue it has filled small threads for me.
+3. Snake whose mouth is bound ... may it not ...
+4-6. The temple administrator Ur-Gibil, the scribe, [wrote it(?)].
+Rev.: blank.
+```
+
+### Notes / uncertain words
+Sources: CDLI lists CUSAS 32, 2 (A. R. George) and Rudik 2020, "Schnürchen gegen Schlangen: die frühdynastische Beschwörung MS 4549/2". Neither edition was available to me; Rudik's title, "little cords against snakes", and a search-index excerpt show that she treats the cords in column ii as binding the snake. No local ETCSL or ORACC parallel was found.
+
+Glosses: ePSD2 enuru "incantation"; ušumgal "great dragon, snake". CDLI reads LAK051 as gurx, which could be gur "to turn"; the identification is uncertain [not verified]. usz can be venom or blood; i 2 may be venom coming out. i 3 nigar and i 5 |AxKU3| |AxLA2| are unresolved. ii 1-2: ka "mouth", la2 "to bind, hang", eme "tongue", gu "thread, cord", di4-di4 "small". The direction of ii 1 is ambiguous: the snake may be the object whose mouth is bound. ii 3 contains CDLI's unresolved signs |U4.KA| and |SZUBUR+LAK589|; nam- is probably prohibitive.
+
+Grammar: verbs in ii have the prefix ma-, often the first-person dative with ventive. Early Dynastic orthography is underspecified, so case endings are frequently absent.
+
+Colophon: sanga is a temple administrator. CDLI restores the final verb [in?-sar?] "he wrote"; the restoration is uncertain.
+
+Metrology: no quantities. No date or year name; CDLI dates the tablet to ED IIIa (ca. 2600-2500 BC, MC).
+
+The photo shows a two-column obverse and a blank reverse, with MS 4549/2 on the edge. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P227132 — RIME 3/2.01.05.01, ex. 03
+- CDLI: https://cdli.earth/artifacts/227132 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/227132)
+- One-line description: Broken cone from Ur recording that Ibbi-Suen surrounded his city with a great wall, and giving the wall's name.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Official or display
+- Museum no.: CBS 17225 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Ibbi-Suen.00.00.00
+- Publications: RIME 3/2 .01.05.01, ex. 03 (primary); UET 1 0291 (history)
+- Images: /workspace/sumerian-tablets/batch17/P227132/P227132.jpg, /workspace/sumerian-tablets/batch17/P227132/P227132_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281705), wave 5
+- **Category: Royal inscription**
+- **Confidence: Medium**
+
+### Plain English
+```
+Divine Ibbi-Suen, the god of his land, the mighty king, king of Ur, king of the four quarters, in order to subdue the lowlands and the highlands, a great wall, whose openings no hand can reach, like a green mountain range, he placed around his city, "Ibbi-Suen is the foremost one of princeliness" is its name.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P227132 = RIME 3/2.01.05.01, ex. 03
+#atf: lang sux 
+@object cone  
+@surface a 
+@column 1 
+1. {d}i-bi2-{d}suen 
+2. dingir kalam-ma-na 
+3. lugal kal-ga 
+4. lugal uri5{ki}-ma 
+5. lugal an#-ub#-[da limmu2-ba-ke4]
+$ n lines broken 
+6'. sig#-nim# GAM#-e#-de3# 
+7'. bad3 gal 
+@column 2 
+1. za-pa-ag2-ba# [szu] nu-kux(KWU636)-kux(KWU636)# 
+2. hur-sag sig7-[ga]-gin7 
+3. iri{ki}-ni# [im]-mi#-[dab6] 
+$ n lines broken 
+4'. [{d}i-bi2-{d}suen] gu2#-gal# [nam-nun-na] 
+5'. mu-bi-im
+```
+
+### Tentative translation
+```
+i 1-5. Divine Ibbi-Suen, the god of his land, the mighty king, king of Ur, king of the [four] quar[ters],
+(break)
+6'-7'. in order to subdue the lowlands and the highlands, a great wall
+ii 1-3. whose openings(?) no hand can reach, like a green mountain range, [he placed around] his city.
+(break)
+4'-5'. "[Ibbi-Suen is the foremost one of princeliness]" is its name.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q001005 (Ibbi-Suen 01). The lost portion says that Ibbi-Suen decided to enlarge Ur.
+
+**Disagreements.** gu2-gal: ETCSRI glosses "inspector" and translates the name "Ibbi-Suen is the majestic canal-inspector"; ePSD2 gives gu2-gal as "foremost". I use "foremost" and flag the alternative. za-pa-ag2: ETCSRI glosses zipaŋ as "breath" but translates "archer's loopholes"; CDLI writes za-pa-ag2. I use the uncertain "openings". CDLI reads iri{ki}-ni, ETCSRI iri{ki}-ne₂; both mean his city. CDLI GAM-e-de3 and kuX(KWU636) correspond to ETCSRI gurum-e-de3 and ku₄-ku₄; conventional reading differences.
+
+Grammar: -e-de3 marks purpose in i 6'. -gin7 is equative in ii 2. mu-bi-im = mu-bi-am, "it is its name".
+
+Metrology: the partially restored "four quarters" is a royal title, not a measured quantity.
+
+No year name; CDLI dates the cone to Ibbi-Suen, Ur III (ca. 2100-2000 BC, MC).
+
+The photo shows a broken cone with two columns of inscription, marked U 7711 CBS 17225. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P356427 — CDLI Literary 000365, ex. 073
+- CDLI: https://cdli.earth/artifacts/356427 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356427)
+- One-line description: Nippur fragment of Gilgameš and Ḫuwawa A in which Ḫuwawa pleads for mercy and Enkidu objects to releasing him.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: ZA 80 (pp. 165-203) 198 (history); ZA 81 (pp. 165-233) 165-233 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P356427/P356427.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281705), wave 5
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+A word, let me, I was born / bore me, bore/brought forth, Gilgameš by the life of heaven ... swore to me, he seized; prostration, Gilgameš, Enkidu, captured, to its place, lap of his mother, understanding, not, will devour, to its place, traces.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356427 = ZA 80, 198
+#atf: lang sux
+#link: def A = Q000365 = Gilgamesh and Huwawa, version A
+@tablet
+@obverse
+$ n lines broken
+1. [...] inim# ga#-[...]
+>>A 154
+2. [...] tu#-ud-en# [...]
+>>A 155
+3. [...]-un#-tu-[...]
+>>A 156
+4. [x]-bil4#-ga-mes zi-an#-[...]
+>>A 157
+5.  [...] ma-an-pa3 [...]
+>>A 157
+6. [...]-un#-dab5 ki za nam#-[...]
+>>A 158
+7. [...]-ga-mes [...]
+>>A 159
+@reverse
+1. [x] x x en-[ki]-du10# [...]
+>>A 160
+2. [...]-dab5-ba ki-[...]
+>>A 161
+3. [...] ur2# ama-na#-[...]
+>>A 162
+4. [x x] dim2-ma nu#-[x]
+>>A 170
+5. [x x] i3#-gu7-e [...]
+>>A 171
+6. [...] ki#-bi-sze3# [...]
+>>A 172
+7. [...]-na-[...]
+>>A 173
+$ n lines broken
+```
+
+### Tentative translation
+```
+Obv. 1. [...] a word, let me [...]
+2. [...] I was born / bore me [...]
+3. [...] bore/brought forth [...]
+4-5. [Gil]gameš [by] the life of hea[ven] [...] swore to me [...]
+6. [...] he seized; prostration [...]
+7. [... Gil]gameš [...]
+
+Rev. 1. ... En[ki]du [...]
+2. [...] captured, to [its] place [...]
+3. [...] lap of his mother [...]
+4. [...] understanding, not [...]
+5. [...] will devour [...]
+6. [...] to its place [...]
+7. traces
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.1.5, Gilgameš and Ḫuwawa A, lines 154-173. CDLI lists ZA 80, 198 and ZA 81, 165-233; not consulted.
+
+Context from ETCSL: Ḫuwawa tells Utu that he never knew his parents and was born in the mountains; Gilgameš feels pity and proposes releasing the captive like a captured bird returning home; Enkidu warns that a person without understanding will be consumed by fate.
+
+Glosses: ETCSL. zi ... pad3 "to swear by the life of"; ki za "to bow down"; ur2 "root", here the mother's lap. CDLI writes the king's name [x]-bil4#-ga-mes; ETCSL writes {d}gilgamec2. CDLI restores nothing at the beginning beyond a damaged sign; the divine determinative is implied by the form.
+
+**Variants.** Obv. 2 tu#-ud-en# against ETCSL 155 tud-da-ju10; the ending -en would indicate first or second person. This tablet splits ETCSL 157 across obv. 4-5. Obv. 6 ki za nam#-[...] broadly corresponds to ETCSL 158. There is a jump in CDLI's alignment from rev. 3 (line 162) to rev. 4 (line 170), with no break marked between them; possibly an abbreviated copy [not verified].
+
+Grammar: ga- in obv. 1 begins a first-person cohortative. ma-an-pa3 contains first-person dative ma-. i3-gu7-e is marû, "will devour".
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a small worn fragment inscribed on both faces, with excavation number 3N-T917 373 on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P234790 — RIME 3/1.01.08.02, ex. add11
+- CDLI: https://cdli.earth/artifacts/234790 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/234790)
+- One-line description: Hermitage brick fragment recording that Ur-Ningirsu, son of Gudea, built a giguna of fragrant cedar for Ningirsu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Official or display
+- Museum no.: Erm 15195 (State Hermitage Museum, St. Petersburg, Russian Federation)
+- Dimensions: not listed
+- Date (CDLI): Ur-Ningirsu2.00.00.00
+- Publications: FAOS 9/1 p. 361f, Ur-Ningirsu II 2 (history)
+- Images: /workspace/sumerian-tablets/batch17/P234790/P234790.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281705), wave 5
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+ruler of Lagaš, son of Gudea, ruler, who built the ... of Ningirsu, built his beloved giguna of fragrant cedar there for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P234790 = RIME 3/1.01.08.02, ex. add11 
+#atf: lang sux 
+@object brick 
+@surface a 
+@column 1 
+$ beginning broken 
+1'. ensi2# 
+2'. [lagasz]{ki} 
+3'. [dumu gu3]-de2#-a 
+4'. ensi2# 
+@column 2 
+$ beginning broken 
+1'. [{d}nin]-gir2#-su-ka 
+2'. in-du3-a-ke4 
+3'. gi-gun4 ki-ag2-ga2-ni 
+4'. szim erin-na# 
+5'. mu-na-ni-du3#
+```
+
+### Tentative translation
+```
+i 1'-2'. ruler of [Lagaš],
+3'-4'. [son of Gu]dea, ruler ...
+ii 1'-2'. [who] built [the ...] of [Nin]girsu,
+3'-5'. built his beloved giguna of fragrant cedar there for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000928 (Ur-Ningirsu II 02). The missing opening identifies Ur-Ningirsu, son of Gudea, and Ningirsu as the recipient; the lost lines before ii 1' refer to the Eninnu.
+
+The wording agrees with ETCSRI. CDLI writes szim erin-na and ki-ag2-ga2-ni; ETCSRI writes {šim}eren-na, treating szim as a determinative for aromatic substances, and ki aŋ₂-ni.
+
+**Gloss difference:** ETCSRI's glossary gives giguna as "terrace", while its translation calls it a "divine audience chamber". I leave giguna untranslated because the type of sacred structure is rendered differently.
+
+Grammar: in-du3-a-ke4 closes the relative clause with genitive and ergative. mu-na-ni-du3 contains dative -na- (for Ningirsu) and locative -ni-.
+
+Metrology: no quantities. No year name; CDLI dates the brick to Ur-Ningirsu II, Lagash II (ca. 2200-2100 BC, MC).
+
+The photo shows an irregular brick fragment with two partly preserved columns. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P268380 — CDLI Literary 000365, ex. 007
+- CDLI: https://cdli.earth/artifacts/268380 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/268380)
+- One-line description: Nippur fragment of Gilgameš and Ḫuwawa A describing the casting of weapons, the felling of trees and the crossing of mountain ranges.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 13299 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: OIP 15 027 (history); JCS 01 (pp. 3-46) 3ff. (history)
+- Images: /workspace/sumerian-tablets/batch17/P268380/P268380.jpg, /workspace/sumerian-tablets/batch17/P268380/P268380_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281705), wave 5
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+To ... foot, a a2-ašgar weapon, a copper axe ... he ... there, In the garden of deep shade, his foot he, Ebony, ḫalub-tree, apple-tree, ... tree, The sons of his city who went with him, the first, their eldest brother, a lion's paw, the portage places of the mountain ranges, He crossed the first mountain range; cedar, When crossing the seventh mountain range, he did not inquire; he did not seek, Gilgameš, its wood/branch he cuts ... divine Gilgameš, traces, broken.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P268380 = OIP 015, 027
+#atf: lang sux
+#link: def A = Q000365 = Gilgamesh and Huwawa, version A
+@tablet
+@obverse
+$ n lines broken
+1. [x x]-sze3 giri3-[...]
+>>A 54
+2. [x]-da#-asz-gar urudu-silig# [...] im#-ma-ni-in-[...]
+>>A 55
+3. [x]-kiri6# gi6-eden-na giri3-ni bi2#-[x x]
+>>A 56
+4. [x]-esi# {gisz}ha-lu-ub2 {gisz}haszhur {gisz}[...]
+>>A 57
+5. [x] iri-na mu-un-de3-re7-esz-a
+>>A 58
+6. 1(disz)-am3 szesz-gal-bi szu pirig-ga2 [...]
+>>A 59
+7. ma2-ur3-ma2-ur3 hur-sag-ga2-[...]
+>>A 60
+8. hur-sag 1(disz)-kam-ma in-di3-bal {gisz#}[...]
+>>A 61
+9. [x]-sag 7(disz)-kam-ma bal-e-da-ne!# [...]
+>>A 62
+10. [...]-tar# ki nu-[x x]
+>>A 63
+11. [x] bil3#-ga-mes {gisz?}KA [...]
+>>A 64
+12. [...] gisz#?-bi TAR x [...] {d}bil4-[...]
+>>A 65
+13. [...] x x [...]
+>>A 66
+14. [...] x [...]
+>>A 67
+15. [...] x [...]
+>>A 68
+$ n lines broken
+@reverse
+$ broken
+```
+
+### Tentative translation
+```
+Obv. 1. To [...] foot [...]
+2. ... a a2-ašgar weapon, a copper axe [...] he [...] there [...]
+3. In the [gar]den of deep shade, his foot he [...]
+4. Ebony(?), ḫalub-tree, apple(?)-tree, [...] tree [...]
+5. [The sons] of his city who went with him,
+6. the first, their eldest brother, (with) a lion's paw [...]
+7. the portage places of the mountain ranges [...]
+8. He crossed the first mountain range; [cedar ...]
+9. When crossing the seventh [mountain] range [...]
+10. [...] [he did not in]quire; he did not [seek ...]
+11. [...] Gilgameš ... [...]
+12. [...] its wood/branch he cuts [...] divine [Gilgameš ...]
+13-15. traces.
+Rev.: broken.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.1.5, Gilgameš and Ḫuwawa A, lines 54-68. This overlaps P278544 in the same batch. CDLI lists OIP 15, 27 and JCS 1, 3ff.; not consulted. ETCSL identifies the destination in line 1 as the smith's house.
+
+**Tree identifications.** ETCSL marks its glosses "ebony?" and "oak?" as uncertain. Its glossary gives hašhur as "apple (tree)", whereas its English translation uses "apricot trees". I retain ḫalub and mark the others.
+
+**Variants.** Line 2 begins [x]-da#-asz-gar urudu-silig#; ETCSL 55 has {urud}a2-ac-jar {urud}aga-silig. Line 5 ends -esz-a, a relative clause; ETCSL 58 has -ec-am3, with the copula. Line 8 in-di3-bal against ETCSL in-di3-bal-lam. This tablet passes directly from the first mountain range to the seventh; ETCSL records several intervening lines from other witnesses. Line 9 bal-e-da-ne!# against ETCSL bal-e-da-bi. Line 11 {gisz?}KA instead of the expected {gisz}eren "cedar"; ETCSL has {jic}erin-na. The reading of KA here is unclear. Line 12 CDLI gisz#?-bi TAR; ETCSL pa-bi i3-ku5-ru "he cuts its branches".
+
+Grammar: -esz in line 5 is the human plural subject of re7, the plural verb "to go". -kam forms ordinal numbers.
+
+Metrology: 1(disz) and 7(disz) are plain counts/ordinals, using the vertical dise sign; no measurement system applies.
+
+No date or year name.
+
+The photo shows a densely written obverse fragment; the reverse bears the museum number 13299 and is recorded as broken in the ATF. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P234455 — RIME 3/1.01.07.063, ex. add111
+- CDLI: https://cdli.earth/artifacts/234455 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/234455)
+- One-line description: Clay cone from Girsu recording Gudea's construction of a temple there for his personal god Ningišzida.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: FLP 2645.10 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P234455/P234455.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281705), wave 5
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningišzida, his god, Gudea, ruler of Lagaš, servant of Ĝatumdu, built his temple of Girsu for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P234455 = RIME 3/1.01.07.063, ex. add112 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nin-gesz-zi-da 
+2. dingir-ra-ni 
+3. gu3-de2-a 
+4. ensi2 
+5. lagasz{ki} 
+6. ur {d}ga2-tum3-du10-ke4 
+7. e2 gir2-su{ki}-ka-[ni] 
+8. mu-na-du3
+```
+
+### Tentative translation
+```
+1-2. For Ningišzida, his (personal) god,
+3-6. Gudea, ruler of Lagaš, servant of Ĝatumdu,
+7-8. built [his] temple of Girsu for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000920 (Gudea 063). Agreement is complete apart from transliteration conventions: CDLI {d}nin-gesz-zi-da, {d}ga2-tum3-du10, gir2-su; ETCSRI {d}nin-ŋeš-zid-da, {d}ŋa₂-tum₃-dug₃, ŋir₂-su. CDLI's catalogue says add111, while its ATF header says add112.
+
+ur literally means "dog", used as a term of devotion; ETCSRI glosses it "servant" and translates "devotee". I use "servant".
+
+Grammar: the -ke4 of line 6 ends the genitive chain and marks Gudea as ergative subject. The possessive in line 7 refers to Ningišzida according to ETCSRI. mu-na-du3 contains the third-person dative -na-.
+
+Metrology: no quantities. No year name; CDLI dates the cone to Gudea, Lagash II (ca. 2200-2100 BC, MC).
+
+The photo shows a nearly complete cone marked FLP 2645.10, with some surface cracks across the inscription. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P265118 — CDLI Literary 000349, ex. 017
+- CDLI: https://cdli.earth/artifacts/265118 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/265118)
+- One-line description: Joined Nippur tablet of Nanna-Suen's journey to Nippur: local goddesses welcome his boat, and Nanna asks Enlil's porter to open the temple.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 09804 + UM 29-13-189 + UM 29-15-035 + UM 29-15-074 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: OIP 15 098 (history); StPohl SM 2 039 CBS 09804+ (history)
+- Images: /workspace/sumerian-tablets/batch17/P265118/P265118.jpg, /workspace/sumerian-tablets/batch17/P265118/P265118_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281705), wave 5
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.5.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.5.1
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Thing, may ... rejoice, The boat ... Nippur, Food offerings, of? Inana ... behind them Larsam, What does not come out of the house ... she indeed brought out of the house, Pure Inana ... from the house, she indeed brought out of the house, May you be well; well ... boat, may you be well!, Boat of my father, may you be well!, For the barge she ... flour; she spreads bran, At her feet she covered a bronze gakkul vessel, Your ... with oil ... let me, Inside you, ghee, syrup ... ... let me make abundant, The horn of your boat's prow ... may ... rejoice, The boat does not give her its neck/cargo; it goes to Nippur, Of the food offerings, their front ... behind them Uruk, What does not come out of the house ... she indeed brought out of the house, Ninunuga ... ... she indeed brought out of the house, well ... ... may you be well!, of Suen, Of the food offerings, What does not ... out of the house ... what does not come out of the house ... out.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P265118 = OIP 015, 098
+#Q000349 = Nanna-Suen 
+#atf: lang sux
+@tablet
+@obverse
+$ surface blank
+@reverse
+@column 1
+$ top broken
+1-2'. x x [...] nig2# x-ba-[...] 
+>>Q000349 217
+3-4'. si#-x-[...] UL#.UL# hu#-x-[...] 
+>>Q000349 218
+5-6'. {gesz#}ma2-e# [...] nibru{ki} [...] 
+>>Q000349 219
+7-8'. nidba# {d#}inanna [...] egir-bi larsa# [...] 
+>>Q000349 220
+9-10'. e2-ta nu-e3 [...] e2-ta nam-ta-[...] 
+>>Q000349 221
+11-12'. ku3 {d}inanna-ke4 e2-ta [...] e2-ta nam-ta-an-[x] 
+>>Q000349 222
+13-14'. silim-ma he2-me-en silim#-ma [...] {gesz}ma2 silim-ma he2-[x]-en# 
+>>Q000349 223
+15'. {gesz}ma2 a-a-mu silim-ma he2#-[x-x]
+>>Q000349 224
+16-17'. {gesz}ma2-gur8-ra zi3 im-x-[...] duh im-ma-ab-sal#-e 
+>>Q000349 225
+18-19'. giri3-ne2# gakkul-zabar# im-ma-an-szu2-[x] 
+>>Q000349 226
+20-21'. a2-musz3#-zu# i3#-x-[...] szu ga-am3#-ma-ni-ib-[x] 
+>>Q000349 227
+22-23'. sza3-zu#-a# i3#-nun# lal3# x [...] nig2(LU) ga-ba-ni-ib-gu#-[x] 
+>>Q000349 228
+24-25'. si#-{gesz}ma2-sag-zu x [...] UL.UL hu-mu-[...] 
+>>Q000349 229
+26-27'. {gesz}ma2-e gu2-bi [...] nibru{ki}-sze3# ba#-[x-x] 
+>>Q000349 230
+28-29'. nidba-a# sag#-bi# [...] egir-bi KI#.UNUG# [...] 
+>>Q000349 231
+30-31'. e2-ta nu#-e3# [...] e2#-ta# nam-ta-an#-[x] 
+>>Q000349 232
+32-33'. {d#}nin#-unug#-ke4 x [...] e2#-ta nam-ta#-an-[x] 
+>>Q000349 233
+34-35'. [x]-ma# x x x silim#-ma# x [...] silim-ma he2-[x-x] 
+>>Q000349 234
+36-37'. [...]-suen#-na# [...] 
+>>Q000349 235
+$ bottom broken
+@column 2
+$ top broken
+1-2'. nidba#-a# [...]-a# 
+>>Q000349 242
+3-4'. e2-ta nu-x [...] e2-ta nu-e3# [...]-e3# 
+>>Q000349 243
+5-6'. {d}nin-lil2-sza6-[...]-ta nu-e3#  e2-ta nam-ta-an-e3 
+>>Q000349 244
+7-8'. silim-ma he2-me-en silim-ma he2-me-en {gesz}ma2 he2#-me-en silim-ma he2-me-en# 
+>>Q000349 245
+9-10'. {gesz}ma2-dumu-nun-na silim-ma he2-me-en {gesz}ma2 silim-ma he2-me#-en# 
+>>Q000349 246
+10-11'. {gesz}ma2-gur8-ra zi3 im-ma-an-gub-be2 duh im-ma-ab-sal#-e# 
+>>Q000349 247
+12-13'. giri3-ne2# gakkul-zabar-ra im-ma-an-szu2-szu2 
+>>Q000349 248
+14-15'. a2-musz3-zu i3-nun-na-ka# szu ga-am3-ma-ni-ib-ur3 
+>>Q000349 249
+16-17'. sza3-zu-a i3-nun lal3 gesztin nig2 ga-ba-ni-ib#-gu#-ul-gu-ul 
+>>Q000349 250
+18-19'. si-{gesz}ma2-sag-zu suhur{ku6} esztub{ku6} UL.UL hu-mu-ni-ib-du11 
+>>Q000349 251
+20-21'. {gesz}ma2-e gu2-bi nu-mu-na-ab-szum2-mu nibru{ki}-sze3 ba-du 
+>>Q000349 252
+22-23'. nidba-a sag-bi nibru{ki}-a egir-bi tum-ma-al{ki}-a 
+>>Q000349 253
+24'. kar za-gin3 kar-{d}en-lil2-la2!-sze3 
+>>Q000349 254
+25-26'. {d}nanna {d}suen-e {gesz}ma2 na-ga-am3-mi-in-us2
+>>Q000349 255
+27'. kar babbar kar-{d}en-lil2-la2-sze3
+>>Q000349 256
+28-29'. {d}asz-im2-babbar2-e {gesz}ma2-na-ga-am3-mi-in-us2 
+>>Q000349 257
+30-31'. kun-sag-a-a-ugu-na nam-mi-in-gub#
+>>Q000349 258
+32-33'. i3-du8# [...] gu3-[...] 
+>>Q000349 259
+$bottom broken
+@column 3
+$top broken
+1'. tur3-e ib2-ab-luh-luh-e 
+>>Q000349 269
+2-3'. {d}nanna {d}suen-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 270
+4-5'. ud5-de3 ninda-ar2-ra bi2-ib2-ku3-en 
+>>Q000349 271
+6-7'. {d}asz-im-babbar2-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 272
+8'. ze2-da nig2-bar-bar-szur#-ra# 
+>>Q000349 273
+9-10'. {d}nanna {d}suen-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 274
+11'. pesz2-gesz-gi nig2-kun-sux(TAG?)-kun-sux(TAG)-da 
+>>Q000349 275
+12'. {d}asz-im2-babbar2-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 277
+13'. ku5-da{muszen}-tur-re szu bi2-ib2-zu-zu 
+>>Q000349 278
+14'. {d}nanna {d}suen-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 279
+15'. u5-bi2{muszen}-tur dul2-ta ba-ra-an-tum2-mu 
+>>Q000349 280
+16'. {d}asz-im2-babbar2-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 281
+17'. a-za3-gunu3{muszen} dul2#-ta ba-ra-an-tum2-mu 
+>>Q000349 282
+18'. {d}nanna {d}suen-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 283
+19'. suhur{ku6}-e sza3 mu-da-ab-sur-ru-de3 
+>>Q000349 284
+20'. {d}asz-im2-babbar2-me-en e2-{d}en-lil2-la2-sze3 
+>>Q000349 285
+21'. [...] za# im-la2 
+>>Q000349 286
+$ bottom broken
+@column 4
+$ top broken
+1'. [...]-ba# 
+>>Q000349 295
+2'. [...] suen-me-en [x-x]-en-lil2-la2-sze3 
+>>Q000349 297
+3'. [...] masz2 im-mi-in-tu-ud 
+>>Q000349 298
+4'. masz2-ud5-da-bi sza3-ba szu ba-ni-in-ba-ba 
+>>Q000349 299
+5'. {d#}asz-im2-babbar2-me-en e2#-{d}en-lil2-la2-sze3 
+>>Q000349 301
+6'. [...]-am3# amar [x-x]-in#-tu-ud 
+>>Q000349 302
+7'. [x-x]-ba# sza3-ba# szu ba-ni-in-ba-[x] 
+>>Q000349 303
+8'. {d}nanna x-[...] e2-{d}en#-[...] 
+>>Q000349 305
+9-10'. i3-du8 e2 gal2#-[x] {d}kal-kal e2 gal2#-lu# 
+>>Q000349 306
+11'. nig2-sag-{gesz}ma2 nig2-sag# ga-ra-ni-ib-szum2# 
+>>Q000349 307
+12'. nig2-egir#-{gesz}ma2 nig2-egir# ga-ra-ni-ib-szum2 
+>>Q000349 308
+13'. hul2-la-da i3-du8-e hul2-la-da 
+>>Q000349 309
+14'. e2 tag4 nam-mi-in-la2 
+>>Q000349 310
+15'. x x x lu2#-IA2 [x]-la#-da# 
+>>Q000349 311
+16'. [...]-x-da# [...] 
+>>Q000349 312
+$ bottom broken
+@column 5
+$ top broken
+1-2'. [...]-ab [...] x-gin 
+>>Q000349 333
+3-5'. [...] suhur#{ku6} [...]-ab [...]-gin 
+>>Q000349 334
+6-7'. [...]-henbur# [...]-ab [...]-gin# 
+>>Q000349 335
+$ bottom broken
+```
+
+### Tentative translation
+```
+Obv.: blank.
+
+Rev. i 1-2'. ... thing [...]
+3-4'. [...] ... may [...] rejoice(?) [...]
+5-6'. The boat [...] Nippur [...]
+7-8'. Food offerings, [of?] Inana [...] behind them Larsa[m ...]
+9-10'. What does not come out of the house [...] she indeed [brought out] of the house.
+11-12'. Pure Inana [...] from the house, she indeed [brought out] of the house.
+13-14'. May you be well; well [...] boat, may you be well!
+15'. Boat of my father, may you [be] well!
+16-17'. For the barge she [...] flour; she spreads bran.
+18-19'. At her feet she cover[ed] a bronze gakkul vessel.
+20-21'. Your ... with oil [...] let me [...]
+22-23'. Inside you, ghee, syrup ... [...] let me make abundant.
+24-25'. The horn of your boat's prow [...] may [...] rejoice(?) [...]
+26-27'. The boat [does not give her] its neck/cargo(?); it [goes] to Nippur.
+28-29'. Of the food offerings, their front [...] behind them Uruk [...]
+30-31'. What does not come out of the house [...] she indeed [brought out] of the house.
+32-33'. Ninunuga ... [...] she indeed [brought out] of the house.
+34-35'. [...] well ... [...] may you [be] well!
+36-37'. [...] of Suen [...]
+
+Rev. ii 1-2'. Of the food offerings [...]
+3-4'. What does not [...] out of the house [...] what does not come out of the house [... out]
+5-6'. Fair Ninlil: what does not come [out of the house], she indeed brought out of the house.
+7-8'. May you be well; may you be well; boat, may you be; may you be well!
+9-10'. Boat of the princely son, may you be well; boat, may you be well!
+10-11'. For the barge she sets out flour; she spreads bran.
+12-13'. At her feet she covered a bronze gakkul vessel.
+14-15'. Let me rub your ... with ghee.
+16-17'. Inside you, let me make ghee, syrup and wine abundant.
+18-19'. At the horn of your boat's prow, may the suḫur carp and eštub carp rejoice.
+20-21'. The boat does not give her its neck/cargo(?); it goes to Nippur.
+22-23'. Of the food offerings, their front is at Nippur, their rear at Tummal.
+24'. To the shining lapis-colored quay, the quay of Enlil,
+25-26'. Nanna-Suen indeed moored the boat.
+27'. To the white quay, the quay of Enlil,
+28-29'. Ašimbabbar indeed moored the boat.
+30-31'. He stood at the monumental stairway of the father who begot him.
+32-33'. The porter [...] call[ed ...]
+
+Rev. iii 1'. I cleanse the cattle pen.
+2-3'. I am Nanna-Suen; to the house of Enlil!
+4-5'. I ... ground bread for the she-goat.
+6-7'. I am Ašimbabbar; to the house of Enlil!
+8'. Porcupine(?) ... 
+9-10'. I am Nanna-Suen; to the house of Enlil!
+11'. Reedbed mouse, a creature with a long, long tail(?)
+12'. I am Ašimbabbar; to the house of Enlil!
+13'. [...] the small ku5-da bird ... gathers(?)
+14'. I am Nanna-Suen; to the house of Enlil!
+15'. I brought the small ubi-bird from the well/pond.
+16'. I am Ašimbabbar; to the house of Enlil!
+17'. I brought the azagun bird from the well/pond.
+18'. I am Nanna-Suen; to the house of Enlil!
+19'. The suḫur carp ... drips(?) its insides
+20'. I am Ašimbabbar; to the house of Enlil!
+21'. [...] hangs at the side(?)
+(break)
+
+Rev. iv 1'. [...]
+2'. [I am Nanna-]Suen; to [the house of] Enlil!
+3'. [...] gave birth to kids.
+4'. The billy-goats among them he/I distributed.
+5'. I am Ašimbabbar; to the house of Enlil!
+6'. [...] gave birth to calves.
+7'. [...] among them [he/I] distribut[ed].
+8'. Nanna [...] the house of En[lil ...]
+9-10'. Porter, open the house! Kalkal, open the house!
+11'. Let me give you the things at the front of the boat as a first offering.
+12'. Let me give you the things at the back of the boat as a last offering.
+13'. Rejoicing, the porter rejoicing,
+14'. he opened the house.
+15'. ... the doorkeeper, [rejoic]ing,
+16'. [...] ... [...]
+
+Rev. v 1-2'. [Give ...] me, [let me] go [...]
+3-5'. [...] suḫur carp [... give ... let me] go
+6-7'. [...] fresh reed [... give ... let me] go
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.5.1, Nanna-Suen's journey to Nibru, lines 217-335. CDLI lists OIP 15, 98 and StPohl SM 2, 39; not consulted. The physical lines are paired under CDLI's numbering, which overlaps at ii 10-11'; I keep CDLI's labels.
+
+**Interpretation differences.** ETCSL's interlinear gloss gives e2-ta nu-e3 as "guardian", but its translation reads "what should not come out of the house"; I follow the translation. The verbal form nam-ta-an-[e3] has nam-, which can be affirmative as well as negative; ETCSL takes it affirmatively, "brought out". ETCSL renders gu2 ... szum2 as giving cargo; literally gu2 is "neck". ETCSL 227 and 249 have a wedge/peg rubbed with abundant oil; this tablet has a2-musz3-zu, and at ii 14-15' the oil is i3-nun "ghee". I do not know the exact boat part meant by a2-musz3 [not verified].
+
+**Other variants.** i 7-8': CDLI nidba# {d#}inanna [...]; ETCSL 220 has ki unug&ki;-ga, "Uruk". The mention of Inana here may differ from ETCSL or be uncertain. i 28-29': CDLI KI#.UNUG#, which can represent Uruk; ETCSL 231 has Uruk. i 30-31' onward: this tablet writes nam-ta-an-, ETCSL nam-ta-ab-. ii 7-8': CDLI {gesz}ma2 he2#-me-en silim-ma he2-me-en; ETCSL has {jic}ma2 silim-ma he2-me-en. ETCSL uses he2-ni-ib-gu-ul-gu-ul-e "may ... be abundant" where this tablet has the first-person cohortative ga-ba-ni-ib-gu-ul-gu-ul. ETCSL 226A and parallels contain an additional line absent from the corresponding places on this tablet.
+
+iii 4-5': CDLI ninda-ar2-ra bi2-ib2-ku3-en; ETCSL 271 nij2-ar3-ra bi2-ib2-gu7-en, "I shall feed meal to the goats". KU is read differently (ku3 "purify" or gu7 "eat"); ETCSL's reading gives better sense, and I flag both. iii 8': ETCSL marks "porcupine?" as uncertain. iii 13': CDLI ku5-da{muszen}-tur-re, with a bird determinative applying to the whole expression; ETCSL separates kud-da "type of sea creature" and translates "turtles (?) and little birds". iii 15', 17': CDLI dul2-ta; ETCSL tul2-ta "well", translated "pond". iii 11'-12' skips ETCSL 276.
+
+iv 15': CDLI lu2#-IA2; ETCSL 311 lu2-jic-e3 "doorman". The sign IA2 remains unexplained here.
+
+Grammar: he2-me-en is precative of the copula; ga- is first-person cohortative; -me-en in column iii identifies the speaker, "I am Nanna-Suen".
+
+Metrology: no numerals survive on this tablet. ETCSL's composite gives 600 animals at the corresponding places; those numbers are lost here.
+
+No date or year name.
+
+The photo shows several joined fragments, with dense writing on the reverse and mostly blank or abraded surfaces on the face CDLI calls the obverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P406165 — RIME 3/1.01.07.037, ex. add1350
+- CDLI: https://cdli.earth/artifacts/406165 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/406165)
+- One-line description: Harvard cone from Girsu recording Gudea's building and restoration of Ningirsu's Eninnu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: SM 1899.02.628 (Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA)
+- Dimensions: 112.0 x 46.0 x None mm (H x W x T)
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P406165/P406165.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281705), wave 5
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty warrior of Enlil, Gudea, ruler of Lagaš, made what is fitting appear for him, He built his Eninnu of the white Anzud for him, he restored it to its place for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P406165 = RIME 3/1.01.07.037, ex. add1350 
+#atf: lang sux 
+@object cone 
+@surface a 
+@column 1 
+1. {d}nin-gir2-su 
+>>Q000908 001 
+2. ur-sag kal-ga 
+>>Q000908 002 
+3. {d}en-lil2-la2-ra 
+>>Q000908 003 
+4. gu3-de2-a 
+>>Q000908 004 
+5. ensi2 
+>>Q000908 005 
+6. lagasz{ki}-ke4 
+>>Q000908 006 
+7. nig2-du7-e pa mu-na-e3 
+>>Q000908 007 
+8. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+>>Q000908 008 
+@column 2 
+1. mu-na-du3 
+>>Q000908 009 
+2. ki-be2 mu-na-gi4 
+>>Q000908 010 
+$ blank space
+```
+
+### Tentative translation
+```
+i 1-3. For Ningirsu, the mighty warrior of Enlil,
+4-6. Gudea, ruler of Lagaš,
+7. made what is fitting appear for him.
+8-ii 1. He built his Eninnu of the white Anzud for him;
+ii 2. he restored it to its place for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000908 (Gudea 037). P460976 in this batch has the same wording in a single column.
+
+**Variant.** This cone, like P460976, has i 7 nig2-du7-e; the local ETCSRI composite has niŋ₂-ul-e. ePSD2: niŋ₂-du₇ "that which is appropriate"; niŋ₂-ul "an everlasting thing". ETCSRI's translation of Q000908 is "brought about perfection", which suits nig2-du7-e better than its own transliterated text. I follow this cone's wording.
+
+CDLI writes anzu2{muszen}; ETCSRI anzud₂{mušen}, the same divine bird.
+
+Grammar: {d}en-lil2-la2-ra ends in genitive + dative. lagasz{ki}-ke4 marks the ergative subject. pa ... e3 "to make manifest"; ki ... gi4 "to restore". Each finite verb contains dative -na-.
+
+Metrology: no quantities. No year name; CDLI dates the cone to Gudea, Lagash II (ca. 2200-2100 BC, MC).
+
+The photo shows a complete cone with the inscription divided into two columns. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356579 — CDLI Literary 000751, ex. 045
+- CDLI: https://cdli.earth/artifacts/356579 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356579)
+- One-line description: Small Nippur fragment preserving the beginning of the Keš Temple Hymn, about Enlil coming out of the temple.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: IM — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: SLFN 41, 3N-T927,531 (history)
+- Images: /workspace/sumerian-tablets/batch17/P356579/P356579.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281705), wave 5
+- **Category: Literary**
+- Parallel source: ETCSL composition 4.80.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.80.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+The princely lady/lord, the princely lady/lord, Enlil, the princely, The princely lady/lord, Enlil ... over all the lands.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356579 = CDLI Literary 000751, ex. 045 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. ege-nun-e ege-nun-[...] 
+>>Q000751 001 
+2. {d}en-lil2 ege-nun#-[...] 
+>>Q000751 002 
+3. ege-nun-e nam-[...] 
+>>Q000751 003 
+4. [...]-lil2# kur-kur-ra x [...] 
+>>Q000751 004 
+$ rest broken 
+@reverse 
+$ blank
+```
+
+### Tentative translation
+```
+Obv. 1. The princely lady/lord, the princely lady/lord [...]
+2. Enlil, the princely [...]
+3. The princely lady/lord ... [...]
+4. [En]lil ... over all the lands [...]
+Rest broken. Reverse blank.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 4.80.2, The Keš temple hymn, lines 1-4: the princely lord came out of the house, Enlil came out royally, and Enlil lifted his glance over all the lands. CDLI lists SLFN 41; not consulted.
+
+**Reading difference.** CDLI writes ege; ETCSL writes nam2, glossed "lord". These appear to be different readings of the same opening sign [not verified]. ePSD2 lists ereš as "lady, queen" for related readings of NIN; I retain both possibilities in the translation and follow the composite only for the context. The -e ending is consistent with an ergative or subject marker.
+
+Line 3 nam-[...] may begin nam-lugal-la, as in ETCSL 3, but CDLI does not restore it. Line 4 kur-kur-ra is reduplicated kur "land, mountain" with a locative ending.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows four lines on the obverse, with the upper edge also bearing some marks; the reverse is uninscribed and marked 3N-T927 531. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+
+## P417465 — RIME 2.13.06.03, ex. 08
+- CDLI: https://cdli.earth/artifacts/417465 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/417465)
+- One-line description: Cone from Girsu recording that Utu-heĝal restored to Ningirsu the border territory of Lagaš claimed by the ruler of Ur.
+- Period: Old Akkadian (ca. 2340-2200 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: ROM 967.287.070 (Royal Ontario Museum of Archaeology, Toronto, Ontario, Canada)
+- Dimensions: not listed
+- Date (CDLI): Utu-hegal.00.00.00
+- Publications: RIME 2 13.06.03, ex. 08 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P417465/P417465.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281706), wave 6
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty warrior of Enlil:, Utu-heĝal, king of the four quarters —, the border territory of Lagaš, the man of Ur had claimed, he returned into his hand.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P417465 = RIME 2.13.06.03, ex. add16
+#atf: lang sux
+@object cone
+@surface a
+1. {d}nin-gir2-su
+2. ur-sag kal-ga
+3. {d}en-lil2-la2-ra
+4. {d}utu-he2-gal2
+5. lugal an-ub-da limmu2-ba-ke4
+6. ki-sur-ra lagasz{ki}-ka
+7. lu2 uri5{ki}-ke4
+8. inim bi2-gar
+9. szu-na mu-ni-gi4
+$ blank space
+```
+
+### Tentative translation
+```
+1-3. For Ningirsu, the mighty warrior of Enlil:
+4-5. Utu-heĝal, king of the four quarters —
+6-8. the border territory of Lagaš, (which) the man of Ur had claimed,
+9. he returned into his hand.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000877 (Utu-hegal 3). The texts agree. ETCSRI translates lu2 urim{ki}-ke4 as "the leader of Urim"; literally "the man of Ur". CDLI's catalogue identifies this as ex. 08, while the ATF header says add16; I retain both as recorded.
+
+Grammar: lines 6-8 form an unmarked relative clause modifying ki-sur-ra. inim ... gar, literally "to place a word", means to lay claim. szu-na mu-ni-gi4 "he returned into his hand", with the possessive referring to Ningirsu.
+
+Metrology: limmu2, "four quarters", is part of a royal title; no measurement.
+
+No year name. CDLI assigns the object to Utu-heĝal and to its Old Akkadian period (ca. 2340-2200 BC). Utu-heĝal's reign is conventionally placed around 2119-2112 BC (MC) [not verified]; I keep CDLI's catalogue period in the metadata.
+
+The photo shows a complete cone with readable inscription and modern markings on its head. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356448 — CDLI Literary 000751, ex. 036
+- CDLI: https://cdli.earth/artifacts/356448 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356448)
+- One-line description: Nippur fragment of the Keš Temple Hymn describing the lands and the city of Keš honoring Enlil.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: IM — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: SLFN 40, 3N-T917,394 (history)
+- Images: /workspace/sumerian-tablets/batch17/P356448/P356448.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281706), wave 6
+- **Category: Literary**
+- Parallel source: ETCSL composition 4.80.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.80.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+For Enlil, ... by themselves? ... for him, The four quarters Enlil ... like a garden ... for him, Keš, with head raised, ... there for him, Keš, among all the lands.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356448 = CDLI Literary 000751, ex. 036
+#atf: lang sux
+@tablet
+@obverse
+$ beginning broken
+1'. {d#}en#-lil2#-ra# [...]-ba# mu#-na-x-[...]
+>>Q000751 005
+2'. an-ub-da limmu {d}en-lil2 x {gesz}kiri6-gin7 mu-un-na-x
+>>Q000751 006
+3'. kesz3 sag-il2 mu-na-ni-[...]
+>>Q000751 007
+4'. kesz3# kur#-kur#-ra# [...]
+>>Q000751 008
+$ rest broken
+@reverse
+$ broken
+```
+
+### Tentative translation
+```
+Obv. 1'. For Enlil, [...] by themselves? ... for him [...]
+2'. The four quarters (for) Enlil ... like a garden ... for him.
+3'. Keš, with head raised, [...] there for him.
+4'. Keš, among all the lands [...]
+Rest broken. Reverse broken.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 4.80.2, The Keš temple hymn, lines 5-8. This immediately follows the passage preserved by P356579. ETCSL: the lands raised themselves to Enlil; the four corners of heaven became green for Enlil like a garden; Keš stood there for him with head uplifted. CDLI lists SLFN 40; not consulted.
+
+Variants: 2' ends mu-un-na-x, whereas ETCSL has {d}en-lil2-ra ... mu-na-sig7. CDLI does not record dative -ra after {d}en-lil2 in this line, but records an unidentified x before {gesz}kiri6. 3'-4': this tablet writes kesz3 without the place determinative {ki}, which ETCSL includes.
+
+Glosses from ETCSL: an-ub-da "corner of heaven"; kiri6 "orchard, garden"; sag-il2 "head raised". Grammar: -gin7 is equative; -ra and verbal -na- mark the dative beneficiary.
+
+Metrology: limmu "four" refers to the quarters of heaven; no measurement.
+
+No date or year name.
+
+The photo shows a small worn fragment with four lines and the excavation number 3N-T917 394 on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P391853 — RIME 4.04.01.02, ex. add101
+- CDLI: https://cdli.earth/artifacts/391853 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/391853)
+- One-line description: Chicago tablet recording Sîn-kāšid's construction of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A05431 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P391853/P391853.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281706), wave 6
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, the palace of his kingship, (second line, numbered 1 in CDLI). built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P391853 = RIME 4.04.01.02, ex. add101 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [{d}suen-ga]-szi#-id 
+2. nita# kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. e2-gal 
+@reverse 
+1. nam-lugal-la-ka-ni 
+1. mu-du3# 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1-4. [Sîn-kā]šid, the mighty man, king of Uruk, king of Amnanum,
+5-rev. 1. the palace of his kingship
+rev. (second line, numbered 1 in CDLI). built.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q002239 (Sin-kašid 02). Same composition and same division of lines as P432770. Most of the king's name is restored from the composite.
+
+CDLI numbers both reverse lines as 1; I preserve the ATF verbatim. The second reverse line is the final verb mu-du3.
+
+Grammar: nam-lugal-la-ka-ni = nam-lugal-ak-ani, "of his kingship". mu-du3 is ventive ḫamṭu. CDLI's ga-szi and kal-ga correspond to ETCSRI's ka₃-ši and kalag-ga, without a difference in meaning.
+
+Metrology: no quantities. No year name; CDLI dates the tablet to Sîn-kāšid, Early Old Babylonian (ca. 2000-1900 BC, MC).
+
+The photo shows damage to the upper left of the obverse, where the king's name is restored, and a worn reverse. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P229733 — CDLI Literary 000821, ex. 018
+- CDLI: https://cdli.earth/artifacts/229733 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/229733)
+- One-line description: Nippur fragment whose transcribed reverse is a lexical list of types of sheep and ewes; CDLI says the obverse carries unidentified proverbs, which are not transcribed.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary; Wisdom or proverb
+- Museum no.: N 6119 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Alster Proverbs 292, N 6119, pl. 102 (history)
+- Images: /workspace/sumerian-tablets/batch17/P229733/P229733.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281706), wave 6
+- **Category: Lexical (drawn from the literary pool)**
+- **Confidence: Medium**
+
+### Plain English
+```
+Sheep, sheep, empty/bare, sheep placed in its place, sheep whose neck is placed ..., subjugated sheep, slaughtered sheep, sheep given/consigned, sheep for a guarantee, sheep ... hand, head, sheep, black sheep, brown/red sheep, yellow-green sheep, bleating sheep, ewe, ewe ... pregnant, ewe pregnant, ewe that has given birth, ewe that has not given birth, ewe that has mated, ewe that has not mated, ewe with diseased hips, ewe ... that drips/discharges.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P229733 = Proverbs 292, N 6119, pl. 102
+#atf: use lexical
+#link: def A = Q000001 = OB Nippur ur5-ra Division 3
+@tablet
+@reverse
+@column 1
+1. udu [...]
+2. udu [...]
+3. udu [...]
+4. udu [...]
+5. udu gesz-[...]
+>>A 73
+6. udu su3-[...]
+>>A 74
+7. udu ki-ba gar-[...]
+>>A 77
+8. udu gu2-bi gar?#-[...]
+>>A 78
+9. udu szum#-[...]
+>>A 79
+10. udu szu#-szum2#-[...]
+>>A 80
+11. udu szu#-du8#-[...]
+>>A 81
+12. udu szu sag#-[...]
+>>A 82
+13. udu# [...]
+@column 2
+1. udu# kukku5
+>>A 102
+2. udu# su4-a
+>>A 103
+3. udu sig7-sig7
+>>A 104
+4. udu |KAxX|?-sza4
+>>A 106
+5. u8
+>>A 107
+6. [...]-SZA3
+>>A 108
+7. [...] szag4-|SZA3xTUR|
+>>A 109
+8. [...] u3-tu
+>>A 110
+9. [...] nu-u3-tu
+>>A 111
+10. u8 gesz3 <<nu>> zu-zu
+>>A 112
+11. [...] gesz3 nu-zu
+>>A 113
+12. [...] ib2 gig
+>>A 114
+13. [...] KA? an-sur
+>>A 115
+```
+
+### Tentative translation
+```
+Rev. i 1-4. sheep [...]
+5. sheep [...] 
+6. sheep, empty/bare(?) [...]
+7. sheep placed in its place [...]
+8. sheep whose neck is placed [...], subjugated sheep
+9. slaughtered sheep [...]
+10. sheep given/consigned [...]
+11. sheep for a guarantee [...]
+12. sheep ... hand, head [...]
+13. sheep [...]
+
+Rev. ii 1. black sheep
+2. brown/red sheep
+3. yellow-green sheep
+4. bleating sheep
+5. ewe
+6. [ewe] ... pregnant(?)
+7. [ewe] pregnant
+8. [ewe] that has given birth
+9. [ewe] that has not given birth
+10. ewe that has mated
+11. [ewe] that has not mated
+12. [ewe] with diseased hips
+13. [ewe] ... that drips/discharges
+```
+
+### Notes / uncertain words
+Parallel source: ORACC DCCLT Q000001 (OB Nippur Ura 03), lines 73-115. CDLI lists Alster, Proverbs 292; not consulted. CDLI's catalogue says the obverse contains an unidentified proverb collection, but the ATF transcribes only the lexical reverse. The catalogue also mentions body-part lists on the reverse; the transcribed section is the sheep list.
+
+Glosses: DCCLT. i 5 gesz-[...]: DCCLT 73 ŋissu "shade"; i 6 su3-[...]: DCCLT 74 sug₄-ga "bare sheep". I retain CDLI's different readings and translate only tentatively. i 7: CDLI ki-ba gar-; DCCLT ki-bi ŋar-ra. i 8: CDLI gu2-bi; DCCLT gu₂-ba, "subjugated sheep".
+
+ii 1: CDLI kukku5; DCCLT gigi₂, both "black sheep". ii 2 su4-a: DCCLT "brown sheep"; brown and reddish brown overlap in this color term [not verified]. ii 3 sig7-sig7: DCCLT "yellow sheep"; the Sumerian color range also covers green. ii 4: CDLI |KAxX|?-sza4; DCCLT mu₇-ša₄ "bleating sheep". ii 10 contains <<nu>>, which CDLI marks as extraneous; the parallel DCCLT 112 has no negative. ii 13: CDLI KA? an-sur; DCCLT 115 šag₄ an-sur "ewe with diarrhea".
+
+Grammar: lexical noun phrases without a continuous narrative.
+
+Metrology: no quantities or counted animals.
+
+No date or year name.
+
+The photo shows writing on both faces; the more worn face is presumably the untranscribed proverb obverse [not verified]. N6119 is written on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P226846 — RIME 3/2.01.03.12, ex. 01
+- CDLI: https://cdli.earth/artifacts/226846 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226846)
+- One-line description: British Museum brick recording Amar-Suena's construction of a prison or guardhouse at Ur and the building's name.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: uncertain (mod. Diqdiqqah)
+- Genre: Official or display
+- Museum no.: BM 120520 (British Museum, London, UK)
+- Dimensions: 260.0 x 260.0 x 65.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.00.00.00
+- Publications: RIME 3/2 01.03.12, ex. 01 (primary); UET 1 0288 (history); CBI 025 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P226846/P226846.jpg, /workspace/sumerian-tablets/batch17/P226846/P226846_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281706), wave 6
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Divine Amar-Suena, the mighty king, king of Ur, king of the four quarters, built the prison of Ur for him, The name of that prison is: "Amar-Suena, beloved of Nanna.".
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226846 = RIME 3/2.01.03.12, ex. 01
+#atf: lang sux
+@object brick
+@surface a
+1. {d}amar-{d}suen
+2. lugal kal-ga
+3. lugal uri5{ki}-ma
+4. lugal an-ub-da limmu2-ba-ke4
+5. ki en-nu-ga2 uri5{ki}-ma
+6. mu-na-du3
+7. [ki] en-nu-ga2-ba
+8. [{d}]amar#-{d}suen
+9. [ki]-ag2# {d}nanna
+10. mu#-bi-im
+```
+
+### Tentative translation
+```
+1-4. Divine Amar-Suena, the mighty king, king of Ur, king of the four quarters,
+5-6. built the prison of Ur for him.
+7-10. The name of that prison is: "Amar-Suena, beloved of Nanna."
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q001795 (Amar-Suena 12), in agreement with CDLI.
+
+**Lexical ambiguity.** ePSD2 ennuŋ means "watch, guard; imprisonment; prison". ETCSRI translates ki en-nu-ga2 as "jail". "Guardhouse" is also lexically possible; I follow ETCSRI and flag the alternative. The dative -na- in mu-na-du3 has no named antecedent in the building sentence; ETCSRI supplies "(Nanna)" in parentheses, based on the building's name. The brick itself names Nanna only in line 9.
+
+Grammar: -ke4 in line 4 is genitive + ergative. Line 7 ends in -ba, locative/demonstrative "of that"; line 10 mu-bi-im = "it is its name".
+
+Metrology: limmu2 "four" belongs to the royal title; no measurement.
+
+No year name; CDLI dates the brick to Amar-Suena, Ur III (ca. 2100-2000 BC, MC). CDLI gives the provenience as uncertain, modern Diqdiqqah.
+
+The photo shows an edge or section of a brick bearing a single column of inscription, with slight damage near the end. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278675 — CDLI Literary 000365, ex. 086
+- CDLI: https://cdli.earth/artifacts/278675 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278675)
+- One-line description: Middle Babylonian Nippur fragment of Gilgameš and Ḫuwawa A, with Enlil's rebuke and the distribution of Ḫuwawa's auras.
+- Period: Middle Babylonian (ca. 1400-1100 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 3659 + N 5696 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P278675/P278675.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281706), wave 6
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Broken, His fearsome aura, The sons of his city, They cut its branches, The foot of the mountain range, Fear/aura, The bread that you eat, may he have eaten it, The water that you drink, may he have drunk it, In your ... may he have been there as an ornament/honored one, the first one he gave to the field, the second he gave to the river, the third he gave to the reedbed, the fourth he gave to the lion, he gave to, he gave.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278675 = N 3659 + N 5696 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ broken 
+@reverse 
+@column 1 
+$ beginning broken 
+1'. ni2-te#-[...] 
+>>Q000365 145 
+2'. dumu iri-na mu#-[...] 
+>>Q000365 146 
+3'. pa-bi i3-ku5-ru-ne# [...] 
+>>Q000365 147 
+4'. ur2 hur-sag-ga2-[...] 
+>>Q000365 148 
+5'. ni2#-[...] 
+>>Q000365 149 
+$ rest broken 
+@column 2 
+$ beginning broken 
+1'. ninda# gu7#-zu#-ne he2-gu7-[x] 
+>>Q000365 190 
+2'. [x] nag#-zu-ne he2-na8#-[x] 
+>>Q000365 191 
+3'. [x]-zu#-e-ne-ka me-te-asz he2-em-mi-gal2# 
+>>Q000365 192 
+4'. [...] 1(disz)#-am3 a-sza3-sze3 ba-an-szum2 
+>>Q000365 193 
+5'. [...]-kam#-ma i7-da#-sze3# ba-an-szum2 
+>>Q000365 194 
+6'. [...]-kam#-ma gesz-gi-sze3 ba-an-szum2 
+>>Q000365 195 
+7'. [...]-ma# ur-mah-sze3 ba-an-szum2 
+>>Q000365 196 
+8'. [...] x-sze3 ba-an-szum2 
+>>Q000365 197 
+9'. [...]-sze3 ba-an-szum2 
+>>Q000365 198 
+10'. [...] ba#-[x x] 
+>>Q000365 199 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv.: broken.
+
+Rev. i 1'. [His] fearsome aura [...]
+2'. The sons of his city [...]
+3'. They cut its branches [...]
+4'. The foot of the mountain range [...]
+5'. Fear/aura [...]
+
+Rev. ii 1'. The bread that you eat, may he have eaten [it].
+2'. [The water] that you drink, may he have drunk [it].
+3'. In your [...] may he have been there as an ornament/honored one.
+4'. [...] the first one he gave to the field.
+5'. [... the second] he gave to the river.
+6'. [... the third] he gave to the reedbed.
+7'. [... the fourth] he gave to the lion.
+8'. [...] he gave to [...].
+9'. [...] he gave to [...].
+10'. [...] he [gave ...]
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.1.5, Gilgameš and Ḫuwawa A, lines 145-149 and 190-199. In the first passage Ḫuwawa hands over his auras and Gilgameš's companions cut branches and lay them at the foot of the mountains. In the second, Enlil says that Ḫuwawa should have been treated as an honored guest, then distributes his auras. The ordinal numbers in ii 5'-7' are from ETCSL.
+
+Variants: rev. i 2' dumu iri-na; ETCSL 146 dumu iri{ki}. Rev. ii 1'-2' -zu-ne; ETCSL -zu-ne-ne-a. ii 3' he2-em-mi-gal2; ETCSL he2-im-mi-jal2. Both ETCSL and CDLI leave the first sign of ii 3' unidentified. ETCSL records variant recipients for two of the later auras (palace or debt slaves; forests or hills); those recipients are lost on this tablet.
+
+Glosses: ETCSL ni2-te "fearsomeness"; pa "branch"; ku5 "to cut"; me-te "fitting attribute".
+
+Grammar: precative he2- in ii 1'-3' refers to an unfulfilled obligation in ETCSL's translation. -sze3 marks the recipients of szum2 "to give".
+
+Metrology: 1(disz) and the lost ordinals count auras; no measurement system.
+
+No date or year name. CDLI dates this tablet to the Middle Babylonian period (ca. 1400-1100 BC, MC).
+
+The photo shows joined fragments inscribed on one face, with N5696 and N3659 written on the other side and edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P264961 — RIME 1.14.20.01, ex. 38
+- CDLI: https://cdli.earth/artifacts/264961 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/264961)
+- One-line description: Joined fragments of a Lugalzagesi vase from Nippur preserving two titles of the king.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Official or display
+- Museum no.: CBS 09637 + CBS 09696 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Lugalzagesi.00.00.00
+- Publications: RIME 1 14.20.01, ex. 38 (primary); BE 1/2 pl.19 (history); FAOS 5/2 Lugalzagesi 1, A, CBS 09637 (history)
+- Images: /workspace/sumerian-tablets/batch17/P264961/P264961.jpg, /workspace/sumerian-tablets/batch17/P264961/P264961_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281706), wave 6
+- **Category: Royal/Votive Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Lost, lumaḫ-priest of Nisaba, the one looked upon with a favorable eye ... An.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P264961 = RIME 1.14.20.01, ex. 38 
+#atf: lang sux 
+@object vase 
+@surface a 
+@column 1 
+$ beginning broken 
+1'. [...] 
+>>Q001379 010 
+2'. lu2#-mah 
+>>Q001379 011 
+3'. {d}nisaba-ka# 
+>>Q001379 012 
+4'. igi zi# [...] 
+>>Q001379 013 
+5'. an# [...] 
+>>Q001379 014 
+$ rest broken
+```
+
+### Tentative translation
+```
+1'. lost
+2'-3'. lumaḫ-priest of Nisaba,
+4'-5'. [the one looked upon] with a favorable eye [...] An [...]
+Rest broken.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q001379 (Lugal-zage-si 1), i 11-14. ETCSRI translates the titles as "lumah priest of Nisaba, the one looked upon favourably by An, king of all lands". The lost beginning of this fragment is aligned by CDLI with the description of Lugalzagesi's father as ruler of Umma; the king himself is not named on the surviving piece.
+
+CDLI writes igi zi; ETCSRI igi zid, the same word "true, favorable". lu2-mah is a priestly title, which I leave as lumaḫ-priest following ETCSRI's gloss.
+
+Grammar: {d}nisaba-ka ends in genitive -ak, modifying lu2-mah. igi ... bar "to look at" is a compound verb. No finite verb is preserved.
+
+Metrology: no quantities. No year name; CDLI dates the vase to Lugalzagesi, ED IIIb (ca. 2500-2340 BC, MC).
+
+The photo shows two joined stone fragments with faint inscriptions, marked 9637 and 9696. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P355698 — Manchester Memoirs 48 pl.1-7
+- CDLI: https://cdli.earth/artifacts/355698 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/355698)
+- One-line description: The Manchester Tammuz, a Sippar tablet containing a sequence of syllabically written Emesal love songs about Inana and Dumuzi.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Sippar-Yahrurum (mod. Tell Abu Habbah)
+- Genre: Literary
+- Museum no.: MMUM 35516 + (Manchester Museum, University of Manchester, Manchester, UK)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Manchester Memoirs 48 pl.1-7 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P355698/P355698.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281706), wave 6
+- **Category: Literary**
+- **Confidence: Low**
+
+### Plain English
+```
+Orchard; ... went/brought desire there, young woman, I am the lady; I am, shepherd, in the orchard ... went/brought desire, young woman, I am the lady; I am, In the apple orchard ... went/brought desire, The apples in the orchard carry luxuriance for the beloved, In the vineyard ... went/brought desire, With the lord, the flourishing Dumuzi makes me grow, Like date clusters in his hand, Like that date palm, my spouse makes me grow, O king, do not abandon, Ama-ušumgalana ... the young woman lies down, Wild bull Dumuzi, do not abandon, Ama-ušumgalana ... the young woman lies down, O, to the king ... black, To Ama-ušumgal<ana> may he go/bring, Wild bull Dumuzi ... returning/black, Ama-ušumgalana, At the gate, I, out of joy, At the gate, I, in joy, To our mother, Neighbor, Our mother, lady, The man, young woman, Holy Inana, let me bring to you, Inana, things to you, Holy Inana, let me bring to you, Your ... things are numerous, For you, what is fitting is not diminished, Holy Inana.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P355698 = MMUM 35516 + 
+#atf = lang sux 
+@tablet 
+@obverse 
+@column 1 
+1. [...] x ki-ri me-me ba-ni-DU 
+2. [...] ka#-sza-me-en me-a-si lu2-me-en 
+3. [...]-da ki-ri-a me-me ba-ni-DU 
+4. [...]-ki! ka-sza-me-en me-a-si lu2-me-en 
+5. ki#-ri# ha-asz-ku-ra-ka me-me ba-ni-DU 
+6. ha#-[asz]-ku#-ra ki-ri-a me-am-ra hi-li al-KU-DU 
+7. ki-ri mu-ti-na-ka me-me ba-ni-DU 
+8. u3-mu-da pa3-el-la {d}dumu-zi me a-su-de 
+9. an-zu-lu-ma szu-ne ba-la GIN7
+$ single ruling 
+10. mu-ne-in-ma-ar-bi gi mu-ud-na-gu10 me al-su-se 
+11. e lu2-gal na-RU am2-di-la 
+12. ama-szu-mu-du7 ki!-si-ki nu-ne 
+13. am {d}dumu-zi na-RU am2-di-la 
+14. ama-szu-gal-la-na-du7 ki-si-ki nu-ne 
+15. e lu2-gal-sze3 si-de gi-gi-ga 
+16. ama-szu-mu-gal#-la-<na>-sze3 he-en-DU 
+17. am {d}dumu-zi-de# si-de ba#-gi#-gi#-ga# 
+18. ama-u3-szu-gal-[...] 
+19. ka-am2-ka x [...] 
+20. me hul#-ta#? [...]
+21. ka-am2 [...]
+22. me hu-la [...] 
+23. ama-me-ra [...] 
+24. u3-szu-ur2 [...] 
+25. ama-me ka-sza-[...] 
+26. lu2 ki-sikil [...] 
+27. ku3 {d}inanna du7-mu#-[...] 
+28. {d}inanna nig2 za!-ra [...] 
+29. ku3 {d}inanna du7-mu-ra-di-di-en#? 
+30. nig2-GI-masz-zu gi-en im-sza-sza 
+31. za-ra szi?-du7-du7 nu-um-la 
+32. ku3 {d}inanna du7-mu#-[ra]-di#-di 
+33. in-nin-gu10# 
+@column 2 
+1. {d}inanna nu-gin-na {d}nin-e-gal-la 
+2. na-zu na-tu-me-en 
+3. na-am-zu ul-da UL-na mu-zu 
+4. {d}inanna na-zu na-an-tu-me-en 
+5. na-am-zu szi-da szi-da mu-un-zu 
+6. nin-e-gal-la na-am2-zu na-mu-tu-me-en 
+7. za-az2 gi-gi KUR ur2-bi na-mu-lu? 
+8. {d}inanna na-am2!-zu na-am2-tu-me-en 
+9. za-az2 ba-ba-ar KUR ur-bi na-mu-lu? 
+10. nin-e2-gal-la na-zu na-tu-me-en 
+$ single ruling 
+11. mi da-gen da-gen ki-ri-szi da-gen 
+12. ka-sza-an-me-en mi da-gen ki-ri-szi da-gen 
+13. ka-sza-am2-na-na da-gen ki-ri-szi da-gen 
+14. ki-ri-a lu2 sza-ga2 ga-na mu-ti 
+15. mi da2-am2-mu-da i-GAR da-ab-DU 
+16. el#-lu2 pa3-el-la du-da2-ne-sze3? [...] x# ga-tu-um  
+17. [...] NI in-su-e 
+18. [...]-ul-lil2-la2-ke4 
+19. [...] KU 
+$ single ruling 
+20. [...]-mu#-un 
+21. [...]-na 
+22. [...]-a 
+23. [...] x 
+24. [...] x 
+25. [...] x 
+26. [...] x 
+27. [...] x-um 
+28. [...] x-a 
+29. [...] mu#-za-am2-ki 
+$ single ruling 
+30. [...] na-mu-e 
+31. ga-mu-e 
+32. TA [...] ga-mu-e 
+33. ga-sza-an x [...] ga#-sza-an? mu-e 
+34. ka-sza-mi-en mi NU-na-ma szu-szu gi-sza 
+35. [...] ka na-ga2 SZI PA3 GA 
+@column 3 
+$ 3 lines broken 
+1'. x 
+$ single ruling 
+2'. me-a-sze3# [...] 
+$ single ruling 
+3'. me-a ma# [...] 
+4'. i-gi-zu [...] 
+5'. sza3-zu lu2 BU# [...] 
+6'. sza3 gi-ga-gu10 [...] mu-[...] 
+7'. {d}dumu-zi ne-te-a-[ni ...] el-lu2 szu [...] 
+$ single ruling 
+8'. en de3-en-szi-te zu# x [...] 
+9'. el-lu2 ama-mu-gi-ib si-ki-il-am? da-da-ga 
+10'. e-gal-me-ta lu2-gal hu-la 
+11'. lu2-gal-e si?-pa3 ZA KA da-pa3-NE-la 
+12'. {d}dumu-zi e3-ta-zu nig2 zi-di-isz {d}inanna 
+13'. ne-ba-zu ha-la-mu-RU 
+$ single ruling 
+14'. si-ir NAM-NE-DA-pa3 {d}inanna {d}dumu-zi 
+$single ruling 
+15'. de3-ru de3-ru-ru-usz-a-ba 
+16'. {d}ka-sza-an-gu-la de3-ru-ru-usz-a-ba 
+17'. ka-sza-an-e2-gal-la-ka de3-ru-ru-usz-a-ba 
+18'. ka-sza-an-TUR?-gi-ba? de3-ru-ru-usz-a-ba 
+19'. ka-sza-an-a-ma-NIGIN2?-GI de3-ru-ru-usz-a-ba 
+20'. u3-szu-gal-a-na-ra de3-ru-ru-usz-a-ba 
+$ single ruling 
+21'. ka-sza-an-men3 en de3-te#-[en en de3-te]-en 
+22'. ka-sza-an-na-na-<ra>-men3 en# [...] 
+23'. an-szi edin-na-ke4 de3-te#-[en ...] 
+24'. DU SI edin KI [...] 
+25'. AN mu-a edin ki# [...] 
+26'. a-gu sza-ru# [...] 
+$ single ruling 
+27'. ka-sza-[an ...] 
+28'. mu-gi-ib# [...] 
+29'. e-gi ka#-[sza-an ...] 
+30'. u3-a NA GU [...] 
+$ 2 lines broken 
+@reverse
+@column 1 
+$ 7 lines broken 
+1'. DU RA [...] 
+2'. a-gu sza3-ru x [...] 
+$ single ruling 
+3'. du7-mu-da-ne-na du7-mu-da-ne-na 
+4'. ka-sza-men3 ab-zu-szi du7-mu-da-ne-na 
+5'. ka-sza-na-na ab-zu-szi du7-mu-da-ne-na 
+6'. ab-zu e-nu-un-szi du7-mu-da-ne-na 
+7'. uru2-zi-ib2{ki}-zi-szi du7-mu-da-ne-na 
+8'. ki-in-da-gu-e-ni-szi du7-mu-da-ne-na 
+9'. munus-me-en gu sza-ru ma-la-GI al-me-na 
+10'. sza-ri sza-ru ma-la-GI al-me-na 
+11'. munus-me-en szi sza-ru ma-la-GI al-me-na 
+12'. sza-ri sza-ru ma-la-GI al-me-na 
+13'. munus-me-en si-ki sza-ru ma-la-GI al-me-na 
+14'. sza-ri sza-ri ma-la-GI al-me-na 
+15'. munus-me-en i sza-ri ma-la-GI al-me-na 
+16'. sza-ri sza-ri ma-la-GI al-me-na 
+$ single ruling 
+17'. gu-sze an-su-ra mu-na-i-la-ta lum-mi dam-gu10 me-de-en-nu-li-isz 
+18'. szi-sze an-su-ra mu-na-i-la-ta 
+19'. i-sze an-su-ra mu-na-i-la-ta 
+20'. si-ki-sze an-su-ra mu-na#-[i-la-ta] 
+21'. u3 ama-gu10 u3# [...] 
+22'. nin9!-gu10 nin9-ba?-[...] 
+23'. sikil {d}inanna x [...] 
+24'. u4-da-am#? [...] 
+25'. a-u2 a-[...] 
+$single ruling 
+26'. me ga#-[...] 
+27'. x [...] 
+28'. szesz [...] 
+29'. mu-ud-[...] 
+$single ruling 
+@column 2 
+$ 4 lines broken 
+1'. RU [...] 
+2'. sza-ri sza-ri x [...] 
+3'. u3 ama-gu10 u3 ama-za [he2-a] 
+4'. gi-em3-e gi-men3?-zu he2-[a] 
+5'. nin9-gu10 nin9-ba-an-da-za he2-a 
+6'. ki-sikil {d}inanna dili-ni-za he2-a 
+$ single ruling 
+7'. u2-da-am u2-da-di-di dam-gu10 e-mi-di-nu-li-isz 
+8'. a-u2 a-sza3 da-i-ru a-sza3 da-i-ru 
+$ single ruling 
+9'. e2-bi2 lu2 zi-de nig2 ma-ra-lu-lu 
+10'. lu2 zi-zi-da-me-en nig2 ma-ra-lu-<lu> 
+11'. u3-mu-un gu-li-a-na nig2 ma-ra-lu-lu 
+12'. gu-li {d}mu-ul-lil2 nig2 ma-ra-lu-lu 
+13'. sza zi-da e2-a nig2 ma-ra-lu-lu 
+14'. e2 pa-ra-ga ri-a nig2 ma-ra-lu-lu 
+15'. ma gal-lu-gu10 e2-gu-sze3 ga-am-su 
+16'. e2-gu ma ga-la su-ga2 ga-su 
+17'. su-ra ki-ne-ne-bi ga-am-su 
+18'. ag2 tur-tur UR2-bar su-gu10 ga-su 
+19'. gal4-la-gu10 e2-gi4-a-su su-gu10 ga-su 
+20'. nig2-ba-gu10 im-ma-ti-a-ta dam gi4-ga-am gi4-ga-am 
+$ single ruling 
+21'. a-u2 a-sza3 da-i-ru a-sza3 da-i-ru 
+$ single ruling 
+22'. mi ki-sikil mi i-si-ki-na-mi-en dur2-dur2-re-de-en 
+23'. dam su-ba-da-mi-en i-si-ki-na [...]-mi-en dur2-dur2-re-de-en 
+24'. dam mu-nu-<men3>-mi-en i-si-ki-na-mi-en dur2-dur2-re-de-en 
+25'. a i-lu su-la-gi NE u2-a nu-NU-ma-men3 
+$ single ruling 
+26'. [kur]-kur#-ra di-ri-ga-mi-en 
+27'. [mu]-ud#-na-gu10 za-ra ga-na-mi-a 
+28'. kur-kur-ra di-ri-ga-mi-en 
+@column 3 
+1. ba-ha-[...] SI x [...] 
+2. USZ MU DI GA2 x [...] 
+3. szu-du an-szi mu-lu2# [...] a he-en-gi-[za] 
+4. szu-du ki mu-lu2 ki-szi mu-lu2 an-sze3 u3 zi a he-en-gi-za 
+$ single ruling 
+5. nin-gu10 zi-ga de3-ma-RU-a 
+6. ku3 {d}inanna si-lu2 he-da-NE 
+7. a mi-a-na NE GA SZU mu-da-RU 
+8. {d}inanna kur-ra BI RI IN HU GI MU da-RU 
+9. ur2-la-gu10 ur2-gu ti-la-men3 
+10. {d}inanna-ke4 u3-du-ge de3-u3-ku# 
+11. szu na-ma-NE NE kur-ra im-me-ra 
+12. NE RI AB KA EN LA2 KA kur-zu GI NE DU 
+13. u4-da lu2 nin-gu10 a-li-la-sze 
+14. in?-nin-gu10 MI ZU x ku3-ga 
+15. [...] a#-ia-zu [...] {d?}en-lil2-la 
+16. [...] mu#-ra x x a-na he2-em-te-ge 
+17. [...] me mah?-ta mi-ne-du11? 
+18. [...] MI# NE GI 
+19. [...] di-li-ne mah 
+20. mu x [...] ki# tu-ub-di-di-ge 
+21. ki-sikil {d}inanna zi szi-in-ga-ne-na 
+$ single ruling 
+22. el-lu sza-ra-gu-ul-gu-ul! sza-ra gu-ul-gu-ul 
+23. me ka-sza-an-na-na-<me>-en mu-ud-na za-ra sza-ra-gu-<ul-gu-ul> 
+24. me ka-sza-an-na-ki-me-en mu-ud-na 
+25. ka-sza-an ki-mi-en mu-ud-na-gu10 za-ra sza-ra-gu-ul 
+26. ne#?-da gi sza-ra gu-ul gu-ul 
+27. i-gar-ra gi mu-ud-na-gu10 za-ra sza-ra-gu-ul-gu-ul 
+28. i da-ma szu-gu10 ki!-ri-ga2 szu-gu10 di-ri-ga 
+29. mu-ud-na-gu10 za-ra sza-ra-ab-di-di 
+30. ka#?-sza#?-an-na ga-na-mi-a 
+31. ma-ne-ma-an-na mu-ud-na-gu10 za-ra ga-na-me-a 
+32. x x x x ga-na-mi-a 
+33. [...] mu-ud-na-gu10 za-ra
+```
+
+### Tentative translation
+```
+Obv. i 1. [...] orchard; ... went/brought desire(?) there.
+2. [...] [young woman,] I am the lady; I am ... 
+3. [... shep]herd(?), in the orchard ... went/brought desire(?).
+4. [... young wo]man, I am the lady; I am ...
+5. In the apple orchard ... went/brought desire(?).
+6. The ap[pl]es in the orchard carry luxuriance for the beloved(?).
+7. In the vineyard ... went/brought desire(?).
+8. With the lord, the flourishing(?) Dumuzi makes me grow(?).
+9. Like date clusters(?) in his hand.
+10. Like that date palm, my spouse makes me grow(?).
+11. O king, do not abandon(?) ... 
+12. Ama-ušumgalana ... the young woman lies down(?).
+13. Wild bull Dumuzi, do not abandon(?) ...
+14. Ama-ušumgalana ... the young woman lies down(?).
+15. O, to the king ... black(?) ...
+16. To Ama-ušumgal<ana> may he go/bring.
+17. Wild bull Dumuzi ... returning/black ...
+18. Ama-ušumgal[ana ...]
+19. At the gate ... [...]
+20. I, out of joy(?), [...]
+21. At the gate [...]
+22. I, in joy, [...]
+23. To our mother [...]
+24. Neighbor(?) [...]
+25. Our mother, lady(?) [...]
+26. The man, young woman [...]
+27. Holy Inana, [let me] bring [to you ...]
+28. Inana, things to you [...]
+29. Holy Inana, let me bring to you.
+30. Your ... things are numerous(?).
+31. For you, what is fitting is not diminished(?).
+32. Holy Inana, let me bring [to you].
+33. My lady.
+
+Obv. ii 1. Inana, nugig(?), Ninegala,
+2. Your fate ... you are suitable(?).
+3. Your fate ... he/I know(?) your ...
+4. Inana, your fate ... 
+5. Your fate, counting and counting(?), he knows.
+6. Ninegala, your fate ...
+7. For you, black ... at the foot of the mountain ...
+8. Inana, your fate ...
+9. For you, white ... at the foot of the mountain ...
+10. Ninegala, your fate ...
+11. I go, I go; I go to the orchard.
+12. I am the lady; I go, I go to the orchard.
+13. (I,) Gašanana, go; I go to the orchard.
+14. In the orchard, the man of my heart — come on! — he lives(?).
+15. I, with my spouse, ... speak(?).
+16. Ellu! ... of the bud, let me sit(?).
+17'-29'. Largely broken or unresolved traces in CDLI; 18' [...] of [Mul]lil.
+30'. [...] ...
+31'. ... 
+32'. ... [...] ...
+33'. Lady ... [...] lady(?) ...
+34'. I am the lady ... 
+35'. [...] ...
+
+Obv. iii 1'. trace
+2'. Where to [...]
+3'. Where ... [...]
+4'. Your eye [...]
+5'. Your heart, a person [...]
+6'. My troubled heart [...] ... [...]
+7'. Dumuzi, he him[self ...] ellu, hand [...]
+8'. The lord, let me approach him(?) ... [...]
+9'. Ellu, mother, pure, bright mugib-priestess.
+10'. From our palace, the joyful king.
+11'. The king, shepherd(?), ... 
+12'. Dumuzi, your coming out(?), truly, Inana ...
+13'. Your gift(?) ... 
+14'. A song ... for Inana and Dumuzi.
+15'. ... (unresolved refrain de3-ru-ru-usz-a-ba)
+16'. Gašangula ... (same refrain)
+17'. Lady of the palace ... (refrain)
+18'. Lady ... (refrain)
+19'. Lady, mother ... (refrain)
+20'. For Ušumgalana ... (refrain)
+21'. I am the lady; [let me] soo[the the lord, let me soothe the lord].
+22'. I am Gašanana; lord [...]
+23'. ... of the steppe, soo[the ...]
+24'-26'. Unresolved fragments.
+27'. La[dy ...]
+28'. Mugib-priestess [...]
+29'. Princess, la[dy ...]
+30'. Alas, ... [...]
+
+Rev. i 1'. ... [...]
+2'. Oh, ... [...]
+3'. Go with me, go with me!
+4'. I am the lady; go with me to the Abzu.
+5'. (I am) Gašanana; go with me to the Abzu.
+6'. Go with me to the Abzu, to the Enun.
+7'. Go with me to pure Uruzib (Eridu).
+8'. Go with me to ... his house(?).
+9'. I am a woman; I am like one who has innumerable(?) flax.
+10'. Thousands and tens of thousands — I am like one who has them.
+11'. I am a woman; I am like one who has innumerable barley(?).
+12'. Thousands and tens of thousands — I am like one who has them.
+13'. I am a woman; I am like one who has innumerable wool.
+14'. Thousands, thousands — I am like one who has them.
+15'. I am a woman; I am like one who has thousands of oil.
+16'. Thousands, thousands — I am like one who has them.
+17'. After raising a heap of flax for him/her, ... my spouse ...
+18'. After raising a heap of barley(?) for him/her,
+19'. After raising a heap of oil for him/her,
+20'. After [raising] a heap of wool for him/her,
+21'. And my mother and [...]
+22'. My sister, ... [...]
+23'. Pure young woman Inana ... [...]
+24'. On this day [...]
+25'. Oh, ... [...]
+26'. I, ... [...]
+27'. ... [...]
+28'. Brother [...]
+29'. Spou[se ...]
+
+Rev. ii 1'. ... [...]
+2'. Thousands, thousands ... [...]
+3'. And my mother and your mother [may she be].
+4'. A slave woman(?), your ... may [she be].
+5'. My sister, may she be your young sister(?).
+6'. Young woman Inana, may you be his only one.
+7'. Today, today, walking about(?), my spouse ... 
+8'. Oh, the field ... to cultivate(?), the field ... to cultivate(?).
+9'. In that house, a faithful man multiplies things for me toward you(?).
+10'. I am a most faithful man; I multiply things for me toward you(?).
+11'. The lord, friend of An, multiplies things ...
+12'. The friend of Mullil multiplies things ...
+13'. The faithful heart, in the house(?), multiplies things ...
+14'. The house founded on a dais(?), multiplies things ...
+15'. I, my ... to my house, let me sprinkle(?).
+16'. My house, I, my vulva(?), my body, let me sprinkle(?).
+17'. ... let me sprinkle its place(?).
+18'. Small things, ... my body, let me sprinkle.
+19'. My vulva, like a bride(?), my body, let me sprinkle.
+20'. After my gift has approached, spouse, ... is it ...?
+21'. Oh, the field ... to cultivate(?), the field ... to cultivate(?).
+22'. I am a young woman; I am one of Isin(?); I sit(?).
+23'. I am the shepherd's spouse; I am [one of] Isin(?); I sit(?).
+24'. I am the herdsman's(?) spouse; I am one of Isin(?); I sit(?).
+25'. Ah, a song ... oh ... I am not ...
+26'. I am supreme over the [mount]ain lands.
+27'. [My sp]ouse, surely I am yours.
+28'. I am supreme over the mountain lands.
+
+Rev. iii 1'-2'. Unresolved.
+3'. A prayer to heaven, a person [...] ... may he ...
+4'. A prayer on earth, a person toward earth, a person toward heaven ... may he ...
+5'. My lady, when she rises, ... a flood(?).
+6'. Holy Inana ... [...] 
+7'. ... [...] 
+8'. Inana in the mountain land ... 
+9'. My lap ... my lap, you are alive(?).
+10'. Inana ... may she sleep(?) pleasantly(?).
+11'. ... in the mountain land ... 
+12'. ... your mountain land ...
+13'. Today, the person, my lady ... 
+14'. My lady, your ... holy ...
+15'. [...] your father [...] Enlil
+16'. [...] to you ... what may approach?
+17'. [...] from the exalted divine power(?) he/I said ...
+18'. [...] ... 
+19'. [...] she alone is exalted.
+20'. ... trembling(?) ...
+21'. Young woman Inana, indeed you are ...
+22'. Ellu — make it very great for you, make it very great for you.
+23'. I am Gašanana; spouse, make it very great for you.
+24'. I am the lady of ... (?), spouse.
+25'. I am the lady of the earth(?); my spouse, make it great for you.
+26'. ... make it very great for you.
+27'. ... my spouse, make it very great for you.
+28'. ... my hand, in my orchard(?), my hand surpasses(?).
+29'. My spouse, he/I bring it to you.
+30'. Lady of heaven(?), surely ...
+31'. ... my spouse, surely I am yours.
+32'. ... surely ...
+33'. [...] my spouse, to you ...
+```
+
+### Notes / uncertain words
+Sources: CDLI ATF (primary); ORACC OBEL P355698, which gives a different transliteration, lexical glosses and an English translation (saved in refs/). Dylan Guerra and Niek Veldhuis, "The Manchester Tammuz", JCS 76 (2024), describe the text as a sequence of Emesal love songs with many irregular spellings, partly clarified by a fragmentary Nippur duplicate; their abstract notes this difficulty. I did not read the full article. CDLI lists Pinches's publication, Manchester Memoirs 48, as primary.
+
+**Differences between CDLI and ORACC OBEL are extensive.** OBEL contains more text in several places, notably obv. ii 17'-29', where CDLI records mostly traces. I do not insert OBEL's additional text into this translation. Examples of conflicting readings:
+- Obv. i 1-7: CDLI ends the refrain ba-ni-DU; OBEL reads ma-ni-de6 "he brought (charms) for me". CDLI me-a-si lu2-me-en in lines 2 and 4 corresponds to OBEL me a-si-lu2 me-en "I am jubilation".
+- Obv. i 15-17: CDLI has si-de gi-gi-ga and different wording in 17; OBEL interprets garments of black and white wool.
+- Obv. ii 1: CDLI nu-gin-na; OBEL translates "nugig of heaven". The Emesal word for the nugig priestess may underlie it [not verified].
+- Rev. ii 4': CDLI gi-em3-e, apparently Emesal for a female slave; OBEL translates "girl" and "bride". Rev. ii 5' nin9-ba-an-da-za: CDLI nin9 "sister"; OBEL emends to dam "spouse".
+- Rev. ii 9'-14': CDLI nig2 ma-ra-lu-lu, which I tentatively relate to lu "to multiply"; OBEL reads a verb meaning "kissed you".
+- Rev. ii 22'-24': CDLI dur2-dur2-re-de-en, apparently "sitting"; OBEL ba-ba-re-de-en "shine".
+- Rev. iii 28'-31': CDLI and OBEL differ considerably; OBEL understands a floating heavenly boat.
+The refrain in obv. iii 15'-20' is left untranslated by OBEL as well.
+
+Many readings above are therefore only tentative [not verified]. Emesal forms recognized here include ka-sza-an/gašan "lady", mu-ud-na "spouse", u3-mu-un "lord", Mullil (= Enlil), and -gu10 "my".
+
+Metrology: rev. i 9'-16' and ii 2' use spelled-out šar numbers. ORACC's lexical glosses equate ša-ri with 3,600 and ša-ru with 36,000 (sexagesimal counting), while its English translation gives ša-ri as 18,000. **Flagged disagreement within ORACC.** No unit of measure is written. These are hyperbolic poetic quantities, and no sums can be checked.
+
+No date or year name.
+
+The photo shows a large tablet inscribed in three columns on each side, with a conspicuous damaged/patched area on the obverse and additional writing on the edges. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P460907 — RIME 1.09.05.03, ex. add59
+- CDLI: https://cdli.earth/artifacts/460907 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/460907)
+- One-line description: Foundation nail of Enmetena recording the building of the Emuš for Inana and Lugal-emuš, and his brotherhood with Lugal-kineneš-dudu of Uruk.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: FLP 2631.13 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Enmetena.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P460907/P460907.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281706), wave 6
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Inana for Lugal-emuš, Enmetena, ruler of Lagaš, built the Emuš, their beloved temple, for them, He embellished it with clay nails for her/him, Enmetena, the man who built the Emuš —, his god is Šul-MUŠxPA, At that time, Enmetena, ruler of Lagaš, and Lugal-kineneš-dudu, ruler of Uruk, made brotherhood.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P460907 = RIME 1.09.05.03, ex. add59 
+#atf: lang sux 
+@object nail 
+@surface a 
+@column 1 
+1. {d}inanna-ra 
+>>Q001092 001 
+2. {d}lugal-e2-musz3-ra 
+>>Q001092 002 
+3. en-mete-na 
+>>Q001092 003 
+4. ensi2 
+>>Q001092 004 
+5. lagasz{ki}-ke4 
+>>Q001092 005 
+6. e2-musz3 e2 ki-ag2-ga2-ne-ne 
+>>Q001092 006 
+7. mu-ne-du3 
+>>Q001092 007 
+8. KIB mu-na-du11 
+>>Q001092 008 
+9. en-mete-na 
+>>Q001092 009 
+10. lu2 e2-musz3 du3-a 
+>>Q001092 010 
+$ blank space 
+@column 2 
+1. dingir-ra-ni 
+>>Q001092 011 
+2. {d}szul-|MUSZxPA|-am6 
+>>Q001092 012 
+3. u4-ba en-mete-na 
+>>Q001092 013 
+4. ensi2 
+>>Q001092 014 
+5. lagasz{ki} 
+>>Q001092 015 
+6. lugal-ki-ne2-esz2-du7-du7 
+>>Q001092 016 
+7. ensi2 
+>>Q001092 017 
+8. unu{ki}-bi 
+>>Q001092 018 
+9. nam-szesz# e-ak# 
+>>Q001092 019 
+$ blank space
+```
+
+### Tentative translation
+```
+i 1-2. For Inana (and) for Lugal-emuš,
+3-5. Enmetena, ruler of Lagaš,
+6-7. built the Emuš, their beloved temple, for them.
+8. He embellished it with clay nails(?) for her/him.
+9-10. Enmetena, the man who built the Emuš —
+ii 1-2. his (personal) god is Šul-MUŠxPA.
+3-9. At that time, Enmetena, ruler of Lagaš, and Lugal-kineneš-dudu, ruler of Uruk, made brotherhood.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q001092 (En-metena 03). ETCSRI translates KIB ... du11 as embellishing the temple with inscribed clay nails; its glossary only gives KIB as "object". I follow the translation and mark the idiom as uncertain. The personal god's name is left partly in sign values, as in ETCSRI.
+
+Variants: ETCSRI records alternative singular and plural datives for i 7-8. This object has plural mu-ne-du3 for the building and singular mu-na-du11 for the embellishment, as CDLI transcribes it.
+
+Grammar: -ke4 in i 5 is genitive + ergative. -ne-ne "their" and verbal -ne- refer to the two deities. The -bi after Uruk joins the two rulers: "Enmetena ... Lugal-kineneš-dudu ... and". ii 2 ends in the copula -am6.
+
+Metrology: no quantities. No year name; u4-ba "at that time" is relative. CDLI dates the object to Enmetena, ED IIIb (ca. 2500-2340 BC, MC).
+
+The photo shows a clay foundation nail with a broken tip; the inscribed portion remains legible across two columns. CDLI's ATF calls it a nail, while the catalogue type is cone. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P230024 — CDLI Literary 000778, ex. 025
+- CDLI: https://cdli.earth/artifacts/230024 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/230024)
+- One-line description: Nippur school tablet with a bilingual lexical list explaining readings of the sign KU; the untranscribed reverse carries an extract of the Song of the Hoe.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Lexical; Literary
+- Museum no.: CBS 09856 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: MSL 14 087 C (history); JCS 62, 58 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P230024/P230024.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281706), wave 6
+- **Category: Lexical, Sumerian-Akkadian (drawn from the literary pool)**
+
+- **Confidence: Medium**
+
+### Plain English
+```
+KU = to settle/install (Akkadian šubūrum?), KU = to sit, to dwell, KU = dwelling, seat, nu-u2, KU = to pasture, shepherding, tukul, KU = weapon, KU.KU = Nin-kilim (the mongoose), ditto = to cast/throw repeatedly, ditto = to cry out repeatedly, <u3> ku-ku = to sleep, KU.AN = dead person / death, ditto = weapon, traces, Song of the Hoe extract, written at 90 degrees; not transcribed by CDLI.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P230024 = CDLI Literary 000778, ex. 025 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [1(disz) ($ blank space $) KU] = %a [szu]-bu-ru-um 
+2. [1(disz) ($ blank space $) KU] = %a wa#-sza-bu-um 
+3. [1(disz)] ($ blank space $) KU = %a szu-ub-[tum] 
+4. [1(disz) nu]-u2 KU = %a re-e-i-a-u2-[um] 
+5. [1(disz)] tu#-ku-ul KU = %a ka-ak-kum# 
+6. 1(disz) |KU.KU| = %a {d}nin-kilim# 
+# compare SA vocab; add lemmas if possible 
+7. 1(disz) ($ blank space $) = %a i#-ta-ad-du#-[u2] 
+8. 1(disz) ($ blank space $) = %a ri-ta-gu#-[mu] 
+9. 1(disz) <u3> ku-ku ($ blank space $) = %a s,a-al-[la-lum] 
+10. 1(disz) ($ blank space $) |KU.AN| = %a mi-[tum] 
+11. 1(disz) ($ blank space $) = %a ka#-[ak-kum] 
+12. x x x  
+13. x x x  
+$ rest broken 
+@reverse 
+$ (extract from Q000778 rotated 90 degrees)
+```
+
+### Tentative translation
+```
+Obv. 1. [KU] = [to settle/install(?)] (Akkadian [šu]būrum?)
+2. [KU] = to sit, to dwell
+3. [KU] = dw[elling, seat]
+4. [nu]-u2, KU = to past[ure], shepherding
+5. tukul, KU = weapon
+6. KU.KU = Nin-kilim (the mongoose)
+7. [ditto] = to cast/throw repeatedly(?)
+8. [ditto] = to cry out repeatedly(?)
+9. <u3> ku-ku = to sle[ep]
+10. KU.AN = dea[d person] / dea[th]
+11. [ditto] = w[eapon]
+12-13. traces.
+Rev.: Song of the Hoe extract, written at 90 degrees; not transcribed by CDLI.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC DCCLT P230024 (OB Nippur Aa). CDLI lists MSL 14, 87 C and JCS 62, 58; not consulted. CDLI classifies the object as both Lexical and Literary. The only transcribed side is a lexical list whose right-hand column is Akkadian (%a), giving equivalents for Sumerian signs. The reverse is identified by CDLI with ETCSL 5.5.4, the Song of the Hoe, but CDLI provides no text for it, so it cannot be translated here.
+
+DCCLT supplies readings in double brackets for lines 1-5: dur₂ for lines 1-3, <mu>-nu₁₀ together with [nu]-u₂ for line 4, and tukul for line 5. These differ in presentation from CDLI, which marks the pronunciation space of lines 1-3 as blank. DCCLT also indicates that lines 7-9 and 11 repeat the preceding sign.
+
+Meanings of the Akkadian equivalents (standard Akkadian dictionary senses [not verified against a dictionary in this run]): wašābum "to sit, dwell"; šubtum "dwelling, seat"; reʾûm "to pasture"; kakkum "weapon"; ṣalālum "to sleep"; mītum "dead". Line 1 [szu]-bu-ru-um is less clear; it may be a form related to seating or installing someone [not verified]. Lines 4, 7 and 8 are Akkadian derived verb forms; lines 7-8 appear to be Gt forms of nadûm "to throw" and ragāmum "to cry out" [not verified]. Line 6 writes the goddess/mongoose name Ninkilim with a logogram, as discussed for P230902.
+
+Grammar: lexical entries, each introduced by a 1(disz) entry marker. CDLI supplies <u3> as an editorial addition in line 9.
+
+Metrology: the repeated 1(disz) marks lexical entries; it is not a measured quantity.
+
+No date or year name.
+
+The photo shows the lexical obverse arranged in columns and a reverse with literary text rotated relative to the obverse, as CDLI describes. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+
+## P392026 — RIME 4.04.01.04, ex. add115
+- CDLI: https://cdli.earth/artifacts/392026 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/392026)
+- One-line description: Chicago cone recording that Sîn-kāšid built his royal palace when he built the Eanna.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A05961 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P392026/P392026.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281707), wave 7
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, provider of the Eanna, when he built the Eanna, built his royal palace.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P392026 = RIME 4.04.01.04, ex. add115 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal# unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2#-a e2-an-na 
+6. u4 e2-an-na 
+7. mu-du3-a 
+8. e2-gal 
+9. nam-lugal-la-ka-ni 
+10. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+1-5. Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, provider of the Eanna,
+6-7. when he built the Eanna,
+8-10. built his royal palace.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q002241 (Sin-kašid 04), which agrees completely. CDLI and ETCSRI differ only in transliteration conventions for the king's name, kalag, Uruk and ud.
+
+u2-a "provider": ETCSRI gloss "provisioner". Lines 6-7 u4 ... mu-du3-a form a temporal clause with subordinating -a. e2-gal nam-lugal-la-ka-ni = "the palace of his kingship".
+
+Metrology: no quantities. No formal year name; the temporal clause relates the palace to the building of the Eanna. CDLI dates the cone to Sîn-kāšid, Early Old Babylonian (ca. 2000-1900 BC, MC).
+
+The photo shows a small, somewhat worn cone with the museum number A5961. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278718 — CDLI Literary 000782, ex. 071
+- CDLI: https://cdli.earth/artifacts/278718 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278718)
+- One-line description: Nippur fragment preserving the closing lines of the Instructions of Šuruppak and the praise of Nisaba.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 3707 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P278718/P278718.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281707), wave 7
+- **Category: Literary**
+- Parallel source: ETCSL composition 5.6.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.5.6.1
+
+- **Confidence: High**
+
+### Plain English
+```
+Broken, of Ubur-tutu, given instructions, perfects the great tablets, Nisaba, praise!
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278718 = CDLI Literary 000782, ex. 071
+#atf: lang sux 
+@tablet 
+@obverse 
+$ broken 
+@reverse 
+$ beginning broken 
+1'. [...] ubur-tu-tu-ke4 
+>>Q000782 277 
+2'. [...] de5-ga 
+>>Q000782 278 
+3'. [...] gal#-gal-e szu du7-e 
+>>Q000782 279 
+4'. [...] {d}nisaba za3-mi2 
+>>Q000782 280 
+$ double ruling 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv.: broken.
+Rev. 1'. [...] of Ubur-tutu,
+2'. [...] given [instructions],
+3'. [...] perfects the great [tablets],
+4'. [...] Nisaba, praise!
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 5.6.1, The instructions of Šuruppak, lines 277-280. ETCSL closes by attributing the instructions to Šuruppak, son of Ubara-Tutu, and praising Nisaba, the lady who completed the great tablets.
+
+**Variants.** 1' ubur-tu-tu; ETCSL ubara-tu-tu, spellings of the same personal name. 3' gal-gal-e szu du7-e; ETCSL 279 has nin dub gal-gal-la cu du7-a, a nonfinite phrase. The ending -e on this fragment could indicate a finite or different construction; the left part of the line is lost.
+
+Glosses: ETCSL na de5 "to collect/give advice"; szu du7 "to complete, perfect". za3-mi2 is the conventional closing doxology.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows four lines followed by a double ruling and blank space, with N3707 on the edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P226868 — RIME 3/2.01.01.15, ex. 04
+- CDLI: https://cdli.earth/artifacts/226868 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226868)
+- One-line description: Stamped brick from Ur recording Ur-Namma's construction of a temple for Inana, lady of Kugnun.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Official or display
+- Museum no.: BM 137416 (British Museum, London, UK)
+- Dimensions: 295.0 x 275.0 x 65.0 mm (H x W x T)
+- Date (CDLI): Ur-Namma.00.00.00
+- Publications: RIME 3/2 01.01.15, ex. 04 (primary); CBI 016 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P226868/P226868.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281707), wave 7
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Inana, lady of Kugnun, his lady, Ur-Namma, king of Ur, built her temple for her.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226868 = RIME 3/2.01.01.15, ex. 04
+#atf: lang sux 
+@object brick 
+@surface a 
+1. {d}inanna 
+2. nin ku3 nun-na 
+3. nin-a-ni 
+4. ur-{d}namma 
+5. lugal uri5{ki}-ma-ke4 
+6. e2-a-ni 
+7. mu-na-du3
+```
+
+### Tentative translation
+```
+1-3. For Inana, lady of Kugnun, his lady,
+4-5. Ur-Namma, king of Ur,
+6-7. built her temple for her.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000943 (Ur-Namma 15). ETCSRI treats kug-nun as the name Kugnun; I follow that interpretation. CDLI writes ku3 nun-na. A descriptive reading "holy, princely lady" is also conceivable from the separate words [not verified].
+
+Grammar: lines 1-3 are the beneficiary, resumed by dative -na- in mu-na-du3. The possessive -ani is nongendered; context gives "his lady" in line 3 and "her temple" in line 6, as in ETCSRI.
+
+Metrology: no quantities. No year name; CDLI dates the brick to Ur-Namma, Ur III (ca. 2100-2000 BC, MC).
+
+The photo shows a large brick with a recessed rectangular panel containing the seven-line inscription. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P134670 — CDLI Literary 000319, ex. 001
+- CDLI: https://cdli.earth/artifacts/134670 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/134670)
+- One-line description: Nippur tablet listing the beginnings or rubrics of compositions or rituals concerning Enki and the deity Lilia.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: HS 1360 (Hilprecht Collection, University of Jena, Jena, Germany)
+- Dimensions: not listed
+- Date (CDLI): --.--.00.00
+- Publications: TMH NF 3 55 (history); TMH NF 1-2 360 (history); OrAnt 15, p.317-328 p. 324 (collation); OrAnt 17, p.60-61 p. 60 (collation); Kollationen 042 (history)
+- Images: /workspace/sumerian-tablets/batch17/P134670/P134670.jpg, /workspace/sumerian-tablets/batch17/P134670/P134670_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281707), wave 7
+- **Category: Literary catalogue or liturgical list**
+- Parallel source: ETCSL composition 0.1.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.0.1.1
+- **Confidence: Low**
+
+### Plain English
+```
+From the first tablet:, Enki brought down ... the great dining hall, To the horizon, the mother who knows the darkened heaven, who knows incantations, shakes the reed thicket, runner, ... runner of battle, exorcist ... hostile enemies, It is the series/ritual of "Enki ... the great dining hall", Within the first, From the first tablet:, The emblem of the road, for seven purification priests, Lilia, entered his/her seven ... eyes, Young man, may he hang/stretch out arm, Cord ... placed; it is a great, It is the series/ritual of Lilia, Within the first, a person of true words, No one can find its series/ritual, It is the series/ritual of cursing a rebellious city.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P134670 = TMH NF 1-2, 360 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. dub-sag-ta 
+2. {d}en-ki unu2-gal im-e11 
+3. an#-za3#-sze3 
+4. an-ge6 zu ama tu6 zu-ke4 
+5. gesz-gi bul-e 
+6. AN kas4 AN kas4 me3-ke4 
+7. masz-masz erim2 kur2-kur2 
+$ blank space 
+8. giri3-gen-na {d#}en-ki unu2-gal im-e11-kam 
+9. sza3 TUL2 1(disz)-kam 
+10. dub-sag-ta 
+11. szu#?-nir kaskal-la 7(disz) iszib-sze3 
+12. {d}li-li-a-ke4 
+13. igi x 7(disz)-na in-kux(KWU636)-re-en6 
+14. szul a2 he2-la2 
+@reverse 
+1. gu DI se3-ga#? sza gal-kam 
+$ blank space 
+2. giri3-gen-na {d}li-li-a-kam 
+3. sza3 TUL2 1(disz)-kam 
+4. giri3 ISZ lu2 inim zi-da ga szu12?-ba 
+$ blank space 
+5. giri3-gen-na-bi lu2 nu-da-pa3 
+$ blank space 
+6. giri3-gen-na 
+7. iri-bala-a ziz2 di-da-kam
+```
+
+### Tentative translation
+```
+Obv. 1. From the first tablet:
+2. Enki brought down(?) ... the great dining hall(?).
+3. To the horizon,
+4. the mother who knows the darkened heaven(?), who knows incantations,
+5. shakes the reed thicket.
+6. ... runner, ... runner of battle,
+7. exorcist ... hostile enemies(?).
+8. It is the series/ritual of "Enki ... the great dining hall".
+9. Within the first ... (container?).
+10. From the first tablet:
+11. The emblem(?) of the road, for seven purification priests;
+12. Lilia
+13. entered(?) his/her seven ... eyes.
+14. Young man, may he hang/stretch out (his) arm.
+
+Rev. 1. Cord ... placed; it is a great ...
+2. It is the series/ritual of Lilia.
+3. Within the first ... (container?).
+4. ... a person of true words ...
+5. No one can find its series/ritual.
+6-7. It is the series/ritual of cursing a rebellious city(?).
+```
+
+### Notes / uncertain words
+Sources: ETCSL 0.1.1 and ORACC literary Q000319. ETCSL provides a glossed transliteration but no English translation. CDLI records a **scholarly disagreement**: the tablet has usually been treated as an "Ur III" literary catalogue, whereas Richardson 2006, 7, and Delnero 2010, 40-41, consider it a liturgical text or a list of incantations. Those studies were not consulted directly.
+
+Glosses: ETCSL and ORACC. dub-sag "first"; unu2 "dining hall" (ETCSL) or "dwelling" (ORACC); e11 can mean going down or going up. giri3-gen-na is glossed "procedure" by ETCSL and "path" by ORACC; here it functions as a rubric naming a text or sequence. masz-masz is an exorcist/sorcerer.
+
+**Variants.** Obv. 8: ETCSL and ORACC insert ki after Enki; CDLI does not have it. Obv. 9 and rev. 3: CDLI sza3 TUL2 1(disz)-kam; ETCSL writes PU2, the same sign area, without interpreting it. It may designate a basket, storage container or division [not verified]. Obv. 11: CDLI szu#?-nir kaskal-la 7(disz) iszib-sze3; ETCSL leaves the first signs unidentified and reads the last part 7 me-ce3. Rev. 7: CDLI ziz2 di-da-kam; ETCSL reads the same sign as aš₂ "curse", which gives better sense and which I follow.
+
+Obv. 6 AN kas4 AN kas4 is unresolved. Rev. 4 is mostly unresolved.
+
+Metrology: 1(disz)-kam "first" and 7(disz) "seven" are counts; no units of measure.
+
+No date or year name. CDLI classifies the period as Old Babylonian (ca. 1900-1600 BC, MC), but notes that the writing and format usually lead to an Ur III dating. I retain CDLI's period in the metadata and flag the discrepancy.
+
+The photo shows a well-preserved tablet with sections separated by blank spaces. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P469778 — RIME 4.04.01.03, ex. add305
+- CDLI: https://cdli.earth/artifacts/469778 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/469778)
+- One-line description: Maynooth cone recording Sîn-kāšid, provider of the Eanna, as builder of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: RLM 2K (Russell Library, Maynooth University & St. Patrick’s College, Maynooth, Co. Kildare, Ireland)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P469778/P469778.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281707), wave 7
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, provider of the Eanna, built his royal palace.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P469778 = RIME 4.04.01.03, ex. add380 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a e2-an-na 
+6. e2-gal 
+7. nam-lugal-la-ka-ni 
+8. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+1-5. Sîn-kāšid, the mighty man, king of Uruk, king of Amnanum, provider of the Eanna,
+6-8. built his royal palace.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q002240 (Sin-kašid 03). Same inscription as P270719. This text adds the title u2-a e2-an-na to the shorter inscription of RIME 4.04.01.02, but omits the temporal clause of P392026.
+
+CDLI's catalogue designation is add305; the ATF header says add380. The ATF and the photo show a cone, whereas CDLI's catalogue object type is tablet.
+
+Grammar: e2-gal nam-lugal-la-ka-ni contains genitive -ak and possessive -ani. mu-du3 is ventive past (ḫamṭu).
+
+Metrology: no quantities. No year name; CDLI dates the object to Sîn-kāšid, Early Old Babylonian (ca. 2000-1900 BC, MC).
+
+The photo shows a small cone with a somewhat worn inscription. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P227644 — CDLI Literary 000481, ex. 037
+- CDLI: https://cdli.earth/artifacts/227644 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/227644)
+- One-line description: Nippur school fragment with a bilingual lexical list for DAH and KUL; the untranscribed reverse carries an extract of Lipit-Eštar A.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Lexical; Literary
+- Museum no.: CBS 10988  (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: MSL 14 087 J (history); MSL 14 087 published as 10998) (history); PBS 5 110 Pl.62 (obv.) (history)
+- Images: /workspace/sumerian-tablets/batch17/P227644/P227644.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281707), wave 7
+- **Category: Lexical, Sumerian-Akkadian (drawn from the literary pool)**
+
+- **Confidence: Low**
+
+### Plain English
+```
+DAH = to accompany/add, DAH = to add, DAH = to approach, DAH = to add / to approach, DAH = to replace, compensate, DAH = companion, u2-du-un, |U.MU| = oven, kiln, ku-ul, KUL = ... (išbabbātum?), KUL = food / to eat, KUL = pile / to see, KUL = a pot, bowl, KUL = to collect, gather, KUL =, =.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P227644 = CDLI Literary 000481, ex. 037 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. [1(disz)] ($ blank space $) DAH# = %a re-du#? 
+2'. 1(disz) ($ blank space $) DAH = %a ru-u4-du-u 
+3'. 1(disz) ($ blank space $) DAH = %a t,e3-hu-u2-um 
+4'. 1(disz) ($ blank space $) DAH = %a ta-hu-um 
+5'. 1(disz) ($ blank space $) DAH = %a ri-a-bu 
+6'. 1(disz) ($ blank space $) DAH = %a ta-ap-pu-u 
+7'. 1(disz) u2-du-un# [|U.MU|] = %a u2#-tu-nu 
+8'. 1(disz) ku-ul KUL = %a isz#-ba#-ab-tum 
+9'. 1(disz) ($ blank space $) KUL = %a a-ku#-lum 
+10'. 1(disz) ($ blank space $) KUL = %a a#-ma#?-rum 
+11'. 1(disz) ($ blank space $) KUL = %a di-qa3-rum 
+12'. 1(disz) ($ blank space $) KUL = %a la-ka-dum 
+13'. 1(disz) ($ blank space $) KUL = %a la#-al#-la-szu 
+14'. [1(disz) ($ blank space $) ] KUL# = %a [...]-ak-ku 
+15'. [1(disz) ...] = %a [...]-tum 
+$ rest broken 
+@reverse 
+$ (extract from Q000481)
+```
+
+### Tentative translation
+```
+Obv. 1'. DAH = to accompany/add(?)
+2'. DAH = to add
+3'. DAH = to approach
+4'. DAH = to add(?) / to approach(?) 
+5'. DAH = to replace, compensate(?)
+6'. DAH = companion
+7'. u2-du-un, |U.MU| = oven, kiln
+8'. ku-ul, KUL = ... (išbabbātum?)
+9'. KUL = food / to eat(?)
+10'. KUL = pile(?) / to see(?)
+11'. KUL = a pot, bowl
+12'. KUL = to collect, gather(?)
+13'. KUL = ... (lallašu)
+14'. KUL = [...] 
+15'. [...] = [...]
+Rev.: extract from Lipit-Eštar A; not transcribed by CDLI.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC DCCLT P227644 (OB Nippur Aa). CDLI lists MSL 14, 87 J and PBS 5, 110; not consulted. As with P230024, this object came from the literary pool, but CDLI transcribes only its bilingual lexical obverse. The Akkadian column is marked %a. The reverse is linked to ETCSL 2.5.5.1, but no lines of that composition are transcribed.
+
+**Differences.** CDLI writes DAH in lines 1'-6'; DCCLT writes MU & MU, a decomposition of the same sign, and supplies the pronunciation taḫ. CDLI ru-u4-du-u in 2' corresponds to DCCLT ru-ud-du-u. DCCLT indicates that the pronunciation ku-ul carries over to lines 9'-13'.
+
+Glosses: ePSD2 udun "kiln"; kul "bowl", "to collect; to glean". The Akkadian meanings are based on common dictionary equivalents and were not checked word by word [not verified].
+
+Grammar: lexical entries introduced by the entry marker 1(disz), with an optional pronunciation, a Sumerian sign, and an Akkadian equivalent.
+
+Metrology: the 1(disz) signs are entry markers, not quantities.
+
+No date or year name.
+
+The photo shows joined fragments, with a columnar lexical list on one face and continuous literary writing on the other. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P226746 — RIME 3/2.01.01.04, ex. 09
+- CDLI: https://cdli.earth/artifacts/226746 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226746)
+- One-line description: Joined brick fragments from Ur recording Ur-Namma's construction of Nanna's temple and the wall of Ur.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Official or display
+- Museum no.: BM 114233 + BM 114235 (British Museum, London, UK)
+- Dimensions: 229.0 x 216.0 x 102.0 mm (H x W x T)
+- Date (CDLI): Ur-Namma.00.00.00
+- Publications: RIME 3/2 01.01.04, ex. 09 (primary); CBI 018 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P226746/P226746.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281707), wave 7
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Nanna, his master, Ur-Namma, king of Ur, built his temple for him, he built the wall of Ur for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226746 = RIME 3/2.01.01.04, ex. 09
+#atf: lang sux 
+@object brick 
+@surface a 
+@column 1 
+1. {d}nanna 
+2. lugal-a-ni 
+3. ur-{d}namma 
+4. lugal uri5{ki}-ma-ke4 
+@column 2 
+1. e2-a-[ni] 
+2. mu-na-du3# 
+3. bad3# uri5#{ki}-ma 
+4. mu-na-du3
+```
+
+### Tentative translation
+```
+i 1-2. For Nanna, his master,
+3-4. Ur-Namma, king of Ur,
+ii 1-2. built [his] temple for him;
+3-4. he built the wall of Ur for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000936 (Ur-Namma 04). The only restoration is ii 1 e2-a-[ni]. Transliteration differences are conventional (uri5/urim₅).
+
+Grammar: lugal uri5{ki}-ma-ke4 = lugal urim-ak-e, genitive + ergative. Both main verbs are mu-na-du3, with dative -na- referring to Nanna. bad3 uri5{ki}-ma is an object with a final genitive.
+
+Metrology: no quantities. No year name; CDLI dates the brick to Ur-Namma, Ur III (ca. 2100-2000 BC, MC).
+
+The photo shows two joined brick fragments with a crack running through the inscribed panel. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P278741 — CDLI Literary 000398, ex. 007
+- CDLI: https://cdli.earth/artifacts/278741 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/278741)
+- One-line description: Nippur fragment of Šulgi D describing the king's devastation of enemy gardens, cities and the Gutians.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 3733 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Shulgi3hymns p. 70 (history)
+- Images: /workspace/sumerian-tablets/batch17/P278741/P278741.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281707), wave 7
+- **Category: Literary**
+- Parallel source: ETCSL composition 2.4.2.4, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.4.2.4
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Like, traces, Irrigated garden, honey/syrup, The gir-tree, the ari plant, I am the king; city, The hot/parched mountain land, the <dark> flood, The seed of Gutium, like barley, Establishing the triumph, Enlil, The people, to the pestle, My heart, Pure lapis lazuli of the mountain land, broken.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P278741 = Shulgi, p. 70 N 3733
+#link: Q000398 = Shulgi D
+#atf: lang sux
+@tablet
+@obverse
+@column 1
+$ beginning broken
+1'. [...]-gin7#?
+>>Q000398 n
+2'. [...]-x [...]-DU#
+>>Q000398 n
+3'. [...]-e# [...]-x
+>>Q000398 n
+$ rest broken
+@column 2
+1'. pu2# {gesz#}kiri6# lal3# [...]
+>>Q000398 226
+2'. {gesz}GIR3 u2-ri2-[...]
+>>Q000398 227
+3'. lugal-me-en3 iri-[...]
+>>Q000398 228
+4'. kur kum2-ma a-<ge6> i3-x-[...]
+>>Q000398 229
+5'. numun gu-ti-ma sze x-[...]
+>>Q000398 230
+6'. u3-ma-gub {d}en#-[...]
+>>Q000398 231
+7'. un {gesz}nagax(GAZ)-sze3 i3#-x-[...]
+>>Q000398 232
+8'. sza3-mu-u3 x [...]
+>>Q000398 233
+9'. ku3 za-gin3# kur#-[...]
+>>Q000398 234
+$ rest broken
+@reverse
+$ broken
+```
+
+### Tentative translation
+```
+Obv. i 1'. [...] like(?)
+2'-3'. traces.
+
+Obv. ii 1'. Irrigated garden, honey/syrup [...]
+2'. The gir-tree(?), the ari(?) plant [...]
+3'. I am the king; cit[y ...]
+4'. The hot/parched(?) mountain land, the <dark> flood ... [...]
+5'. The seed of Gutium, [like] barley [...]
+6'. Establishing(?) the triumph, En[lil ...]
+7'. The people, to the pestle [...]
+8'. My heart ... [...]
+9'. Pure lapis lazuli of the mountain [land ...]
+Rev.: broken.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 2.4.2.04, Šulgi D, lines 226-234. ETCSL translates the passage as Šulgi making weeds grow in enemy gardens, destroying cities, terrifying foreign lands, scattering the Gutians, establishing Enlil's triumph, crushing populations and taking lapis lazuli. CDLI lists Shulgi 3 hymns, p. 70; not consulted.
+
+**Variants.** ii 2' {gesz}GIR3 u2-ri2-[...]: the tree and plant names are uncertain in ETCSL as well. ii 4': CDLI kur kum2-ma "hot/parched mountain land"; ETCSL leaves NE-ma unresolved and does not translate it. CDLI supplies the missing ge6 in a-<ge6> "flood". ii 5' gu-ti-ma against ETCSL gu-ti-um-ma. ii 7' un {gesz}nagax(GAZ)-sze3; ETCSL uj3 {jic}naja3-ce3, the same words. ii 8' sza3-mu-u3 against ETCSL cag4-ju10-u3, equivalent spellings of "my heart".
+
+Grammar: lugal-me-en3 "I am the king". The later sentences in ETCSL use ablative -ta on subordinate clauses, "after ..."; those endings are lost on this fragment.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a fragment with the right-hand ends of the preserved column broken away; the reverse is broken and marked N3733. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P460975 — RIME 3/1.01.07.037, ex. add1427
+- CDLI: https://cdli.earth/artifacts/460975 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/460975)
+- One-line description: Free Library of Philadelphia cone recording Gudea's building and restoration of Ningirsu's Eninnu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: FLP 2649.02 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P460975/P460975.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281707), wave 7
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty warrior of Enlil, Gudea, ruler of Lagaš, made what is fitting appear for him, He built his Eninnu of the white Anzud for him, He restored it to its place for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P460975 = RIME 3/1.01.07.037, ex. add1427 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nin-gir2-su 
+>>Q000908 001 
+2. ur-sag kal-ga 
+>>Q000908 002 
+3. {d}en-lil2-la2-ra 
+>>Q000908 003 
+4. gu3-de2-a 
+>>Q000908 004 
+5. ensi2# 
+>>Q000908 005 
+6. lagasz{ki}-ke4 
+>>Q000908 006 
+7. nig2-du7-e pa mu-na-e3 
+>>Q000908 007 
+8. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+>>Q000908 008 
+9. mu-na-du3 
+>>Q000908 009 
+10. ki-be2 mu-na-gi4 
+>>Q000908 010 
+$ blank space
+```
+
+### Tentative translation
+```
+1-3. For Ningirsu, the mighty warrior of Enlil,
+4-6. Gudea, ruler of Lagaš,
+7. made what is fitting appear for him.
+8-9. He built his Eninnu of the white Anzud for him.
+10. He restored it to its place for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000908 (Gudea 037). This is another complete witness of the inscription on P460976 and P406165; this cone writes it in a single column.
+
+**Variant.** Line 7 nig2-du7-e, as on the other two CDLI witnesses; ETCSRI's transliteration has niŋ₂-ul-e. ePSD2 gives niŋ₂-du₇ "that which is appropriate" and niŋ₂-ul "an everlasting thing". ETCSRI's English translation, "brought about perfection", agrees better with this cone's reading.
+
+Grammar: pa ... e3 "to make appear"; ki ... gi4 "to return to its place, restore". Each of the three finite verbs has dative -na-. The possessive -ni in line 8 refers to Ningirsu.
+
+Metrology: no quantities. No year name; CDLI dates the cone to Gudea, Lagash II (ca. 2200-2100 BC, MC).
+
+The photo shows a complete cone marked with an FLP museum number, with a few surface pits in the inscription. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P256971 — CDLI Literary 000573, ex. 012 & 000574, ex. 017 & 000575, ex. 014
+- CDLI: https://cdli.earth/artifacts/256971 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/256971)
+- One-line description: Nippur fragment with the end of Ur-saga's plea to a king to protect his father's household, followed by the opening of another letter to a king.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary letter and letter-prayer
+- Museum no.: UM 29-16-480 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: 51.0 x 54.0 x 25.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: BPOA 9 275 (history)
+- Images: /workspace/sumerian-tablets/batch17/P256971/P256971.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281707), wave 7
+- **Category: Literary letters**
+- Parallel source: ETCSL composition 3.3.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.3.1
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Your word, like rain pouring from heaven, is uncountable, This is what Ur-saga, your servant, says:, My king has taken care of me; I am a citizen of Ur, If my king agrees, let no one carry away my father's house, Let no one take away the foundation of my father's house, My king, may he know this!, Say it to the king who, like Utu, has illuminated the heart of the Land, Who removed the cry of complaint from the furrow, who defeated Tidnum.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P256971 = CDLI Literary 000573, ex. 012 & 000574, ex. 017 & 000575, ex. 014 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. [inim-zu im] an#-ta# [szeg3-ge26-gin7] szid# nu-du12-du12-dam# 
+>>Q000573 008 
+2'. [{disz}ur]-sa6#-ga# ARAD2-zu na#-ab#-be2#-a# 
+>>Q000573 009 
+3'. [lugal-mu] bar-ga2 en3 bi2-in#-[tar dumu] uri2{ki}-ma-me-en# 
+>>Q000573 010 
+4'. [tukum]-bi lugal#-mu an#-[na-kam] 
+>>Q000573 011 
+5'. [e2 ad-da]-ga2# lu2# [nam-ba-ab-tum3] 
+>>Q000573 012 
+6'. [ki-ur3 e2 ad-da]-ga2# lu2#? [nam-mu-da-an-kar-re] 
+>>Q000573 013 
+7'. lugal-mu# [he2-en-zu] 
+>>Q000573 014 
+8'. [lugal] {d}utu#-[gin7 sza3 kalam-ma mu-un-zalag-ga] 
+>>Q000574 001 
+9'. u3-[na-du11] 
+>>Q000574 002 
+10'. i-{d}utu [ab-sin2 ib2-ta-an-zi-ga] 
+>>Q000574 003 
+11'. GIR3 [ti-id-nu-um{ki}-e szu bi2-in-gar ...] 
+>>Q000574 004 
+$ rest broken 
+@reverse 
+$ broken
+```
+
+### Tentative translation
+```
+Obv. 1'. [Your word, like rain pouring] from heaven, is uncountable(?).
+2'. This is what [Ur]-saga, your servant, says:
+3'. [My king] has tak[en care] of me; I am [a citizen] of Ur.
+4'. [If] my king ag[rees],
+5'. [let no] one [carry away my father's house].
+6'. [Let no one take away the foundation of] my [father's house].
+7'. My king, [may he know this!]
+8'-9'. [Say it] to [the king who, like] Utu, [has illuminated the heart of the Land].
+10'. [Who removed] the cry of complaint [from the furrow],
+11'. ... [who defeated Tidnum ...]
+Rest broken. Reverse broken.
+```
+
+### Notes / uncertain words
+Parallel sources: ETCSL 3.3.1 and ETCSL 3.3.3. CDLI lists BPOA 9, 275; not consulted. Most of this fragment is restored by CDLI; I retain CDLI's restoration brackets.
+
+**Composite identification.** CDLI aligns lines 8'-11' with Q000574, which its catalogue titles "Letter from Lugal-szu to a King". The matching ETCSL text, however, is 3.3.3, "Letter from Lugal-nesaĝe to a king radiant as the sun"; ETCSL 3.3.2 begins with the king radiant as the moon. I use ETCSL 3.3.3 for these lines. CDLI also links the tablet to Q000575, but no transcribed line refers to that composite.
+
+**Variants.** 1': CDLI szid nu-du12-du12-dam; ETCSL records several variants, including cid nu-du3-du3-dam, and offers "uncountable", "uncheckable" and "uncontrollable (?)". 3': this tablet restores a positive statement, [my king] has taken care of me; ETCSL records an alternative negative manuscript. 10': CDLI restores ab-sin2 without the ablative -ta present in ETCSL ab-sin2-ta. 11': CDLI has an initial GIR3 not represented at the beginning of ETCSL 3.3.3 line 4, and restores szu bi2-in-gar where ETCSL has cu saj bi2-in-jar.
+
+Grammar: nam- prohibitions in the restored lines 5'-6'; he2-en-zu precative; tukum-bi "if". na-ab-be2-a is the standard letter formula "what he says".
+
+Metrology: szid refers to counting, but no numerals occur.
+
+No date or year name.
+
+The photo shows a worn fragment inscribed on one face; the broken reverse bears the museum number. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+
+## P417448 — RIME 3/1.01.07.086, ex. add02
+- CDLI: https://cdli.earth/artifacts/417448 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/417448)
+- One-line description: Small brick fragment attributed by CDLI to Gudea, mentioning a building that was constructed and a beloved giguna.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: ROM 975.035.002 (Royal Ontario Museum of Archaeology, Toronto, Ontario, Canada)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P417448/P417448.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281708), wave 8
+- **Category: Royal inscription**
+- **Confidence: Medium**
+
+### Plain English
+```
+Who built, his beloved giguna.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P417448 = RIME 3/1.01.07.086, ex. add02 
+#atf: lang sux 
+@object brick 
+@surface a 
+$ beginning broken 
+1'. in-du3-a 
+>>Q001518 003' 
+2'. gi4-gun4 ki-ag2-ni 
+>>Q001518 004' 
+$ rest broken
+```
+
+### Tentative translation
+```
+1'. [... who] built ...
+2'. his beloved giguna
+Rest broken.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q001518 (Gudea 086). ETCSRI preserves the preceding phrase "the man who built Ningirsu's Eninnu", but leaves the line corresponding to 2' mostly unread (x x gi4 x). This fragment therefore supplies a clearer reading: gi4-gun4 ki-ag2-ni. ETCSRI gives no English translation for this composite.
+
+gi4-gun4 is a spelling of gi-gun4, as in Ur-Ningirsu's brick P234790. In ETCSRI Q000928 the word is glossed "terrace" and translated "divine audience chamber"; I leave it untranslated.
+
+Grammar: in-du3-a has subordinating -a, probably closing a relative clause. ki-ag2-ni "his beloved".
+
+CDLI dates this brick to Ur III (ca. 2100-2000 BC, MC), while grouping it among Gudea's inscriptions; ETCSRI dates the composite to Lagash II. The ruler's name does not survive on this fragment. I flag the difference and keep CDLI's catalogue date in the metadata.
+
+Metrology: no quantities. No year name.
+
+The photo shows a worn fragment with three ruled rows; traces in the damaged rows above and below are not transcribed by CDLI. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P356240 — CDLI Literary 000751, ex. 031
+- CDLI: https://cdli.earth/artifacts/356240 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356240)
+- One-line description: Nippur fragment of the Keš Temple Hymn describing the temple consuming animals and spreading out like trees and mountains.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: IM — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: SLFN 40, 3N-T904,177 (history)
+- Images: /workspace/sumerian-tablets/batch17/P356240/P356240.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281708), wave 8
+- **Category: Literary**
+- Parallel source: ETCSL composition 4.80.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.80.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Traces, it is ...; it consumes, they place themselves there for it, traces, With ... it spreads wide and broad, With ... it is green, indeed he brings/will bring, surpassing.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356240 = CDLI Literary 000751, ex. 031 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. [...] x x x [...] 
+>>Q000751 064 
+2'. [...]-am3# al-ku2-e# 
+>>Q000751 065 
+3'. [...]-am3# al-ku2-e 
+>>Q000751 066 
+4'. [...]-ne# am3-ma-gal2-le#-x 
+>>Q000751 067 
+5'. [...] x x x x 
+>>Q000751 068 
+@reverse 
+1. [...]-da# tal2-tal2 sal#-la# 
+>>Q000751 069 
+2. [...]-da# sig7-sig7-ga 
+>>Q000751 070 
+3. [...] szi-in-ga-an-tum2-mu# 
+>>Q000751 071 
+4. [...] x rib-ba [...] x 
+>>Q000751 072 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. 1'. traces
+2'. [...] it is [...]; it consumes.
+3'. [...] it is [...]; it consumes.
+4'. [...] they place themselves there for it(?)
+5'. traces
+
+Rev. 1. [With ...] it spreads wide and broad.
+2. [With ...] it is green.
+3. [...] indeed he brings/will bring.
+4. [...] surpassing [...]
+Rest broken.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 4.80.2, The Keš temple hymn, lines 64-72. In ETCSL the temple consumes many cattle and sheep, rulers bow before it, and the temple compares itself with boxwood, poplar and green mountains. CDLI lists SLFN 40; not consulted.
+
+**Alignment.** CDLI links obv. 1' to composite line 64, but obv. 2' and 3' both end in -am3 al-ku2-e. This repeated ending suggests that obv. 2'-3' could themselves correspond to ETCSL's pair about cattle and sheep. The following lines are also shifted by one relative to ETCSL: obv. 4' resembles ETCSL 67, obv. 5' is assigned by CDLI to 68, and rev. 1 matches ETCSL 69 again under CDLI's numbering. ETCSL 66 is an additional damaged line. I flag the alignment as uncertain [not verified].
+
+Glosses: ETCSL gu7/ku2 "to eat"; tal2 "to be broad"; sal "to be thin" (in context, spreading out); sig7 "to be green"; rib "to be outstanding".
+
+Grammar: -am3 is the copula. marû verb forms al-ku2-e describe habitual action. Rev. 3 begins its verb with emphatic szi-in-ga-.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows two inscribed faces with ruled lines; the excavation number 3N-T904 177 is written on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P226525 — RIME 3/2.01.01.11, ex. 158
+- CDLI: https://cdli.earth/artifacts/226525 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226525)
+- One-line description: Clay cone from Ur recording Ur-Namma's construction of the Etemenniguru for the moon god Nanna.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Official or display
+- Museum no.: MAH 19351 (Musée d'Art et d'Histoire, Geneva, Switzerland)
+- Dimensions: not listed
+- Date (CDLI): Ur-Namma.00.00.00
+- Publications: RIME 3/2 01.01.11, ex. 158 (primary)
+- Images: /workspace/sumerian-tablets/batch17/P226525/P226525.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281708), wave 8
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Nanna, the fierce calf of An, the firstborn child of Enlil, his master, Ur-Namma, the mighty man, king of Ur, built his Etemenniguru for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226525 = RIME 3/2.01.01.11, ex. 158
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nanna 
+2. amar banda3{da} an-na 
+3. dumu-sag 
+4. {d}en-lil2-la2 
+5. lugal-a-ni 
+6. ur-{d}namma 
+7. nita kal-ga 
+8. lugal uri5{ki}-ma-ke4 
+9. e2-temen-ni2-gur3-ni 
+10. mu-na-du3
+```
+
+### Tentative translation
+```
+1-5. For Nanna, the fierce calf of An, the firstborn child of Enlil, his master,
+6-8. Ur-Namma, the mighty man, king of Ur,
+9-10. built his Etemenniguru for him.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000939 (Ur-Namma 11), which agrees with this cone. ETCSRI renders banda3 as "fierce" in its translation but glosses it "junior"; both evoke the youthful bull, but they stress different aspects. I follow ETCSRI's translation. The primary edition is RIME 3/2 01.01.11; not independently consulted.
+
+The temple name e2-temen-ni2-gur3 can be analyzed as "house, foundation platform bearing awesome radiance" (temen, ni2, gur3); it is left as a name above.
+
+Grammar: the dative recipient runs from line 1 to lugal-a-ni. Line 8 has ergative -ke4, marking Ur-Namma as subject. mu-na-du3 contains dative -na- "for him".
+
+This is another exemplar of the same inscription. Metrology: no quantities. No year name is written.
+
+The photo shows rotated views of a small cone, with the museum number on the flat head. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356244 — CDLI Literary 000365, ex. 077
+- CDLI: https://cdli.earth/artifacts/356244 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356244)
+- One-line description: One-sided Nippur school tablet with a short extract from Gilgamesh and Huwawa A: after his capture, Huwawa pleads that he never knew his parents.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: ZA 80 (pp. 165-203) 202 (history); ZA 81 (pp. 165-233) 165-233 (citation)
+- Images: /workspace/sumerian-tablets/batch17/P356244/P356244.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281708), wave 8
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Huwawa bared his teeth at him, Gilgamesh ... (with the) hand, "To ..., let me speak a word to you!, I did not know the mother who bore me; ... I did not know the one who raised me, I was born?; you ... your raising, he swore to me by the life of the earth ..., ... to me by the life of ...".
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356244 = ZA 80, 202
+#atf: lang sux
+#link: def A = Q000365 = Gilgamesh and Huwawa, version A
+@tablet
+@obverse
+1. [x]-wa-wa zu2 ba-an#-da-zalag# 
+>>A 152
+2. bil4#-ga-mes szu ba-am3-[x]
+>>A 153
+3. [x x]-ra# inim ga-mu-ra-ab-[x]
+>>A 154
+4. [x x] ama# tu#-ud nu-um-zu [x x] bulug3#-ga2#-gu10 nu-um#-zu
+>>A 155
+5. [...]-de3#-en za#-[x] bulug3-GA2-zu!?
+>>A 156
+6. [...] zi ki#-[x] ma#-an-pa3 zi# [x]-ra# ma-an#-[x]
+>>A 157
+@reverse
+$ blank
+```
+
+### Tentative translation
+```
+Obv. 1. [Hu]wawa bared his teeth at him.
+2. Gilgamesh [...] (with the) hand ...
+3. "To [...], let me speak a word to you!
+4. [...] I did not know the mother who bore me; [...] I did not know [the one] who raised me.
+5. [...] ... [I was born?]; you(?) [...] your raising(?)
+6. [...] he swore to me by the life of the earth [...], [...] to me by the life of ..."
+Reverse blank.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 1.8.1.5, Gilgameš and Huwawa A, lines 152-157. ETCSL renders Huwawa's plea: he wants to talk to Utu; he never knew a mother who bore him or a father who raised him; he was born in the mountains, where Utu raised him; yet Gilgamesh swore to him by heaven, earth and the mountains. CDLI lists ZA 80 (1990), not consulted.
+
+zu2 ... zalag is literally "to make the teeth shine". ETCSL translates it as baring the teeth.
+
+**Variants.** Line 5 ends bulug3-GA2-zu, marked uncertain by CDLI, whereas ETCSL has za-e mu-un-buluj3-e. Line 6 appears to begin its oaths with ki "[the earth]", while ETCSL begins with an-na "heaven" and then lists earth and mountains; as the start of line 6 is lost, another oath may have preceded it. This tablet passes directly from the defeat to Huwawa's plea and lacks the extended weeping episodes recorded in ETCSL 152A-154 [not independently collated].
+
+Grammar: ga-mu-ra-ab- is a first-person cohortative with second-person dative -ra- "to you". nu-um-zu "I did not know". zi ... pa3 "to swear by the life of"; ETCSL indexes pa3 under "to find", but its translation gives the oath meaning.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a small tablet with six shallow lines on one side and a blank reverse bearing the excavation number. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P391956 — RIME 4.04.01.03, ex. add259
+- CDLI: https://cdli.earth/artifacts/391956 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/391956)
+- One-line description: Clay cone of Sin-kashid of Uruk recording the construction of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A05798 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P391956/P391956.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281708), wave 8
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+Sin-kashid, the mighty man, king of Uruk, king of Amnanum, provider of the Eanna, built the palace of his kingship.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P391956 = RIME 4.04.01.03, ex. add259 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a e2-an-na 
+6. e2-gal 
+7. nam-lugal-la-ka-ni 
+8. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+1-5. Sin-kashid, the mighty man, king of Uruk, king of Amnanum, provider of the Eanna,
+6-8. built the palace of his kingship.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q002240 (Sin-kašid 03), which agrees. Glosses from ETCSRI: kalag "strong", lugal "king", u2-a "provisioner", e2-gal "palace", nam-lugal "kingship", du3 "to build".
+
+Grammar: e2-gal nam-lugal-la-ka-ni is "the palace of his kingship", with nested genitives and possessive -ani. The expected ergative ending on the subject is not written.
+
+CDLI transliterates the royal name {d}suen-ga-szi-id; ETCSRI writes {d}suen-ka3-ši-id. These are different transliterations of the same signs. Sin-kashid is an Akkadian personal name within an otherwise Sumerian inscription. Amnanum is the name of a tribal group associated with Uruk.
+
+Metrology: no quantities. No year name.
+
+The photo shows a complete cone with three-line rows and a partly blank surface. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356320 — CDLI Literary 000782, ex. 050
+- CDLI: https://cdli.earth/artifacts/356320 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356320)
+- One-line description: Nippur fragment of the Instructions of Shuruppak, with proverbs about seals, sweet plants, leather bags and working with leather.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: SLFN 66, 3N-T907,264 (history)
+- Images: /workspace/sumerian-tablets/batch17/P356320/P356320.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281708), wave 8
+- **Category: Literary**
+- Parallel source: ETCSL composition 5.6.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.5.6.1
+
+- **Confidence: Low to medium**
+
+### Plain English
+```
+The one who ... carries seals, uproots ulal-plants, has filled his leather bag, will indeed work his own skin, The one who says ..., indeed there was an empty mouth, will indeed work ... ni.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356320 = CDLI Literary 000782, ex. 050
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. [...]-du3#-e kiszib3 i3-il2-il2 
+>>Q000782 104 
+2'. [...]-e u2-lal3 i3-bu-re 
+>>Q000782 105 
+@reverse 
+1. [x x] {kusz}lu-ub2-a-ni sa2 im-du11 
+>>Q000782 106 
+2. [...]-e kusz#-ni sze-ba-du3-en 
+>>Q000782 107 
+3. [x]-du11 ka su-ga sza-ba-ni-gal2 
+>>Q000782 108 
+4. [...]-e ni sze-ba-du3-en 
+>>Q000782 109 
+5. [...] sza#-[...] 
+>>Q000782 110 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. 1'. [... the one who] ... carries seals.
+2'. [...] uproots ulal-plants.
+
+Rev. 1. [...] has filled(?) his leather bag.
+2. [...] will indeed work his own skin.
+3. [The one who] says [...], indeed there was an empty mouth.
+4. [...] will indeed work [...] ni(?)
+5. [...] ...
+Rest broken.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSL 5.6.1, The instructions of Šuruppag, lines 104-110. ETCSL translates: the harsh mouth brings litigation documents; the sweet mouth gathers sweet herbs; the garrulous liar fills(?) his bread bag; the haughty one can fill his empty mouth only with boasting; one who works with leather will eventually(?) work with his own leather. CDLI lists SLFN 66, not consulted.
+
+**Different order.** Obv. 1'-2' and rev. 1 match CDLI's links to lines 104-106. But rev. 2, kusz-ni sze-ba-du3-en, matches ETCSL 109, not 107 as CDLI's link indicates. Rev. 3 then matches ETCSL 108, using the near-synonym gal2 "to be present" where ETCSL has gar "to place". Rev. 4 repeats the ending sze-ba-du3-en with ni before it; I find no exact counterpart nearby. This witness may preserve a different arrangement of the sayings [not verified].
+
+Glosses: kiszib3 "seal"; u2-lal3 is "a plant" in ePSD2 and ETCSL, rendered "sweet herbs" in ETCSL's translation; bu-re corresponds to ETCSL bur12 "to tear out"; {kusz}lu-ub2 "a type of bag". ETCSL glosses sa2 as "to equal" and marks its rendering "fills" as uncertain.
+
+Grammar: the present-future reduplication in i3-il2-il2 describes habitual action. Repeated sza-/sze- is emphatic. The ending -en in sze-ba-du3-en differs from ETCSL ce3-ba-e-du3-e; taken literally it could mark a second-person subject.
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a small fragment with two lines on the obverse and several more on the reverse. Not collated sign by sign.
+
+**Overall confidence: Low to medium.**
+
+
+## P391167 — RIME 3/1.01.07.037, ex. add1293
+- CDLI: https://cdli.earth/artifacts/391167 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/391167)
+- One-line description: Broken clay cone of Gudea commemorating the building and restoration of Ningirsu's Eninnu temple.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A01405 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch17/P391167/P391167.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal/votive draw from batch5/royal_pool2.json (seed 202612281708), wave 8
+- **Category: Royal inscription**
+- **Confidence: High**
+
+### Plain English
+```
+For Ningirsu, the mighty warrior of Enlil, Gudea, ruler of Lagash, manifested what is fitting for him, he built his Eninnu, the white Anzu-bird, for him, he restored it to its place for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P391167 = RIME 3/1.01.07.037, ex. add1293 
+#atf: lang sux 
+@object cone 
+@surface a 
+@column 1 
+1. [{d}nin]-gir2-su 
+>>Q000908 001 
+2. [ur-sag] kal#-ga 
+>>Q000908 002 
+3. [{d}en-lil2]-la2-ra 
+>>Q000908 003 
+4. [gu3]-de2#-[a] 
+>>Q000908 004 
+5. ensi2# 
+>>Q000908 005 
+6. lagasz#{ki}-ke4# 
+>>Q000908 006 
+7. [nig2-du7-e pa] mu#-na-e3# 
+>>Q000908 007 
+8. [e2-ninnu] anzu2#{muszen} [babbar2]-ra#-ni 
+>>Q000908 008 
+@column 2 
+1. mu-na#-[du3] 
+>>Q000908 009 
+2. ki#-[be2 mu-na-gi4] 
+>>Q000908 010 
+$ rest broken
+```
+
+### Tentative translation
+```
+i 1-3. [For Nin]girsu, the mighty [warrior] of [Enli]l,
+i 4-6. [Gud]e[a], ruler of Lagash,
+i 7. manifested [what is fitting] for him;
+i 8-ii 1. he [built] his [Eninnu], the [white] Anzu-bird, for him;
+ii 2. [he restored it] to its [place] for him.
+Rest broken.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ETCSRI Q000908 (Gudea 037). Everything in brackets in the translation is restored from the parallel inscription by CDLI.
+
+**Variant.** CDLI restores i 7 as [nig2-du7-e pa], "what is fitting", while ETCSRI reads niŋ2-ul-e, glossing niŋ2-ul as "everlasting" and translating the sentence "brought about perfection". The phrase itself is lost on this cone, so it cannot decide between the two. ul can also mean "distant past" or "eternal future" [not separately verified].
+
+The temple name combines e2-ninnu with anzu2 babbar2, the white Anzu bird. pa ... e3 is literally "to make bright/manifest"; ki-bi ... gi4 "to return to its place" means "to restore".
+
+Grammar: the recipient ends in dative -ra (i 3); the subject ends in ergative -ke4 (i 6). Each verb contains dative -na- "for him".
+
+Metrology: no quantities. No year name.
+
+The photo shows a broken cone with part of the head preserved. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P267251 — OIP 015, 075
+- CDLI: https://cdli.earth/artifacts/267251 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/267251)
+- One-line description: Nippur fragment of a Dumuzi and Inanna love song, moving from a garden of fruit trees and plants to a lover's wishes to protect the beloved.
+- Period: None
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 12613 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: OIP 15 075 (primary); BiOr 17 (pp. 122-152) p.144a (history)
+- Images: /workspace/sumerian-tablets/batch17/P267251/P267251.jpg, /workspace/sumerian-tablets/batch17/P267251/P267251_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw from batch5/lit_pool.json (seed 202612281708), wave 8
+- **Category: Literary**
+- **Confidence: Low to medium**
+
+### Plain English
+```
+The place of the grapevine, He also made it grow, he also made it grow, He also made an apple tree, laden (with fruit), grow, For the apple tree he bound ... tree, The turnip, in winter, ... the root, For the poplar, ... illur, At the place of the grapevine, ... the root, Our messenger, The one ... the young woman will ... our acquaintance, and she will care for us, Inanna will ... our acquaintance, and she will care for us, traces, ii: broken, MI, fine oil, broken, sweet woman, broken, our appearance, young woman, fine oil, sister, shepherd, man/the one, the bank of the Euphrates, My king, your city, king, Nin, traces, broken or traces, in the midst of heaven may there be, May the star in the midst of heaven never cease, May I be the protective spirit of your eyes, May I be the guardian goddess of your mouth, May I be a footstool, a favorable standing place, Like beer and bread, make pleasing to the eye, Like, Like fine oil, making the body sweet.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P267251 = CBS 12613 
+#atf = lang sux 
+@tablet 
+@obverse 
+@column 1 
+1'. ki#? gesztin#-a [...] 
+2'. in-ga2-bulug3 in-ga2#-bulug3# x [...] 
+3'. {gisz}haszhur lal-a in-ga2-bulug3# [...] 
+4'. {gisz}haszhur-e KU im-ma-ab-kesz2 {gisz#}[...] 
+5'. [lu-ub2]{sar} en-te-en-e ur2 im-ma-ab#-[x] 
+6'. {gisz}asal2-e il-ur im-ma-ab#-[x] 
+7'. ki {gisz#}gesztin#-na ur2 im-ma-ab-[x] 
+8'. kig2-gi4-a-me-[x] 
+9'. lu2 ki-sikil-e# zu#-me# am3#-ga-x [...] en3-me am3-ga-tar#-[re] 
+10'. {d}inanna-ke4 zu-me am3-ga-[...] 
+11'. en3-me am3-ga#-tar#-re# 
+12'. [...] x x [...] 
+13'. [...] x x [...] 
+14'. [...] x x [...] 
+$ rest broken 
+@column 2 
+$ broken 
+@reverse 
+@column 1 
+1'. MI [...] 
+2'. i3#?-li#? [...] 
+3'. i3#?-li# [...] 
+4'. [...] 
+5'. munus#!? du10#? [...] 
+6'. [...] 
+7'. musz3-me? [...] 
+8'. ki-sikil# [...] 
+9'. i3-li [...] 
+10'. i3-li# [...] 
+11'. x nin9 [...] 
+12'. sipa x [...] 
+13'. lu2 [...] 
+@column 2 
+1'. [...] x x [...] 
+2'. gu2 {i7}buranun# [x x x] 
+3'. lugal-gu10 uru{ki}-zu? [...] 
+4'. lugal? {d}nin-x gu2 x [x] 
+5'. x x la2# ba#?-[...] 
+6'. [...] 
+7'. [...] 
+8'. x [x x x x] A x x 
+9'. [x] x sza3?#-an?-na he2-gal2 
+10'. mul sza3?-an-na musz3 nam-ba-an-tum2#-mu 
+11'. igi-za udug-bi he2-me-en 
+12'. ka-za {d}lamma-bi he2-me-en 
+13'. giri3 gub ki-gub sa6-ga he2-me-en 
+14'. kasz ninda-gin7 igi-a sa6 du3? 
+15'. x x x-gin7 x x x x x du3? 
+16'. i3-li-gin7? su?-a? x-du10#?-du10#? 
+17'. tug2# giri17#?-zal#?-gin7#? [...] 
+$ rest broken 
+@left 
+1. [...]-za#? he2-me-en 
+2. [...] kusz2-u3 he2-me-en 
+3. [...] IM-bi he2-me-en 
+4. hul2-la x x x gi4 nu-[x x] x he2-me-en
+```
+
+### Tentative translation
+```
+Obv. i 1'. The place of the grapevine [... ]
+i 2'. He also made it grow, he also made it grow ... [...]
+i 3'. He also made an apple tree, laden (with fruit), grow [...]
+i 4'. For the apple tree he bound ... [tree ...]
+i 5'. [The turnip], in winter, [...] (at) the root
+i 6'. For the poplar, [...] illur ...
+i 7'. At the place of the grapevine, [...] the root
+i 8'. Our messenger [...]
+i 9'. The one ... the young woman will [...] our acquaintance(?), and she will care for us.
+i 10'. Inanna will [...] our acquaintance(?)
+i 11'. and she will care for us.
+i 12'-14'. traces
+Rest broken.
+Obv. ii: broken.
+
+Rev. i 1'. MI [...]
+i 2'-3'. fine oil(?) [...]
+i 4'. [broken]
+i 5'. sweet woman(?) [...]
+i 6'. [broken]
+i 7'. our(?) appearance [...]
+i 8'. young woman [...]
+i 9'-10'. fine oil(?) [...]
+i 11'. ... sister [...]
+i 12'. shepherd [...]
+i 13'. man/the one [...]
+
+Rev. ii 1'. [...] ... [...]
+ii 2'. the bank of the Euphrates [...]
+ii 3'. My king, your city(?) [...]
+ii 4'. king(?), Nin..., ... [...]
+ii 5'. traces
+ii 6'-8'. broken or traces
+ii 9'. [...] in the midst(?) of heaven may there be.
+ii 10'. May the star in the midst(?) of heaven never cease.
+ii 11'. May I be the protective spirit of your eyes.
+ii 12'. May I be the guardian goddess of your mouth.
+ii 13'. May I be a footstool, a favorable standing place.
+ii 14'. Like beer and bread, make (yourself?) pleasing to the eye(?)
+ii 15'. Like [...], ...
+ii 16'. Like fine oil(?), making the body(?) sweet ...
+ii 17'. Like a splendid(?) garment(?) [...]
+Rest broken.
+
+Left edge 1. May you be [...] your(?) [...]
+2. May you be [...] ... weary
+3. May you be its ...
+4. May you be ... rejoicing ...
+```
+
+### Notes / uncertain words
+Parallel sources: ORACC obel/P267251 (https://oracc.museum.upenn.edu/obel/P267251/html), which includes an English translation and a footnote citing J. Peterson, JNES 81 (2022) 326, for dur2 ... kesz2 in connection with apple trees. Sefati and Klein published an edition, "Two Dumuzi-Inanna Love Songs: DI Q and an Unidentified Song", in the volume in honor of Aaron Skaist (2012), pp. 309 ff.; only the search excerpts and abstract were seen. No ETCSL number is recorded in CDLI's metadata.
+
+Lexical checks in ePSD2: bulug3 "to grow"; haszhur "apple"; lu-ub2 with the plant determinative "turnip"; en-te-en "winter"; asal2 "poplar"; lamma "(female) tutelary deity"; udug "demon; caretaker".
+
+**Differences of interpretation.**
+- Obv. i 3': ORACC calls lal-a "of delight"; lal can also mean "to hang" or "to be laden", which suits a fruit tree. I use the latter tentatively.
+- Obv. i 6': ORACC translates il-ur as "fruits". ePSD2 lists illur, written with similar spellings, as "a tree". I leave the word untranslated.
+- Rev. i 1': ORACC restores gi6-[par4], the Gipar. CDLI gives only MI.
+- Rev. ii 1': ORACC restores "the bank of the Tigris" as a parallel to the Euphrates. I do not adopt that restoration in the translation.
+- i3-li is rendered "fine oil" by ORACC. ePSD2 also records il "to raise" and the Akkadian word for "god" with this spelling; rev. ii 16', where the substance sweetens the body, supports "oil".
+- The precative copula he2-me-en can be first or second person. ORACC uses "let me be" on the reverse and "may you be" on the left edge; I follow that division tentatively.
+
+Grammar: in-ga2- and am3-ga- are additive prefixes ("also, and"). en3 ... tar "to inquire after, care for"; -me is the first-person plural possessive. nam-ba-an-tum2-mu is prohibitive. -gin7 marks comparisons.
+
+CDLI gives no period for this tablet; its period note says only "before 2000 B.C."
+
+Metrology: no quantities. No date or year name.
+
+The photo shows a fragment preserving portions of several columns and the inscribed left edge. Not collated sign by sign.
+
+**Overall confidence: Low to medium.**

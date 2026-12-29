@@ -1,0 +1,24 @@
+{
+ "designation": "CDLI Literary 000365, ex. 009",
+ "museum_no": "CBS 14094",
+ "dates_referenced": "00.00.00.00",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.08.01.05 Gilgamesh and Huwawa A ('Decad no. 10') (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 16",
+   "88",
+   "history"
+  ]
+ ]
+}

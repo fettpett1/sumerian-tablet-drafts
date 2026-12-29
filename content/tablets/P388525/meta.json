@@ -1,0 +1,33 @@
+{
+ "designation": "RIME 3/1.01.07.add101, ex. 01",
+ "museum_no": "JRL 1091",
+ "height": "106.0",
+ "width": "63.0",
+ "thickness": "20.0",
+ "dates_referenced": "Gudea.00.00.00",
+ "cdli_comments": "not in RIME 3/1",
+ "period": "Lagash II (ca. 2200-2100 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "John Rylands Library, University of Manchester, Manchester, UK"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Iraq 62 (p. 21-63)",
+   "56, 1091",
+   "history"
+  ],
+  [
+   "RIME 3/1",
+   ".01.07.add101, ex. 01",
+   "primary"
+  ]
+ ]
+}

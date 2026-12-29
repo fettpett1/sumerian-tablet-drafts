@@ -1,0 +1,32 @@
+{
+ "designation": "CDLI Literary 000778, ex. 025",
+ "museum_no": "CBS 09856",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "ETCSL 5.05.04 Song of Hoe ('Decad no. 03') (witness) Obv: Proto Aa written over erased ETCSL 5.5.04; Rev: ETCSL 5.5.04 (turned 90 degrees)"
+  ],
+  [
+   "Literary",
+   "ETCSL 5.05.04 Song of Hoe ('Decad no. 03') (witness) Obv: Proto Aa written over erased ETCSL 5.5.04; Rev: ETCSL 5.5.04 (turned 90 degrees)"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MSL 14",
+   "087 C",
+   "history"
+  ],
+  [
+   "JCS 62, 58",
+   null,
+   "citation"
+  ]
+ ]
+}

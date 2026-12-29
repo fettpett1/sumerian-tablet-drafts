@@ -1,0 +1,32 @@
+{
+ "designation": "CDLI Lexical 000001, ex. 050 & Literary 000821, ex. 41",
+ "museum_no": "N 4047 + N 4846",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 6.02.01 Proverbs from Nippur (witness) Obv: Unidentified proverb collection.; Rev: OB Hh3  (animals, uzu: Hh 13-15); Obverse proverbs????? Rev. wild animals."
+  ],
+  [
+   "Wisdom or proverb",
+   "ETCSL 6.02.01 Proverbs from Nippur (witness) Obv: Unidentified proverb collection.; Rev: OB Hh3  (animals, uzu: Hh 13-15); Obverse proverbs????? Rev. wild animals."
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BPOA 9",
+   "268 (N 4846)",
+   "history"
+  ],
+  [
+   "JAOS 120 (pp. 383-399)",
+   "398",
+   "history"
+  ]
+ ]
+}

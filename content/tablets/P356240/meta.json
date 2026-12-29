@@ -1,0 +1,24 @@
+{
+ "designation": "CDLI Literary 000751, ex. 031",
+ "museum_no": "IM —",
+ "excavation_no": "3N-T0904,177",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 4.80.02 Kesh Temple Hymn ('Decad no. 06') (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "SLFN",
+   "40, 3N-T904,177",
+   "history"
+  ]
+ ]
+}
