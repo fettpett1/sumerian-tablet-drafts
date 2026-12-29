@@ -367,6 +367,60 @@ Exclusions rebuilt before drawing (3,672 P-numbers; excluded_wave7.txt). Seed 20
 
 Exclusions rebuilt before drawing (4,004 P-numbers; excluded_wave8.txt). Seed 202612281708 for both pools. Royal/votive: P417448, P226525, P391956, P391167, P264578 (21 checked; royal_draw8.log). Literary: P356240, P356244, P356320, P267251, P267276 (73 checked; lit_draw8.log). Download log: fetch_wave8.log.
 
+# Batch 18: untranslated Sumerian tablets from CDLI — tentative translations
+
+Started 2026-12-28 (America/Chicago). Batches 16 and 17 were being drawn by other agents at the same time; their folders were only read, never modified.
+
+Filters as in batches 14-15: CDLI catalogue language = Sumerian only, an ATF transliteration exists, the ATF has no '#tr.' translation line, the ATF has linguistic content (not seal-only or '$ (no linguistic content)'), and a photo exists at /dl/photo/. Before drawing, every P-number already used or cited was excluded (excluded_wave1.txt; 2,244 P-numbers). Sources: batch 1 at top level (P-folders and translations.md); all batch folders then present, including batches 2-15 and the concurrent batches 16-17, with their P-folders, translations, draw logs and excluded lists; and the site repo fettpett1/sumerian-tablet-drafts, read-only via the public GitHub API and a fresh snapshot of main (repo_tree.json, repo_snapshot/, repo_p.txt; 212 P-numbers), together with the earlier local repo snapshots. Bare CDLI ids in draw logs were converted to P-numbers. As in batches 14-15, bulk reference-corpus dumps (files with more than 1,000 distinct P-numbers, here the ETCSRI catalogue files in batch12/refs/) were not counted; excluded lists themselves were always counted. build_excluded.py rebuilds the list.
+
+**Selection method:**
+- **Wave 1, plain random:** 500 random artifact IDs drawn uniformly from 1-529,999 (Python random.sample, seed 2026122818; sample_random.py copied from batch 15). 37 of 499 non-excluded IDs qualified (random_draw.log, random_draw.raw). The selected tablets are P332955, P117090, P406894, P252866, P332339, P382020, P105601, P506595, P268891 and P113306: hits 6-15 in draw order. Hits 1-5 (P110172, P387645, P103329, P324055, P211687) were conservatively skipped because their P-numbers had appeared in batch17/excluded.txt and excluded_wave1.txt. Batch 17 appears to have copied those numbers from this batch's draw log; none of the five was a tablet selected by batch 17. Later checks treat such circular copies in concurrent batches' exclusion lists as non-conflicts, as batches 14-15 did.
+- Immediately before starting each tablet, conflict.py lists the folders and greps every other folder under /workspace/sumerian-tablets/ for its P-number, and also checks bare ids in other draw logs (conflict_checks.log). A conflicting tablet is skipped in favor of the next hit.
+- Further waves, if any, are plain random draws with subsequent seeds and are recorded below this header or in the draw logs; each entry names its seed.
+- **Wave 2, plain random:** 500 random artifact IDs from 1-529,999, seed 2026222818; 2376 P-numbers excluded beforehand (excluded_wave2.txt), including earlier batch 18 tablets. 54 of 499 non-excluded IDs qualified (random_draw_wave2.log). Selected: P209445, P124703, P100220, P101035, P100811, P210063, P469740, P143835, P406666, P144081. Skipped: none. An earlier attempt at this wave was stopped during a CDLI network outage; the same seed was rerun with retries added to sample_random.py (network_incidents.log).
+- **Wave 3, plain random:** 500 random artifact IDs from 1-529,999, seed 2026322818; 3019 P-numbers excluded beforehand (excluded_wave3.txt), including earlier batch 18 tablets. 34 of 496 non-excluded IDs qualified (random_draw_wave3.log). Selected: P210593, P005889, P135590, P128279, P122662, P257261, P387864, P387668, P124266, P235077. Skipped: none.
+- **Wave 4, plain random:** 500 random artifact IDs from 1-529,999, seed 2026422818; 3434 P-numbers excluded beforehand (excluded_wave4.txt), including earlier batch 18 tablets. 33 of 498 non-excluded IDs qualified (random_draw_wave4.log). Selected: P103472, P135110, P104366, P128120, P123586, P290503, P201201, P103574, P124991, P121024. Skipped: none.
+- **Wave 5, plain random:** 500 random artifact IDs from 1-529,999, seed 2026522818; 3615 P-numbers excluded beforehand (excluded_wave5.txt), including earlier batch 18 tablets. 35 of 496 non-excluded IDs qualified (random_draw_wave5.log). Selected: P113847, P143081, P227634, P235017, P127254, P111976, P144919, P123994, P113853, P105109. Skipped: none.
+- **Wave 6, plain random:** 500 random artifact IDs from 1-529,999, seed 2026622818; 3911 P-numbers excluded beforehand (excluded_wave6.txt), including earlier batch 18 tablets. 34 of 498 non-excluded IDs qualified (random_draw_wave6.log). Selected: P119785, P210365, P108847, P290727, P291674, P103604, P407691, P020195, P142186, P103591. Skipped: none.
+- Images and data downloaded with fetch.py (adapted from batch 15 to accept IDs on the command line and recheck conflicts; fetch.log).
+
+**Method:** /workspace/cuneiform-reference/methodology.md checklist A-H for every tablet:
+- CDLI ATF kept verbatim.
+- ORACC lemmatizations fetched live (oracc.sh / helper.py), ePSD2 glossary checked with epsd.sh and helper.py. ORACC lemmas are treated as hints, not proof.
+- Place value of numbers checked; totals recomputed in native units.
+- The tablet's own year name preferred over the CDLI date field. Middle Chronology dates are marked MC (Sallaberger & Schrakamp 2015, via scholarship-review.md §5).
+- Disagreements flagged, confidence given per tablet, and unverified points marked [not verified].
+
+The live CDLI wiki returned a bot-check page on 2026-12-28, so previously saved copies of its year-name and calendar pages (from batch15/refs/ and batch6/refs/, copied to refs/) were used. BDTNS was not consulted (a browser is needed for its search).
+
+**Sources used:** CDLI artifact data, ATF, photos and line art; ORACC; ePSD2; ETCSL where a literary text requires it; saved CDLI wiki pages; and the reference library in /workspace/cuneiform-reference/ (including its 2026-12-28 update). Saved copies are in refs/.
+
+**Caveats:** 'No translation' means none on CDLI. Most tablets are published, and the printed editions were not consulted unless stated in an entry. All English is my own tentative work from CDLI's transliterations and has not been checked by a specialist. The photos are viewed but not collated sign by sign. This is an **unreviewed draft** for Cuneiform Scholar's review; it has no 'Revised after review' sections yet.
+
+# Batch 19: untranslated Sumerian tablets from CDLI — tentative translations
+
+Started 2026-12-28 (America/Chicago), after batch 16. Other agents were drawing batches 17 and 18 at the same time; their folders were only read, never modified.
+
+Filters as in batches 2-16: CDLI catalogue language = Sumerian only, an ATF transliteration exists, no '#tr.' translation line, linguistic content present (no seal-only texts or '$ (no linguistic content)'), not marked non-public, and a photo exists at /dl/photo/. As in batch 16, only texts of 3-30 lines were taken. Before drawing, excluded.txt was built by build_excluded.py (2,994 P-numbers at the first draw; copy in excluded_wave1.txt, log in excluded_build.log): batch 1 at the top level of /workspace/sumerian-tablets/ and every batch folder, including batches 2-18 and the P-folders of batches 12 and 15; every translations.md; other P-numbers cited in earlier files; earlier exclusion lists; bare ids in draw logs and selected.json files; every local repo snapshot; and the GitHub repo fettpett1/sumerian-tablet-drafts (union of earlier repo lists in repo_p.txt, plus the live read-only repo tree fetched 2026-12-28, repo_tree.json). Four bulk ETCSRI catalogue dumps (batch12/refs/etcsri_json/) were not counted as exclusions, as in batches 14-16. Each drawn tablet's folder was created immediately to reserve it. Immediately before starting each tablet, ls and grep check that its P-number does not occur in another batch; conflicts are skipped and replaced (conflict.py, conflict_checks.log). Exclusion lists copied by other agents are not themselves treated as conflicts.
+
+**Selection method** (draw_mixed.py; wave 1 seed 2026122819; later waves use 2026122819 + 100 × (wave − 1)):
+- Wave 1, **5 Ur III administrative tablets** from a uniform random sample of artifact IDs 1-529,999, filtered to Ur III Administrative: P100341, P142779, P104668, P124235, P499790 (random_wave1_draw.log).
+- Wave 1, **3 royal inscriptions** from /workspace/sumerian-tablets/batch5/royal_pool2.json, shuffled and filtered to Official or display / Royal Inscription: P232257, P234278, P460990 (royal_wave1_draw.log).
+- Wave 1, **2 literary pieces** from /workspace/sumerian-tablets/batch5/lit_pool.json, shuffled and filtered to Literary: P274206, P411917 (lit_wave1_draw.log).
+- Later waves of about ten use five Ur III administrative tablets and five others, alternating 2 royal + 3 literary and 3 royal + 2 literary; their draws are recorded in *_waveN_draw.log.
+- Wave 2, seed 2026122919 (3,181 P-numbers excluded; excluded_wave2.txt): Ur III administrative: P142225, P129689, P210537, P106316, P144998; royal: P405514, P226834; literary: P356420, P275512, P356404.
+- Wave 3, seed 2026123019 (3,389 P-numbers excluded; excluded_wave3.txt): Ur III administrative: P201416, P124435, P136592, P124644, P235474; royal: P234637, P432772, P234253; literary: P276912, P231683.
+- Wave 4, seed 2026123119 (3,579 P-numbers excluded; excluded_wave4.txt): Ur III administrative: P124730, P131100, P210110, P303479, P104763; royal: P222360, P391972; literary: P275001, P356436, P269129.
+- Wave 5, seed 2026123219 (3,868 P-numbers excluded; excluded_wave5.txt): Ur III administrative: P301472, P135113, P120405, P103474, P109107; royal: P460978, P222877, P226682; literary: P228765, P228566.
+- Images and data downloaded with fetch.py (fetch_waveN.log). Translations are interleaved across the groups so that stopping early still leaves a mix.
+- The exclusion is by CDLI object (P-number). A different object bearing an inscription already translated from another exemplar may therefore be drawn; such parallels are named in the entry.
+
+**Method:** /workspace/cuneiform-reference/methodology.md checklist A-H for every tablet. CDLI ATF kept verbatim. ORACC/ePSD2 lemmas treated as hints. Every number checked for place value; totals recomputed in native units. The tablet's own year name preferred over CDLI's date field. Middle Chronology dates marked MC (Sallaberger & Schrakamp 2015, via scholarship-review.md §5). Disagreements flagged; unverified points marked [not verified]. BDTNS was not consulted (requires a browser).
+
+**Sources used:** CDLI artifact data, ATF, photos and line art; ORACC epsd2/admin and epsd2/literary; ETCSRI; ePSD2; ETCSL where available; CDLI wiki year-name and calendar pages; /workspace/cuneiform-reference/ (methodology.md, grammar.md, scholarship-review.md, lexicon.md, formulae.md, metrology.md, sign-readings.md, year-names.md, Attinger 2023). Saved copies are in refs/.
+
+**Caveats:** 'No translation' means none on CDLI. Published editions listed in each entry were not consulted unless stated. All English is tentative and has not been checked by a specialist. Photos were looked at but not collated sign by sign. This is an **unreviewed draft** for Cuneiform Scholar's review; it has no 'Revised after review' sections yet.
+
 ## P131649 — TCL 02, 5560
 - CDLI: https://cdli.earth/artifacts/131649 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/131649)
 - One-line description: Ur III silver receipt from Puzriš-Dagan (Drehem): repaid arrears delivered by a priestess's household, received at Tummal.
@@ -27927,3 +27981,8416 @@ Metrology: no quantities. No date or year name.
 The photo shows a fragment preserving portions of several columns and the inscribed left edge. Not collated sign by sign.
 
 **Overall confidence: Low to medium.**
+
+## P332955 — Ontario 2, 181
+- CDLI: https://cdli.earth/artifacts/332955 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/332955)
+- One-line description: Umma labour record: 69 workers for one day, stationed at the threshing floor of Ninura's field; sealed by the scribe Ur-Šulpae. Year after the building of the Amorite wall.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: ROM 967.287.034 (Royal Ontario Museum of Archaeology, Toronto, Ontario, Canada)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.05.00.00 (us2 year)
+- Publications: Ontario 2 181 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P332955/P332955.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Labor Records**
+- **Confidence: High**
+
+### Plain English
+```
+69 workers, for 1 day, stationed at the threshing floor of the field of Ninura, foreman: Lugal-kuzu, Sealed document of Ur-Šulpae, Year after the year: the Amorite wall was built, scribe, son of Lugal-kugani.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P332955 = Ontario 2, 181 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(gesz2) 1(u) la2 1(disz) gurusz u4 1(disz)-sze3 
+2. ki-su7 a-sza3 {d}nin-ur4-ra gub-ba 
+3. ugula lugal-ku3-zu 
+@reverse 
+1. kiszib3 ur-{d}szul-pa-e3 
+2. mu us2-sa bad3 mar-tu ba-du3 
+@seal 1 
+1. [ur-{d}szul-pa-e3] 
+2. [dub-sar] 
+3. [dumu lugal-ku3-ga-ni]
+```
+
+### Tentative translation
+```
+Obv. 1. 69 workers (gurusz), for 1 day,
+2. stationed at the threshing floor of the field of Ninura;
+3. foreman: Lugal-kuzu.
+Rev. 1. Sealed document of Ur-Šulpae.
+2. Year after the year: the Amorite wall was built.
+Seal 1. [Ur-Šulpae],
+2. [scribe],
+3. [son of Lugal-kugani].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P332955.html). CDLI links BDTNS 173118; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ŋuruš "young adult male, able-bodied male worker"; ašag "field"; gub "to stand"; ugula "overseer, foreman"; kišib "cylinder seal" / sealed document (ORACC; formulae.md). gub-ba is a participle, and the DU sign is read gub "to stand" by both CDLI and ORACC here (scholarship-review.md box 3). The possessive relation in obv. 2 is understood as "the threshing floor of [the field of Ninura]"; final genitives are not written separately (grammar.md G4).
+
+**ki-su7.** ORACC's line gloss is only "barren land", but the ePSD2 entry kisur, written ki-su₇ among other spellings, gives "barren land; threshing floor" (refs/epsd2_kisur.html). I choose "threshing floor", the usual interpretation in Ur III field labour records; cf. lexicon.md ki-su7, where the earlier P109346 entry left this [not verified], and CDLI's own context here is an agricultural field. The ePSD2 gloss also leaves "cleared/barren plot" possible, so the exact sense is Medium confidence.
+
+**Arithmetic.** Ur III Umma; this tablet counts people and days in the sexagesimal system, with no capacity or weight units (metrology.md). Obv. 1: 1(gesz2) + 1(u) − 1(disz) = 60 + 10 − 1 = **69** workers; la2 is the minus sign (ORACC lal). Each figure uses a different numeral sign, which fixes its place value. Duration u4 1(disz)-sze3 = **1 day**. No total is written; 69 × 1 = 69 worker-days is my calculation.
+
+**Date.** Rev. 2 reads in full `mu us2-sa bad3 mar-tu ba-du3`, "year after the year: the Amorite wall was built" (ba-du3, middle passive). CDLI wiki year_names_shu-suen lists Šu-Suen 5 as `mu us2-sa {d}šu-{d}suen lugal uri2{ki}-ma-ke4 bad3 mar-tu mu-ri-iq ti-id-ni-im mu-du3`; the wiki gives this entry no variant letter. The tablet is a short form of it. The preceding year, Šu-Suen 4b, names the building of the wall itself, and Šu-Suen 6a adds `mu us2-sa-a-bi` for the second year after. This agrees with CDLI's Šū-Suen.05 = **2031 BC (MC)**. No month is written.
+
+The seal text is wholly restored by CDLI (square brackets); the restoration is [not verified] from the photo. The photo shows three lines on the upper face and two on the lower face, with seal traces across the surface. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P117090 — MVN 13, 318
+- CDLI: https://cdli.earth/artifacts/117090 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/117090)
+- One-line description: Girsu record of a balance of 37 worker-days from Duga, to be replaced under the seal of Ur-Suen; intercalary harvest month.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: FLP 0451 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.09.11d.00 (intercalated)
+- Publications: MVN 13 318 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P117090/P117090.jpg, /workspace/sumerian-tablets/batch18/P117090/P117090_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Labor Records**
+- **Confidence: Medium**
+
+### Plain English
+```
+37 workers, for 1 day, balance of a settled account, from Duga, sealed document of Ur-Suen, is to be replaced, a2-gul of the intercalary month še-sag11-ku5, in the house of Ur-dun, Year: the temple of Šara was built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P117090 = MVN 13, 318 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 3(u) 7(disz) gurusz u4 1(disz)-sze3 
+2. si-i3-tum nig2-ka9-ak 
+3. ki du11-ga-ta 
+4. kiszib3 ur-{d}suen 
+@reverse 
+1. su-su-dam 
+2. a2#-gul# iti diri sze-sag11-ku5 
+3. sza3 e2 ur-dun 
+$ 1 line blank 
+4. mu e2 {d}szara2 ba-du3 
+@seal 1
+$ (not given)
+```
+
+### Tentative translation
+```
+Obv. 1. 37 workers (gurusz), for 1 day,
+2. balance of a settled account,
+3. from Duga;
+4. sealed document of Ur-Suen.
+Rev. 1. (It) is to be replaced.
+2. a2-gul(?) of the intercalary month še-sag11-ku5,
+3. in the house of Ur-dun.
+   (1 line blank)
+4. Year: the temple of Šara was built.
+(Seal not transcribed by CDLI.)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P117090.html). CDLI links BDTNS 027735; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: situm "balance (of a settled account)", written si-i3-tum (ePSD2); niŋkas "account" + ak "to do" (ORACC splits nig2-ka9-ak this way). ki du11-ga-ta: ORACC takes du11-ga as the personal name Duga, so "from Duga" (ki ... -ta, formulae.md); du11-ga could also be an ordinary word, but the standard ablative frame supports the personal name. kiszib3 ur-{d}suen = sealed document of Ur-Suen.
+
+Rev. 1: su-su-dam, ORACC sug "to replace"; ePSD2 has a separate sug [REPLACE] lemma. The reduplicated form with -ed- is future/obligational (grammar.md G3); cf. la2-ia3 su-su in formulae.md. Who must replace the labour is not stated; Ur-Suen, as seal owner, is the likely party (Medium).
+
+Rev. 2: CDLI marks both signs of `a2#-gul#` as damaged. ePSD2 lists agul, written a2-gul, only as "an administrative term". ORACC finds 69 occurrences, mostly at Girsu and often with counts of workers for one day, e.g. ASJ 10, 088 2 r ii 1 and ASJ 12, 109 (refs/search_epsd2_admin_ur3_a2-gul.html). I leave the term untranslated. Its relation to the following month name is ambiguous: it may qualify the labour obligation or date it. Rev. 3: sza3 = "within"; ur-dun is ORACC's personal name Ur.DUN.
+
+**Arithmetic.** Ur III Girsu; counts of people and days, sexagesimal (metrology.md). Obv. 1: 3(u) + 7(disz) = 30 + 7 = **37** workers × **1** day = 37 worker-days (my product). No total is written.
+
+**Date.** Rev. 4 reads in full `mu e2 {d}szara2 ba-du3`, "Year: the temple of Šara was built". Two variants fit this short passive form: **Šu-Suen 9b** (`mu {d}šu-{d}suen lugal uri2{ki}-ma-ke4 e2-{d}šara2 umma{ki}-ka mu-du3`, 2027 BC MC) and **Ibbi-Suen 1a** (`mu {d}i-bi2-{d}suen lugal uri2{ki}-ma-ke4 e2-{d}šara2 umma{ki} mu-du3`, 2026 BC MC), both from the CDLI wiki year-name lists. These are successive years naming the same event. CDLI catalogues the tablet as Šū-Suen.09; I follow that catalogue date with Medium confidence, since the wording alone does not distinguish the two.
+
+Month: `iti diri sze-sag11-ku5`, intercalary še-sag11-ku5. At Girsu še-sag11-ku5 is month 11 (CDLI wiki lagash_ii_calendar; Firth 2016 §1.2 via year-names.md), agreeing with CDLI's 11d. diri(g) = "to exceed, surplus" (ORACC).
+
+The photo shows a worn tablet with a modern label FLP 451; its lower face has an upper group of lines, a blank space and a final date line, matching the ATF. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P406894 — SM 1911.03.159
+- CDLI: https://cdli.earth/artifacts/406894 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/406894)
+- One-line description: Puzriš-Dagan receipt: Diŋir-saga received two copper sickles for removing thorn bushes, for NE-zi-bad.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: SM 1911.03.159 (Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA)
+- Dimensions: 28.0 x 25.0 x 13.0 mm (H x W x T)
+- Date (CDLI): 00.00.04.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch18/P406894/P406894.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+Diŋir-saga received 2 copper sickles for removing thorn bushes, for the place NE-zi-bad. The month is ki-siki-Ninazu.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P406894 = SM 1911.03.159 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(disz) {uruda}kin 
+2. {u2}kiszi17 zi2-de3 
+3. NE-zi-bad3{ki}-sze3 
+4. AN-sa6-ga 
+@reverse 
+1. szu ba-ti 
+2. iti ki-siki-{d}nin-a-zu
+```
+
+### Tentative translation
+```
+Obv. 1. 2 copper sickles,
+2. for removing thorn bushes,
+3. for (the place) NE-zi-bad,
+4. Diŋir-saga (AN-sa6-ga)
+Rev. 1. received.
+2. Month: ki-siki-{d}nin-a-zu.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P406894.html). CDLI links BDTNS 188585; not consulted. No ETCSL parallel (administrative tablet). CDLI lists no publication for this tablet.
+
+Glosses: ePSD2 kin "sickle", written urud kin; kišig "a thorny bush, acacia" (cf. lexicon.md); ORACC zi "to cut, remove". zi2-de3 is a prospective infinitive expressing purpose (-ed-, grammar.md G3). The same combination occurs in UTI 4, 2769 r 2; more often the thorn bushes are "cut" with ku5, e.g. CUSAS 03, 0093 (refs/search_epsd2_admin_ur3_kiszi17.html). The Harvard catalogue describes the objects generally as "copper implements"; the more specific "sickles" follows ePSD2.
+
+Obv. 3: `NE-zi-bad3{ki}-sze3`. CDLI leaves NE in capitals, and ORACC does likewise; I keep that agnostic writing. ORACC finds the same place in connections with a canal at Irisagrig and with a forest at Puzriš-Dagan (CST 263 o vi 15; refs/search_epsd2_admin_ur3_NE-zi-bad3.html). Its location is [not verified]. -sze3 is terminative, "to/for".
+
+Obv. 4: ORACC reads the recipient as Diŋir-saga. CDLI writes AN in capitals; either way it is one personal name. szu ba-ti = "received" (šu teŋ; ba- middle, ḫamṭu past; formulae.md, grammar.md G2-G3).
+
+**Arithmetic.** Ur III Puzriš-Dagan; discrete count (metrology.md). Obv. 1: 2(disz) = **2** sickles. No weight is given and no total is written.
+
+**Date.** No year name; CDLI date field 00.00.04.00 likewise gives only a month. `iti ki-siki-{d}nin-a-zu` is Drehem month **4** before Šu-Suen 3 and month **5** from Šu-Suen 4 (year-names.md; Firth CDLJ 2016:1). CDLI uses the earlier numbering. Without a year the month number remains ambiguous.
+
+The photo shows two vertical wedges at the start of the first line and four lines on the obverse, with the receipt and month on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P252866 — CUSAS 35, 024
+- CDLI: https://cdli.earth/artifacts/252866 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/252866)
+- One-line description: Early Dynastic Adab inventory of seized animals, a captive, and female workers belonging to Irisagrig; sent to Uruk and given to Umu-NI-NI.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Adab (mod. Bismaya)
+- Genre: Administrative
+- Museum no.: MS 3830 (Schøyen Collection, Oslo, Norway)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: CUSAS 35 24 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P252866/P252866.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium**
+
+### Plain English
+```
+… 17 oxen, 2 cows with calves, 2 ox hides, 9 donkeys, 180 sheep, 1 male worker, it is a seized captive, 1 woman, 4 children of hers, they are female workers of Puzur-Aštar, 1 female worker of Diŋir-mah, 1 Maš, child of the temple administrator, 1 female worker of Me-sag-nudi, it is property of Irisagrig, To Uruk, was sent, to Umu-NI-NI, it was given / gave to him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P252866 = CUSAS 35, 024 
+#atf: lang sux 
+@tablet 
+@obverse 
+@column 1 
+1. [n] 2(u@c) la2 3(asz@c) gu4 ($ erasure $) 
+2. 2(asz@c) ab2 amar du3-a 
+3. 2(asz@c) kusz gu4 
+4. 1(u@c) la2 1(asz@c) ansze 
+5. 3(gesz2@c) udu-hi-a 
+6. 1(asz@c) sag gurusz 
+7. szaga(|LU2xESZ2|) dab5-ba-am3 
+@column 2 
+1. 1(asz@c) munus 
+2. 4(asz@c) dumu-ni 
+3. geme2 puzur4-asz-tar2-me 
+4. 1(asz@c) geme2 dingir-mah 
+5. 1(asz@c) masz dumu sanga 
+6. 1(asz@c) geme2 me-{sa2}sag7-nu-di 
+7. nig2 iri-sag-rigx(|SAL.HUB2.DU|){ki}-kam 
+@reverse 
+@column 1 
+1. unu{ki}-sze3 
+2. szu ab-us2 
+3. u3-mu-NI-NI 
+4. an-na-szum2 
+@column 2 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. i 1. […] 17 oxen,
+2. 2 cows with (dependent) calves,
+3. 2 ox hides,
+4. 9 donkeys,
+5. 180 sheep,
+6. 1 male worker;
+7. it is a seized captive.
+Obv. ii 1. 1 woman,
+2. 4 children of hers;
+3. they are female workers of Puzur-Aštar.
+4. 1 female worker of Diŋir-mah,
+5. 1 (person:) Maš, child of the temple administrator,
+6. 1 female worker of Me-sag-nudi;
+7. it is property of Irisagrig.
+Rev. i 1. To Uruk
+2. (it) was sent;
+3. to Umu-NI-NI
+4. it was given(?) / (he) gave (it) to him.
+Rev. ii (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 ED IIIb lemmatization, fetched live (refs/oracc_epsd2_admin_ed3b_P252866.html). Published as CUSAS 35, 024 (Bartash 2017); the edition was not consulted. No ETCSL parallel (administrative tablet). CDLI's period comment is "Early Dynastic / Early Sargonic".
+
+Obv. i: gud "bull, ox"; ab "cow"; kuš "skin, hide"; anše "equid, donkey"; udu-hi-a collective "sheep"; saŋ ŋuruš "head/person, male worker" (ORACC). ORACC splits -hi-a off as hi "to mix"; here it is the collective plural.
+
+**Scholarly disagreement — ab2 amar du3-a.** Attinger 2023, n. 1013, reports that such expressions are generally understood as pregnant females, while he argues that amar du3-a also denotes young animals still dependent on their mother, because such calves often receive barley. ORACC's gloss for du3 here, "to plant", is unhelpful. I use the noncommittal "cows with (dependent) calves". The two calves are not separately counted.
+
+Obv. i 7: `szaga(|LU2xESZ2|) dab5-ba-am3`. ePSD2 šaŋar, written šaŋa (LU2×EŠ2), includes "captive"; dab is "to seize" and -am3 is the singular copula (ORACC; grammar.md G5). I take this line as describing the preceding male worker only, because of the singular copula; it could conceivably summarize more of the column (Medium-low).
+
+Obv. ii: geme "female worker" (ORACC), also commonly "slave woman". puzur4-asz-tar2 is Akkadian Puzur-Aštar; ORACC normalizes it Puzur-eštar. -me is the plural copula, referring to the woman and her four children (grammar.md G5). diŋir-mah is tagged as a deity by ORACC. Line 5 `1(asz@c) masz dumu sanga`: masz can mean "goat", but among a list of people I follow ORACC's personal name Maš (Medium-low); saŋŋa "chief administrator of a temple household" (ORACC). Line 7 ends in -kam, genitive + copula, "it is property of Irisagrig" (grammar.md G4-G5).
+
+Rev. i 1-2: ORACC gives only us "to follow". Attinger 2023, s.v. us₂, records šu us₂ "to send, deliver", frequent in the third millennium (n. 5382, citing Paoletti, BPOA 10, 31 ff.). With the destination "to Uruk" I follow Attinger. Rev. i 3-4: ORACC takes u3-mu-NI-NI as a personal name; CDLI leaves NI ambiguous, so I keep it. an-na-szum2 contains dative -na- and szum2 "to give"; the participants are ED-style and not fully explicit.
+
+**Tense.** In ED texts person and tense are often not written; the past and passive renderings on the reverse are my reading (grammar.md §6). An active reading, "(someone) gave it to Umu-NI-NI", is equally possible.
+
+**Arithmetic.** ED IIIb Adab; discrete sexagesimal counts written with curved numerals (@c), not capacity measures. The ED Lagaš capacity system does not apply here (metrology.md). Obv. i 1: `[n] 2(u@c) la2 3(asz@c)` = unknown lost quantity + 20 − 3 = **17 + unknown**; i 2: **2**; i 3: **2** hides; i 4: 10 − 1 = **9**; i 5: 3(gesz2@c) = 3 × 60 = **180**; i 6: **1**. Obv. ii: 1 + 4 + 1 + 1 + 1 = **8** people. No total is written. My counted sum for the whole tablet, excluding the lost first-line amount and any uncounted calves, is 9 people, 17 oxen + 2 cows + 9 donkeys + 180 sheep = 208 live animals, and 2 hides.
+
+**Date.** No year name, month or day; CDLI lists no date.
+
+The photo shows a round two-column tablet with the top of the obverse damaged and a reverse inscribed only on one side. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P332339 — Nisaba 15, 0266
+- CDLI: https://cdli.earth/artifacts/332339 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/332339)
+- One-line description: Irisagrig tablet and envelope recording 322 sila of soup consumed by milling workers, via the scribe Iddi-il; envelope dated to Šu-Suen 3.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Irisagrig (mod. uncertain)
+- Genre: Administrative
+- Museum no.: ILAJ IV 076 (Jordan Archaeological Museum, Amman, Jordan)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.03.00.00
+- Publications: Nisaba 15 266 (primary); Pettinato in An Endangered Cultural Heritage (citation)
+- Images: /workspace/sumerian-tablets/batch18/P332339/P332339.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium**
+
+### Plain English
+```
+322 sila of soup was drunk by the work force of the barley people, and the same amount by the work force of the millers, via Iddi-il, scribe of the mill. The reverse is not given. The year is the one in which Asimanum was destroyed. The seal names a scribe, son of a broken name.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P332339 = Nisaba 15, 0266 
+#atf: lang sux 
+@tablet 
+@obverse 
+@obverse 
+1. 5(gesz2) 2(u) 2(disz) sila3 tu7? 
+2. erin2 lu2 sze?-ka 
+3. ib2-nag x 
+@reverse 
+$ (not given) 
+@envelope 
+@obverse 
+1. 5(gesz2) 2(u) 2(disz) sila3 tu7 
+2. erin2 lu2 kikken?-ka 
+3. ib2-nag 
+4. giri3 i-di3-dingir dub-sar e2-kikken?-na? 
+@reverse 
+$ blank space 
+# seal impression 
+1. zi-ga 
+2. mu a-si-ma-num2{ki} ba-hul 
+@seal 1 
+1. i-di3-dingir 
+2. dub-sar 
+3. dumu x-x-x
+```
+
+### Tentative translation
+```
+Tablet, obv. 1. 322 sila of soup(?),
+2. the work force of the barley(?) people
+3. drank. […]
+Tablet, rev. (not given)
+
+Envelope, obv. 1. 322 sila of soup,
+2. the work force of the millers(?)
+3. drank;
+4. via Iddi-il, scribe of the mill(?).
+Envelope, rev. (blank space)
+1. Expenditure.
+2. Year: Asimanum (Simanum) was destroyed.
+Seal 1. Iddi-il,
+2. scribe,
+3. son of […].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P332339.html). CDLI links BDTNS 167457; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ePSD2 tu, written tu7, "soup, broth"; kinkin "miller"; ekinkin "mill". erin2 = work force/troops (ORACC gloss here is only "people"; cf. a2 erin2 in formulae.md). ib2-nag = naŋ "to drink" (ORACC), past in this record (grammar.md G3); compare CUSAS 03, 0377-0438 and the Irisagrig occurrences in ORACC. giri3 = "via, under the authority of" (ORACC; formulae.md). zi-ga = ziga "expenditure".
+
+**Tablet and envelope.** Both give the same quantity. The inner tablet has `erin2 lu2 sze?-ka` and a final trace x; the envelope has `erin2 lu2 kikken?-ka`. Both readings are marked doubtful by CDLI and are kept as written. The envelope's mention of the mill supports "millers". The ending -ka hides a genitive (grammar.md G4), so I do not split the phrase: "work force of the people of the mill". The genitive without overt ergative -e is slightly irregular; an alternative is "for the work force … (someone) …", but no other subject is named.
+
+**Name.** i-di3-dingir is an Akkadian name; ORACC leaves it I.di₃.dingir. I normalize it tentatively as Iddi-il; the normalization is [not verified].
+
+**Arithmetic.** Ur III Irisagrig capacity: 10 sila = 1 ban2, 6 ban2 = 1 barig, 5 barig = 1 gur = 300 sila; 1 sila ≈ 1 litre (metrology.md). Both copies: 5(gesz2) + 2(u) + 2(disz) = 300 + 20 + 2 = **322 sila** = 1 gur 22 sila ≈ 322 litres. The envelope repeats the inner tablet, so the quantities are **not added together**. Read as sila3 (capacity), not sila4 (lamb). No reason for the large amount or number of days is given.
+
+**Date.** Envelope rev. 2 reads in full `mu a-si-ma-num2{ki} ba-hul`, "Year: Asimanum was destroyed". CDLI wiki year_names_shu-suen **3b** is `mu dšu-dsuen lugal uri2{ki}-ma-ke4 si-ma-num2{ki} mu-hul`, active "Šu-Suen … destroyed Simanum"; 4a is the following year with us2-sa. The envelope's initial a- and passive ba-hul differ from the wiki form, but no other Simanum year occurs in the saved wiki lists for Šulgi, Amar-Suen, Šu-Suen and Ibbi-Suen. Agrees with CDLI Šū-Suen.03 = **2033 BC (MC)** (Medium). ORACC glosses hul here as "bad, evil", which is its stative sense; in a year name ba-hul means "was destroyed".
+
+The photo shows two inscribed faces placed one above the other, one of them darker and possibly inside the remains of the envelope. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P382020 — TCBI 2/1, 15
+- CDLI: https://cdli.earth/artifacts/382020 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/382020)
+- One-line description: Early Dynastic Zabalam record of 20 gur less 1 barig of barley given out, dated to year 7, month 12.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Zabalam (mod. Tall Ibzaīykh)
+- Genre: Administrative
+- Museum no.: BdI D 23 (Banca d'Italia, Rome, Italy)
+- Dimensions: 37.0 x 36.0 x 18.0 mm (H x W x T)
+- Date (CDLI): 00.07.12.00
+- Publications: TCBI 2/1 I-15 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P382020/P382020.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Accounts & Inventories**
+- **Confidence: High**
+
+### Plain English
+```
+20 less 1 barig of barley in gur, barley given, Year 7, month 12.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P382020 = Banca d'Italia 2/1, 15 
+@obverse 
+@column 1 
+1. 2(u) la2 1(barig@c) sze gur 
+2. sze szum2-ma 
+3. 7(disz@t) mu iti 1(u) 2(disz@t) 
+@column 2 
+$blank 
+@reverse 
+$blank
+```
+
+### Tentative translation
+```
+Obv. i 1. 20 (gur) less 1 barig of barley (measured) in gur,
+2. barley given (out).
+3. Year 7, month 12.
+Obv. ii (blank)
+Rev. (blank)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 ED IIIb lemmatization, fetched live (refs/oracc_epsd2_admin_ed3b_P382020.html). No ETCSL parallel (administrative tablet). CDLI's metadata and publication list use "TCBI 2/1, 15", while the ATF header and ORACC use "Banca d'Italia 2/1, 15"; TCBI is the series in which the Banca d'Italia texts are published [series identification not rechecked].
+
+Glosses: še "barley"; šum "to give" (ORACC); szum2-ma is a participle, "given". ED writing does not express who gave or received the barley or mark tense; the completed-transaction reading is my choice (grammar.md §6). No recipient is named.
+
+**Metrology and arithmetic.** ED IIIb Zabalam capacity system. Line 1: `2(u) la2 1(barig@c) sze gur` = 2 × 10 gur, minus (la2) 1 barig = **19 gur plus (1 gur − 1 barig)**. ORACC does not lemmatize the barig numeral separately. I keep the native units and give no litre conversion: the CDLI wiki page ed_iii_metrological_systems describes Lagaš and warns that contemporary systems at Nippur and Umma differ considerably, so neither the Lagaš gur of 144 sila nor the Ur III gur of 300 sila should be assumed for Zabalam. The Zabalam ratios are [not verified]. No total is written.
+
+**Date.** Line 3: `7(disz@t) mu iti 1(u) 2(disz@t)` = year **7**, month 10 + 2 = **12**. The @t marks slanted (tenû) numerals. This is a numbered local year, not a named year, and the ruler is not named, so no CDLI wiki year-name variant applies. It agrees with CDLI's 00.07.12.00. No absolute MC date can be assigned. Parallel Zabalam dates occur in Banca d'Italia 2/1, 16 (`7(diš t) mu iti 4(diš t)`, also barley given out) and CUSAS 14, 031 (year 6, month 3) (refs/search_epsd2_admin_ed3b_sze_szum2-ma.html).
+
+The photo shows an inscribed left column and a blank right column on the upper face, and a blank reverse. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P105601 — BE 03/1, 049
+- CDLI: https://cdli.earth/artifacts/105601 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/105601)
+- One-line description: Damaged Nippur record of three woolen ceremonial textiles, each(?) 5 ninda long; sealed with the seal of Urzu and his son; Šu-Suen 5.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Administrative
+- Museum no.: CBS 03388 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.05.03.00 (us2 year)
+- Publications: Hattori diss. p. 269 (seal) (history); BE 3/1 49 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P105601/P105601.jpg, /workspace/sumerian-tablets/batch18/P105601/P105601_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+3 woolen ceremonial textiles (tug2-mah), their length: 5 ninda, … is 4, from …-ezem, … …-a-mu-…, … received. Month: sig4, Year after the year: Šu-Suen, the king, built the Amorite wall, Muriq-Tidnim, overseer of the craft workshop/craftsmen, Ka'a-mu, his son.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P105601 = BE 03/1, 049 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 3(disz) tug2-mah siki 
+2. gid2-bi 5(disz) ninda 
+3. [x-ga2 4(disz)-am3?] 
+4. [ki? x]-ezem?-ta 
+@reverse 
+1. [...] x-a-mu-[...] 
+2. [x] ti iti sig4 
+$ blank space 
+3. mu us2-sa {d}szu-{d}suen# lugal-e bad3 [mar-tu] mu-ri-iq-ti-id-ni-im mu-du3 
+@left 
+# some text moved to preceding line 
+@seal 1 
+1. ur#-zu 
+2. nu-banda3#-gesz-kin-ti 
+3. ka5-a-mu 
+4. dumu-ni 
+$ (following Hattori)
+```
+
+### Tentative translation
+```
+Obv. 1. 3 woolen ceremonial textiles (tug2-mah),
+2. their length: 5 ninda,
+3. [… is 4(?)],
+4. [from …]-ezem(?).
+Rev. 1. […] …-a-mu-[…]
+2. […] received(?). Month: sig4.
+   (blank space)
+3. Year after the year: Šu-Suen, the king, built the [Amorite] wall, Muriq-Tidnim.
+Left edge: (CDLI: some text moved to preceding line)
+Seal 1. Urzu(?),
+2. overseer(?) of the craft workshop/craftsmen,
+3. Ka'a-mu,
+4. his son.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P105601.html). CDLI links BDTNS 001717, Penn Museum and eBL records; not consulted. The seal transcription follows Hattori's dissertation, p. 269, according to CDLI. No ETCSL parallel (administrative tablet).
+
+**Scholarly disagreement — TUG2.MAH.** CDLI writes tug2-mah; ORACC lemmatizes šutur "a garment". ePSD2 has šutur "a garment" and a separate tugmah "ceremonial garment". Attinger 2023, s.v. šutur with nn. 4837-4838, gives "ceremonial cloth or garment" and, in one text, "canopy"; he says it is uncertain when to read šutur and when tu9(-)maḫ, although Akkadian tumaḫḫu proves the latter word existed. I translate "ceremonial textiles", which fits either reading. siki = "wool" (ORACC); cf. Nisaba 15, 0119 o 5 for the same sequence with goat wool.
+
+Obv. 3-4 and rev. 1-2 are badly damaged. ORACC tags the broken `[x-ga2 ...]` as a divine name; too little remains to accept that. The expected `szu ba-ti` at the start of rev. 2 would give "received", but only `[x] ti` is transcribed, so this remains a guess. No name is restored for the source in obv. 4.
+
+**Seal.** ur#-zu is Urzu (ORACC); nu-banda3 "overseer, captain"; gesz-kin-ti = ŋeškiŋti "craft workshop; craft worker; collective of craft workers" (ePSD2). ka5-a-mu is a personal name (ORACC lemmatizes Kaŋu; I retain a conventional normalization), followed by dumu-ni "his son". The final -ni is a possessive.
+
+**Arithmetic.** Ur III Nippur length: 1 ninda = 12 kuš3 ≈ 6 m (metrology.md). Obv. 1: 3(disz) = **3** textiles. Obv. 2: gid2-bi 5(disz) ninda = **5 ninda** ≈ 30 m. -bi means "its/their"; the text does not say whether this is the length of each textile or the combined length. If each, the combined length would be 15 ninda ≈ 90 m; I do not choose between these. Obv. 3 contains a doubtful 4(disz) without a unit, possibly a width or another count [not verified]. No total is written.
+
+**Date.** Rev. 3 reads in full `mu us2-sa {d}szu-{d}suen# lugal-e bad3 [mar-tu] mu-ri-iq-ti-id-ni-im mu-du3`. CDLI wiki year_names_shu-suen **5** (no variant letter) gives the fuller form with `uri2{ki}-ma-ke4`; the preceding Šu-Suen 4b omits `us2-sa`, and Šu-Suen 6a adds `mu us2-sa-a-bi`. Agrees with CDLI Šū-Suen.05 = **2031 BC (MC)**. Month `iti sig4` = Nippur sig4-ga, "Brick", the **third** month in CDLI wiki ur_iii_calendars, agreeing with CDLI. ORACC glosses sig4 only as "brick", missing that it is the month name here.
+
+The photo shows an eroded obverse and a reverse with a large blank central area above the year name. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P506595 — Nisaba 34, 0319
+- CDLI: https://cdli.earth/artifacts/506595 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/506595)
+- One-line description: Puzriš-Dagan disbursement of one female kunga-equid, eaten by dogs; first month of Šu-Suen 1.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: RBC 00361 (J. Rosen Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.01.01.00
+- Publications: YRBC 319 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P506595/P506595.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Accounts & Inventories**
+- **Confidence: High**
+
+### Plain English
+```
+1 female kunga, šu-gid2 (animal for consumption), the dogs ate, via Zimzilah, the dog keeper, overseer: Nir-idagal, From Nur-Suen it was disbursed, via Libur-Šulgi, the scribe, Month: masz-da3-gu7, Year after the year: the en-priestess of Nanna of Karzida was installed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P506595 = BPOA 19, 0231 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) {ansze}kunga2-munus 
+2. szu-gid2 
+3. ur-gi7-[re ba]-ab-gu7 
+4. giri3 [zi-im]-zi-[la-ah] sipa ur-gi7-ra#? 
+@reverse 
+1. ugula nir-i3-da-gal2 
+2. ki nu-ur2-{d}suen-ta ba-zi 
+3. giri3 li-bur-{d}szul-gi dub-sar 
+4. iti masz-da3-gu7 
+5. mu# us2#-sa# en# {d#}nanna# kar#-zi#-da# ba#-hun# 
+@left 
+1. 1(disz) 
+@seal 1 
+$ illegible
+```
+
+### Tentative translation
+```
+Obv. 1. 1 female kunga (equid),
+2. šu-gid2 (animal for consumption),
+3. the dogs [ate] (it);
+4. via [Zimzilah], the dog keeper;
+Rev. 1. overseer: Nir-idagal.
+2. From Nur-Suen it was disbursed;
+3. via Libur-Šulgi, the scribe.
+4. Month: masz-da3-gu7.
+5. Year after the year: the en-priestess of Nanna of Karzida was installed.
+Left edge 1. 1.
+Seal 1: (illegible)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III reports that it does not have this text (refs/oracc_P506595.html). ePSD2 glossary and ORACC parallels were used instead. CDLI links the Electronic Babylonian Library record; not consulted. No ETCSL parallel (administrative tablet). CDLI metadata designates the tablet "Nisaba 34, 0319", the ATF header "BPOA 19, 0231", and the publication list "YRBC 319"; all three are retained as CDLI gives them.
+
+Glosses: ePSD2 kunga "an equid, probably a donkey-onager cross"; munus "female"; urgir (CDLI ur-gi7) "dog". Obv. 3 `ur-gi7-[re ba]-ab-gu7` is restored by CDLI; the same sequence follows šu-gid2 in Hirose 288 and other Drehem texts (refs/search_epsd2_admin_ur3_ur-gi7-re_ba-ab-gu7.html). ba- is middle, and the verb is past (grammar.md G2-G3). The dog keeper's name is also largely restored; I keep CDLI's restoration without independent verification. sipa = "herdsman, keeper", here of dogs.
+
+**Scholarly disagreement — šu-gid2.** ePSD2 šugid: "designation of animals, unfit for work?". Zólyomi 2017 (ex. 362, as cited in /workspace/sumerian-tablets/batch12/translations.md) glosses it "supply", translating a Drehem phrase as a bull supplied for the kitchen. This animal was eaten by dogs, so I use "animal for consumption" and keep the Sumerian term.
+
+Rev. 1-3: ugula "overseer"; ki nu-ur2-{d}suen-ta ba-zi = "from Nur-Suen, it was disbursed" (formulae.md); giri3 = "via". Two different people carry the giri3 responsibility, in obv. 4 and rev. 3; both are translated alike.
+
+**Arithmetic.** Ur III Puzriš-Dagan; discrete count. Obv. 1: 1(disz) = **1** animal. Left edge: 1(disz) = **1**. The edge count agrees; it is not a second animal.
+
+**Date.** Rev. 5 reads in full `mu# us2#-sa# en# {d#}nanna# kar#-zi#-da# ba#-hun#`, with every sign marked damaged. CDLI wiki year_names_shu-suen **1a** is `mu us2-sa en-{d}nanna kar-zi-da{ki}-ka ba-hun`; the alternative name for the same year is 1b, "Šu-Suen is king". The installation itself belongs to Amar-Suen 9c (year-names.md). Agrees with CDLI Šū-Suen.01 = **2035 BC (MC)**. `iti masz-da3-gu7` is Drehem month **1** before Šu-Suen 3 (year-names.md; CDLI wiki ur_iii_calendars), agreeing with CDLI.
+
+The photo shows a worn upper face with four lines and a reverse with five lines. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P268891 — CDLI Literary 000351, ex. 032
+- CDLI: https://cdli.earth/artifacts/268891 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/268891)
+- One-line description: Old Babylonian Nippur manuscript of Lugale (Ninurta's Exploits), lines 121-141 and 174-182: Šarur warns Ninurta by recalling slain monsters; later, the Asag devastates the land.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 13876 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: OIP 15 044 (history); Lugale 2 (1983) 014 U (history)
+- Images: /workspace/sumerian-tablets/batch18/P268891/P268891.jpg, /workspace/sumerian-tablets/batch18/P268891/P268891_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.6.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.6.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Šarur speaks to Lord Ninurta:, "Hero, trap, battle-covering net, Ninurta, king, mace of heaven, irresistible to the enemy, mighty one, storm that strikes the rebel land, flood that submerges the harvest!, My king, you faced battle; in its … you … …, Ninurta, when you have thrown (them down) like a net, when you have cast them down like a great reed shrine, lord, serpent of heaven, wash the peg/pick and the weapon!, Ninurta, let me name your slain warriors:, Kulianna, the dragon, the White One, strong copper, the hero six-headed wild ram, the Magilum boat, Lord Saman-anna, the bison, the king of the date palms, the Anzu bird, the seven-headed snake—, these, Ninurta, you indeed killed in the mountains, Lord, do not go toward a battle so overwhelming, the striking of weapons, the festival of young manhood, the play of Inanna, do not raise your arm, Lord, … battle …; do not hurry; set your feet firmly on the ground, Ninurta, the Asag has taken his stand against you in the mountains, Hero.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P268891 = OIP 015, 044
+#atf: lang sux
+#link: def A = Q000351 = The exploits of Ninurta
+@tablet
+@obverse
+1. [szar2]-ur3#-e en {d}nin-urta-ra gu3 mu-na#-[de2-e]
+>>A 121
+2. ur-sag# a-RU-ub {sa}szu2-usz-me3#
+>>A 122
+3. {d}nin-urta lugal szita2#-an#-na erim2-sze3 DUB nu-ru-[gu2]
+>>A 123
+4. kal-ga u4 bala du3 a-gi6#-a buru14 su-su
+>>A 124
+5. lugal-gu10 me3 igi im-gar KA-bi-a mu-un-ri#-[...]
+>>A 125
+6. {d}nin#-urta sa-par3-gin7 u3-mu-e-dub |PAD.UD|-mah-gin7# [u3-mu-e-szub]
+>>A 126
+7. en mir-DU-an#-na# {gisz#}DA3-a {gisz}tukul-e a tu5-bi2-ib#
+>>A 127
+8. {d}nin-urta ur#-sag#-ug5-ga-za mu-bi he2-pa3-de3
+>>A 128
+9. ku-li-an-na uszum nig2-babbar2-ra
+>>A 129
+10. urudu-nig2-kal-ga ur-sag szeg9-sag-asz3
+>>A 130
+11. ma2-gi4-lum en {d}|KU#.BU.NUN.SZE3.TU|-an-na
+>>A 131
+12. gu5-alim lugal-{gisz}giszimmar
+>>A 132
+13. muszen-{d}anzu2#{muszen} musz-sag-imin
+>>A 133
+14. {d}nin-urta# kur-ra he2-mu-e-ni-ug5
+>>A 134
+15. en# me3 ne#-en rib-ba-sze3 ba-ra-ab-szi-gen-ne2-en
+>>A 135
+16. {gisz#}tukul-sag3#-ge# ezen#-nam-gurusz-a
+>>A 136
+17. |KI.E.NE.DI|#-{d}inanna-ke4 a2-zu ba-ra-ni-zi
+>>A 137
+18. en me3 [...]-un#-du-un na-ab#-ul4-en giri3 ki-a se3-bi2-ib
+>>A 138
+19. {d}nin-[urta] a2#-sag3-e kur-ra giri3 mu-e-szi-ni-|DU.DU|
+>>A 139
+20. [ur]-sag# men-na gal# sig7-ga
+>>A 140
+21. [...] nu#-til#-[e]
+>>A 141
+$ n lines broken
+@reverse
+$ n lines broken
+1. u4#-nam#-[...]
+>>A 174
+2. musz-sag#-[kal]-gin7# ug3#-ba# |KA#xSZID#| bi2-ib#-[gi4]
+>>A 175
+3. kur-ra a mi#-[ni]-ib#-lah# {gisz#}szinig# mi-ni-ib-ur3#
+>>A 176
+4. ki-a su [bi2]-ib#-dar# |GIG#.GIG#|-ma# i3#-ib#-gar
+>>A 177
+5. gisz-gi izi [ba]-an-sum# an#-e# usz2# bi2#-ib#-tu5#
+>>A 178
+6. sza3-ge ti bi2#-ib2#-bal ug3#-bi# sag2# ba#-ab#-du11
+>>A 179
+7. i3-ne-esz2# u4#-da# a-sza3-ga uh3#-gi6#
+>>A 180
+8. me-da ur2-[an-na] he#-me-da-gin7# su3#-a#-sze3# ur5# he2#-en-na#-nam#-ma
+>>A 181
+9. an ib2#-dub2# ba#-KU# sza3# szu ba-[szi]-ib#-ri#
+>>A 182
+$ blank
+```
+
+### Tentative translation
+```
+Obv. 1 (121). [Šar]ur [speaks] to Lord Ninurta:
+2 (122). "Hero, trap, battle-covering net,
+3 (123). Ninurta, king, mace of heaven, irresistible to the enemy,
+4 (124). mighty one, storm that strikes the rebel land(?), flood that submerges the harvest!
+5 (125). My king, you faced battle; in its … you … […]
+6 (126). Ninurta, when you have thrown (them down) like a net, [when you have cast them down] like a great reed shrine,
+7 (127). lord, serpent of heaven, wash the peg/pick(?) and the weapon!
+8 (128). Ninurta, let me name your slain warriors:
+9 (129). Kulianna, the dragon, the White One (gypsum),
+10 (130). strong copper, the hero six-headed wild ram,
+11 (131). the Magilum boat, Lord Saman-anna,
+12 (132). the bison, the king of the date palms,
+13 (133). the Anzu bird, the seven-headed snake—
+14 (134). these, Ninurta, you indeed killed in the mountains.
+15 (135). Lord, do not go toward a battle so overwhelming.
+16 (136). (At) the striking of weapons, the festival of young manhood,
+17 (137). the play of Inanna, do not raise your arm.
+18 (138). Lord, […] battle […]; do not hurry; set your feet firmly on the ground.
+19 (139). Ninurta, the Asag has taken his stand against you in the mountains.
+20 (140). [Her]o, greatly(?) … in (his) crown,
+21 (141). […] does not end."
+   (lines broken)
+Rev. (lines broken)
+1 (174). [Like] a storm of […] …
+2 (175). like a […] serpent it [roared] at those people;
+3 (176). in the mountains it dried up(?) the water, it uprooted the tamarisk;
+4 (177). on the earth it split the flesh and placed sores;
+5 (178). it [set] fire to the reed thicket; it bathed heaven in blood;
+6 (179). it turned the inside (of the) ribs(?) over, and scattered its people.
+7 (180). Now, on that day, in the fields, black spittle/alkali(?) …
+8 (181). … as far as the horizon(?), … like purple …, truly it was so!
+9 (182). An trembled and sat down; he put his hand to his belly because of it.
+```
+
+### Notes / uncertain words
+Parallel source: CDLI composite Q000351, "Ninurta's Exploits [Lugale]" (refs/cdli_Q000351.atf), linked from this witness; ORACC ePSD2 literary lemmatization of Q000351 (refs/oracc_Q000351.html, extracted in refs/lugale_lemmas.txt). ORACC has no separate lemmatization of P268891. ETCSL 1.6.2 timed out directly; its English translation was consulted through the mirror https://intertextual.bible/read/ninurtas-exploits. Van Dijk's 1983 Lugale edition (the publication list calls this manuscript U) was not consulted. The English above is my own tentative rendering of this witness. Numbers in parentheses are the composite line numbers given by CDLI.
+
+**Grammar.** 121: gu3 … de2 "to call/address"; mu-na- = ventive + dative "to him" (grammar.md G2). 126: u3-mu-e-… are anterior forms, "after/when you have …". 127 and 138: -bi2-ib forms are imperatives. 134: he2- is affirmative, "indeed"; ETCSL's rendering also takes the killings as past. 135 and 137: ba-ra- is prohibitive; 138: na-ab-ul4-en prohibits hastening (grammar.md §6).
+
+**Variants between this witness and Q000351** (CDLI text of the witness retained):
+- 124: witness `u4 bala du3`; composite `u4 ki-bala-a du3`, "storm … the rebel land". I translate in light of the composite, marked (?).
+- 125: witness `lugal-gu10` "my king"; composite only `lugal`. Witness `KA-bi-a mu-un-ri-[...]`; composite `mu-un-ri-esz`. The sense of KA-bi-a is unclear [not verified].
+- 127: witness `{gisz#}DA3-a`; composite `{gesz}gag-a`, ORACC gag "nail, peg"; the ETCSL rendering has "pickax". Low confidence.
+- 138: the witness reads `en me3 [...]-un#-du-un`, whereas the composite reads `en me3 mah-e la-ba-e-du-un`; I do not restore the witness.
+- 140: witness `men-na gal# sig7-ga`; composite `aga-na gal sig7-ga`. men and aga both denote crowns. ORACC glosses sig7 as "green-yellow"; ETCSL renders the line as the hero appearing handsome in his crown. The two interpretations are reported here without resolving the adjective.
+- 175: witness `ug3#-ba#` "at those people"; composite `kalam-ma` "at the Land". 
+- 180-181: witness `uh3#-gi6#`; ORACC lemmatizes uh3 as "saliva, spittle", while ETCSL gives "black potash". In 181 ORACC takes meda as "where from?", and ETCSL's rendering speaks of the extent of the horizon; these differ. This witness also writes `su3#-a#-sze3#`, where the composite has `su2-a-sze3` "red". Reverse line 181 is Low confidence.
+- 126: ORACC reads the composite `{gesz}utug mah` as šutug "reed-hut" (ePSD2 šutug "reed-hut, reed shelter"); ETCSL renders "great reed-altar". This witness uses |PAD.UD|-mah.
+
+Several automatic ORACC lemmas were not followed: 123 tags the disputed sign as Enlil (witness DUB, composite SZID); I translate only the clear `nu-ru-[gu2]` "irresistible". 137 ORACC gives ešemen "skipping rope", while ePSD2 also gives "game, play", which fits Inanna's dance and the preceding "festival". Monster names follow the ORACC composite lemmas; the identification of nig2-babbar2-ra as gypsum follows the ETCSL rendering [not otherwise verified].
+
+**Numbers.** Old Babylonian Nippur literary text; no metrological quantities. 130 `szeg9-sag-asz3` = six-headed (composite writes 6(disz)); 133 `musz-sag-imin` = seven-headed (composite 7(disz)). There are **21** numbered obverse lines (121-141) and **9** reverse lines (174-182), 30 in all. The intervening composite lines 142-173 = 32 lines are lost.
+
+**Date.** No year name or other date; CDLI lists none. CDLI's metadata designation is "CDLI Literary 000351, ex. 032"; the ATF header gives "OIP 015, 044".
+
+The photo shows a densely written, cracked fragment, with a broken middle and a blank lower portion on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P113306 — MVN 02, 007
+- CDLI: https://cdli.earth/artifacts/113306 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/113306)
+- One-line description: Damaged Girsu sealed record of at least 35 sheep carcasses from Gudea, under the seal of Šu-Ninšubur; Šu-Suen 6.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: MAH 16386 (Musée d'Art et d'Histoire, Geneva, Switzerland)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.06.00.00
+- Publications: MVN 2 7 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P113306/P113306.jpg, /workspace/sumerian-tablets/batch18/P113306/P113306_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 1, plain random draw (seed 2026122818)
+- **Category: Accounts & Inventories**
+- **Confidence: High**
+
+### Plain English
+```
+… 35 sheep carcasses, from Gudea, sealed document of Šu-Ninšubur, Year: the magnificent stele was erected, rider/messenger, servant of the king.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P113306 = MVN 02, 007 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [...] 3(u) 5(disz) ad7 udu 
+2. [ki] gu3-de2-a-ta 
+3. kiszib3# szu-{d}nin-szubur 
+@reverse 
+1. mu na-ru2-a-mah ba-du3 
+@seal 1 
+1. szu#-{d}[nin-szubur] 
+2. ra2#-[gaba] 
+3. ARAD2# [lugal]
+```
+
+### Tentative translation
+```
+Obv. 1. […] 35 sheep carcasses,
+2. [from] Gudea;
+3. sealed document(?) of Šu-Ninšubur.
+Rev. 1. Year: the magnificent stele was erected.
+Seal 1. Šu-[Ninšubur],
+2. rider/messenger(?),
+3. servant of [the king].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P113306.html); ORACC also gives the designation WMAH 007. CDLI links BDTNS 017680; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ePSD2 adda, written ad7, "corpse", here animal carcass; udu "sheep" (ORACC); [ki] … -ta "from" (formulae.md); kiszib3 = kišib, sealed document. Gudea is a personal name; nothing identifies him with the earlier ruler of Lagaš.
+
+**Seal discrepancy.** CDLI reads seal line 2 as `ra2#-[gaba]`, and ePSD2 ragaba is "rider, messenger". ORACC instead reads seal line 2 `[dumu x]-kal-la`, "son of …-kalla". The main translation follows CDLI. One or the other could reflect a different part of the seal impression, but that is [not verified]; the seal needs collation. Seal line 3: ARAD2 [lugal] = arad lugal "servant of the king" (ORACC); Attinger reads arad as urdu-d (sign-readings.md), the same word.
+
+**Arithmetic.** Ur III Girsu; discrete sexagesimal count. Obv. 1: `[...] 3(u) 5(disz)` = lost initial amount + 30 + 5. The preserved quantity is **35**, plus whatever was lost at the beginning; the left edge of the tablet is broken away in the photo. No total is written, and the carcasses' weights are not given.
+
+**Date.** Rev. 1 reads in full `mu na-ru2-a-mah ba-du3`, "Year: the magnificent stele was erected" (ba-du3, middle passive). This is a short form of CDLI wiki year_names_shu-suen **6b**, `mu dšu-dsuen lugal uri2{ki}-ma-ke4 na-ru2-a mah d en-lil2 d nin-lil2-ra mu-ne-du3`. Šu-Suen 6a is the alternative "second year after" the Amorite wall; Šu-Suen 7a begins `mu us2-sa`, "year after", followed by the stele, and is excluded because this tablet has no us2-sa. Agrees with CDLI Šū-Suen.06 = **2030 BC (MC)**. No month is written.
+
+The photo shows a restored break along the left side of the obverse and a dark preserved surface. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P209445 — Ontario 2, 036
+- CDLI: https://cdli.earth/artifacts/209445 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/209445)
+- One-line description: Umma receipt: Lu-Ninšubur received 1 barig of barley as fodder for kunga-equids from Arad; Šulgi 39.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: ROM 925.062.040 (Royal Ontario Museum of Archaeology, Toronto, Ontario, Canada)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.39.07.00
+- Publications: Ontario 2 36 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P209445/P209445.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 barig of barley, royal, fodder for the kunga-equid, from Šuzu-ŋara, from Arad, Lu-Ninšubur, received, Month: min-eš3, Year: the temple of Puzriš-Dagan, ….
+```
+
+### Transliteration (CDLI ATF)
+```
+&P209445 = Ontario 2, 036 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(barig) sze lugal
+2. sza3-gal {ansze}kunga2# szu-zu? ga2-ra-ta 
+3. ki ARAD2-ta 
+4. lu2-{d}nin-szubur 
+@reverse 
+1. szu ba-ti 
+2. iti min-esz3 
+# some text moved to next line 
+3. mu [e2] puzur4#-isz#-da-gan 
+@seal 1 
+1. lu2-[...] 
+2. [...] 
+3. [...]
+```
+
+### Tentative translation
+```
+Obv. 1. 1 barig of barley, royal (measure),
+2. fodder for the kunga-equid(s), from Šuzu-ŋara(?);
+3. from Arad,
+4. Lu-Ninšubur
+Rev. 1. received.
+2. Month: min-eš3.
+3. Year: [the temple of] Puzriš-Dagan.
+Seal 1. Lu-[…]
+2. […]
+3. […]
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P209445.html). CDLI links BDTNS 060615; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sze lugal = barley measured by the royal standard; ePSD2 šaggal "food, fodder"; kunga "an equid, probably a donkey-onager cross" (ePSD2). ki ARAD2-ta: ORACC takes ARAD2 as the personal name Arad; it could also be understood descriptively as "from the slave/servant", which is less likely without another identifier. szu ba-ti = "received" (ba- middle, past; formulae.md; grammar.md G2-G3).
+
+Obv. 2: CDLI writes `szu-zu? ga2-ra-ta`; ORACC combines it into a personal name Šu.zu.ga₂.ra. The same Umma expression occurs with a weaving house (e2-uš-bar) in BPOA 7, 1999 and SAT 2, 0707 and with a storehouse (ga2-nun) in USC 6756 r 6 (refs/search_szu-zu-ga2-ra.html). Those contexts suggest a place or establishment, from which the fodder came (-ta "from"). I retain the uncertain name and do not follow ORACC's personal-name classification. Its meaning is [not verified].
+
+**Arithmetic.** Ur III Umma capacity: 1 barig = 6 ban2 = 60 sila; 5 barig = 1 gur = 300 sila; 1 sila ≈ 1 litre (metrology.md). Obv. 1: 1(barig) = **60 sila** ≈ 60 litres. No number of animals is given, so singular or plural is undetermined. No total is written.
+
+**Date.** Rev. 3 reads in full `mu [e2] puzur4#-isz#-da-gan`, "Year: [the temple of] Puzriš-Dagan"; no verb is written. CDLI wiki year_names_shulgi **39b** is the year Šulgi built the temple of Puzriš-Dagan (39a is an alternative name for the same year). Šulgi 41 and 42a refer to later years after that building and begin with `mu us2-sa`; neither prefix is present here. Agrees with CDLI Šulgi.39 = **2054 BC (MC)**. `iti min-esz3` is Umma month **7** (year-names.md), agreeing with CDLI.
+
+The photo shows a heavily cracked surface, with seal traces remaining on the lower part of the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P124703 — Orient 16, 067 85
+- CDLI: https://cdli.earth/artifacts/124703 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124703)
+- One-line description: Umma sealed record of 62 gur 4 barig of barley as calf fodder from Arad, sealed by the scribe Atu; Amar-Suen 5.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: WML 56.22.277 (World Museum Liverpool, Liverpool, UK)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.05.00.00
+- Publications: Orient 16 (pp. 1-110) p. 67 85 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P124703/P124703.jpg, /workspace/sumerian-tablets/batch18/P124703/P124703_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+62 gur 4 barig of barley, royal, fodder for calves, from Arad, sealed document of Atu, Year: En-unugal was installed, scribe, son of Šeš-kalla.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124703 = Orient 16, 067 85 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(gesz2) 2(asz) 4(barig) sze gur lugal 
+2. sza3-gal amar 
+3. ki ARAD2-ta 
+4. kiszib3 a-tu 
+@reverse 
+$ seal impression 
+1. mu en-unu6-gal ba-hun 
+@seal 1 
+1. a-tu 
+2. dub-sar 
+3. dumu szesz-kal-la
+```
+
+### Tentative translation
+```
+Obv. 1. 62 gur 4 barig of barley, royal (measure),
+2. fodder for calves,
+3. from Arad;
+4. sealed document of Atu.
+Rev. (seal impression)
+1. Year: En-unugal was installed (as en-priest).
+Seal 1. Atu,
+2. scribe,
+3. son of Šeš-kalla.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P124703.html). CDLI links BDTNS 022930; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ePSD2 šaggal "food, fodder"; amar "calf; young, youngster". ki ARAD2-ta = "from Arad", with ARAD2 taken as a personal name by ORACC; whether this is the same Arad as in P209445, fourteen years earlier, is [not verified]. kiszib3 = kišib, sealed document (formulae.md). No verb states the transfer; the sealed-document formula implies receipt by Atu (Medium for the implied verb).
+
+**ORACC correction.** ORACC lemmatizes a-tu as atu "doorkeeper?", the same headword given by ePSD2. Here a-tu is the personal name of the seal owner: the seal itself identifies him as "Atu, scribe, son of Šeš-kalla". I translate it as a personal name. Attinger reads šeš as ses (sign-readings.md); the word is the same.
+
+**Arithmetic.** Ur III Umma capacity: 5 barig = 1 gur; 1 gur = 300 sila ≈ 300 litres (metrology.md). Obv. 1: `1(gesz2) 2(asz) 4(barig) sze gur lugal`. In capacity notation geš2 counts 60 gur and aš counts single gur: 1 × 60 + 2 = **62 gur**, plus **4 barig** = 62 × 300 + 4 × 60 = **18,840 sila** ≈ 18,840 litres. No total is written separately.
+
+**Date.** Rev. 1 reads in full `mu en-unu6-gal ba-hun`, "Year: En-unugal was installed". Short form of CDLI wiki amar-suen_year-names **5b**, `mu en-unu6-gal-an-na ... en-{d}inanna unu{ki}-ga ba-hun`. Amar-Suen 6a is the following year and begins `mu us2-sa`; that prefix is absent here. Agrees with CDLI Amar-Suen.05 = **2040 BC (MC)**. ORACC tags Enunugal as a personal name; it is the name of the en-priest. No month is written.
+
+The photo shows cylinder-seal impressions across both faces and the year name at the bottom of the reverse. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P100220 — Aegyptus 17, 058 119
+- CDLI: https://cdli.earth/artifacts/100220 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/100220)
+- One-line description: Puzriš-Dagan disbursement of one fattened billy goat for Raši of Zidanum on the 20th day; Amar-Suen 2.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: MAT 233 (Museo di Antichità di Torino, Turin, Italy)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.02.11.20
+- Publications: TCND 233 (history); Aegyptus 17, p.52-60 p. 58 119 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P100220/P100220.jpg, /workspace/sumerian-tablets/batch18/P100220/P100220_d.jpg, /workspace/sumerian-tablets/batch18/P100220/P100220_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+1 fattened billy goat, Raši, a man of Zidanum, Aradmu the authorizing official, 20 days of the month had passed, From Šulgi-ayamu, it was disbursed, Month: ezem-me-ki-gal2, Year: Amar-Suen, the king, destroyed Urbilum.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P100220 = Aegyptus 17, 58, 119 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) masz2-gal niga 
+2. ra-szi lu2 zi-da-num2{ki} 
+3. ARAD2-mu maszkim 
+4. iti u4 2(u) ba-zal 
+@reverse 
+1. ki {d}szul-gi-a-a-mu-ta 
+2. ba-zi 
+3. iti ezem-me-ki-gal2 
+4. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul 
+@left 
+1. 1(disz)
+```
+
+### Tentative translation
+```
+Obv. 1. 1 fattened billy goat,
+2. (for) Raši, a man of Zidanum;
+3. Aradmu (was) the authorizing official.
+4. 20 days of the month had passed.
+Rev. 1. From Šulgi-ayamu
+2. it was disbursed.
+3. Month: ezem-me-ki-gal2.
+4. Year: Amar-Suen, the king, destroyed Urbilum.
+Left edge 1. 1.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P100220.html). CDLI links BDTNS 009582; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ePSD2 mašgal "billy goat"; niga "fattened"; maškim "an administrator … bailiff". I render maškim functionally as "authorizing official" in this disbursement (Medium). ORACC identifies ra-szi as the personal name Raši and zi-da-num2 as Zidanum; AUCT 1, 414 o 1 and AUCT 1, 110 r 2 name the same man and place (refs/search_epsd2_admin_ur3_ra-szi_lu2.html). No dative ending is written after Raši; the beneficiary sense comes from the position of the name in the disbursement.
+Names: ARAD2-mu = ORACC Aradŋu, written here Aradmu; {d}szul-gi-a-a-mu = ORACC Šulgirayaŋu, conventionally Šulgi-ayamu. ki … -ta ba-zi = "was disbursed from"; ba- is middle and the form is past (formulae.md; grammar.md G2-G3). ORACC's gloss "to rise" for zig does not capture the administrative sense "disburse".
+
+**Arithmetic.** Ur III Puzriš-Dagan; discrete count. Obv. 1: 1(disz) = **1** goat. Left edge: 1(disz) = **1**, agreeing. Obv. 4: 2(u) = **20** days passed (formulae.md).
+
+**Date.** Rev. 4 reads in full `mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul`, exactly CDLI wiki amar-suen_year-names **2a** (2b is `mu us2-sa {d}amar-{d}suen lugal`, year-names.md). Amar-Suen 3a adds `mu us2-sa`; Šulgi 46a uses the passive short form about Urbilum. Agrees with CDLI Amar-Suen.02 = **2043 BC (MC)**. `iti ezem-me-ki-gal2` is Drehem month **11** before Šu-Suen 3 (year-names.md), agreeing with CDLI. ORACC gives hul only as "bad, evil"; in the year name mu-hul means "he destroyed".
+
+The photo shows a clear tablet with four lines on each face. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P101035 — AnOr 01, 044
+- CDLI: https://cdli.earth/artifacts/101035 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/101035)
+- One-line description: Umma inspection of 13 worker teams assigned to boating and moving barley; second year after Puzriš-Dagan (Šulgi 41).
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: BNUS 177 (Bibliothèque Nationale et Universitaire de Strasbourg, Strasbourg, France)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.41.03.09 (us2-us2 year)
+- Publications: AnOr 1 44 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P101035/P101035.jpg, /workspace/sumerian-tablets/batch18/P101035/P101035_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Labor Records**
+- **Confidence: Medium**
+
+### Plain English
+```
+11 workers, foreman Ur-…, 6 workers, foreman Šeš-kalla, 3 workers, foreman Atu, … workers, foreman Adalal, 2 workers, foreman Lu-kalla, 1 worker, foreman In-sasa, 9 workers, foreman Atu, … workers, foreman Eki, 10 workers, foreman Ur-Šara, 10 workers, foreman Halli, 10 workers, foreman Lugal-muba-zige, 5 workers, foreman Lu-Ninšubur, 2 workers, foreman Zena, Inspection : for 2 days, from the weir of Maškan, to the outlet bank, towing boats CDLI: si gid2-da, DU, for 2 days: shoveling barley, piling into the granary …, for 1 day: a boat for subsistence rations … to …, from the outlet bank, of the general, Month: še-kar-ra-gal2-la, Year after the year of Puzur, its following year (= second year after), scribe, son of ….
+```
+
+### Transliteration (CDLI ATF)
+```
+&P101035 = AnOr 01, 044 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(u) 1(disz) gurusz ugula ur-x-[x] 
+2. 6(disz) gurusz ugula szesz-kal-la 
+3. 3(disz) gurusz ugula# a-tu 
+4. [x gurusz ugula] a-da-lal3 
+5. 2(disz) gurusz ugula lu2-kal-la 
+6. 1(disz) gurusz ugula in-sa6-sa6 
+7. 1(u) la2 1(disz) gurusz ugula a-tu 
+8. [x gurusz ugula] e2-ki 
+9. 1(u) gurusz ugula ur-{d}szara2 
+10. 1(u) gurusz ugula hal-li2 
+11. 1(u) gurusz ugula lugal-mu-ba-zi-ge 
+12. 5(disz) gurusz ugula lu2-{d}nin-szubur 
+13. 2(disz) gurusz ugula ze2-na-a 
+@reverse 
+1. gurum2 ak u4 2(disz)-sze3 
+2. kun-zi-da masz-kan2{ki}-ta 
+3. gu2 e3-sze3 
+4. si gid2-da 
+5. DU 2(disz)-sze3 sze ba-al-la guru7-a DUB#? x ba-ra#? 
+6. u4 1(disz)-sze3 ma2 szuku a-x-x u2-u2-sze3 
+7. gu2 e3-ta 
+8. szagina 
+9. iti sze-kar-ra-gal2-la 
+10. mu us2-sa puzur4 mu us2-sa-a-bi 
+@seal 1 
+1. lu2-giri17-[zal] 
+2. dub-sar 
+3. [dumu ...]
+```
+
+### Tentative translation
+```
+Obv. 1. 11 workers, foreman Ur-[…]
+2. 6 workers, foreman Šeš-kalla
+3. 3 workers, foreman Atu
+4. [… workers, foreman] Adalal
+5. 2 workers, foreman Lu-kalla
+6. 1 worker, foreman In-sasa
+7. 9 workers, foreman Atu
+8. [… workers, foreman] Eki
+9. 10 workers, foreman Ur-Šara
+10. 10 workers, foreman Halli
+11. 10 workers, foreman Lugal-muba-zige
+12. 5 workers, foreman Lu-Ninšubur
+13. 2 workers, foreman Zena
+Rev. 1. Inspection (of workers): for 2 days,
+2. from the weir of Maškan
+3. to the outlet bank(?),
+4. towing boats(?) [CDLI: si gid2-da];
+5. DU, for 2 days(?): shoveling barley, piling(?) (it) into the granary …;
+6. for 1 day: a boat for subsistence rations(?) … to …,
+7. from the outlet bank(?)
+8. of(?) the general.
+9. Month: še-kar-ra-gal2-la.
+10. Year after the year of Puzur(-Dagan), its following year (= second year after).
+Seal 1. Lu-giri17-[zal],
+2. scribe,
+3. [son of …].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P101035.html). CDLI links BDTNS 007612; not consulted. No ETCSL parallel (administrative tablet).
+
+Obverse: each line gives a count, ŋuruš "male worker", ugula "foreman" and the foreman's name (ORACC). ORACC again lemmatizes a-tu as atu "doorkeeper?", against the parallel list of personal names; I read Atu. Obv. 4 and 8 lost their counts. ORACC writes the last name zi₂-na; CDLI has ze2-na-a.
+
+Reverse 1: ePSD2 gurumak "inspection, check". Rev. 2: ePSD2 kunzida "weir"; Maškan is a place name (ORACC writes maš-gan₂). Rev. 3 and 7: gu2 e3, literally "bank" + "go out"; I tentatively take it as a named stretch of water or landing ("outlet bank"?), because BPOA 1, 0370 o 6 has `gu2 i7 e3-sze3` and other parallels use `gu2 i7 e3-ta` for the starting point of boat transport. Low confidence.
+
+**Differences between CDLI and ORACC.** Rev. 4: CDLI `si gid2-da`; ORACC `ma2!(SI) gid2-da`, "towing a boat". Parallels such as BCT 2, 024 r 5 and the route between two water locations support ORACC's interpretation, but CDLI's text is retained unchanged. Rev. 6: CDLI `ma2 szuku a-x-x u2-u2-sze3`; ORACC `ma2 addir!(PAD.A.SI) x u2-u2-sze3`, with addir "hire, wage". The two transcriptions differ substantially; I translate neither with confidence. ePSD2 šukur = "food allocation, ration". ORACC tags the final u2-u2 as a personal name, without clear justification.
+
+Rev. 5: CDLI begins `DU 2(disz)-sze3`. Its position parallels `u4 2(disz)-sze3` and `u4 1(disz)-sze3`, so it may express a duration of two days, but DU is not silently changed; the sign value remains unresolved (scholarship-review.md box 3). še ba-al-la = shoveling/digging out barley, guru7 "grain store" (ORACC; cf. Georgica 7.06). The damaged end `DUB#? x ba-ra#?` is uncertain; "piling" is a guess based on dub. Rev. 8: šagina = ePSD2 šakkanak "general, governor-general"; it may modify the preceding phrase or stand as a separate administrative label.
+
+**Arithmetic.** Ur III Umma; counts of people and days (metrology.md). Preserved workers: 11 + 6 + 3 + 2 + 1 + (10 − 1) + 10 + 10 + 10 + 5 + 2 = **69**, plus the two lost counts in obv. 4 and 8. All numerals are u (10) or diš (1). No total is written. Durations: rev. 1, **2** days; rev. 5, **2** (DU); rev. 6, **1** day. The text does not say that all teams worked every phase, so I do not calculate total worker-days.
+
+**Date.** Rev. 10 reads in full `mu us2-sa puzur4 mu us2-sa-a-bi`. This is an abbreviated form of CDLI wiki year_names_shulgi **41** (no variant letter): `mu us2-sa e2-|PU3.SZA|-iš-{d}da-gan{ki} ba-du3-a mu us2-sa-a-bi`, the second year after the temple of Puzriš-Dagan was built. Šulgi 39b is the building year and Šulgi 42a the third year after. Agrees with CDLI Šulgi.41 = **2052 BC (MC)**. ORACC tags puzur4 here as a personal name; the year formula shows it abbreviates Puzriš-Dagan. `iti sze-kar-ra-gal2-la` is Umma month **3**, agreeing with CDLI.
+**Catalogue discrepancy:** CDLI's date field gives day **09**. No day date is written in the ATF; rev. 1 gives a duration of 2 days. The basis for CDLI's day 09 is [not verified].
+
+The photo is dark, but both faces and the seal impressions on the edges are visible. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P100811 — Aleppo 479
+- CDLI: https://cdli.earth/artifacts/100811 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/100811)
+- One-line description: Damaged Umma account of wool received in successive installments from Ur-e'e, from Apisal, and from Ur-Šara; dated to Šulgi 34 and 35.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: NMSA 3861 (National Museum of Syria, Aleppo, Syria)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.34.00.00, Šulgi.35.00.00 (us2 year)
+- Publications: Aleppo 479 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P100811/P100811.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium**
+
+### Plain English
+```
+… 8 talents 28 5/6 minas of siki-gi wool, (year: Anšan was destroyed), … 2 talents 34 minas of wool …, 18 talents 49 1/3 minas of siki-gi wool:, first time, 7 talents 49 minas of … wool:, second time, From Ur-e'e, 3 talents 13 2/3 minas of … wool, from Apisal, … 8 …, …, from Ur-Šara …, Year after the year: An-šan was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P100811 = Aleppo 479 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [n] 8(asz) gu2 2(u) 8(disz) 5/6(disz) ma-na siki-gi 
+2. mu an-sza-an{ki} ba-hul 
+3. [n] 2(asz) gu2 3(u) 4(disz) ma-na siki [...] 
+4. 1(u) 8(asz) gu2 5(u) la2 2/3(disz) ma-na siki-gi 
+5. a-ra2 1(disz)-kam 
+6. 7(asz) gu2 5(u) la2 1(disz@t) ma-na [siki ...] 
+7. a-ra2 2(disz)-kam 
+8. ki ur-e11-e-ta 
+9. 3(asz) gu2 1(u) 3(disz) 2/3(disz) ma-na [siki ...] 
+10. a-pi4-sal4{ki}-ta 
+11. [...] 8(disz) [...] 
+@reverse 
+1. [...] 
+2. ki ur-{d}szara2 [...] 
+$ blank space 
+3. mu us2-sa an-[sza-an{ki} ba-hul] 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. […] 8 talents 28 5/6 minas of siki-gi wool,
+2. (year: Anšan was destroyed).
+3. […] 2 talents 34 minas of wool […],
+4. 18 talents 49 1/3 minas of siki-gi wool:
+5. first time.
+6. 7 talents 49 minas of [… wool]:
+7. second time.
+8. From Ur-e'e.
+9. 3 talents 13 2/3 minas of [… wool],
+10. from Apisal.
+11. […] 8 […]
+Rev. 1. […]
+2. from Ur-Šara […]
+   (blank space)
+3. Year after the year: An-[šan was destroyed].
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P100811.html). CDLI links BDTNS 23922; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: gun "talent", mana "mina", siki "wool" (ORACC). ePSD2 gives sikigi, written siki-gi, as "wool of the @emegir-sheep", a garbled gloss; following lexicon.md and reviews/batch1.md I leave **siki-gi wool** untranslated. a-ra2 N-kam = "Nth time" (ORACC ara "times"); ki … -ta = "from" (formulae.md).
+The grouping is partly inferred. Obv. 2 dates the first item to the preceding year. The label "first time" in obv. 5 may cover obv. 3-4 together, or only obv. 4; the text has no dividing marks. Ur-e'e in obv. 8 is probably the source of obv. 3-7, possibly also of obv. 1. Rev. 2 lacks the final -ta, but ki at the start supports "from Ur-Šara".
+
+**Arithmetic.** Ur III Umma weight: 180 še = 1 gin2; 60 gin2 = 1 ma-na ≈ 500 g; 60 ma-na = 1 gu2 (talent) ≈ 30 kg (metrology.md).
+- Obv. 1: [unknown +] 8(asz) talents + (20 + 8 + 5/6) minas = **[…] 8 talents 28 5/6 minas**.
+- Obv. 3: **[…] 2 talents 34 minas**.
+- Obv. 4: 1(u) + 8(asz) = 18 talents; 5(u) la2 2/3(disz) = 50 − 2/3 = **49 1/3 minas**. If the other siki-gi amount and this one … no subtotal is given.
+- Obv. 6: **7 talents**, 50 − 1 = **49 minas**.
+- Obv. 9: **3 talents 13 2/3 minas**.
+- Obv. 11: only **8** remains; unit lost.
+The tablet writes no total. My sum of the five preserved quantities, excluding the lost amounts before obv. 1 and 3 and the remains from obv. 11 onward, is **40 talents 54 5/6 minas** = 2,454 5/6 minas ≈ 1,227 kg. Fractional parts: 5/6 + 1/3 + 2/3 = 1 5/6.
+
+**Dates.** Obv. 2 reads in full `mu an-sza-an{ki} ba-hul`, CDLI wiki year_names_shulgi **34c** = **2059 BC (MC)**. Rev. 3 reads `mu us2-sa an-[sza-an{ki} ba-hul]`, Šulgi **35** (no variant letter) = **2058 BC (MC)**. Šulgi 36a adds `mu us2-sa-bi` and is excluded. Both agree with CDLI's accounting period. ba-hul = "was destroyed" (middle passive); ORACC's general gloss "bad, evil" is not used here.
+
+**Note:** the first two quantities begin with CDLI's `[n]`, indicating a lost numeral; I do not guess its value.
+
+The photo shows a narrow, worn tablet with its bottom edge damaged. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P210063 — LB 3205
+- CDLI: https://cdli.earth/artifacts/210063 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/210063)
+- One-line description: Girsu account of grain issued to several people on account of flour and bread arrears, with a total that does not match the preserved entries; Šu-Suen 3.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: LB 3205 (de Liagre Böhl Collection, Netherlands Institute for the Near East, Leiden, The Netherlands)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.03.04.00 (us2 year)
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch18/P210063/P210063.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 barig 3 ban: Aradmu, 2 barig: Ur-Suen, son of Lugal-…-USZ, 2 barig 3 ban: …, 3 barig: Šeš-kalla, 2 barig: E-…-kidu, on account of arrears of flour bread, via Ku-Ninur, 2 barig: Ur-sukkal, on account of arrears; barley expenditure, 4 ban: Šeš-ani, barley ration …, from Inim-sa6/Ka-sa …, 1 barig: Lu -…, 1 barig: house of …, Total: 2 gur 4 barig 3 ban …, … … …, Month: šu-numun, Year after the year: the boat of Enki was caulked.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P210063 = LB 3205 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(barig) 3(ban2) ARAD2-mu 
+2. 2(barig) ur-{d}suen dumu lugal-x-x-USZ 
+3. 2(barig) 3(ban2) [...] 
+4. 3(barig) szesz-kal-la? 
+5. 2(barig)? e2-x-ki-du3 
+6. mu zi3 ninda la2-ia3-sze3? 
+@reverse 
+1. giri3 ku3-{d}nin-ur4 
+2. 2(barig) ur-sukkal 
+3. mu la2-ia3 sze zi-ga 
+4. 4(ban2) szesz-a-ni sze-ba sag-x?-gid2-da 
+5. ki ka-sa6 x 
+6. 1(barig) lu2?-{d}x 
+7. 1(barig) e2 x-x 
+8. szunigin 2(asz) 4(barig) 3(ban2)? [...] 
+9. x a-za3? [...] a-ru x 
+10. iti szu-numun 
+11. mu us2-sa ma2 {d}en-ki ba-ab-du8
+```
+
+### Tentative translation
+```
+Obv. 1. 1 barig 3 ban2: Aradmu
+2. 2 barig: Ur-Suen, son of Lugal-…-USZ
+3. 2 barig 3 ban2: […]
+4. 3 barig: Šeš-kalla(?)
+5. 2 barig(?): E-…-kidu
+6. on account of arrears(?) of flour (and) bread;
+Rev. 1. via Ku-Ninur.
+2. 2 barig: Ur-sukkal,
+3. on account of arrears; barley expenditure.
+4. 4 ban2: Šeš-ani, barley ration …, 
+5. from Inim-sa6(?)/Ka-sa …
+6. 1 barig: Lu(?) -[…]
+7. 1 barig: house of […].
+8. Total: 2 gur 4 barig 3 ban2(?) […]
+9. … […] …
+10. Month: šu-numun.
+11. Year after the year: the boat of Enki was caulked.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P210063.html); ORACC places the whole text on the obverse, whereas CDLI divides it into obverse and reverse. CDLI links BDTNS 060051; not consulted. CDLI lists no publication. No ETCSL parallel (administrative tablet).
+
+Glosses: ORACC zid "flour", ninda "bread"; ePSD2 laʾu "arrears; surplus"; šeba "grain-ration"; ziga "expenditure"; ŋiri "via" (formulae.md). In obv. 6 and rev. 3, **mu** is the causal preposition or noun "on account of", supported by the terminative -sze3 in obv. 6; ORACC gives only its basic meaning "name". The position of -sze3 suggests "because of the arrears of flour and bread" (Medium).
+Rev. 4: ORACC reads szesz-a-ni as the personal name Šeš-ani; it could also mean "his brother". The remaining `sag-x?-gid2-da` is not translated. Rev. 5: `ki ka-sa6 x`; ORACC normalizes the name Inimsag. The usual ablative -ta is absent or lost. Rev. 9 is too damaged to translate; ORACC's two personal names there are not adopted.
+
+**Arithmetic.** Ur III Girsu capacity: 10 sila = 1 ban2, 6 ban2 = 1 barig, 5 barig = 1 gur = 300 sila ≈ 300 litres (metrology.md). All entries use barig and ban2, the commodity being implied by rev. 3's sze "barley" (Medium).
+- Obv. 1-5: 90 + 120 + 150 + 180 + 120 = **660 sila** = 2 gur 1 barig.
+- Rev. 2, 4, 6, 7: 120 + 40 + 60 + 60 = **280 sila** = 4 barig 4 ban2.
+- All nine entries: **940 sila = 3 gur 4 ban2** ≈ 940 litres.
+- Written total, rev. 8: `2(asz) 4(barig) 3(ban2)? [...]` = 600 + 240 + 30 = **870 sila** ≈ 870 litres, possibly with more lost at the end.
+**The written total does not match the entries.** It is 70 sila (7 ban2) less than the sum. Excluding rev. 4 gives 900 sila, still different. The doubtful quantities in obv. 5 and rev. 8, or a counting arrangement not clear to me, may explain the discrepancy; I leave both figures as written.
+
+**Date.** Rev. 11 reads in full `mu us2-sa ma2 {d}en-ki ba-ab-du8`, "Year after the year: the boat of Enki was caulked". Short form of CDLI wiki year_names_shu-suen **3a**, `mu us2-sa ma2 dara3-abzu {d}en-ki ba-ab-du8 ba-dim2`. The preceding year 2b names the making and caulking itself. Agrees with CDLI Šū-Suen.03 = **2033 BC (MC)**. `iti szu-numun` is Girsu month **4** (CDLI wiki lagash_ii_calendar), agreeing with CDLI; ORACC glosses the month name only as "seed".
+
+The photo shows a worn surface, more damaged toward the right-hand ends of lines. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P469740 — Nisaba 34, 0299
+- CDLI: https://cdli.earth/artifacts/469740 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/469740)
+- One-line description: Umma transfer of one man, Inim-Šara, as a forester from Lugal-emahe to Ur-Šara; intercalary month, year Šašrum was destroyed.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: RBC 00340 (J. Rosen Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.06.13.15 (intercalated)
+- Publications: Mayr, PhD diss (history); YRBC 299 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P469740/P469740.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Labor Records**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 : Inim-Šara, as a forester, 15 days of the intercalary month had passed, From Lugal-emahe, Ur-Šara took into his charge, Year: Šašrum was destroyed, scribe, son of Ur-Utu.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P469740 = BPOA 19, 0215 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) inim-{d}[szara2 lu2] tir-sze3 
+2. iti diri-ta u4 1(u) 5(disz)-am3 ba-ra-zal 
+@reverse 
+1. ki lugal-e2-mah-e-ta 
+2. ur-{d}szara2 i3-dab5 
+3. mu sza-asz-ru-um{ki} ba-hul 
+@seal 1 
+1. lugal-he2-gal2 
+2. dub-sar 
+3. dumu ur-{d}utu
+```
+
+### Tentative translation
+```
+Obv. 1. 1 (man): Inim-[Šara], as a forester;
+2. 15 days of the intercalary month had passed.
+Rev. 1. From Lugal-emahe,
+2. Ur-Šara took (him) into his charge.
+3. Year: Šašrum was destroyed.
+Seal 1. Lugal-hegal,
+2. scribe,
+3. son of Ur-Utu.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III does not contain this text (refs/oracc_P469740.html). ePSD2 and ORACC parallels were used. No ETCSL parallel (administrative tablet). CDLI metadata designates the tablet "Nisaba 34, 0299", its ATF header "BPOA 19, 0215", and its publication list "YRBC 299".
+
+Obv. 1: `1(disz) inim-{d}[szara2 lu2] tir-sze3`; the divine name and lu2 are restored by CDLI. ePSD2 tir, written lu2 tir, "forester"; the terminative -sze3 gives "as a forester". SANTAG 6, 384 o iii 19' similarly has `lu2 tir-sze3 … i3-dab5` (refs/search_epsd2_admin_ur3_lu2_tir-sze3.html). Attinger reads inim as enim (sign-readings.md), without changing the name.
+Obv. 2: standard date formula "N days of the month had passed" (formulae.md); exact parallels occur in JCS 52, 048 75 and Syracuse 036. ba-ra- = middle + ablative; past (grammar.md G2-G3).
+Rev. 2: ePSD2 dab "to seize, take; to take charge of"; i3- is a finite marker, past (formulae.md). The seal belongs to Lugal-hegal, who is not named in the body of the text; his role is not stated.
+
+**Arithmetic.** Ur III Umma; discrete count. Obv. 1: 1(disz) = **1** person. Obv. 2: 1(u) + 5(disz) = **15** days, agreeing with CDLI's day 15. No measures or totals.
+
+**Date.** Rev. 3 reads in full `mu sza-asz-ru-um{ki} ba-hul`, "Year: Šašrum was destroyed". CDLI wiki year-name lists give two candidates: **Šulgi 42b**, `mu lugal-e ša-aš-ru-um{ki} mu-hul` (**2051 BC MC**), and **Amar-Suen 6b**, `mu {d}amar-{d}suen lugal-e ša-aš-ru-um{ki} a-ra2 2(diš)-kam u3 šu-ru-ud-hu-um{ki} mu-hul` (**2039 BC MC**). The short passive form itself does not distinguish them. I follow CDLI's Amar-Suen 6 only provisionally (Medium-low); the seal may be the basis of CDLI's dating, but that is [not verified]. `iti diri` is simply "intercalary month"; CDLI numbers it as month 13 of the Umma calendar.
+
+The photo shows a well-preserved tablet with seal impressions across both faces. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P143835 — SAT 2, 0635
+- CDLI: https://cdli.earth/artifacts/143835 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/143835)
+- One-line description: Umma receipt: Lu-gina received 77 gur 3 barig of new barley from a granary at the Lamah field, second issuance; Šulgi 48.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: YBC 00434 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.48.08.00
+- Publications: SAT 2 635 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P143835/P143835.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+77 gur 3 barig of barley, new barley, gur, from the seed barley, being outside, from the granary opposite the village of the Lamah field, Lu-gina received, via Kugani and Lu-gina, Second time, Month: e2-iti-6, Year: Harši and Hurti were destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P143835 = SAT 2, 0635 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(gesz2) 1(u) 7(asz) 3(barig) sze gur 
+2. sze gibil 
+3. gur sze-numun-ta 
+4. bar-ta gal2-la 
+5. guru7 igi e2-duru5 a-sza3 la2-mah-ta 
+6. lu2-gi-na szu ba-ti 
+@reverse 
+1. giri3 ku3-ga-ni u3 lu2-gi-na 
+2. a-ra2 2(disz)-kam 
+3. iti e2-iti-6(disz) 
+4. mu ha-ar-szi{ki} hu-ur5-ti{ki} ba-hul
+```
+
+### Tentative translation
+```
+Obv. 1. 77 gur 3 barig of barley,
+2. new barley,
+3. (in) gur(?), from the seed barley,
+4. being (stored) outside,
+5. from the granary opposite the village of the Lamah field,
+6. Lu-gina received;
+Rev. 1. via Kugani and Lu-gina.
+2. Second time.
+3. Month: e2-iti-6.
+4. Year: Harši and Hurti were destroyed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P143835.html). CDLI links BDTNS 048818; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: gibil "new"; ePSD2 šenumun "seed barley"; ORACC guru "grain store", eduru "village". Obv. 3 `gur sze-numun-ta`: ORACC also reads the first sign as the capacity unit gur already written at the end of obv. 1. I tentatively take it as a repeated unit followed by "from the seed barley"; the repeated word is unusual (Low). Another possibility, the verb gur "to return", is not supported by the form gur standing alone.
+Obv. 4: bar-ta gal2-la, literally "being outside" (ORACC bar "outside", ŋal "to be"). The phrase is frequent in Umma grain and animal records (152 ORACC matches), sometimes contrasting with items kept in a building; I translate literally as "being (stored) outside" [specific administrative sense not verified].
+Obv. 5: ORACC tags la2-mah as a personal name. The same granary occurs in Ontario 2, 072, SAT 2, 0601 and other texts, and YOS 04, 032 writes `a-sza3 la2-mah-ka`; I treat Lamah as the field's name. The final -ta governs the whole phrase "from the granary …" (grammar.md G4). igi = "in front of, opposite".
+Obv. 6: szu ba-ti "received" (ba- middle, past; grammar.md G2-G3). Lu-gina appears both as recipient and, with Kugani, after giri3 "via". a-ra2 2-kam = "second time".
+
+**Arithmetic.** Ur III Umma capacity: 1 gur = 5 barig = 300 sila; 1 barig = 60 sila ≈ 60 litres (metrology.md). Obv. 1: 1(gesz2) + 1(u) + 7(asz) = 60 + 10 + 7 = **77 gur**, plus **3 barig** = 77 × 300 + 180 = **23,280 sila** ≈ 23,280 litres. The units are gur because aš is the capacity notation for gur. No other quantity is written.
+
+**Date.** Rev. 4 reads in full `mu ha-ar-szi{ki} hu-ur5-ti{ki} ba-hul`, "Year: Harši and Hurti were destroyed". This combines two places from CDLI wiki year_names_shulgi **48b**, `mu ha-ar-ši{ki} ki-maš{ki} hu-ur5-ti{ki} u3 ma-da-bi u4 1-bi ba-hul`. Other related forms: Šulgi 27b, Harši alone; Šulgi 48d, Harši for the second time; Šulgi 46-47 mention Hurti with Kimaš. The tablet names Harši and Hurti together without naming Kimaš, which best fits Šulgi 48. Agrees with CDLI Šulgi.48 = **2045 BC (MC)**. `iti e2-iti-6(disz)` is Umma month **8** (year-names.md), agreeing with CDLI.
+
+The photo shows a slightly damaged tablet with seal or worn areas on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P406666 — Nisaba 22, 156
+- CDLI: https://cdli.earth/artifacts/406666 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/406666)
+- One-line description: Girsu distribution of beer, bread and oil to five men, four of them soldiers; Šu-Suen 3.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: SM 1909.05.575 (Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA)
+- Dimensions: 35.0 x 23.0 x 14.0 mm (H x W x T)
+- Date (CDLI): Šū-Suen.03.05.00
+- Publications: Nisaba 22 156 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P406666/P406666.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Accounts & Inventories**
+- **Confidence: High**
+
+### Plain English
+```
+… sila of beer, 2 sila of bread, … shekels of oil:, …-da, a soldier, 2 sila of beer, 2 sila of bread, 2 shekels of oil:, Ka'a, a soldier, 2 sila of beer, 2 sila of bread, 2 shekels of oil:, Ašni, a soldier, 2 sila of beer, 2 sila of bread, 2 shekels of oil:, Sipa-kagina, 2 sila of beer, 2 sila of bread, 2 shekels of oil:, Niŋdu, a soldier, Month: munu4-gu7, Year: Šimanum was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P406666 = Nisaba 22, 156
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [n] sila3 kasz 2(disz) sila3 ninda 
+2. [n] gin2 i3 
+3. [x]-da lu2 {gesz}<tukul> 
+4. 2(disz) sila3 kasz 2(disz) sila3 ninda 
+5. 2(disz) gin2 i3 
+6. ka5-a lu2 {gesz}tukul 
+7. 2(disz) sila3 kasz 2(disz) sila3 ninda 
+8. 2(disz) gin2 i3 
+9. asz-ni lu2 {gesz}tukul 
+@reverse 
+1. 2(disz) sila3 kasz 2(disz) sila3 ninda 
+2. 2(disz) gin2 i3 
+3. sipa-ka-gi-na 
+4. 2(disz) sila3 kasz 2(disz) sila3 ninda 
+5. 2(disz) gin2 i3 
+6. nig2-du7 lu2-{gesz}<tukul> 
+$ blank space 
+7. iti munu4-gu7 
+8. mu szi-ma-num2 ba-hul
+```
+
+### Tentative translation
+```
+Obv. 1. […] sila of beer, 2 sila of bread,
+2. […] shekels of oil:
+3. […]-da, a soldier.
+4. 2 sila of beer, 2 sila of bread,
+5. 2 shekels of oil:
+6. Ka'a, a soldier.
+7. 2 sila of beer, 2 sila of bread,
+8. 2 shekels of oil:
+9. Ašni, a soldier.
+Rev. 1. 2 sila of beer, 2 sila of bread,
+2. 2 shekels of oil:
+3. Sipa-kagina.
+4. 2 sila of beer, 2 sila of bread,
+5. 2 shekels of oil:
+6. Niŋdu, a soldier.
+   (blank space)
+7. Month: munu4-gu7.
+8. Year: Šimanum (Simanum) was destroyed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P406666.html). CDLI links BDTNS 174599; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ePSD2 kaš "beer" (scholarship-review.md box 4); ninda "bread"; i "oil" (ORACC); ePSD2 lutukul "a soldier" (lexicon.md). CDLI writes `{gesz}<tukul>` twice; the angle brackets mark an omission supplied by the editor, retained as given. ORACC does not lemmatize sipa-ka-gi-na; the name occupies the same recipient position as the others, but this man is not called a soldier. No verb is written; the recipients are identified by juxtaposition. There is no tense to express.
+
+**Arithmetic.** Ur III Girsu capacity: 1 gin2 = 1/60 sila for oil; 10 sila = 1 ban2; 1 sila ≈ 1 litre (metrology.md). ORACC's general gloss calls gin2 a weight unit, but here it measures oil, so it is a **capacity** shekel ≈ 0.0167 litre. All quantities use disz (units).
+- Beer: [lost] + 4 × 2 = **8 sila + lost amount** ≈ 8 litres plus loss.
+- Bread: 5 × 2 = **10 sila** = 1 ban2 ≈ 10 litres.
+- Oil: [lost] + 4 × 2 = **8 gin2 + lost amount** ≈ 0.133 litre plus loss.
+- Recipients: **5**, of whom **4** are designated soldiers.
+If the damaged first entry matched the others, the totals would be 10 sila beer, 10 sila bread and 10 gin2 oil; this is only an inference. The tablet writes no total. Commodities are not added to one another.
+
+**Date.** Rev. 8 reads in full `mu szi-ma-num2 ba-hul`, "Year: Šimanum was destroyed". CDLI wiki year_names_shu-suen **3b** has the spelling `si-ma-num2{ki}` in the active form "Šu-Suen … destroyed Simanum"; 4a is the following year. The initial szi- is a spelling variant; no other suitable year appears in the saved Ur III wiki lists. Agrees with CDLI Šū-Suen.03 = **2033 BC (MC)**. `iti munu4-gu7` is Girsu month **5** (CDLI wiki lagash_ii_calendar: ezem munu4-gu7), agreeing with CDLI.
+
+The photo shows wear along the upper left of the obverse, consistent with the lost first quantities. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P144081 — SAT 2, 0881
+- CDLI: https://cdli.earth/artifacts/144081 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/144081)
+- One-line description: Umma record of 15 workers fastening, sailing and unloading boats from the canal mouth to Edana; Amar-Suen 5.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: YBC 01720 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.05.00.00
+- Publications: SAT 2 881 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P144081/P144081.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 2, plain random draw (seed 2026222818)
+- **Category: Labor Records**
+- **Confidence: Medium**
+
+### Plain English
+```
+15 workers, for 1 day:, fastening on a boat, for 14 days …:, sailing a boat, for 3 days: unloading a boat, from the mouth of the canal, to Edana, Foreman: Lugal-muma'ag, Sealed document of Ukken-ne, Year: En-unugal of Inanna was installed, scribe, son of Ur-gigir.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P144081 = SAT 2, 0881 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(u) 5(disz) gurusz u4 1(disz)-sze3 
+2. ma2-a kesz2-ra2 
+3. u4 1(u) 4(disz)-sze3 x 
+4. ma2 diri-ga 
+5. u4 3(disz)-sze3 ma2 ba-al-la 
+@reverse 
+1. ka i7-da-ta 
+2. e2-da-na-sze3 
+3. ugula lugal-mu-ma-ag2 
+4. kiszib3 ukken-ne2 
+5. mu en-unu6-gal {d}inanna ba-hun 
+@seal 1 
+1. ukken-ne2 
+2. dub-sar 
+3. dumu ur-{gesz}gigir
+```
+
+### Tentative translation
+```
+Obv. 1. 15 workers, for 1 day:
+2. fastening (things) on a boat;
+3. for 14 days […]:
+4. sailing a boat (downstream);
+5. for 3 days: unloading a boat;
+Rev. 1. from the mouth of the canal
+2. to Edana.
+3. Foreman: Lugal-muma'ag.
+4. Sealed document of Ukken-ne.
+5. Year: En-unugal (as en-priest) of Inanna was installed.
+Seal 1. Ukken-ne,
+2. scribe,
+3. son of Ur-gigir.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P144081.html). CDLI links BDTNS 049064; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ma2 "boat"; ORACC kešed "to bind"; ma2-a is locative, "on/in the boat". The same expression occurs in MVN 15, 094 o ii 3. Not knowing what was fastened, I supply "(things)". Obv. 3 ends with an unreadable sign x.
+Obv. 4-5: ORACC dirig "to float, glide"; Attinger 2023, s.v. diri-g, gives ma2 diri-g as sailing (downstream). ORACC's general gloss for bal is "to dig"; Attinger 2023, s.v. ba-al, gives **ma2 ba-al "to unload a boat"**, which I follow because unloading fits a sequence of boat operations.
+Rev. 1-2: ka i7-da-ta "from the mouth of the canal/river"; e2-da-na-sze3 "to Edana" (ORACC Etena, a place also written with {ki} elsewhere). The route may apply to the whole operations or only to the unloading (Medium). ugula "foreman"; kiszib3 "sealed document" (formulae.md).
+
+**Arithmetic.** Ur III Umma; counts of people and days (metrology.md). Obv. 1: 1(u) + 5(disz) = **15** workers. Durations: **1**, 1(u) + 4(disz) = **14**, and **3** days. No total is written. If the same 15 workers performed all three phases, the total is 18 days × 15 = **270 worker-days** (15 + 210 + 45); the text does not explicitly repeat the number of workers for the later phases, so this product is conditional.
+
+**Date.** Rev. 5 reads in full `mu en-unu6-gal {d}inanna ba-hun`, "Year: En-unugal of Inanna was installed". Short form of CDLI wiki amar-suen_year-names **5b**, `mu en-unu6-gal-an-na ... en-{d}inanna unu{ki}-ga ba-hun`; Amar-Suen 6a adds initial `mu us2-sa`. Agrees with CDLI Amar-Suen.05 = **2040 BC (MC)**. No month is written.
+
+The photo shows a worn tablet with traces of a seal; the reverse has a blank area before the final date line. A reduced copy in view/ was used to view the large image. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P210593 — BPOA 06, 0827
+- CDLI: https://cdli.earth/artifacts/210593 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/210593)
+- One-line description: Umma disbursement of fine and ordinary beer as regular supplies for female messengers; Šu-Suen 3.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: YBC 14572 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.03.00.00
+- Publications: BPOA 6 827 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P210593/P210593.jpg, /workspace/sumerian-tablets/batch18/P210593/P210593_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+7 gur 1 barig of good beer, 6 gur 3 barig of ordinary beer:, regular supply female messengers, Via Ilimu, To Lugal-uszur, it was disbursed, Within (the account of) daily labor/daily wages, Sealed document of Huwawa, Year: Simanum was destroyed, scribe, son of Ur-gipar, gudu-priest of Inanna.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P210593 = BPOA 6, 0827 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 7(asz) 1(barig) kasz saga gur 
+2. 6(asz) 3(barig) kasz du gur 
+3. {munus}ra2-gaba szu-a-gi-na 
+4. giri3 i3-li2-mu 
+5. lugal-uszur4-ra 
+@reverse 
+1. ba-an-na-zi 
+2. sza3 a2 u4-da 
+3. kiszib3 hu-wa-wa 
+4. mu si-ma-num2{ki} ba-hul 
+@seal 1 
+1. lu2-eb-gal 
+2. dub-sar 
+3. dumu ur-ge6-par4 
+4. gudu4 {d}inanna
+```
+
+### Tentative translation
+```
+Obv. 1. 7 gur 1 barig of good beer,
+2. 6 gur 3 barig of ordinary beer:
+3. regular supply (for) female messengers.
+4. Via Ilimu.
+5. To Lugal-uszur
+Rev. 1. it was disbursed.
+2. Within (the account of) daily labor/daily wages.
+3. Sealed document of Huwawa.
+4. Year: Simanum was destroyed.
+Seal 1. Lu-Ibgal,
+2. scribe,
+3. son of Ur-gipar,
+4. gudu-priest of Inanna.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P210593.html). CDLI links BDTNS 062161; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: kasz "beer" (ORACC). ORACC lemmatizes saga as sag "rare, precious"; Attinger 2023, s.v. kaš, lists kaš saga₁₀ "good beer", second quality after kaš saŋ, which I follow. ORACC lemmatizes du in kasz du as the verb du "to go"; paired with kasz saga, du is a quality designation, "ordinary" beer (CDLI ATF keeps the reading du). The reading gen₆ for this use of DU is common, but the exact lexical form is left as transcribed [not verified].
+{munus}ra2-gaba: ORACC ragaba "rider, messenger", with the feminine determinative. szu-a-gi-na "regular offerings; regular supplies" (ePSD2 šuagina). ORACC search found this exact combination only on this tablet.
+giri3 "via, under the authority of" (formulae.md). Obv. 5 lugal-uszur4-ra has dative -ra, resumed by -na- "to him" in ba-an-na-zi; no agent is named, hence the passive English rendering (zig, formulae.md ba-zi). It could alternatively be analyzed as an active verb with an unstated subject.
+Rev. 2: sza3 a2 u4-da. Attinger 2023 gives a₂ u₄-da-k as "daily work; daily remuneration"; Rev. 2 likely classifies the issue within that account (Medium). The same phrase is frequent at Umma (ORACC, 45 of 55 matches).
+**Seal discrepancy:** Rev. 3 names Huwawa as the seal owner, whereas the transcribed seal impression belongs to Lu-Ibgal, scribe, son of Ur-gipar. The reason is not stated. Whether the priestly title in Seal 4 refers to the father or the son is ambiguous; its final position is compatible with either.
+
+**Arithmetic.** Ur III Umma capacity system (metrology.md): 1 barig = 60 sila3, 1 gur = 5 barig = 300 sila3. Obv. 1: 7 × 300 + 60 = **2,160 sila3**. Obv. 2: 6 × 300 + 3 × 60 = **1,980 sila3**. Sum **4,140 sila3 = 13 gur 4 barig** (≈ 4,140 l). No total is written.
+
+**Date.** Rev. 4 reads in full `mu si-ma-num2{ki} ba-hul`, "Year: Simanum was destroyed". Passive short form of CDLI wiki year_names_shu-suen **3b**, Šu-Suen's destruction of Simanum; year **4a** adds `mu us2-sa`. Agrees with CDLI Šū-Suen.03 = **2033 BC (MC)**. No month is written.
+
+The photo shows the museum number YBC 14572 on the edge and heavy seal impressions over both faces, consistent with a sealed tablet. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P005889 — UET 2, 0302
+- CDLI: https://cdli.earth/artifacts/5889 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/5889)
+- One-line description: Damaged archaic Ur tablet with possible references to fish and a young animal; remaining sign groups unexplained.
+- Period: ED I-II (ca. 2900-2700 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Administrative
+- Museum no.: BM 128963 (British Museum, London, UK)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: UET 2 302 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P005889/P005889.jpg, /workspace/sumerian-tablets/batch18/P005889/P005889_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Accounts & Inventories**
+- **Confidence: Low**
+
+### Plain English
+```
+Fish unreadable sign, two unreadable signs, … young animal, … unreadable sign, SAR NI GESZTU MU A — untranslated sign group, GESZTU SAR MU EN … — untranslated sign group.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P005889 = UET 2, 302
+#version: 0.1
+#atf: lang qpc
+@obverse
+@column 1
+1. , KU6~a X
+2. , X X
+3. , [...] AMAR#
+@column 2
+1. , [...] X
+2. , SAR~a NI~b GESZTU~a MU A
+3. , GESZTU~a SAR~a MU EN~a# [...]
+```
+
+### Tentative translation
+```
+Obv. i 1. fish (?) [unreadable sign]
+2. [two unreadable signs]
+3. […] young animal (?)
+Obv. ii 1. […] [unreadable sign]
+2. SAR NI(?) GESZTU MU A — untranslated sign group
+3. GESZTU SAR MU EN (?) […] — untranslated sign group
+```
+
+### Notes / uncertain words
+Parallel source: published as Burrows 1935, UET 2, 302, "Archaic texts" (CDLI record); the printed edition was not consulted. ORACC ePSD2 ED II returned no text, and no matching entry was retrieved from DCCLT or the general ePSD2 text pages. No ETCSL parallel.
+
+**Language caveat:** The CDLI catalogue lists Sumerian but flags the language as uncertain (`is_language_uncertain: true`). The ATF itself is tagged `#atf: lang qpc` and uses uppercase sign names. The tablet passed the same catalogue filter as earlier batches and is retained, but even a Sumerian reading is uncertain.
+
+Each ATF line has a leading comma, which may separate an (here empty) numerical field from the signs [not verified]. X marks an unreadable sign; […] a lacuna; # marks damage and ~a/~b graphic variants.
+Glosses, all tentative: KU6 is ePSD2's determinative and word for fish; here it stands at the start of the line, so whether it is the commodity itself is unclear. AMAR = amar "calf; young animal; son, descendant" (ePSD2 amar [YOUNG]). The two better-preserved groups in column ii share GESZTU, SAR and MU in different orders. They may be personal names or repeated administrative labels [not verified]. Later Sumerian values of these individual signs are too multivalent to justify translating each one, and archaic sign order need not reflect spoken order. No verb is recognizable.
+
+**Metrology and arithmetic.** Archaic Ur (ED I-II). No numeral or unit is preserved in the CDLI ATF, so no quantity can be converted or checked.
+
+**Date.** No year name or CDLI date. CDLI assigns ED I-II, ca. 2900-2700 BC (MC range as given by CDLI); no more precise date is possible.
+
+The photo and line drawing show a broken tablet with damaged upper and lower portions; the line drawing is numbered 302. The reverse bears the museum number BM 128963 and excavation number U 14839. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P135590 — TUT 019
+- CDLI: https://cdli.earth/artifacts/135590 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/135590)
+- One-line description: Girsu record of field work by named people, hired men with hoes and workers with mallets; 23rd day of Girsu month 2.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: VAT 02217 (Vorderasiatisches Museum, Berlin, Germany)
+- Dimensions: not listed
+- Date (CDLI): 00.00.02.23
+- Publications: SVS 1/1 19 (history); TUT 019 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P135590/P135590.jpg, /workspace/sumerian-tablets/batch18/P135590/P135590_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Labor Records**
+- **Confidence: Low-Medium**
+
+### Plain English
+```
+…-Ninszubur, …-Ningeshzida, … sar, to be torn up, … Ur-Baba, … Ur-Igalim, ox-land: Ur-engar, 60 sar: Szesz-saga, … 2 iku of land : Akalla, 9 hired men, hoes: 6 sar, 5 workers, mallets: 15 sar, Foreman: Lu-dingira, Field of Szesz-saga, The 23rd day, the field Pisan-dusu, Month: Gu-ra-bi-mumu (Girsu month 2).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P135590 = TUT 019 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [x-{d}]nin#-szubur 
+2. [x-{d}]nin#-gesz-zi-da 
+3. [...] sar bu3-re 
+4. [...] ur#-{d}ba-ba6 
+5. [...] ur-{d}ig-alim 
+6. GAN2-gu4 ur-engar 
+7. 1(gesz2) sar szesz-sa6-ga 
+8. [...] 2(iku) GAN2? a-kal-la 
+9. 9(disz) lu2 hun-ga2 al 6(disz) sar 
+10. 5(disz) gurusz nig2-gul 1(u) 5(disz) sar 
+11. ugula lu2-dingir-ra 
+12. GAN2 szesz-sa6-ga 
+13. u4 2(u) 3(disz)-kam 
+14. a-sza3 pisan dusu#? 
+15. iti gu4-ra2-bi2-mu2#-mu2#
+```
+
+### Tentative translation
+```
+Obv. 1. […]-Ninszubur
+2. […]-Ningeshzida
+3. […] sar, to be torn up (?)
+4. […] Ur-Baba
+5. […] Ur-Igalim
+6. ox-land: Ur-engar
+7. 60 sar: Szesz-saga
+8. […] 2 iku of land (?): Akalla
+9. 9 hired men, (with) hoes: 6 sar
+10. 5 workers, (with) mallets: 15 sar
+11. Foreman: Lu-dingira
+12. Field of Szesz-saga
+13. The 23rd day
+14. (In) the field Pisan-dusu (?)
+15. Month: Gu-ra-bi-mumu (Girsu month 2)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P135590.html). CDLI links BDTNS 000367 and lists SVS 1/1 19 as a secondary reference; neither was consulted. No ETCSL parallel (administrative tablet).
+
+The upper part is badly damaged. Lines 1-2 preserve the ends of theophoric names, and line 5 is ORACC's reading Urigalim for ur-{d}ig-alim; I use the conventional Ur-Igalim.
+Line 3: ORACC reads sar as "garden" and bu3-re as bur "to cut". In a labor record, sar is more likely the area unit paired with a work description, and bu3-re a purposive form, "to tear up/cut" (Low). Compare u2 bu3-re-de3 in OTR 123 (ORACC). ORACC likewise glosses every sar in lines 7, 9 and 10 as "garden"; I take them as area units following numerals (metrology.md), consistent with the iku in line 8.
+GAN2-gu4: ePSD2 "land managed by an organization", literally "ox-land". Lines 6, 7, 8 and 12 probably name the cultivator responsible for each plot [not verified]. Line 12 GAN2 is glossed by ORACC as iku, but without a numeral I read it as gana2 "field".
+Line 9: lu2 hun-ga2 "hired man"; al "hoe" (ORACC). Line 10: nig2-gul, ePSD2 niŋgul "hatchet; maul"; Attinger 2023 n. 395 explains niŋ₂-gul AK in Ur III as breaking clods of earth. Line 14: a-sza3 "field"; pisan dusu is probably its name, literally something like "basket (and) carrying basket"; the last sign is uncertain in CDLI.
+
+**Arithmetic.** Ur III Girsu area system (metrology.md): 1 sar ≈ 36 m²; 100 sar = 1 iku. Line 7: 1(gesz2) = **60 sar**, not 1. Line 8: **2 iku** plus a lost amount. Lines 9-10: 9 + 5 = **14 workers**. The rates 6 sar and 15 sar are most naturally work norms per worker (cf. formulae.md, field work); if so, the tasks would be 9 × 6 = **54 sar** and 5 × 15 = **75 sar**, total 129 sar. Alternatively the figures are the total area for each group. The tablet writes neither -ta ("each") nor a total, so both interpretations remain possible.
+
+**Date.** Line 13: 2(u) + 3(disz) = **23rd day**. Line 15: `iti gu4-ra2-bi2-mu2#-mu2#`, Girsu **month 2** (CDLI Ur III Month Names table, https://cdli-gh.github.io/ur3months/month.html, saved as refs/ur3months.html). Agrees with CDLI 00.00.02.23. No year is preserved, so no absolute year within Ur III (ca. 2100-2000 BC, CDLI) can be given.
+
+The photo shows a broken fragment with the damaged left edge affecting the beginnings of the upper lines. Not collated sign by sign.
+
+**Overall confidence: Low-Medium.**
+
+
+## P128279 — Rochester 174
+- CDLI: https://cdli.earth/artifacts/128279 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/128279)
+- One-line description: Umma record of four teams working six days each on irrigation levees, a marsh bank and reed ropes; Šu-Suen 1.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: MAG 28.304 (Memorial Art Gallery, University of Rochester, Rochester, New York, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.01.00.00
+- Publications: Rochester 174 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P128279/P128279.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Labor Records**
+- **Confidence: Low-Medium**
+
+### Plain English
+```
+10 workers, for 6 days:, attending to the water, the Zidu levee, beside the grand vizier's, 18 workers, for 6 days:, the Zidu levee, on the bank of the marsh, stationed at the large bank, 18 workers, for 6 days:, …, … workers, for 6 days:, making twisted reed ropes, stationed at the water-control installation, the field Gan-mah, Foreman: Lu-Isztaran, Sealed document of Lugal-kugani, Year: Šu-Suen king, son of Ur-mes.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P128279 = Rochester 174 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(u) gurusz u4 6(disz)-sze3 
+2. a-da gub e zi-du a2 sukkal-mah 
+3. 1(u) 8(disz) gurusz u4 6(disz)-sze3 
+4. e zi-du gu2-a-ga 
+5. gu2 gu-la gub-ba 
+6. [1(u) 8(disz)] gurusz u4 6(disz)-sze3 
+@reverse 
+1. [...]-ga2 
+2. [x] gurusz u4 6(disz)-sze3 
+3. {gi}gil sur-ra ak 
+4. sa-du8 gub-ba 
+5. a-sza3 GAN2-mah 
+6. ugula lu2-{d}isztaran 
+7. kiszib3 lugal-ku3-ga-ni 
+8. mu {d}szu-{d}suen lugal 
+@seal 1 
+1. lugal-ku3-ga-ni 
+2. dumu ur-mes
+```
+
+### Tentative translation
+```
+Obv. 1. 10 workers, for 6 days:
+2. attending to the water (?), (at) the Zidu levee, beside (?) the grand vizier's (property);
+3. 18 workers, for 6 days:
+4. (at) the Zidu levee, on the bank of the marsh,
+5. stationed at the large bank;
+6. [18] workers, for 6 days:
+Rev. 1. […]
+2. […] workers, for 6 days:
+3. making twisted reed ropes;
+4. stationed at the water-control installation,
+5. (in) the field Gan-mah.
+6. Foreman: Lu-Isztaran.
+7. Sealed document of Lugal-kugani.
+8. Year: Šu-Suen (became) king.
+Seal 1. Lugal-kugani,
+2. son of Ur-mes.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P128279.html). CDLI links BDTNS 034563; not consulted. No ETCSL parallel (administrative tablet).
+
+Obv. 2: a-da gub, literally "standing with/at the water"; ORACC a "water" and gub "to stand". As a labor assignment it likely means tending irrigation water [not verified]. e = eg "levee" (ORACC). ORACC treats zi-du as a personal name Zidu; the phrase e zi-du occurs mostly at Umma (41 of 42 ORACC results), including the close parallel MVN 16, 1594, which also has `e zi-du a2 sukkal-mah` and `e zi-du gu2 a-ga-am3`. Attinger 2023 gives zi-du as "straight", literally "going straight", so "straight levee" is an alternative. I leave Zidu as a designation without deciding.
+a2 sukkal-mah: ORACC a2 "arm/side"; I take it as "beside". It could instead denote labor or a sector belonging to the grand vizier (Low). ePSD2 defines sukkalmah only as "an official"; "grand vizier" is the conventional rendering of this Ur III title.
+Obv. 4-5: ORACC labels gu2-a-ga as a watercourse name. The parallel MVN 16, 1594 writes gu2 a-ga-am3, and Attinger 2023 defines a-ga-am as an artificial marsh or drainage basin; I therefore read gu2 a-ga(-am) "bank of the marsh". gu2 gu-la "large bank".
+Rev. 3: ORACC gilim "a rope of twined reeds", sur "to spin", ak "to do". Rev. 4: sa-du8, ePSD2 sadu "water management installation". Rev. 5: ORACC tags GAN2-mah as a personal name; after a-sza3 it is a field name (cf. UTI 4, 2322, `sa-du8 GAN2 mah-ka gub-ba`). Seal agrees with Rev. 7.
+
+**Arithmetic.** Ur III Umma; counts of workers and days (metrology.md). The restored obv. 6 is CDLI's restoration.
+- Obv. 1: 10 × 6 = **60** worker-days.
+- Obv. 3: (10 + 8) × 6 = **108**.
+- Obv. 6: [18] × 6 = **108**, dependent on the restoration.
+- Rev. 2: unknown number × 6.
+Subtotal **276** worker-days plus the lost fourth team; **46** workers plus that team. No total is written.
+
+**Date.** Rev. 8 reads in full `mu {d}szu-{d}suen lugal`, "Year: Šu-Suen (became) king". CDLI wiki year_names_shu-suen **1b** has `mu {d}šu-{d}suen lugal-am3`; **1a** is the alternative name referring to the year after the en-priestess of Nanna of Karzida was installed. Year **2a** prefixes `mu us2-sa`. Agrees with CDLI Šū-Suen.01 = **2035 BC (MC)**. No month is written.
+
+The photo shows damage to the upper left of the reverse, corresponding to the lost beginnings of its first lines, and faint seal impressions. Not collated sign by sign.
+
+**Overall confidence: Low-Medium.**
+
+
+## P122662 — NYPL 126
+- CDLI: https://cdli.earth/artifacts/122662 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/122662)
+- One-line description: Drehem transfer of four Lullubian sheep and two Šimaškian billy goats to Utamišaram; Amar-Suen 5, month 4, day 11.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: NYPLC 211 (New York Public Library, New York, New York, USA)
+- Dimensions: 34.0 x 30.0 x 14.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.05.04.11
+- Publications: AOS 32 H06 (history); NYPL 126 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P122662/P122662.jpg, /workspace/sumerian-tablets/batch18/P122662/P122662_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+4 Lullubian sheep, 2 Šimaškian billy goats, The 11th day, From Abba-saga, Utamišaram took charge, Month: Ki-siki-Ninazu (Drehem month 4), Year: En-unugal was installed of Inanna Uruk.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P122662 = NYPL 126 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(disz) udu lu2-u18-um 
+2. 2(disz) masz2-gal szimaszgi 
+3. u4 1(u) 1(disz)-kam 
+4. ki ab-ba-sa6-ga-ta 
+@reverse 
+1. u2-ta2-mi-szar-ra-am i3-dab5 
+2. iti ki-siki-{d}nin-a-zu 
+3. mu en-unu6-gal {d}inanna unu{ki} ba-hun
+```
+
+### Tentative translation
+```
+Obv. 1. 4 Lullubian sheep,
+2. 2 Šimaškian billy goats.
+3. The 11th day.
+4. From Abba-saga,
+Rev. 1. Utamišaram took charge (of them).
+2. Month: Ki-siki-Ninazu (Drehem month 4).
+3. Year: En-unugal was installed (as en-priest) of Inanna (in) Uruk.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P122662.html). CDLI links BDTNS 021785 and lists AOS 32 H06 as a secondary reference; neither was consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: udu "sheep" (ORACC). lu2-u18-um corresponds to ePSD2 lulum, a designation of sheep and goats associated with Lullubu; ePSD2 lists other spellings (lu2-lu7-um etc.), while CDLI's reading of the signs is retained here. masz2-gal "billy goat"; šimaški, a designation of sheep and goats (ePSD2), related to the name Šimaški. Both qualifiers identify breeds or geographic types rather than indicating that the animals were being sent to those regions.
+ki ... -ta "from"; i3-dab5 "took charge of" (formulae.md), past ḫamṭu. ORACC glosses hun generally as "to hire"; in this year name it means installing a priest, as the CDLI wiki translates it. ORACC labels Enunugalanna as a personal name, which is compatible with the priest's name.
+
+**Arithmetic.** Ur III Drehem; discrete animal count (metrology.md). 4(disz) + 2(disz) = **6 animals**. Day: 1(u) + 1(disz) = **11**. No total is written.
+
+**Date.** Rev. 3 reads in full `mu en-unu6-gal {d}inanna unu{ki} ba-hun`, "Year: En-unugal (as en-priest) of Inanna (in) Uruk was installed". CDLI wiki amar-suen_year-names **5b** is the full form; **6a** is the following year with `mu us2-sa`. Rev. 2 ki-siki-{d}nin-a-zu = Drehem **month 4** before the Šu-Suen reform (year-names.md). Agrees with CDLI Amar-Suen.05.04.11 = **2040 BC (MC)**.
+
+The photo shows four lines on the obverse and three on the reverse, with some signs continuing onto the edges, and a modern ink mark on the top edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P257261 — CDLI Literary 000347, ex. 044
+- CDLI: https://cdli.earth/artifacts/257261 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/257261)
+- One-line description: Nippur school excerpt of Dumuzi's Dream, lines 193-200: Dumuzi appeals to Utu and asks for a gazelle's hands and feet.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: UM 55-21-369 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Alster, Dumuzi 046 z, pl. XV (history)
+- Images: /workspace/sumerian-tablets/batch18/P257261/P257261.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Literary**
+- Parallel source: ETCSL composition 1.4.3, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.4.3
+
+- **Confidence: Medium**
+
+### Plain English
+```
+I am the one who brings provisions to the Eanna, I am the one who brings the betrothal gifts to Uruk, I am the one who kissed the holy lips, I am the one who made love on the holy lap, on Inanna's lap, Make my hands into the hands of a gazelle!, Make my feet into the feet of a gazelle!, … to Belili … let me escape with my life!, … …, (further lines broken).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P257261 = UM 55-21-369
+#atf: lang sux
+#link: def A = Q000347 = Dumuzid's dream
+@tablet
+@obverse
+1. e2#-an-na-sze3 u2-gur3-ru-me-en#
+>>A 193
+2. unu{ki}-sze3 nig2-|MUNUS.USZ.DAM|-ak-me-en#
+>>A 194
+3. nundum#-ku3-ga ne su-ub-ba-me-en
+>>A 195
+4. du10#-ku3# du10 {d}inanna-ke4# e-ne-di du11-ga-me-en
+>>A 196
+5. szu#-gu10 szu-masz-da3 mu-ni-in-se3
+>>A 197
+6. giri3#-gu10 giri3-masz-da3 mu-ni-in-se3
+>>A 198
+7. [...] [{d}be]-li#-li#-x-sze3 zi-mu ga-ba-szi-in-tum3
+>>A 199
+8. [...] x x [...]
+>>A 200
+$ n lines broken
+```
+
+### Tentative translation
+```
+Obv. 1. (193) I am the one who brings provisions to the Eanna;
+2. (194) I am the one who brings the betrothal gifts to Uruk;
+3. (195) I am the one who kissed the holy lips;
+4. (196) I am the one who made love on the holy lap, on Inanna's lap.
+5. (197) Make my hands into the hands of a gazelle!
+6. (198) Make my feet into the feet of a gazelle!
+7. (199) […] to Belili […] let me escape with my life!
+8. (200) […] […]
+(further lines broken)
+```
+
+### Notes / uncertain words
+Parallel source: CDLI Q000347, Dumuzi's Dream composite (ETCSL 1.4.3), and the ORACC ePSD2 literary lemmatization of that composite (refs/epsd2_literary_Q000347.html). ORACC has no separate lemmatization for this witness. CDLI lists Alster, Dumuzi 046, witness z, pl. XV; the printed edition was not consulted. The ETCSL web pages could not be retrieved. Attinger 2023 cites this witness as DuDr. z at lines 194 and 199.
+
+Context: in the composite, Dumuzi addresses Utu in lines 191-192 and then asks for the means to flee; Utu grants the transformation in lines 200-202.
+Line 1: -me-en is the first-person copula, "I am the one who…", repeated through line 4. ORACC segments u2 "plants" + gur "to carry"; Attinger 2023, s.v. u₂ guru₃ru, gives the compound as "to bring food, provisions", citing this line. I follow Attinger.
+Line 2: CDLI writes nig2-|MUNUS.USZ.DAM|-ak-me-en, whereas the composite has nig2-mussa ak-a-me-en. ORACC glosses niŋmussa as "a betrothal gift". Attinger 2023 reads this witness's wording as niĝ₂-ĝešdana AK, still "to offer betrothal or wedding gifts", and considers it probably an error for niĝ₂-mussa AK; he also lists niĝ₂-mussa-dam AK with the same meaning in another witness. Either reading gives essentially the same sense.
+Line 3: nundum "lips", ku3 "holy"; ORACC ne … sub "to rub", here the compound "to kiss" (ORACC labels ne a compound-verb element). This witness has nundum-ku3-ga where the composite has nundum ku3-ge.
+Line 4: du10 corresponds to ORACC's reading dub₃ "knee" in the composite. e-ne-di du11-ga: Attinger 2023 "to relax, amuse oneself", citing DuDr. 196; ORACC e-ne "pleasure?". The erotic sense is contextual.
+Lines 5-6: masz-da3 "gazelle". Attinger 2023, s.v. si₃-g, cites DuDr. 197-198 for transitive "to transform into". The composite has prospective u3-mu-e-ni-se3; this witness writes mu-ni-in-se3, without the prospective prefix and apparently with a third-person element -n-. In context I render an imperative request; a literal reading "he transformed…" is also possible (Medium-Low). The CDLI transliteration is kept unchanged.
+Line 7: ga- is first-person cohortative. Attinger 2023, s.v. zi + possessive tum₂/de₆, gives "to escape, save one's life; to take refuge", citing this line, and notes this witness's use of tum₃. The composite has de6 and reads zi-gu10 where this tablet has zi-mu. The broken beginning is, in the composite, the house of the old woman Belili; I do not restore it into the translation.
+
+**Metrology and arithmetic.** Old Babylonian Nippur literary text; no numerals or measurements.
+
+**Date.** No year name or CDLI date. The manuscript is Old Babylonian, ca. 1900-1600 BC according to CDLI (MC).
+
+The photo shows a small fragment with about eight lines on the inscribed face, broken along the left and bottom edges; the other face carries the modern museum number. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P387864 — Nisaba 15, 0598
+- CDLI: https://cdli.earth/artifacts/387864 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/387864)
+- One-line description: Irisagrig issue of beer and bread to royal messengers, cup-bearers, drivers and a dog keeper; Ibbi-Suen 1, month 6, day 20.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Irisagrig (mod. uncertain)
+- Genre: Administrative
+- Museum no.: Anonymous 387864 (anonymous)
+- Dimensions: not listed
+- Date (CDLI): Ibbi-Suen.01.06.20
+- Publications: Nisaba 15 598 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P387864/P387864.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+5 sila beer, 5 sila bread:, Nur-ili, royal messenger, 3 sila beer, 2 sila bread:, Lu-…, royal messenger, 3 sila beer, 2 sila bread:, Dingir-asu, royal messenger, when they went to Šimaškum, 5 sila beer, 5 sila bread:, Ibni-Suen, royal messenger, when he went to bring out the barley that was in the street, 2 sila beer, 2 sila bread:, Utu-kal, cup-bearer, 2 sila beer, 2 sila bread:, Ku-Ningal, cup-bearer, when they came from Der to the king, 3 sila beer, 2 sila bread:, Ur-Šakkan, the king's livestock manager, 2 sila bread: Dingir-bani, driver, 2 sila bread: Izaz-mešar, driver, 2 sila bread: Šulgi-nada, driver, 2 sila bread: Girini-isa, driver, 2 sila bread: Šu-Eštar, driver, 2 sila bread: Inimmani, driver, 2 sila bread: Iddin-Enlil, driver, 2 sila bread: Puzur-Enlil, driver, 2 sila bread: Šanakum, driver, when they went the chariot to the messenger hostel, 2 sila beer, 2 sila bread:, Iku-mešar, dog keeper, when he went for the dogs, Expenditure of the month Gi-sigga.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P387864 = Nisaba 15, 0598 
+#atf: lang sux  
+@tablet 
+@obverse 
+1. 5(disz) sila3 kasz 5(disz) sila3 ninda 
+2. nu-ur2-i3-li2 lu2 kin-gi4-a lugal 
+3. 3(disz) sila3 kasz 2(disz) sila3 ninda 
+4. lu2-x-x lu2 kin-gi4-a lugal 
+5. 3(disz) sila3 kasz 2(disz) sila3 ninda 
+6. dingir-a-su2 lu2 kin-gi4-a lugal 
+7. u4 si-ma-asz2-kum{ki}-sze3 ba-e-re-sza-a 
+8. 5(disz) sila3 kasz 5(disz) sila3 ninda 
+9. ib-ni-{d}suen lu2 kin-gi4-a lugal 
+10. u4 sze sila-a gal2-la e3-de3 im-gen-na-a 
+11. 2(disz) sila3 kasz 2(disz) sila3 ninda 
+12. {d}utu-kal sagi 
+13. 2(disz) sila3 kasz 2(disz) sila3 ninda 
+14. ku3-{d}nin-gal sagi 
+15. u4 |BAD3.AN|{ki}-ta ki lugal-sze3 ba-e-re-sza-a 
+@reverse 
+1. 3(disz) sila3 kasz 2(disz) sila3 ninda 
+2. ur-{d}szakkan2 szusz3 lugal 
+3. 2(disz) sila3 ninda dingir-ba-ni giri17-dab5 
+4. 2(disz) sila3 ninda i-za-az-me-szar giri17-dab5 
+5. 2(disz) sila3 ninda {d}szul-gi-na-da giri17-dab5 
+6. 2(disz) sila3 ninda giri3-ni-i3-sa6 giri17-dab5 
+7. 2(disz) sila3 ninda szu-esz18-dar giri17-dab5 
+8. 2(disz) sila3 ninda inim-ma-ni giri17-dab5 
+9. 2(disz) sila3 ninda i-di3-{d}en-lil2 giri17-dab5 
+10. 2(disz) sila3 ninda puzur4-{d}en-lil2 giri17-dab5 
+11. 2(disz) sila3 ninda sza-na-ku-um giri17-dab5 
+12. u4 {gesz}gigir zi-gu5-um-sze3 im-e-re-sza-a 
+13. 2(disz) sila3 [kasz] 2(disz) sila3 ninda 
+14. i-ku-me-szar [sipa ur-gi7-ra] 
+15. u4 ur-gi7-ra-sze3 im-gen-na-a 
+$ blank space 
+16. zi-ga iti gi-sig-ga 
+17. mu {d}i-bi2-{d}suen lugal 
+@left 
+1. u4 2(u)-kam
+```
+
+### Tentative translation
+```
+Obv. 1. 5 sila beer, 5 sila bread:
+2. Nur-ili, royal messenger;
+3. 3 sila beer, 2 sila bread:
+4. Lu-…, royal messenger;
+5. 3 sila beer, 2 sila bread:
+6. Dingir-asu, royal messenger;
+7. when they went to Šimaškum;
+8. 5 sila beer, 5 sila bread:
+9. Ibni-Suen, royal messenger;
+10. when he went to bring out the barley that was in the street (?);
+11. 2 sila beer, 2 sila bread:
+12. Utu-kal, cup-bearer;
+13. 2 sila beer, 2 sila bread:
+14. Ku-Ningal, cup-bearer;
+15. when they came from Der to the king;
+Rev. 1. 3 sila beer, 2 sila bread:
+2. Ur-Šakkan, the king's livestock manager;
+3. 2 sila bread: Dingir-bani, driver;
+4. 2 sila bread: Izaz-mešar, driver;
+5. 2 sila bread: Šulgi-nada, driver;
+6. 2 sila bread: Girini-isa, driver;
+7. 2 sila bread: Šu-Eštar, driver;
+8. 2 sila bread: Inimmani, driver;
+9. 2 sila bread: Iddin(?)-Enlil, driver;
+10. 2 sila bread: Puzur-Enlil, driver;
+11. 2 sila bread: Šanakum, driver;
+12. when they went (with) the chariot to the messenger hostel;
+13. 2 sila [beer], 2 sila bread:
+14. Iku-mešar, [dog keeper];
+15. when he went for the dogs.
+16. Expenditure of the month Gi-sigga.
+17. Year: Ibbi-Suen (became) king.
+Left edge 1. The 20th day.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P387864.html). CDLI links BDTNS 173169; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses (ORACC unless stated): lu2 kin-gi4-a lugal "royal messenger"; sagi "cup-bearer". si-ma-asz2-kum is Šimaškum. |BAD3.AN|{ki} is the usual writing of Der. szusz3: ORACC kuš "a high official"; ePSD2 adds "groom"; Attinger 2023, s.v. šuš₃, gives "person in charge of herds, chief livestock administrator; equerry, groom". With Rev. 3-12 concerning drivers and a chariot, I choose "livestock manager". giri17-dab5 = ePSD2 kiridab "animal handler, driver, groom". zi-gu5-um = ePSD2 zikum "messenger hostel". sipa ur-gi7-ra, restored by CDLI, literally "shepherd of dogs".
+The temporal clauses begin with u4 "when" and end in the nominalizer -a. ba-e-re-sza-a and im-e-re-sza-a use the plural stem of "to go"; im-gen-na-a is singular (ORACC ere, ŋen). The first plural clause covers the three messengers of obv. 1-6; the final one before the reverse covers the two cup-bearers; Rev. 12 covers the preceding drivers and probably also Ur-Šakkan.
+Obv. 10: sila3 in the ration lines is the capacity unit; in obv. 10 ORACC reads sila as "street": sze sila-a gal2-la, "barley that is in the street". The exact purpose of this recurring Irisagrig errand (14 ORACC matches) is unclear; another possibility is barley set out in the open [not verified]. e3-de3 "in order to bring out".
+Names are given close to CDLI spellings; some are Akkadian, and ORACC normalizes dingir-ba-ni as Ilumbani and {d}utu-kal as Šamašrabi. Rev. 9 i-di3-{d}en-lil2: my expansion Iddin-Enlil is tentative; ORACC retains Idi-Enlil.
+
+**Arithmetic.** Ur III Irisagrig capacity system (metrology.md): 10 sila3 = 1 ban2. Beer: 5 + 3 + 3 + 5 + 2 + 2 + 3 + [2] = **25 sila3 = 2 ban2 5 sila3**, including 2 restored sila3 (23 preserved). Bread: 5 + 2 + 2 + 5 + 2 + 2 + 2 = 20 for the recipients of both commodities, plus 9 × 2 = 18 for the drivers, plus 2 for Rev. 13, = **40 sila3 = 4 ban2**. Recipients: **17**. No totals are written.
+
+**Date.** Rev. 17 reads in full `mu {d}i-bi2-{d}suen lugal`, "Year: Ibbi-Suen (became) king". CDLI wiki year_names_ibbi-suen **1b**; alternative **1a** refers to building Šara's temple in Umma; **2a** prefixes `mu us2-sa`. Rev. 16 gi-sig-ga is **month 6** of Irisagrig (CDLI wiki ur_iii_calendars). Left edge: 2(u) = **20th** day. Agrees with CDLI Ibbi-Suen.01.06.20 = **2026 BC (MC)**.
+
+The photo shows a long tablet densely written on both faces, with a crack across the lower reverse near the damaged lines 13-14. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P387668 — Fs Lenoble 170, no. 45
+- CDLI: https://cdli.earth/artifacts/387668 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/387668)
+- One-line description: Umma issue of bread for regular offerings and for a person, sealed by Akalla, governor of Umma; Amar-Suen 8.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: AUB 35.37/5111 (American University of Beirut Archaeological Museum, Beirut, Lebanon)
+- Dimensions: 45.0 x 42.0 x 17.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.08.12.01
+- Publications: Fs Lenoble (pp. 155-181) 170, no. 45 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P387668/P387668.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+4 ban 7 sila of bread, the 1st day:, regular offering, 1 ban 2 sila of bread:, Lu-……, Sealed document of the governor, Month: Dumuzi (Umma month 12), Year: the en-priest of Eridu, mighty king, king of Ur, king of the four quarters of the world:, governor, of Umma, is your servant.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P387668 = AUB cat 45
+#atf: lang sux
+@tablet
+@obverse
+1. 4(ban2) 7(disz) sila3 ninda
+2. u4 1(disz)-kam
+3. sa2-du11
+4. 1(ban2) 2(disz) sila3 ninda
+5. lu2-x-[...]
+@reverse
+1. kiszib3 ensi2
+$ blank space 
+# seal impression
+2. iti {d}dumu-zi
+3. mu en eridu{ki}
+@seal 1
+@column 1
+1. {d}amar-{d}suen
+2. lugal kal-ga
+3. lugal uri5{ki}-ma
+4. lugal an-ub-da limmu2-ba
+@column 2
+1. a-kal-la
+2. ensi2
+3. umma{ki}
+4. ARAD2-zu
+```
+
+### Tentative translation
+```
+Obv. 1. 4 ban 7 sila of bread,
+2. the 1st day:
+3. regular offering.
+4. 1 ban 2 sila of bread:
+5. Lu-…[…].
+Rev. 1. Sealed document of the governor.
+2. Month: Dumuzi (Umma month 12).
+3. Year: the en-priest(ess) of Eridu.
+Seal i 1. Amar-Suen,
+2. mighty king,
+3. king of Ur,
+4. king of the four quarters of the world:
+Seal ii 1. Akalla,
+2. governor
+3. of Umma,
+4. is your servant.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P387668.html). CDLI links BDTNS 173058; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ninda "bread"; sa2-du11 = ePSD2 sadug "regular temple offerings". CDLI places sa2-du11 directly after the first quantity and day; whether it also covers the second quantity is unclear. Obv. 5 is a damaged personal name. kiszib3 ensi2 "sealed document of the governor" (formulae.md); the seal identifies him as Akalla of Umma.
+Seal: lugal kal-ga "mighty king"; an-ub-da limmu2-ba "the four quarters of the world"; ARAD2-zu "your servant" (ORACC arad). The servant formula addresses the king named in the first column. ORACC normalizes a-kal-la as Ayakala; I use the conventional Akalla.
+
+**Arithmetic.** Ur III Umma capacity system (metrology.md): 10 sila3 = 1 ban2. Obv. 1: 4 × 10 + 7 = **47 sila3**. Obv. 4: 10 + 2 = **12 sila3**. Sum **59 sila3 = 5 ban2 9 sila3**. No total is written.
+
+**Date.** Rev. 3 reads in full `mu en eridu{ki}`, "Year: the en-priest(ess) of Eridu", an abbreviated form omitting the verb. CDLI wiki amar-suen_year-names **8b** is the installation of the en of Eridu; **8a** and **8c** are alternative names for the same year; **9b** prefixes `mu us2-sa`. Ibbi-Suen **11b** is another year installing an en of Eridu, but the seal naming Amar-Suen excludes it. Rev. 2 iti {d}dumu-zi = Umma **month 12** (year-names.md). Agrees with CDLI Amar-Suen.08.12.01 = **2037 BC (MC)**.
+
+The photo shows the seal impression across the reverse above the month and year lines. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P124266 — OIP 121, 536
+- CDLI: https://cdli.earth/artifacts/124266 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124266)
+- One-line description: Drehem receipt by Šulgi-irimu of a dead female kid with speckled face; Šašrum year, either Amar-Suen 6 or Šulgi 42.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: OIM A05575 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: 21.0 x 19.0 x 11.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.06.12.04
+- Publications: OIP 121 536 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P124266/P124266.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 female kid with a speckled face, which had died, the 4th day, from Tahiš-atal, Šulgi-irimu, received, Month: Še-sagku (Drehem month 12), Year: Šašrum was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124266 = OIP 121, 536 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) {munus}asz2-gar3 igi gun3 
+2. ba-usz2 
+3. u4 4(disz@t)-kam 
+4. ki ta2#-hi-isz#-a-tal-ta 
+@reverse 
+1. {d}szul-gi-iri-mu 
+2. szu ba-ti 
+$ blank space 
+3. iti sze-sag11-ku5 
+4. mu sza-asz-ru{ki#} ba-hul# 
+@left 
+1. 1(disz)
+```
+
+### Tentative translation
+```
+Obv. 1. 1 female kid with a speckled face,
+2. which had died;
+3. the 4th day;
+4. from Tahiš-atal,
+Rev. 1. Šulgi-irimu
+2. received (it).
+3. Month: Še-sagku (Drehem month 12).
+4. Year: Šašrum was destroyed.
+Left edge 1. 1.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P124266.html). CDLI links BDTNS 047252; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: {munus}asz2-gar3 = ePSD2 ašgar "female kid"; ORACC igi "face, eye" and gunu "speckled, multicolored". The same description occurs in CDLJ 2012/1 §4.27 r 2 (ORACC). ba-usz2 "died" (formulae.md), here taken as describing the animal before its transfer; the wording does not explicitly subordinate the verb, so "it died" as a separate statement is also possible. ki ... -ta "from"; szu ba-ti "received" (formulae.md). ORACC separates Rev. 2 into šu and teŋ.
+
+**Arithmetic.** Ur III Drehem; discrete animal count (metrology.md). Obv. 1: **1** animal; the left edge repeats **1**, agreeing with it. Obv. 3: 4(disz@t) = **4**, with @t marking the triangular numeral form.
+
+**Date.** Rev. 4 reads in full `mu sza-asz-ru{ki#} ba-hul#`, "Year: Šašrum was destroyed". This short form is ambiguous:
+- Amar-Suen **6b**: Amar-Suen destroyed Šašrum for the second time, and Šurudhum = **2039 BC (MC)**. Alternative 6a; following year 7a.
+- Šulgi **42b**: the king destroyed Šašrum = **2051 BC (MC)**; following year 43a.
+Source: saved CDLI wiki amar-suen_year-names and year_names_shulgi. CDLI assigns Amar-Suen.06.12.04. The tablet's wording alone does not decide between the two; both officials are not dated here by an independent prosopographic check [not verified]. Rev. 3 sze-sag11-ku5 is Drehem **month 12** under both Šulgi and Amar-Suen (year-names.md), consistent with day 4 of CDLI's date.
+
+The photo shows a small, somewhat worn tablet with a single wedge on the left edge and modern museum number A5575 on top. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P235077 — KM 89332
+- CDLI: https://cdli.earth/artifacts/235077 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/235077)
+- One-line description: Drehem account balance of 320⅙ worker-days of Abilanum's troops over seven and a half months; Amar-Suen 1.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: KM 89332 (Kelsey Museum of Archaeology, University of Michigan, Ann Arbor, Michigan, USA)
+- Dimensions: 40.0 x 41.0 x None mm (H x W x T)
+- Date (CDLI): Šulgi.48.09.15, Amar-Suen.01.04.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch18/P235077/P235077.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 3, plain random draw (seed 2026322818)
+- **Category: Labor Records**
+- **Confidence: Medium**
+
+### Plain English
+```
+320 and 10 gin workers, for 1 day:, balance of the settled account, of the troops of Abilanum, it was held by …ni, the month Ezem-mah, after 15 days had passed, until the month Ki-siki-Ninazu:, its is 7 months and 15 days, Year: Amar-Suen king, son of Bur-….
+```
+
+### Transliteration (CDLI ATF)
+```
+&P235077 = KM 89332 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 5(gesz2)# 2(u) 1(u) gin2 gurusz u4 1(disz)-sze3 
+2. si#-i3-tum nig2-ka9-ak 
+3. erin2# a2-bi2-la-num2-ma#? 
+4. [x]-x-ni in-da-gal2 
+@reverse 
+1. iti ezem-mah u4 1(u) 5(disz) ba-zal 
+$ blank space 
+2. iti ki-siki-{d}nin-a-zu-sze3 
+3. iti-bi 7(disz) u4 1(u) 5(disz)-am3 
+$ blank space 
+# seal impression 
+4. mu {d}amar-{d}suen# lugal# 
+@seal 1 
+@column 1 
+1. [...] 
+2. dumu bur#-x-x 
+@column 2 
+1. ARAD2-[zu]
+```
+
+### Tentative translation
+```
+Obv. 1. 320 and 10 gin (i.e. 320⅙) workers, for 1 day:
+2. balance of the settled account
+3. of the troops of Abilanum;
+4. it was held by […]ni.
+Rev. 1. (From) the month Ezem-mah, after 15 days had passed,
+2. until the month Ki-siki-Ninazu:
+3. its (duration) is 7 months and 15 days.
+4. Year: Amar-Suen (became) king.
+Seal i 1. […]
+2. son of Bur-…
+Seal ii 1. [your] servant.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P235077.html). CDLI links BDTNS 168192 and lists no publication; BDTNS was not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: si-i3-tum "balance (of a settled account)"; nig2-ka9-ak contains niŋkas "account" (ePSD2). erin2: ORACC "people", here a labor troop. ORACC treats a2-bi2-la-num2-ma as a personal name; the final -ma may represent a genitive ending.
+Obv. 4: in-da-gal2, from gal2 "to be (there)" (ORACC), with comitative -da-: the damaged preceding name is probably the person in whose charge the balance remained. I supply the syntax accordingly (Low-Medium).
+Rev. 1-2: the first month has no ablative ending, but Rev. 2 -sze3 "until" and the duration in Rev. 3 show that Rev. 1 is the starting point. u4 1(u) 5(disz) ba-zal "15 days having passed" (formulae.md).
+
+**Arithmetic.** Ur III Drehem; sexagesimal count of labor. Obv. 1: 5(gesz2) = 300, + 2(u) = 20, = **320**, plus **10 gin2**. ORACC glosses gin2 as a unit of weight; after whole labor units it denotes **1/60 of a worker-day**. The same sequence "whole number + 1(u) gin2 gurusz u4 1(disz)-sze3" occurs in CT 09, pl. 46, BM 021348 (ORACC). Thus **320⅙ worker-days**.
+Rev. 3: **7 months + 15 days** = 7 × 30 + 15 = **225 days** in administrative 30-day months (CDLI wiki ur_iii_calendars). From halfway through Šulgi 48, month 9: remaining 15 days + months 10-12 (3 months) + Amar-Suen 1, months 1-4 (4 months) = **7 months 15 days**. The stated duration agrees if month 4 is included in full.
+
+**Date.** Rev. 4 reads in full `mu {d}amar-{d}suen# lugal#`, "Year: Amar-Suen (became) king". CDLI wiki amar-suen_year-names **1a**; alternative **1b** refers to the year after the destruction of Harši and Kimaš. Agrees with the closing year in CDLI = **2044 BC (MC)**. Drehem: ezem-mah = **month 9**, ki-siki-{d}nin-a-zu = **month 4** (year-names.md). CDLI gives the accounting period as Šulgi 48 month 9 day 15 (**2045 BC, MC**) to Amar-Suen 1 month 4. Only the latter year is written on the tablet.
+
+The photo shows damage at the left side of the obverse and a faint seal impression on the reverse; CDLI transcribes only part of the seal. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P103472 — AUCT 1, 627
+- CDLI: https://cdli.earth/artifacts/103472 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/103472)
+- One-line description: Drehem transfer of one fattened lamb from Abba-saga to Nalu; Amar-Suen 2, month 10, day 7.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: AUAM 73.1536 (Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.02.10.07
+- Publications: AUCT 1 627 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P103472/P103472.jpg, /workspace/sumerian-tablets/batch18/P103472/P103472_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+1 fattened lamb, the 7th day, from Abba-saga, Nalu, took charge, Month: Ezem-ana (Drehem month 10), Year: Amar-Suen, the king, destroyed Urbilum.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P103472 = AUCT 1, 627 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) sila4 niga 
+2. u4 7(disz)-kam 
+3. ki ab-ba-sa6-ga-ta 
+4. na-lu5 
+@reverse 
+1. i3-dab5 
+2. iti ezem-an-na 
+3. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul 
+@left 
+1. 1(disz)
+```
+
+### Tentative translation
+```
+Obv. 1. 1 fattened lamb;
+2. the 7th day;
+3. from Abba-saga,
+4. Nalu
+Rev. 1. took charge (of it).
+2. Month: Ezem-ana (Drehem month 10).
+3. Year: Amar-Suen, the king, destroyed Urbilum.
+Left edge 1. 1.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P103472.html). CDLI links BDTNS 027069; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sila4 "lamb", distinct from sila3, the capacity unit; niga "fattened" (ePSD2 sila [LAMB], niga [FATTENED]). ki ab-ba-sa6-ga-ta "from Abba-saga"; i3-dab5 "took charge of", past ḫamṭu (formulae.md).
+
+**Arithmetic.** Ur III Drehem; discrete animal count (metrology.md). Obv. 1 = **1 lamb**; left edge repeats **1**. Obv. 2: **7th** day.
+
+**Date.** Rev. 3 reads in full `mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul`, "Year: Amar-Suen, the king, destroyed Urbilum". Exactly CDLI wiki amar-suen_year-names **2a**; alternative **2b** is "year after Amar-Suen (became) king"; **3a** prefixes `mu us2-sa` to this event. Rev. 2 ezem-an-na = Drehem **month 10** (year-names.md). Agrees with CDLI Amar-Suen.02.10.07 = **2043 BC (MC)**.
+
+The photo shows a well-preserved small tablet with a single wedge on the left edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P135110 — TRU 346
+- CDLI: https://cdli.earth/artifacts/135110 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/135110)
+- One-line description: Drehem disbursement of nine fattened sheep and goats for Enlil, his throne, and Ninlil at the crescent festival; Amar-Suen 7.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: ICP 0346 (Institut Catholique, Paris, France)
+- Dimensions: 45.0 x 37.0 x 18.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.07.05.30
+- Publications: ASJ 7, p.165-188 p. 181 (collation); TRU 346 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P135110/P135110.jpg, /workspace/sumerian-tablets/batch18/P135110/P135110_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+2 fattened sheep, quality following the good grade, 1 fattened billy goat, third following grade, 1 fattened billy goat:, Enlil, 1 fattened fat-tailed ewe, quality following the good grade, 1 fattened sheep, third following grade:, the throne of Enlil, within the temple of Enlil, 1 fattened fat-tailed sheep, quality following the good grade, 1 fattened sheep, third following grade, 1 fattened billy goat:, Ninlil, Eš-eš festival of the house of the crescent moon, Atu, the cup-bearer, was the commissioner, 30 days of the month having passed, from Utamišaram, were disbursed, Month: Ezem-Ninazu (Drehem month 5), Year: Huhunuri was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P135110 = TRU 346 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(disz) udu niga saga us2 
+2. 1(disz) masz2-gal niga 3(disz)-kam us2 
+3. 1(disz) masz2-gal niga 
+4. {d}en-lil2 
+5. 1(disz) u8 gukkal niga saga us2 
+6. 1(disz) udu niga 3(disz)-kam us2 
+7. gu-za {d}en-lil2-la2 
+8. sza3 e2 {d}en-lil2-la2 
+@reverse 
+1. 1(disz) gukkal niga saga us2 
+2. 1(disz) udu niga 3(disz)-[kam] us2 
+3. 1(disz) masz2-[gal] niga 
+4. {d}nin-lil2 
+5. esz3-esz3 e2-u4-sakar 
+6. a-tu sagi maszkim 
+7. iti u4 3(u) ba-zal 
+8. ki u2-ta2-mi-szar-ra-am-ta 
+9. ba-zi 
+10. iti ezem-{d}nin-a-zu 
+11. mu hu-uh2-nu-ri{ki} ba-hul 
+@left 
+1. 1(u) la2 1(disz) udu
+```
+
+### Tentative translation
+```
+Obv. 1. 2 fattened sheep, quality following the good grade;
+2. 1 fattened billy goat, third following grade;
+3. 1 fattened billy goat:
+4. (for) Enlil.
+5. 1 fattened fat-tailed ewe, quality following the good grade;
+6. 1 fattened sheep, third following grade:
+7. (for) the throne of Enlil,
+8. within the temple of Enlil.
+Rev. 1. 1 fattened fat-tailed sheep, quality following the good grade;
+2. 1 fattened sheep, third following grade;
+3. 1 fattened [billy] goat:
+4. (for) Ninlil.
+5. Eš-eš festival of the house of the crescent moon.
+6. Atu, the cup-bearer, was the commissioner.
+7. 30 days of the month having passed;
+8. from Utamišaram
+9. (they) were disbursed.
+10. Month: Ezem-Ninazu (Drehem month 5).
+11. Year: Huhunuri was destroyed.
+Left edge 1. 10 less 1 sheep (= 9 sheep and goats).
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P135110.html). CDLI links BDTNS 003623 and lists a collation in ASJ 7, p. 181; neither was consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: all animals are niga "fattened"; u8 "ewe", gukkal "fat-tailed sheep" (ePSD2), masz2-gal "billy goat" (ORACC).
+Quality grades: ORACC glosses us as "to be of lesser quality". saga us2 literally means "following the good (grade)", and 3(disz)-kam us2 "third following (grade)". The exact correspondence to modern ordinal ranks is uncertain [not verified], so I keep a literal rendering. ORACC's general gloss "rare, precious" for sag is less suitable here than the quality sense.
+Rev. 5: esz3-esz3 "festival" (ePSD2 ešeš); ORACC glosses the whole e2-u4-sakar as "new moon, crescent moon". I translate the written elements literally as the house/building of the crescent moon; it may simply name the lunar festival occasion (cf. lexicon.md, eš3-eš3 u4-sakar). The date, 30 days having passed, fits the end of the lunar month.
+Rev. 6: ORACC glosses a-tu as atu "doorkeeper?". In this position before sagi "cup-bearer" and maszkim "commissioner", a-tu is the personal name Atu (High). Compare formulae.md for ki ... -ta "from" and ba-zi "disbursed".
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md).
+- Enlil: 2 + 1 + 1 = **4**.
+- Throne of Enlil: 1 + 1 = **2**.
+- Ninlil: 1 + 1 + 1 = **3**.
+- Total **9**. Left edge subtractive notation: 1(u) la2 1(disz) = 10 − 1 = **9**, where udu is used collectively for sheep and goats. The total agrees.
+Rev. 7: 3(u) = **30**.
+
+**Date.** Rev. 11 reads in full `mu hu-uh2-nu-ri{ki} ba-hul`, "Year: Huhunuri was destroyed". Short form of CDLI wiki amar-suen_year-names **7b** (alternative **7a**); year **8a** prefixes `mu us2-sa`. Rev. 10 ezem-{d}nin-a-zu = Drehem **month 5** (year-names.md). Agrees with CDLI Amar-Suen.07.05.30 = **2038 BC (MC)**.
+
+The photo shows both faces and the publication number 346 written on the edges. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P104366 — AUCT 3, 140
+- CDLI: https://cdli.earth/artifacts/104366 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/104366)
+- One-line description: Drehem record of Ur-mes taking charge of five sheep and goats on behalf of Lu-dingira, a throne-bearer official; Šu-Suen 2.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: AUAM 73.1235 (Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.02.12.00
+- Publications: AUCT 3 140 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P104366/P104366.jpg, /workspace/sumerian-tablets/batch18/P104366/P104366_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+5 sheep and goats, assorted, on account of Lu-dingira, the throne-bearer official, Ur-mes took charge, Month: Še-sagku (Drehem month 12), Year: the boat "Ibex of the Abzu" was caulked, son of Lana, the animal fattener.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P104366 = AUCT 3, 140 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 5(disz) udu masz2 hi-a 
+2. mu lu2-dingir-ra gu-za-la2-sze3 
+3. ur-mes i3-dab5 
+@reverse 
+$ blank space 
+1. iti sze-sag11-ku5 
+2. mu ma2-dara3-abzu ba-ab-du8 
+@seal 1 
+1. ur-mes 
+2. dumu la-na kuruszda
+```
+
+### Tentative translation
+```
+Obv. 1. 5 sheep and goats, assorted;
+2. on account of Lu-dingira, the throne-bearer official,
+3. Ur-mes took charge (of them).
+Rev. 1. Month: Še-sagku (Drehem month 12).
+2. Year: the boat "Ibex of the Abzu" was caulked.
+Seal 1. Ur-mes,
+2. son of Lana, the animal fattener.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P104366.html). CDLI links BDTNS 029905; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: udu masz2 hi-a, ORACC sheep + goat + hi "to mix"; here hi-a marks a mixed group, not a separate verb. Obv. 2 mu ... -sze3 is causal, "on account of, for the sake of" (ORACC misleadingly glosses this mu as "year"). gu-za-la2: ePSD2 guzala "an official", literally "throne-bearer". i3-dab5 "took charge of" (formulae.md). Seal: kuruszda "animal fattener" (ePSD2); the title may belong to Lana or to Ur-mes. The seal matches the recipient named in obv. 3.
+
+**Arithmetic.** Ur III Drehem; discrete animal count (metrology.md). Only one quantity, **5**, without separate numbers of sheep and goats.
+
+**Date.** Rev. 2 reads in full `mu ma2-dara3-abzu ba-ab-du8`, "Year: the boat 'Ibex of the Abzu' was caulked". Short form corresponding to CDLI wiki year_names_shu-suen **2b** (`ma2 dara3-abzu {d}en-ki in-dim2 mu-du8`); alternative **2a** is "year after Šu-Suen (became) king". The following year **3a** is `mu us2-sa ma2 dara3-abzu {d}en-ki ba-ab-du8 ba-dim2`. As noted in year-names.md, this short form is conventionally Šu-Suen 2, although its passive verb resembles 3a. I follow the conventional dating and CDLI Šū-Suen.02.12.00 = **2034 BC (MC)**. Rev. 1 sze-sag11-ku5 = Drehem **month 12** before the Šu-Suen 3 reform (year-names.md). No day is written.
+
+The photo shows the dated lines on the lower reverse, a crack there and along the edges, and seal traces. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P128120 — Rochester 015
+- CDLI: https://cdli.earth/artifacts/128120 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/128120)
+- One-line description: Drehem record of deliveries of lambs, a goat and gazelle fawns by governors and other persons; Šulgi 44, intercalary month.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: MAG 54.58.03 (Memorial Art Gallery, University of Rochester, Rochester, New York, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.44.12d.17 (intercalated)
+- Publications: Rochester 15 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P128120/P128120.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 lamb, 1 gazelle fawn:, the governor of Girsu, 1 lamb: the governor of Nippur, 1 lamb: Szesz-kalla, 1 lamb: Lugal-azida, 1 lamb: Šu-Suen, 1 lamb, 1 goat, 1 gazelle fawn: the en-priest of Inanna, 4 gazelle fawns: Hallia, 2 gazelle fawns:, Abili, 1 lamb: the child of Alazum, Delivery, Intercalary month of Še-sagku (after Drehem month 12), Year: Simurrum and Lullubum were destroyed for the 9th time.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P128120 = Rochester 015 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) sila4 1(disz) amar masz-da3 
+2. ensi2 gir2-su{ki} 
+3. 1(disz) sila4 ensi2 nibru{ki} 
+4. 1(disz) sila4 szesz-kal-la 
+5. 1(disz) sila4 lugal-a2-zi-da 
+6. 1(disz) sila4 szu-{d}suen 
+7. 1(disz) sila4 1(disz) masz2 
+8. 1(disz) amar masz-da3 en {d}inanna 
+@reverse 
+1. 4(disz) amar masz-da3 hal-li2-a 
+2. 2(disz) amar masz-da3 
+3. a2-bi2-li2 
+4. 1(disz) sila4 dumu a-la-zum 
+5. mu-kux(DU) 
+# some text moved to next line 
+6. iti diri sze-sag11-ku5 
+7. mu si-mu-ru-um{ki} u3 lu-lu-bu{ki} a-ra2 1(u) la2 1(disz@t)-kam-asz ba-hul 
+@left 
+1. u4 1(u) 7(disz)-kam
+```
+
+### Tentative translation
+```
+Obv. 1. 1 lamb, 1 gazelle fawn:
+2. the governor of Girsu;
+3. 1 lamb: the governor of Nippur;
+4. 1 lamb: Szesz-kalla;
+5. 1 lamb: Lugal-azida;
+6. 1 lamb: Šu-Suen;
+7. 1 lamb, 1 goat,
+8. 1 gazelle fawn: the en-priest(ess) of Inanna;
+Rev. 1. 4 gazelle fawns: Hallia;
+2. 2 gazelle fawns:
+3. Abili;
+4. 1 lamb: the child of Alazum.
+5. Delivery.
+6. Intercalary month of Še-sagku (after Drehem month 12).
+7. Year: Simurrum and Lullubum were destroyed for the 9th time.
+Left edge 1. The 17th day.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P128120.html). CDLI links BDTNS 034404; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sila4 "lamb"; amar masz-da3 "young gazelle"; masz2 "goat"; ensi2 "governor" (ORACC). Rev. 5 mu-kux(DU) summarizes the list as a "delivery" (ePSD2 mu.DU; formulae.md). The final heading shows that the named persons are the deliverers.
+Obv. 7 has no deliverer's name; I attach it to the en of Inanna in obv. 8, by analogy with obv. 1-2 and rev. 2-3 (Medium).
+Obv. 6: szu-{d}suen is tagged by ORACC as the royal name Šusuen. In Šulgi 44 the future king may have been a prince, but the tablet gives no title, so I leave the identification open [not verified].
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md).
+- Lambs: 1 + 1 + 1 + 1 + 1 + 1 + 1 = **7**.
+- Goat: **1**.
+- Gazelle fawns: 1 + 1 + 4 + 2 = **8**.
+- Total **16 animals**. No total is written.
+Rev. 7: a-ra2 1(u) la2 1(disz@t)-kam-asz = 10 − 1 = **9th** time; -asz is terminative. Left edge: 1(u) + 7(disz) = **17**.
+
+**Date.** Rev. 7 reads in full `mu si-mu-ru-um{ki} u3 lu-lu-bu{ki} a-ra2 1(u) la2 1(disz@t)-kam-asz ba-hul`, "Year: Simurrum and Lullubum were destroyed for the 9th time". CDLI wiki year_names_shulgi **44b** (alternative **44a**). The following year is normally **45a**, with `mu us2-sa`, but the wiki also lists **45c**, `mu si-mu-ru-um{ki} lu-lu-bu{ki} a-ra2 9-kam ba-hul`, without us2-sa. Thus a Šulgi 45 dating cannot be entirely excluded; the presence of u3 and the subtractive numeral match 44b more closely. I follow CDLI Šulgi.44.12d.17 = **2049 BC (MC)**.
+Rev. 6 `iti diri sze-sag11-ku5`: diri "extra, intercalary" (ORACC; CDLI wiki ur_iii_calendars), repeating Drehem month 12, in agreement with CDLI 12d.
+
+The photo shows eight lines on the obverse and a blank band with a modern label between the delivery heading and the date on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P123586 — OIP 115, 356
+- CDLI: https://cdli.earth/artifacts/123586 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/123586)
+- One-line description: Drehem transfer of 4,758 sheep and goats from Nasa to Šu-Idim; Šulgi 48, month 10.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: OIM A05072 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: 36.0 x 34.0 x 18.0 mm (H x W x T)
+- Date (CDLI): Šulgi.48.10.00
+- Publications: OIP 115 356 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P123586/P123586.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+411 female lambs, 1,790 sheep, 2,151 female kids, 406 goats:, Šu-Idim, took charge, From Nasa, they were disbursed, Month: Ezem-ana (Drehem month 10), Year: Harši and Kimaš were destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P123586 = OIP 115, 356 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 6(gesz2) 5(u) 1(disz) kir11 
+2. 2(gesz'u) 9(gesz2) 5(u) udu 
+3. 3(gesz'u) 5(gesz2) 5(u) 1(disz) {munus}asz2-gar3 
+4. 6(gesz2) 4(u) 6(disz) masz2 
+5. szu-{d}idim 
+# idim = asz.asz@inv 
+@reverse 
+1. i3-dab5 
+2. ki na-sa6-ta 
+3. ba-zi 
+$ blank space 
+4. iti ezem-an-na 
+5. mu ha-ar-szi{ki} u3 ki-masz{ki} ba-hul
+```
+
+### Tentative translation
+```
+Obv. 1. 411 female lambs,
+2. 1,790 sheep,
+3. 2,151 female kids,
+4. 406 (male) goats:
+5. Šu-Idim
+Rev. 1. took charge (of them).
+2. From Nasa
+3. they were disbursed.
+4. Month: Ezem-ana (Drehem month 10).
+5. Year: Harši and Kimaš were destroyed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P123586.html). CDLI links BDTNS 046572; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: kir11 "female lamb", {munus}asz2-gar3 "female kid" (ePSD2); udu "sheep", masz2 "goat" (ORACC). Because masz2 stands opposite female kids, I render it "(male) goats".
+Obv. 5: CDLI comments that idim is written asz.asz@inv; ORACC leaves the name partly unanalyzed as Šu.AN.BAD. I follow CDLI's reading Šu-Idim. i3-dab5 "took charge of"; ki ... -ta "from"; ba-zi "disbursed" (formulae.md).
+
+**Arithmetic.** Ur III Drehem; sexagesimal animal counts (metrology.md): gesz'u = 600, gesz2 = 60, u = 10, disz = 1.
+- Obv. 1: 6 × 60 + 50 + 1 = **411**.
+- Obv. 2: 2 × 600 + 9 × 60 + 50 = **1,790**.
+- Obv. 3: 3 × 600 + 5 × 60 + 50 + 1 = **2,151**.
+- Obv. 4: 6 × 60 + 40 + 6 = **406**.
+- Sheep: 411 + 1,790 = **2,201**; goats: 2,151 + 406 = **2,557**. Grand total **4,758 animals**. No total is written.
+
+**Date.** Rev. 5 reads in full `mu ha-ar-szi{ki} u3 ki-masz{ki} ba-hul`, "Year: Harši and Kimaš were destroyed". Short form of CDLI wiki year_names_shulgi **48b**; alternatives are **48a**, **48c** and **48d**. Šulgi **27b** mentions Harši alone, and Amar-Suen **1b** prefixes `mu us2-sa` to the same pair of places. Agrees with CDLI Šulgi.48.10.00 = **2045 BC (MC)**. Rev. 4 ezem-an-na = Drehem **month 10** (year-names.md). No day is written.
+
+The photo shows damage to the top edge of the obverse and cracks on the right side; the reverse is comparatively clear. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P290503 — BPOA 07, 2353
+- CDLI: https://cdli.earth/artifacts/290503 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/290503)
+- One-line description: Umma receipt by the scribe Umani of pottery vessels for the kitchen during the bala duty; Šulgi 48.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: NBC 03585 (Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 55.0 x 46.0 x 20.0 mm (H x W x T)
+- Date (CDLI): Šulgi.48.12.00
+- Publications: CBCY 3 p. 160, NBC 03585 (citation); BPOA 7 2353 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P290503/P290503.jpg, /workspace/sumerian-tablets/batch18/P290503/P290503_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+4 suhur-du vessels, 2 large gir-jars, 4 large cooking bowls, 14 small sila-vessels, 22 sila-vessels pu2 HI-sar, 4 hand-washing vessels, 26 sila-vessels for regular offerings, 40 small zahar-vessels, 1 vessel in the shape of a gamgam bird:, vessels of the kitchen, during the bala duty, from Duga-mu, Umani received, Month: Dumuzi (Umma month 12), Year: Harši Kimaš were destroyed, 4 vessels, scribe, son of Ur-gigir.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P290503 = BPOA 7, 2353 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(disz) dug suhur-du3 
+2. 2(disz) dug gir13 gal 
+3. 4(disz) dug udul2 gal 
+4. 1(u) 4(disz) dug sila3 banda3{da} 
+5. 2(u) 2(disz) dug sila3 pu2 HI-sar 
+6. 4(disz) dug nig2-a-<szu>-di 
+7. 2(u) 6(disz) dug sila3 sa2-du11 
+@reverse 
+1. 4(u) dug sila3 za3!-ha-ar 
+2. 1(disz) dug gam-gam 
+3. dug e2-muhaldim sza3 bala-a 
+4. ki du10-ga-mu-ta 
+5. u3-ma-ni szu ba-ti 
+6. iti {d}dumu-zi 
+7. mu ha-ar-szi{ki} ki-masz{ki} ba-hul 
+8. 4(disz) dug 
+@seal 1 
+1. u3-ma-ni 
+2. dub-sar 
+3. dumu ur-{gesz}gigir
+```
+
+### Tentative translation
+```
+Obv. 1. 4 suhur-du vessels,
+2. 2 large gir-jars,
+3. 4 large cooking bowls,
+4. 14 small sila-vessels,
+5. 22 sila-vessels (designated) pu2 HI-sar,
+6. 4 hand-washing (?) vessels,
+7. 26 sila-vessels for regular offerings,
+Rev. 1. 40 small zahar-vessels,
+2. 1 vessel in the shape of a gamgam bird:
+3. vessels of the kitchen, during the bala duty;
+4. from Duga-mu,
+5. Umani received (them).
+6. Month: Dumuzi (Umma month 12).
+7. Year: Harši (and) Kimaš were destroyed.
+8. 4 vessels.
+Seal 1. Umani,
+2. scribe,
+3. son of Ur-gigir.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P290503.html). CDLI links BDTNS 076705; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: dug "clay pot, vessel" (ORACC). Obv. 1 suhur-du3 has no ORACC lemma here; ePSD2 lists a vessel sahar written suḫur, among other spellings, but this does not establish the meaning of suhur-du3 [not verified]. gir gal "large jar"; udul2 = utul "tureen, large bowl"; banda3 "junior", here "small" with a vessel (ORACC); sa2-du11 "regular offerings" (ORACC).
+Obv. 5: ORACC reads pu "fruit orchard" and hiz "a vegetable, lettuce". How these describe a vessel is unclear, so the designation is left untranslated (Low).
+Obv. 6: CDLI restores <szu>; ePSD2 niŋašudi "a vessel". The elements a "water" and szu "hand" suggest a vessel for washing hands [not verified].
+Rev. 1: CDLI marks za3 as an editorial correction (za3!); ePSD2 sila zahar "a small earthenware container". Rev. 2: gamgam, ORACC "vessel in the form of a gamgam bird".
+Rev. 3: e2-muhaldim "kitchen"; sza3 bala-a "within/during the bala", the rotating provincial duty (cf. formulae.md). ORACC gives bala its general verbal sense "to turn". The seal identifies the recipient Umani as a scribe, son of Ur-gigir.
+
+**Arithmetic.** Ur III Umma; the initial numbers count vessels, not volumes of contents. The word sila3 here follows dug and describes the type of vessel (ORACC sila "a vessel of one sila capacity"); a sila3 is ≈ 1 l (metrology.md), but the actual capacity of each type is not established.
+- Obverse: 4 + 2 + 4 + 14 + 22 + 4 + 26 = **76**.
+- Reverse items: 40 + 1 = **41**.
+- Sum of the inventory: **117 vessels**.
+- Rev. 8 adds an isolated **4 dug** after the year name. It is not the total; it may record an additional or replacement group [not verified]. Including it gives 121.
+
+**Date.** Rev. 7 reads in full `mu ha-ar-szi{ki} ki-masz{ki} ba-hul`, "Year: Harši (and) Kimaš were destroyed". Short form of CDLI wiki year_names_shulgi **48b** (alternatives 48a, 48c, 48d); Amar-Suen **1b** prefixes `mu us2-sa`. Agrees with CDLI Šulgi.48.12.00 = **2045 BC (MC)**. Rev. 6 iti {d}dumu-zi = Umma **month 12** (year-names.md).
+
+The photo shows heavy seal impressions over both faces and four short vertical wedges after the date on the reverse, consistent with Rev. 8. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P201201 — Princeton 2, 203
+- CDLI: https://cdli.earth/artifacts/201201 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/201201)
+- One-line description: Broken Umma account of groats and bran as fodder for fattened oxen over 62 days; Šu-Suen 5.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: PTS 0994 (Princeton Theological Seminary, Princeton, New Jersey, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.05.12.00 (us2 year)
+- Publications: Princeton 2 203 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P201201/P201201.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 good fattened ox, its fodder for 62 days:, 6⅔ sila of ordinary groats each, 1 ban of good bran each, 1 ban of ordinary bran each, Fattened ox, their fodder for 62 days:, 4 sila of ordinary groats each …, … for/until …, its ordinary groats: 3 gur 2 ban, its good bran: 1 gur, its ordinary bran: 3 gur, Fodder of fattened oxen, Month: Dumuzi (Umma month 12), Year after the year: Šu-Suen, the king, built the Amorite wall.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P201201 = Princeton 2, 203 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) gu4 niga saga sza3-gal u4 1(gesz2) 2(disz)-bi 
+2. 6(disz) 2/3(disz) sila3 nig2-ar3-ra du-ta 
+3. 1(ban2) duh saga-ta 
+4. 1(ban2) duh du-ta 
+5. gu4 niga sza3-gal u4 1(gesz2) 2(disz)-bi 
+6. 4(disz) sila3 nig2-ar3-ra du-ta [...] 
+@reverse 
+1. [...]-sze3 
+2. nig2-ar3-ra du-bi 3(asz) 2(ban2) gur 
+3. duh saga-bi 1(disz) gur 
+4. duh du-bi 3(disz) gur 
+5. sza3-gal gu4 niga 
+6. iti {d}dumu-zi 
+7. mu us2-sa {d}szu-{d}suen lugal-e bad3 mar-tu mu-du3
+```
+
+### Tentative translation
+```
+Obv. 1. 1 good fattened ox, its fodder for 62 days:
+2. 6⅔ sila of ordinary groats each (day);
+3. 1 ban of good bran each (day);
+4. 1 ban of ordinary bran each (day).
+5. Fattened ox(en), their fodder for 62 days:
+6. 4 sila of ordinary groats each (day) […]
+Rev. 1. […] for/until […]
+2. its ordinary groats: 3 gur 2 ban;
+3. its good bran: 1 gur;
+4. its ordinary bran: 3 gur.
+5. Fodder of fattened oxen.
+6. Month: Dumuzi (Umma month 12).
+7. Year after the year: Šu-Suen, the king, built the Amorite wall.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P201201.html). CDLI links BDTNS 061234; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: gu4 "ox", niga "fattened", sza3-gal "fodder" (ORACC); nig2-ar3-ra "groats" (ePSD2 niŋara; Attinger 2023 "crushed grain, gruel"); duh "bran" (ePSD2). Saga and du distinguish good and ordinary grades; ORACC's glosses "rare" and "to go" are inappropriate in this context. The distributive -ta gives the daily rate.
+Obv. 5 omits the numeral, which is presumably not a loss since CDLI marks no damage at the start; how many oxen belonged to the second group is unknown. The end of obv. 6 and most of rev. 1 are lost.
+
+**Arithmetic.** Ur III Umma capacity system (metrology.md): 10 sila3 = 1 ban2, 300 sila3 = 1 gur. Days: 1(gesz2) + 2(disz) = **62**, twice.
+- First ox, 62 days: groats 62 × 6⅔ = **413⅓ sila3**; good bran 62 × 10 = **620 sila3**; ordinary bran **620 sila3**.
+- Second group, per ox: groats 62 × 4 = **248 sila3**.
+- Written totals: Rev. 2: 3(asz) + 2(ban2) = **920 sila3**; Rev. 3: **1 gur = 300 sila3**; Rev. 4: **3 gur = 900 sila3**. Rev. 3-4 use disz before gur; I read them as gur counts as written.
+The preserved rates multiplied by 62 do **not** reproduce the written totals. The good bran total of 300 sila3 equals 30 days at 1 ban2 per day, but that observation does not explain the other totals. Because part of the tablet is lost, the discrepancy cannot be resolved.
+
+**Date.** Rev. 7 reads in full `mu us2-sa {d}szu-{d}suen lugal-e bad3 mar-tu mu-du3`, "Year after the year: Šu-Suen, the king, built the Amorite wall". CDLI wiki year_names_shu-suen **5** (no variant letter); the preceding year **4b** names the building of the wall itself, and **6a** is the second year after it. Agrees with CDLI Šū-Suen.05.12.00 (us2 year) = **2031 BC (MC)**. Rev. 6 iti {d}dumu-zi = Umma **month 12** (year-names.md).
+
+The photo shows that the lower edge of the obverse is broken off, matching the losses at the end of the obverse and the start of the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P103574 — AUCT 1, 729
+- CDLI: https://cdli.earth/artifacts/103574 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/103574)
+- One-line description: Short Umma note of 90 sila of heaped barley from A-ninga on the second day; Umma month 8, no year.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: AUAM 73.1660 (Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.08.00
+- Publications: AUCT 1 729 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P103574/P103574.jpg, /workspace/sumerian-tablets/batch18/P103574/P103574_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 barig 3 ban of heaped barley, the 2nd day, from A-ninga, Month: E-iti-6 (Umma month 8).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P103574 = AUCT 1, 729 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(barig) 3(ban2) sze du8 u4 2(disz)-kam 
+2. a2-nin-ga2-ta 
+@reverse 
+$ blank space 
+1. iti e2-iti-6(disz)
+```
+
+### Tentative translation
+```
+Obv. 1. 1 barig 3 ban of heaped barley, the 2nd day;
+2. from A-ninga.
+Rev. 1. Month: E-iti-6 (Umma month 8).
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P103574.html). CDLI links BDTNS 027171; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sze "barley" (ORACC). ORACC lemmatizes du8 as du "to spread"; Attinger 2023, s.v. du₈, gives the specific phrase še du₈ "to heap up, pile up barley". I follow Attinger, while noting that both describe loose barley arranged for storage or processing. u4 2(disz)-kam "the 2nd day".
+Obv. 2: a2-nin-ga2-ta, ablative -ta, "from A-ninga". The usual ki ... -ta "from (a person)" has no ki here, but a2-nin-ga2-ta occurs frequently at Umma in ORACC, including with ki (e.g. AAICAB 1/1). ORACC treats it as a personal name. No recipient or finite verb is written.
+
+**Arithmetic.** Ur III Umma capacity system (metrology.md): 1 barig = 6 ban2 = 60 sila3; 1 ban2 = 10 sila3. Obv. 1: 1(barig) + 3(ban2) = **9 ban2 = 90 sila3** (≈ 90 l). No other quantity.
+
+**Date.** Rev. 1 `iti e2-iti-6(disz)` = Umma **month 8** (CDLI Ur III Month Names table, refs/ur3months.html; year-names.md), agreeing with CDLI 00.00.08.00. No year name is written, so the note cannot be dated more precisely than Ur III (ca. 2100-2000 BC, CDLI, MC).
+
+The small tablet's photo is somewhat blurred at the edges; the reverse is mostly blank above the month line. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P124991 — OrSP 47-49, 102
+- CDLI: https://cdli.earth/artifacts/124991 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124991)
+- One-line description: Drehem delivery of ten animals, property of the messenger Beli-ili, taken in charge by Abba-saga; Amar-Suen 7.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: VAT 06956 (Vorderasiatisches Museum, Berlin, Germany)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.07.02.00
+- Publications: ASJ 18, p.103-168 p. 106 no. 4 (history); OrSP 47-49 102 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P124991/P124991.jpg, /workspace/sumerian-tablets/batch18/P124991/P124991_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 aslum sheep, 4 aslum lambs, 2 aslum breeding lambs, 1 ewe, 1 suckling lamb, 1 female kid:, property of Beli-ili, the messenger, via Libur-Šulgi, the messenger, 10:, the foreclosed estate, delivery, Abba-saga took charge, Month: Ses-dagu (Drehem month 2), Year: Huhunuri was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124991 = OrSP 47-49, 102 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) udu a-lum 
+2. 4(disz) sila4 a-lum 
+3. 2(disz) sila4 a-lum gesz-du3 
+4. 1(disz) u8 
+5. 1(disz) sila4 ga 
+6. 1(disz) {munus}asz2-gar3 
+7. nig2-gur11 be-li2-i3-li2 ra2-gaba 
+8. giri3 li-bur-{d}szul-gi ra2-gaba 
+$ 1 line blank 
+@reverse 
+1. 1(u) 
+2. e2-du6-la 
+3. mu-kux(DU) 
+4. ab-ba-sa6-ga i3-dab5 
+5. iti zahx(SZESZ)-da-gu7
+6. mu hu-uh2-nu-ri{ki} ba-hul
+```
+
+### Tentative translation
+```
+Obv. 1. 1 aslum sheep,
+2. 4 aslum lambs,
+3. 2 aslum breeding lambs,
+4. 1 ewe,
+5. 1 suckling lamb,
+6. 1 female kid:
+7. property of Beli-ili, the messenger;
+8. via Libur-Šulgi, the messenger.
+Rev. 1. 10:
+2. (of) the foreclosed estate;
+3. delivery.
+4. Abba-saga took charge (of them).
+5. Month: Ses-dagu (Drehem month 2).
+6. Year: Huhunuri was destroyed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P124991.html). CDLI links BDTNS 007160 and lists ASJ 18, p. 106 no. 4; neither was consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ORACC aslum "a sheep"; gesz-du3 "breeding stock"; u8 "ewe"; sila4 ga, literally "milk lamb", i.e. suckling lamb; {munus}asz2-gar3 "female kid"; nig2-gur11 "property"; ra2-gaba "rider, messenger"; giri3 "via"; mu-kux(DU) "delivery"; i3-dab5 "took charge of" (ORACC; formulae.md).
+**Scholarship:** ePSD2 gives aslum simply as "a sheep"; CAD A/1, as recorded in the batch 4 review (reviews/batch4.md), takes A.LUM with Akkadian *alu*, "a fine breed of sheep". Following lexicon.md, I leave "aslum" untranslated.
+Rev. 2: e2-du6-la, ePSD2 edula "foreclosed estate". The relation of this line to the owner's property in obv. 7 is not explicit; the animals may have been delivered as property of such an estate (Medium).
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md). Obverse: 1 + 4 + 2 + 1 + 1 + 1 = **10 animals**. Rev. 1: 1(u) = **10**. Agrees. Of these, 1 + 4 + 2 = **7** are aslum animals.
+
+**Date.** Rev. 6 reads in full `mu hu-uh2-nu-ri{ki} ba-hul`, "Year: Huhunuri was destroyed". Short form of CDLI wiki amar-suen_year-names **7b** (alternative **7a**); **8a** adds `mu us2-sa`. Rev. 5 `iti zahx(SZESZ)-da-gu7` is the Drehem month written in year-names.md and CDLI wiki as szeš/ses-da-gu7 ("Piglet Feast", CDLI wiki ur_iii_calendars) = Drehem **month 2**. Agrees with CDLI Amar-Suen.07.02.00 = **2038 BC (MC)**. No day is written.
+
+The photo shows clear lines on the obverse, with several short entries leaving the rest of their lines empty. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P121024 — NATN 326
+- CDLI: https://cdli.earth/artifacts/121024 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/121024)
+- One-line description: Nippur record of an interest-free loan of one gur of barley to Šu-Dagan, before three witnesses; Šu-Suen 9.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Administrative
+- Museum no.: CBS 10011 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.09.10.00 (Reichskalender)
+- Publications: NATN 326 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P121024/P121024.jpg, /workspace/sumerian-tablets/batch18/P121024/P121024_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 4, plain random draw (seed 2026422818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+1 gur of barley, bearing no interest:, from Azida, Šu-Dagan, received, Before Puzur-Mama, the mayor, before Šu-Iškur, before Ur-Šulpae, Month: Ezem-mah (imperial calendar month 10), Year: Šu-Suen, king of Ur, built the temple of Šara Umma.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P121024 = NATN 326 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(asz) sze gur 
+2. masz2 nu-tuku 
+3. ki a2-zi-da-ta 
+4. szu-{d}da-gan 
+5. szu ba-ti 
+@reverse 
+1. igi puzur4-ma-ma ha-za-num2-sze3 
+2. igi szu-{d}iszkur 
+3. igi ur-{d}szul-pa-e3 
+4. iti ezem-mah 
+5. mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 e2 {d}szara2 umma{ki} mu-du3
+```
+
+### Tentative translation
+```
+Obv. 1. 1 gur of barley,
+2. bearing no interest:
+3. from Azida,
+4. Šu-Dagan
+5. received (it).
+Rev. 1. Before Puzur-Mama, the mayor;
+2. before Šu-Iškur;
+3. before Ur-Šulpae.
+4. Month: Ezem-mah (imperial calendar month 10).
+5. Year: Šu-Suen, king of Ur, built the temple of Šara (in) Umma.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P121024.html). CDLI links BDTNS 025201; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sze "barley"; masz2 nu-tuku, ORACC maš "interest" + negated tuku "to have", hence an interest-free loan (cf. formulae.md, loans). ki ... -ta "from"; szu ba-ti "received" (formulae.md).
+Rev. 1-3: igi ... -sze3 and bare igi introduce witnesses (formulae.md). The terminative -sze3 is written only after the first witness but may govern all three. ha-za-num2 "mayor; royal representative in local administration" (ePSD2 hazanum).
+
+**Arithmetic.** Ur III Nippur capacity system (metrology.md): 1(asz) = **1 gur = 300 sila3** (≈ 300 l). Only one quantity; three witnesses.
+
+**Date.** Rev. 5 reads in full `mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 e2 {d}szara2 umma{ki} mu-du3`, "Year: Šu-Suen, king of Ur, built the temple of Šara (in) Umma". CDLI wiki year_names_shu-suen **9b**, which has the fuller locative `umma{ki}-ka`; alternative **9a** refers to Enlil and Ninlil's boat. Ibbi-Suen **1a** describes the same building work under Ibbi-Suen's name, but this tablet names Šu-Suen. Agrees with CDLI Šū-Suen.09.10.00 = **2027 BC (MC)**.
+Rev. 4 ezem-mah: CDLI identifies the **Reichskalender** (imperial calendar), month **10**, consistent with the shift of Drehem months after the Šu-Suen reform (year-names.md; ezem-mah was month 9 earlier). No day is written.
+
+The photo shows a pale, well-preserved tablet with some text running onto the right edge and hairline surface cracks. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P113847 — MVN 03, 287
+- CDLI: https://cdli.earth/artifacts/113847 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/113847)
+- One-line description: Girsu receipt by Lu-dingira of 80 gur of barley from a field, received from Lugal-sukkal; Šu-Suen 8.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: FLP 0964 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.08.09.00
+- Publications: MVN 3 287 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P113847/P113847.jpg, /workspace/sumerian-tablets/batch18/P113847/P113847_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+80 gur of barley, from the field KAM-gi-saga, from Lugal-sukkal, on account of Lugal-kuzu, Lu-dingira, received, Via Lugal-Utu and Lu-Utu, the leatherworker, Month: Mu-šudu (Girsu month 9), Year: Šu-Suen, king of Ur, made the magnificent barge for Enlil Ninlil.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P113847 = MVN 03, 287 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(gesz2) 2(u) sze gur 
+2. a-sza3 KAM-gi-sa6-ga-ta 
+3. ki lugal-sukkal-ta 
+4. mu lugal-ku3-zu-sze3 
+5. lu2-dingir-ra 
+6. szu ba-ti 
+@reverse 
+1. giri3 lugal-{d}utu u3 lu2-{d}utu aszgab#? 
+2. iti mu-szu-du7 
+3. mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma2-gur8-mah {d}en-lil2 {d}nin-[lil2-ra?] mu-ne-dim2#
+```
+
+### Tentative translation
+```
+Obv. 1. 80 gur of barley,
+2. from the field KAM-gi-saga,
+3. from Lugal-sukkal,
+4. on account of Lugal-kuzu,
+5. Lu-dingira
+6. received.
+Rev. 1. Via Lugal-Utu and Lu-Utu, the leatherworker (?).
+2. Month: Mu-šudu (Girsu month 9).
+3. Year: Šu-Suen, king of Ur, made the magnificent barge [for] Enlil (and) Nin[lil].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P113847.html). CDLI links BDTNS 018230; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: a-sza3 "field"; both obv. 2 and obv. 3 end in ablative -ta, giving the place and the person from which the barley came. CDLI leaves the first sign of the field name as KAM; ORACC reads Du₁₀.ge.sa₆.ga. I retain CDLI's sign without changing the text.
+Obv. 4: mu ... -sze3 "on account of, on behalf of"; ORACC here gives mu "name". szu ba-ti "received"; giri3 "via" (formulae.md).
+Rev. 1: aszgab "leatherworker" (ePSD2 ašgab); the sign is marked damaged and uncertain by CDLI. ORACC instead tags it as a personal name Lu₂.lu₂. Following its position after the second name, I take it as Lu-Utu's profession; it could also apply to both men.
+
+**Arithmetic.** Ur III Girsu capacity system (metrology.md). Obv. 1: 1(gesz2) + 2(u) = 60 + 20 = **80 gur**. 80 × 300 = **24,000 sila3** (≈ 24,000 l). No other quantity.
+
+**Date.** Rev. 3 reads in full `mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma2-gur8-mah {d}en-lil2 {d}nin-[lil2-ra?] mu-ne-dim2#`, "Year: Šu-Suen, king of Ur, made the magnificent barge for Enlil (and) Ninlil". CDLI wiki year_names_shu-suen **8b**; alternative **8a** refers to the year after Zabšali; **9a** prefixes `mu us2-sa`. Agrees with CDLI Šū-Suen.08.09.00 = **2028 BC (MC)**. Rev. 2 mu-szu-du7 = Girsu **month 9** (CDLI Ur III Month Names table, refs/ur3months.html).
+
+The photo shows the beginning of the obverse with a large vertical wedge typical of 60, and the year name continuing across several ruled lines on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P143081 — MVN 20, 148
+- CDLI: https://cdli.earth/artifacts/143081 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/143081)
+- One-line description: Umma sealed record of four gur of sig15-flour from Adu, sealed by the cook Gursan; Amar-Suen 7.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: Erm 07471 (State Hermitage Museum, St. Petersburg, Russian Federation)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.07.08.25
+- Publications: MVN 20 148 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P143081/P143081.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+4 gur of sig15-flour, from Adu, sealed document of Gursan, Month: E-iti-6 (Umma month 8), the 25th day, Year: Hu<nu>ri was destroyed, son of Dulabi.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P143081 = MVN 20, 148 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(asz) zi3 sig15 gur 
+2. ki a-du-ta 
+3. kiszib3 gur4-sa3-an 
+4. iti e2-iti-6(disz) 
+5. u4 2(u) 5(disz@t)-kam 
+@reverse 
+$ blank space 
+1. mu hu-hu-<nu>-ri{ki} ba-hul 
+@seal 1 
+1. gur8-sa3-an muhaldim# 
+2. dumu du-la-bi
+```
+
+### Tentative translation
+```
+Obv. 1. 4 gur of sig15-flour,
+2. from Adu;
+3. sealed document of Gursan.
+4. Month: E-iti-6 (Umma month 8),
+5. the 25th day.
+Rev. 1. Year: Hu<nu>ri was destroyed.
+Seal 1. Gursan, the cook,
+2. son of Dulabi.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P143081.html). CDLI links BDTNS 044960; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: zi3 sig15 = ePSD2 zidsig "a type of flour"; the specific grade is not defined there, so I retain sig15. ki ... -ta "from"; kiszib3 "sealed document" (formulae.md). No verb is written.
+The seal spells the recipient's name gur8-sa3-an, against gur4-sa3-an in obv. 3. ORACC normalizes both as Gurzan; the seal identifies him as a muhaldim "cook", son of Dulabi.
+
+**Arithmetic.** Ur III Umma capacity system (metrology.md): 4(asz) = **4 gur = 1,200 sila3** (≈ 1,200 l). Obv. 5: 2(u) + 5(disz@t) = **25**, with triangular unit signs.
+
+**Date.** Rev. 1 reads in full `mu hu-hu-<nu>-ri{ki} ba-hul`, "Year: Huhunuri was destroyed". CDLI restores the omitted nu; the tablet as written has hu-hu-ri. Short form of CDLI wiki amar-suen_year-names **7b** (alternative **7a**); **8a** prefixes `mu us2-sa`. Obv. 4 e2-iti-6(disz) = Umma **month 8** (year-names.md). Agrees with CDLI Amar-Suen.07.08.25 = **2038 BC (MC)**.
+
+The photo shows the sealing across most of the reverse and the year line near its upper edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P227634 — CDLI Lexical 000001, ex. 014
+- CDLI: https://cdli.earth/artifacts/227634 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/227634)
+- One-line description: Nippur school extract from Old Babylonian Ura 3, listing kinds of kids and lambs.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Lexical
+- Museum no.: CBS 10777 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: OIP 11 255 (history); MSL 8/1 82 (V26) (history)
+- Images: /workspace/sumerian-tablets/batch18/P227634/P227634.jpg, /workspace/sumerian-tablets/batch18/P227634/P227634_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Lexical**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+White kid, black kid, kid for extispicy, lamb, lamb for extispicy, lamb at the breast (an age designation), lamb for presentation, lamb as an audience gift, lamb ….
+```
+
+### Transliteration (CDLI ATF)
+```
+&P227634 = SLT 255 
+#atf: use lexical 
+@tablet 
+@obverse 
+@column 1 
+1. masz2 babbar 
+>>Q000001 149 
+2. masz2 kukku5 
+>>Q000001 150 
+3. masz2# [kin]-gi4#-[a] 
+>>Q000001 152 
+4. sila4 
+>>Q000001 153 
+5. sila4 kin-gi4-a 
+>>Q000001 154 
+6. sila4# gaba 
+>>Q000001 155 
+7. sila4 gaba-ri-a 
+>>Q000001 156 
+8. sila4 igi duh-a 
+>>Q000001 157 
+9. sila4 [...] 
+>>Q000001 158
+```
+
+### Tentative translation
+```
+Obv. i 1. (149) white kid
+2. (150) black kid
+3. (152) kid for extispicy
+4. (153) lamb
+5. (154) lamb for extispicy
+6. (155) lamb at the breast (an age designation)
+7. (156) lamb for presentation
+8. (157) lamb as an audience gift
+9. (158) lamb […]
+```
+
+### Notes / uncertain words
+Parallel source: ORACC DCCLT P227634 and the DCCLT composite Q000001 (refs/dcclt_P227634.html, refs/dcclt_Q000001.html), and CDLI composite Q000001, Old Babylonian Nippur Ura 03. CDLI lists OIP 11 255 and MSL 8/1 82 (witness V26); the printed editions were not consulted. DCCLT translates the composite entries, and I generally follow it.
+
+Glosses: masz2 "goat, kid"; in this section of the list DCCLT takes it as "kid". babbar "white". Line 2: this witness writes kukku5, while the composites normalize the same dark-colored designation as giggi2/gigi₂; the meaning "black" is the same.
+Lines 3 and 5: kin-gi4-a, DCCLT kiŋgia "a designation of an animal suitable for extispicy" (divination by examining entrails).
+Line 6: sila4 gaba, literally "lamb of the breast"; DCCLT describes it as a designation of maturity. Line 7: gabaria "an offering", DCCLT "lamb for presentation". Line 8: CDLI writes duh-a for this witness and du8-a in the composite; both use the same sign GAB. DCCLT igidu "audience gift". The CDLI readings are retained.
+This witness passes directly from composite line 150 to line 152, omitting composite line 151, masz2 su4-a "brown kid"; this is an omission in the witness's text as linked by CDLI, not a marked lacuna.
+Line 9: only sila4 survives. The composite has sila4 nim-ma "lamb born in the fall" at 158; I leave this witness unrestored.
+
+**Metrology and arithmetic.** Old Babylonian Nippur lexical list. No quantities are written; **9 entries** survive on the obverse.
+
+**Date.** No year name or CDLI date. CDLI dates the manuscript to Old Babylonian, ca. 1900-1600 BC (MC).
+
+The photo shows nine lines on the obverse and faint marks on the reverse. CDLI comments that the reverse may contain random practice signs; those marks are not transcribed in the ATF. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P235017 — KM 89264
+- CDLI: https://cdli.earth/artifacts/235017 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/235017)
+- One-line description: Drehem disbursement of a fattened ox for the lustration rite of Nintinuga at Nippur; Šu-Suen 2.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: KM 89264 (Kelsey Museum of Archaeology, University of Michigan, Ann Arbor, Michigan, USA)
+- Dimensions: 42.0 x 40.0 x None mm (H x W x T)
+- Date (CDLI): Šū-Suen.02.11.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch18/P235017/P235017.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 fattened ox:, lustration rite, of Nintinuga, Atu, the cup-bearer, was the commissioner, Day 2 …, In Nippur, From Ahu-Wer, it was disbursed, Month: Ezem-Mekigal (Drehem month 11), Year: the boat of Enki was caulked, mighty king, king of Ur, king of the four quarters of the world:, Ur-Šulpae, scribe, son of Ur-Haya, is your servant.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P235017 = KM 89264 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) gu4 niga 
+2. a-tu5-a 
+3. {d}nin-ti2-ug5-ga 
+4. a-tu# sagi maszkim# 
+5. u4 2(disz) x 
+6. sza3 nibru{ki} 
+@reverse 
+1. [ki] a#-hu-we#-er#-ta 
+2. ba#-zi 
+$ blank space 
+# seal impression 
+3. iti ezem#-me-ki-gal2 
+4. mu ma2 {d}en-ki ba-du8 
+@seal 1 
+1. [{d}]szu-{d}[suen] 
+2. lugal# kal-[ga] 
+3. lugal# uri5[{ki}-ma] 
+4. lugal# an-ub-[da limmu2-ba]
+5. ur-{d}[szul]-pa#-e3# 
+6. dub-sar 
+7. dumu ur-[{d}ha-ia3] 
+8. [ARAD2-zu]
+```
+
+### Tentative translation
+```
+Obv. 1. 1 fattened ox:
+2. lustration rite
+3. of Nintinuga.
+4. Atu, the cup-bearer, was the commissioner.
+5. Day 2 […]
+6. In Nippur.
+Rev. 1. [From] Ahu-Wer
+2. it was disbursed.
+3. Month: Ezem-Mekigal (Drehem month 11).
+4. Year: the boat of Enki was caulked.
+Seal 1. Šu-[Suen],
+2. mighty king,
+3. king of Ur,
+4. king of the [four] quarter[s of the world]:
+5. Ur-[Šul]pae,
+6. scribe,
+7. son of Ur-[Haya],
+8. [is your servant].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P235017.html). CDLI links BDTNS 168141 and lists no publication; BDTNS was not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: gu4 niga "fattened ox" (ORACC). a-tu5-a "lustration rite"; ePSD2 also records atua as "a priest". An animal issued in connection with a goddess fits a ritual occasion better (Medium). ORACC reads the goddess's name as Nintinuga; CDLI writes {d}nin-ti2-ug5-ga.
+Obv. 4: a-tu, followed by sagi "cup-bearer" and maszkim "commissioner", is the personal name Atu, as on P135110; ORACC again glosses it as atu "doorkeeper?". Obv. 5 ends in an unreadable sign, probably the ordinal ending -kam [not verified]. Rev. 1-2: [ki] ... -ta "from"; ba-zi "disbursed" (formulae.md).
+The seal belongs to Ur-Šulpae, scribe, servant of Šu-Suen; most of the royal and patronymic names are restored by CDLI. The seal owner is not otherwise named in the body of the text.
+
+**Arithmetic.** Ur III Drehem; discrete animal count (metrology.md). **1** ox. Obv. 5: day **2**.
+
+**Date.** Rev. 4 reads in full `mu ma2 {d}en-ki ba-du8`, "Year: the boat of Enki was caulked". Short form of CDLI wiki year_names_shu-suen **2b** (alternative **2a**); **3a** prefixes `mu us2-sa`. See year-names.md on this short form. The seal naming Šu-Suen supports assignment to his reign. Agrees with CDLI Šū-Suen.02.11.00 = **2034 BC (MC)**. Rev. 3 ezem-me-ki-gal2 = Drehem **month 11** before the Šu-Suen 3 reform (year-names.md).
+
+The photo shows a dark tablet heavily covered by seal impressions, consistent with the damaged readings in the ATF. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P127254 — Princeton 1, 565
+- CDLI: https://cdli.earth/artifacts/127254 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/127254)
+- One-line description: Umma sealed record of 2⅔ minas of silver as a gift payment for the Ezem-mah festival; Šulgi 43.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: PTS 0559 (Princeton Theological Seminary, Princeton, New Jersey, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.43.00.00
+- Publications: Princeton 1 565 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P127254/P127254.jpg, /workspace/sumerian-tablets/batch18/P127254/P127254_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+2⅔ minas of silver, gift-payment, the Ezem-mah festival, from Ur-Dumuzida, sealed document of Akalla, Year: the en-priestess of Nanna was chosen by omens, scribe, son of Ur-nigar, the livestock manager.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P127254 = Princeton 1, 565 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(disz) 2/3(disz) ma-na ku3-babbar 
+2. masz-da-re6-a 
+3. ezem-mah 
+4. ki ur-{d}dumu-zi-da-ta 
+5. kiszib3 a-kal-la 
+@reverse 
+$ seal impression 
+1. mu en {d}nanna masz-e i3-pa3 
+@seal 1 
+1. a-kal-la 
+2. dub-sar 
+3. dumu ur-nigar{gar} 
+4. szusz3
+```
+
+### Tentative translation
+```
+Obv. 1. 2⅔ minas of silver,
+2. gift-payment
+3. (for) the Ezem-mah festival;
+4. from Ur-Dumuzida;
+5. sealed document of Akalla.
+Rev. 1. Year: the en-priestess of Nanna was chosen by omens.
+Seal 1. Akalla,
+2. scribe,
+3. son of Ur-nigar,
+4. the livestock manager.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P127254.html). CDLI links BDTNS 033497; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: ku3-babbar "silver" (ORACC). masz-da-re6-a: ePSD2 mašdarea "a payment"; Attinger 2023, s.v. maš₂-da-ri-a, explains it literally as "led kid", a gift offered to a king or member of the royal family, and also a tax. I combine these as "gift-payment".
+Obv. 3 ezem-mah lacks the word iti, so I take it as the festival for which the payment was made, rather than necessarily a month date (Medium). CDLI likewise gives no month.
+ki ... -ta "from"; kiszib3 "sealed document" (formulae.md). Seal: Akalla, scribe, son of Ur-nigar; szusz3 is livestock manager/equerry (Attinger 2023, s.v. šuš₃; ePSD2 kuš). The title most likely refers to the father, but could refer to Akalla.
+
+**Arithmetic.** Ur III Umma weight system (metrology.md): 1 ma-na = 60 gin2 ≈ 500 g. Obv. 1: 2(disz) + 2/3(disz) = **2⅔ ma-na = 160 gin2** (≈ 1.33 kg). No other quantity.
+
+**Date.** Rev. 1 reads in full `mu en {d}nanna masz-e i3-pa3`, "Year: the en-priestess of Nanna was chosen by omens". Short form of CDLI wiki year_names_shulgi **43b** (alternative **43a**); **44a** prefixes `mu us2-sa`. Amar-Suen **4c** has similar wording but names Enmahgalanna. This tablet uses masz-e without a priestess's name, like the first spelling in Šulgi 43b. I follow CDLI Šulgi.43 = **2050 BC (MC)**. ORACC glosses masz-e as "goat"; in this year name it refers to selection by omens, as the CDLI wiki translates it.
+
+The photo shows seal impressions over both faces, with the year line visible across the lower reverse. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P111976 — JCS 23, 112 18
+- CDLI: https://cdli.earth/artifacts/111976 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/111976)
+- One-line description: Drehem record of ten newborn suckling animals taken in charge by Šulgi-ayamu; Amar-Suen 1, month 12, day 29.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: SM 1995.03.064 (Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.01.12.19
+- Publications: JCS 23, p.95-115 p. 112 18 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P111976/P111976.jpg, /workspace/sumerian-tablets/batch18/P111976/P111976_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+1 suckling calf, 3 suckling lambs, 3 suckling female lambs, 3 suckling kids:, newborns, The 29th day, Šulgi-ayamu took charge, Month: Še-sagku (Drehem month 12), Year: Amar-Suen king.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P111976 = JCS 23, 112 18 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) amar gu4 ga 
+2. 3(disz) sila4 ga 
+3. 3(disz) kir11 ga 
+4. 3(disz) masz2 ga 
+5. u3-tu-da 
+@reverse 
+1. u4 3(u) la2 1(disz)-kam 
+2. {d}szul-gi-a-a-mu i3-dab5 
+3. iti sze-sag11-ku5 
+4. mu {d}amar-{d}suen lugal 
+@left 
+1. 1(u)
+```
+
+### Tentative translation
+```
+Obv. 1. 1 suckling calf,
+2. 3 suckling lambs,
+3. 3 suckling female lambs,
+4. 3 suckling kids:
+5. newborns.
+Rev. 1. The 29th day (30 less 1).
+2. Šulgi-ayamu took charge (of them).
+3. Month: Še-sagku (Drehem month 12).
+4. Year: Amar-Suen (became) king.
+Left edge 1. 10.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P111976.html). CDLI links BDTNS 015980; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: amar gu4 "calf"; sila4 "lamb"; kir11 "female lamb"; masz2 "goat, kid" (ORACC). Each is followed by ga "milk", here "suckling". Obv. 5 u3-tu-da "newborn, offspring" (ePSD2 utuda) classifies all four entries. i3-dab5 "took charge of" (formulae.md). No source person is named.
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md). 1 + 3 + 3 + 3 = **10**. Left edge: 1(u) = **10**. Agrees. Rev. 1: 3(u) la2 1(disz) = 30 − 1 = **29**.
+
+**Date.** Rev. 4 reads in full `mu {d}amar-{d}suen lugal`, "Year: Amar-Suen (became) king". CDLI wiki amar-suen_year-names **1a**; alternative **1b** refers to the year after Harši and Kimaš were destroyed. Rev. 3 sze-sag11-ku5 = Drehem **month 12** (year-names.md). Agrees with CDLI Amar-Suen.01.12.19, which CDLI expresses as day 19 although the transliterated number is 29. **CDLI's day field disagrees with the ATF**; the tablet's wording is followed here. Year = **2044 BC (MC)**.
+
+The photo shows five lines on the obverse and four on the reverse, with marks continuing around some edges. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P144919 — SAT 3, 1719
+- CDLI: https://cdli.earth/artifacts/144919 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/144919)
+- One-line description: Drehem transfer of one sheep and six various goats to Šu-Erra; Šu-Suen 6, month 6.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: YBC 00935 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.06.06.00
+- Publications: SAT 3 1719 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P144919/P144919.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+1 sheep, 6 various goats:, from Ur-kununna, Šu-Erra, the livestock manager, son of Šu-Idim, took charge, Month: Ezem-Ninazu (Drehem month 6), Year: Šu-Suen, king of Ur, erected a magnificent stele for Enlil Ninlil, scribe, son of Šu-Idim.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P144919 = SAT 3, 1719 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) udu 
+2. 6(disz) masz2 didli 
+3. ki ur-ku3-nun-na-ta 
+4. szu-er3-ra szusz3 
+5. dumu szu-{d}idim 
+@reverse 
+1. i3-dab5 
+2. iti ezem-{d}nin-a-zu 
+3. mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 na-ru2-a-mah {d}en-lil2 {d}nin-lil2-ra mu-na-du3 
+@seal 1 
+1. szu-er3-ra 
+2. dub-sar 
+3. dumu szu-{d}idim
+```
+
+### Tentative translation
+```
+Obv. 1. 1 sheep,
+2. 6 various goats:
+3. from Ur-kununna,
+4. Šu-Erra, the livestock manager,
+5. son of Šu-Idim,
+Rev. 1. took charge (of them).
+2. Month: Ezem-Ninazu (Drehem month 6).
+3. Year: Šu-Suen, king of Ur, erected a magnificent stele for Enlil (and) Ninlil.
+Seal 1. Šu-Erra,
+2. scribe,
+3. son of Šu-Idim.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P144919.html). CDLI links BDTNS 049902; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: udu "sheep"; masz2 "goat"; didli "several, various" (ePSD2 didli [SEVERAL]). ki ... -ta "from"; i3-dab5 "took charge of" (formulae.md).
+The recipient is called szusz3 "livestock manager/equerry" in obv. 4 (Attinger 2023, s.v. šuš₃) and dub-sar "scribe" on his seal. The name and patronymic are the same, so these are two titles of the same person rather than necessarily two different men (Medium-High).
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md). 1 + 6 = **7 animals**. No total is written.
+
+**Date.** Rev. 3 reads in full `mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 na-ru2-a-mah {d}en-lil2 {d}nin-lil2-ra mu-na-du3`, "Year: Šu-Suen, king of Ur, erected a magnificent stele for Enlil (and) Ninlil". CDLI wiki year_names_shu-suen **6b** writes the plural dative verbal element `mu-ne-du3`; this tablet has singular `mu-na-du3`, with no change to the event. Alternative **6a**; **7a** prefixes `mu us2-sa`.
+Rev. 2 ezem-{d}nin-a-zu = Drehem **month 6** from Šu-Suen 4 onward (month 5 before the reform; year-names.md). Agrees with CDLI Šū-Suen.06.06.00 = **2030 BC (MC)**. No day is written.
+
+The photo shows the seal impression on the upper reverse and the year name continuing onto the top edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P123994 — OIP 121, 264
+- CDLI: https://cdli.earth/artifacts/123994 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/123994)
+- One-line description: Drehem transfer of 600 sheep and billy goats to Ama-zimu, administrator of Inanna; Amar-Suen 5, month 8.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: OIM A05488 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: 35.0 x 30.0 x 15.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.05.08.00
+- Publications: OIP 121 264 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P123994/P123994.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+330 sheep, 270 billy goats:, from Abba-saga, Ama-zimu, chief administrator of Inanna, took charge, Month: Šu-ešša (Drehem month 8), Year: En-unugal was installed of Inanna Uruk.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P123994 = OIP 121, 264 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 5(gesz2) 3(u) udu 
+2. 4(gesz2) 3(u) masz2-gal 
+3. ki ab-ba-sa6-ga-ta 
+4. ama-zi-mu szabra {d}inanna 
+@reverse 
+1. i3-dab5 
+$ 1 line blank 
+2. iti szu-esz5-sza 
+3. mu en-unu6-gal {d}inanna unu{ki} ba-hun 
+@left 
+1. 1(gesz'u) udu
+```
+
+### Tentative translation
+```
+Obv. 1. 330 sheep,
+2. 270 billy goats:
+3. from Abba-saga,
+4. Ama-zimu, chief administrator of Inanna,
+Rev. 1. took charge (of them).
+2. Month: Šu-ešša (Drehem month 8).
+3. Year: En-unugal was installed (as en-priest) of Inanna (in) Uruk.
+Left edge 1. 600 sheep (and goats).
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P123994.html). CDLI links BDTNS 046980; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: udu "sheep", masz2-gal "billy goat" (ORACC). szabra "chief administrator of a temple or other household" (ePSD2 šabra). ki ... -ta "from"; i3-dab5 "took charge of" (formulae.md). The left-edge total uses udu collectively for both sheep and goats, as shown by the arithmetic.
+
+**Arithmetic.** Ur III Drehem; sexagesimal animal counts (metrology.md).
+- Obv. 1: 5(gesz2) + 3(u) = 300 + 30 = **330**.
+- Obv. 2: 4(gesz2) + 3(u) = 240 + 30 = **270**.
+- Sum **600**. Left edge: 1(gesz'u) = **600**. Agrees.
+
+**Date.** Rev. 3 reads in full `mu en-unu6-gal {d}inanna unu{ki} ba-hun`, "Year: En-unugal was installed (as en-priest) of Inanna (in) Uruk". CDLI wiki amar-suen_year-names **5b**; **6a** prefixes `mu us2-sa`. ORACC's general gloss "to hire" for hun here means installing a priest, per the CDLI wiki. Rev. 2 szu-esz5-sza = Drehem **month 8** (year-names.md). Agrees with CDLI Amar-Suen.05.08.00 = **2040 BC (MC)**. No day is written.
+
+The photo shows some wear on the first obverse line and a modern museum number written on the reverse. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P113853 — MVN 03, 293
+- CDLI: https://cdli.earth/artifacts/113853 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/113853)
+- One-line description: Drehem record of barley rations for two months for beer workers and brewery women, issued to repay arrears; Šu-Suen 9.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: FLP 0984 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.09.05.00, Šū-Suen.09.06.00
+- Publications: MVN 3 293 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P113853/P113853.jpg, /workspace/sumerian-tablets/batch18/P113853/P113853_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 gur 3 barig 3 ban 5 sila of barley:, barley ration of (the workers) stationed at the beer, and of the female workers of the brewery, month Ki-siki-Ninazu, 1 gur 3 barig 3 ban 5 sila of barley:, month Ezem-Ninazu, Total: 3 gur 2 barig 1 ban of barley, barley ration of (the workers) stationed at the beer and of the female workers of the brewery, arrears repaid, 2 months, from Ur-re-babdu, sealed document of Ennum-ili, the brewer, Year: the temple of Šara Umma was built, (rest illegible).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P113853 = MVN 03, 293 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(asz) 3(barig) 3(ban2) 5(disz) sila3 sze gur 
+2. sze-ba kasz-a gub-ba 
+3. u3 geme2 e2-bappir 
+4. iti ki-siki-{d}nin-a-zu 
+5. 1(asz) 3(barig) 3(ban2) 5(disz) sila3 sze gur 
+6. iti ezem-{d}nin-a-zu 
+@reverse 
+1. szunigin 3(asz) 2(barig) 1(ban2) sze gur 
+2. sze-ba kasz-a gub-ba u3 geme2 e2-bappir 
+3. la2-ia3 su-ga iti 2(disz)-kam 
+4. ki ur3-re-ba-ab-du7 
+5. kiszib3 en-um-i3-li2 lu2 lunga3 
+6. mu e2 {d}szara2 umma{ki} ba-du3 
+@seal 1 
+1. en-um-i3-li2 
+$ rest illegible
+```
+
+### Tentative translation
+```
+Obv. 1. 1 gur 3 barig 3 ban 5 sila of barley:
+2. barley ration of (the workers) stationed at the beer
+3. and of the female workers of the brewery;
+4. month Ki-siki-Ninazu.
+5. 1 gur 3 barig 3 ban 5 sila of barley:
+6. month Ezem-Ninazu.
+Rev. 1. Total: 3 gur 2 barig 1 ban of barley,
+2. barley ration of (the workers) stationed at the beer and of the female workers of the brewery;
+3. arrears repaid, (for) 2 months;
+4. from Ur-re-babdu;
+5. sealed document of Ennum-ili, the brewer.
+6. Year: the temple of Šara (in) Umma was built.
+Seal 1. Ennum-ili,
+(rest illegible)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P113853.html). CDLI links BDTNS 018236; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sze-ba "grain ration" (ePSD2 šeba). kasz-a gub-ba, literally "standing at the beer" (ORACC kaš, gub); ORACC parallels describe workers, including female workers, with this phrase (e.g. HSS 04, 021), so I understand a group of beer workers (Medium). e2-bappir: ORACC elungak "brewery"; ePSD2 bappir is a beer-making ingredient.
+Rev. 3: la2-ia3 su-ga "arrears repaid/replaced" (formulae.md). Rev. 4 has ki ur3-re-ba-ab-du7 without the final ablative -ta; ki still identifies the source. Rev. 5: lu2 lunga3 "brewer" (ORACC). The seal preserves the same name.
+
+**Arithmetic.** Ur III Drehem capacity system (metrology.md): 10 sila3 = 1 ban2, 6 ban2 = 1 barig, 5 barig = 1 gur = 300 sila3.
+- Obv. 1: 300 + 180 + 30 + 5 = **515 sila3**.
+- Obv. 5: the same, **515 sila3**.
+- Sum: **1,030 sila3** = 2 gur + 6 barig + 7 ban2 = 3 gur 2 barig 1 ban2.
+- Rev. 1: 900 + 120 + 10 = **1,030 sila3**. The written total agrees.
+
+**Date.** Rev. 6 reads in full `mu e2 {d}szara2 umma{ki} ba-du3`, "Year: the temple of Šara (in) Umma was built". This short passive form omits the king's name. Both Šu-Suen **9b** (CDLI wiki year_names_shu-suen; alternative 9a) and Ibbi-Suen **1a** (year_names_ibbi-suen; alternative 1b) commemorate building Šara's temple in Umma. CDLI assigns Šū-Suen 9 = **2027 BC (MC)**; the alternative would be Ibbi-Suen 1 = **2026 BC (MC)**. The tablet alone does not distinguish them.
+Obv. 4 and 6: under the Drehem calendar from Šu-Suen 4, ki-siki-{d}nin-a-zu = **month 5** and ezem-{d}nin-a-zu = **month 6** (year-names.md), consistent with CDLI. They are two consecutive months, agreeing with Rev. 3.
+
+The photo shows a cracked tablet with seal traces in the lower part of the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P105109 — BCT 1, 007
+- CDLI: https://cdli.earth/artifacts/105109 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/105109)
+- One-line description: Drehem receipt by Ur-nigar of 21 dead animals from Šulgi-ayamu; Amar-Suen 2, month 1, day 3.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: A.0568_1982 (Birmingham Museums and Art Gallery, Birmingham, UK)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.02.01.03 (us2 year)
+- Publications: BCT 1 7 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P105109/P105109.jpg, /workspace/sumerian-tablets/batch18/P105109/P105109_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 5, plain random draw (seed 2026522818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 suckling young animal gir a am, 1 fattened billy goat, 2 sheep, 3 billy goats, 6 lambs, 1 female lamb, 1 goat, 2 suckling lambs, 2 suckling female lambs, 2 suckling kids:, died, the 3rd day, From Šulgi-ayamu, Ur-nigar, received, Month: Mašda-gu (Drehem month 1), Year after the year: Amar-Suen king.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P105109 = BCT 1, 007 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) amar gir a am ga 
+2. 1(disz) masz2-gal niga 
+3. 2(disz) udu 
+4. 3(disz) masz2-gal 
+5. 6(disz) sila4 
+6. 1(disz) kir11 
+7. 1(disz) masz2 
+8. 2(disz) sila4 ga 
+9. 2(disz) kir11 ga 
+@reverse 
+1. 2(disz) masz2 ga 
+2. ba-usz2 u4 3(disz)-kam 
+3. ki {d}szul-gi-a-a-mu-ta 
+4. ur-nigar{gar} 
+5. szu ba-ti 
+6. iti masz-da3-gu7 
+7. mu us2-sa {d}amar-{d}suen lugal
+```
+
+### Tentative translation
+```
+Obv. 1. 1 suckling young animal (designated) gir a am,
+2. 1 fattened billy goat,
+3. 2 sheep,
+4. 3 billy goats,
+5. 6 lambs,
+6. 1 female lamb,
+7. 1 goat,
+8. 2 suckling lambs,
+9. 2 suckling female lambs,
+Rev. 1. 2 suckling kids:
+2. (they) died, the 3rd day.
+3. From Šulgi-ayamu,
+4. Ur-nigar
+5. received (them).
+6. Month: Mašda-gu (Drehem month 1).
+7. Year after the year: Amar-Suen (became) king.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P105109.html). CDLI links BDTNS 028817; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: obv. 1 amar = young animal; final ga = "milk", i.e. suckling, as in the parallel entries obv. 8-rev. 1. ORACC transcribes the second sign as GIR and analyzes the middle as HA@g, "a designation of a cow or a heifer", + a "semen" + am "wild bull". This could describe a young hybrid of a cow and a wild bull, but the ORACC segmentation is uncertain, so I leave those signs untranslated (Low).
+Other terms (ORACC): masz2-gal "billy goat", niga "fattened", udu "sheep", sila4 "lamb", kir11 "female lamb", masz2 "goat". Rev. 2 ba-usz2 "died" applies to the whole list; ki ... -ta "from"; szu ba-ti "received" (formulae.md).
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md). Obverse: 1 + 1 + 2 + 3 + 6 + 1 + 1 + 2 + 2 = **19**; plus Rev. 1: **2** = **21 animals**. Suckling animals: 1 + 2 + 2 + 2 = **7**. No total is written. Rev. 2: **3rd** day.
+
+**Date.** Rev. 7 reads in full `mu us2-sa {d}amar-{d}suen lugal`, "Year after the year: Amar-Suen (became) king". CDLI wiki amar-suen_year-names **2b**; alternative **2a** records the destruction of Urbilum. Rev. 6 masz-da3-gu7 = Drehem **month 1** (year-names.md). Agrees with CDLI Amar-Suen.02.01.03 (us2 year) = **2043 BC (MC)**.
+
+The photo shows the numerals at the left of each obverse line and the animal names toward the right. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P119785 — MVN 18, 424
+- CDLI: https://cdli.earth/artifacts/119785 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/119785)
+- One-line description: Damaged Umma record of 40 bundles of reeds for making copper sickles, sealed by Lu-kala; Amar-Suen 2.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: MM 0618 (Montserrat Museum, Barcelona, Spain)
+- Dimensions: 40.0 x 38.0 x 14.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.02.--.00
+- Publications: MVN 18 424 (primary); AuOr. Suppl. 11 424 (history)
+- Images: /workspace/sumerian-tablets/batch18/P119785/P119785.jpg, /workspace/sumerian-tablets/batch18/P119785/P119785_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 6, plain random draw (seed 2026622818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium**
+
+### Plain English
+```
+40 bundles of reeds, for making copper sickles, from Lugal-azida, … …, Sealed document of Lu-kala, Month: …, Year: Amar-Suen, the king, destroyed Urbilum, scribe, son of Ur-ee, the livestock manager.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P119785 = MVN 18, 424 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(u) sa gi 
+2. {uruda}gurx(|SZE.KIN|) ak-de3 
+3. [ki] lugal-a2-zi-[da]-ta 
+4. [...] NE# [...] 
+5. [...] x [...] 
+@reverse 
+1. [kiszib3] lu2-kal-la# 
+$ seal impression 
+2. [iti ...] 
+# some text moved to next line 
+3. mu {d}amar-[{d}]suen# lugal-e [ur]-bi2#-lum{ki} [mu]-hul 
+@seal 1 
+1. lu2-kal-la 
+2. dub-sar 
+3. dumu ur-e11-[e szusz3]
+```
+
+### Tentative translation
+```
+Obv. 1. 40 bundles of reeds,
+2. for making copper sickles;
+3. [from] Lugal-azi[da];
+4. […] […]
+5. […] […]
+Rev. 1. [Sealed document of] Lu-kala.
+2. [Month: …]
+3. Year: Amar-Suen, the king, [de]stroyed [Ur]bilum.
+Seal 1. Lu-kala,
+2. scribe,
+3. son of Ur-e[e, the livestock manager].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P119785.html). CDLI links BDTNS 035406; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: sa gi "bundle of reeds" (ORACC sa, gi). Obv. 2: {uruda}gurx(|SZE.KIN|) = ORACC kin "sickle", with the copper determinative; ak-de3 "in order to make/do".
+**Scholarly disagreement:** Attinger 2023, n. 2795, citing Civil 1994 and others, prefers the reading uruda kiŋ₂ to uruda gur₁₀ for "sickle". The CDLI transliteration retains a form related to the traditional reading. Both readings identify the same object, so the translation is unchanged. How reeds were used in making sickles is not stated; they may have served as fuel or for bindings [not verified].
+Obv. 4-5 are almost entirely lost. Rev. 1 restores kiszib3, supported by the seal of Lu-kala, scribe, son of Ur-e11-e.
+
+**Arithmetic.** Ur III Umma; count of bundles (metrology.md). 4(u) = **40 bundles**. The number of reeds in a bundle is not specified. No other quantity survives.
+
+**Date.** Rev. 3 reads in full `mu {d}amar-[{d}]suen# lugal-e [ur]-bi2#-lum{ki} [mu]-hul`, "Year: Amar-Suen, the king, destroyed Urbilum". CDLI wiki amar-suen_year-names **2a** (alternative **2b**); **3a** prefixes `mu us2-sa`, which is not present here. Agrees with CDLI Amar-Suen.02 = **2043 BC (MC)**. The month line is lost except for the restored word iti.
+
+The photo shows a broken lower and left portion, consistent with the missing lines at the bottom of the obverse and the top of the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P210365 — BPOA 06, 0585
+- CDLI: https://cdli.earth/artifacts/210365 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/210365)
+- One-line description: Drehem transfer of four fattened oxen and one fattened sheep to Lu-dingira; Amar-Suen 3, month 1, day 24.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: YBC 14295 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.03.01.24
+- Publications: BPOA 6 585 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P210365/P210365.jpg, /workspace/sumerian-tablets/batch18/P210365/P210365_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 6, plain random draw (seed 2026622818)
+- **Category: Receipts & Transactions**
+- **Confidence: High**
+
+### Plain English
+```
+4 fattened oxen, 1 fattened sheep, the 24th day, from Abba-saga, Lu-dingira, took charge, Month: Mašda-gu (Drehem month 1), Year: the throne of Enlil was made.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P210365 = BPOA 6, 0585 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(disz) gu4 niga 
+2. 1(disz) udu niga 
+3. u4 2(u) 4(disz)-kam 
+4. ki ab-ba-sa6-ga-ta 
+5. lu2-dingir-ra 
+@reverse 
+1. i3-dab5 
+2. iti masz-da3-gu7 
+3. mu {d}gu-za {d}en-lil2-la2 ba-dim2 
+@left 
+1. 5(disz)
+```
+
+### Tentative translation
+```
+Obv. 1. 4 fattened oxen,
+2. 1 fattened sheep;
+3. the 24th day;
+4. from Abba-saga,
+5. Lu-dingira
+Rev. 1. took charge (of them).
+2. Month: Mašda-gu (Drehem month 1).
+3. Year: the throne of Enlil was made.
+Left edge 1. 5.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P210365.html). CDLI links BDTNS 061933; not consulted. No ETCSL parallel (administrative tablet).
+
+Glosses: gu4 "ox", udu "sheep", niga "fattened" (ORACC). ki ... -ta "from"; i3-dab5 "took charge of" (formulae.md). Rev. 3: {d}gu-za "divine throne"; ba-dim2 middle/passive "was made" (ORACC guza, dim).
+
+**Arithmetic.** Ur III Drehem; discrete animal counts (metrology.md). 4 + 1 = **5**; left edge **5**. Agrees. Obv. 3: 2(u) + 4(disz) = **24**.
+
+**Date.** Rev. 3 reads in full `mu {d}gu-za {d}en-lil2-la2 ba-dim2`, "Year: the throne of Enlil was made". Short passive form of CDLI wiki amar-suen_year-names **3b**, which also calls the throne "magnificent"; alternative **3a**; **4a** prefixes `mu us2-sa`. Rev. 2 masz-da3-gu7 = Drehem **month 1** (year-names.md). Agrees with CDLI Amar-Suen.03.01.24 = **2042 BC (MC)**.
+
+The photo shows a cracked tablet with a group of small wedges on the left edge, consistent with the repeated count. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P108847 — DAS 060
+- CDLI: https://cdli.earth/artifacts/108847 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/108847)
+- One-line description: Umma distribution of 15 gur 3 barig of barley from the granary to three groups of workers; Šu-Suen 6.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: AO 03018 (Louvre Museum, Paris, France)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.06.07.00
+- Publications: DAS 60 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P108847/P108847.jpg, /workspace/sumerian-tablets/batch18/P108847/P108847_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 6, plain random draw (seed 2026622818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+3 barig of barley received by the workers:, Ur-Halmuša, 3 barig: Ur-Iškur, 3 barig: Lugal-zagesi, 3 barig: Ur-nigar, 2 barig: Ur-ee, 2 barig: Lugal-ušur, 2 barig: Lu-dingira, 2 barig: Aya-gina, 2 barig: Ur-Emah, 2 barig: Lugal-massu, 2 barig: Šara-kam, 2 barig: Ur-gigir, 5 gur 3 barig, under the responsibility of Ur-nigar, 3 barig: Huba, 3 barig: Ur-Suen, 3 barig: Abba-gina, : Ur-Lisi, 3 barig: Lugal-nesage, 3 barig: Ur-Ašar, 3 barig: Ur-mes, 2 barig: Ur-Halmuša, 2 barig: Abba-gina, the second, 2 barig: Mahhašum, 2 barig: Lu-sa-izu, … Abba-gina, 5 gur 1 barig, under the responsibility of Huba, 3 barig: Ur-Suen, 3 barig: Šara-kam, 3 barig: Namhani, 2 barig: Aba-…na, 2 barig: Lugal-nesage, 2 barig: Ala-hesa, 2 barig: Ur-nigar, 2 barig: Da-gulamu, 2 barig: Umani, 2 barig: Laqip, 1 barig: Lu-Enlilla, 4 gur 4 barig, under the responsibility of Lugal-nesage, Total: 15 gur 3 barig received by the workers from the granary, Foreman: Ur-Ašar, Captain: Lugal-kuzu.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P108847 = DAS 060 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 3(barig) sze erin2-e szu ba-ti 
+2. ur-{d}hal-mu-sza4 
+3. 3(barig) ur-{d}iszkur 
+4. 3(barig) lugal-za3-ge-si 
+5. 3(barig) ur-nigar{gar} 
+6. 2(barig) ur-e11-e 
+7. 2(barig) lugal-uszur4 
+8. 2(barig) lu2-dingir-ra 
+9. 2(barig) a-a-gi-na 
+10. 2(barig) ur-e2-mah 
+11. 2(barig) lugal-mas-su2 
+12. 2(barig) {d}szara2-kam 
+13. 2(barig) ur-{gesz}gigir 
+14. ($ blank space $) 5(asz) 3(barig) 
+15. nam ur-nigar{gar} 
+16. 3(barig) hu-ba 
+17. 3(barig) ur-{d}suen 
+18. 3(barig) ab-ba-gi-na 
+19. ($ blank space $) ur-{d}li9-si4-na 
+20. 3(barig) lugal-nesag-e 
+21. 3(barig) ur-{d}a-szar2 
+@reverse 
+1. 3(barig) ur-mes 
+2. 2(barig) ur-{d}hal-mu-sza4 
+3. 2(barig) ab-ba-gi-na min 
+4. 2(barig) mah-ha-szu-um 
+5. 2(barig) lu2-sa6-i3-zu 
+6. ($ blank space $) x ab-ba-gi-na 
+7. ($ blank space $) 5(asz) 1(barig) 
+8. nam hu-ba 
+9. 3(barig) ur-{d}suen 
+10. 3(barig) {d}szara2-kam 
+11. 3(barig) nam-ha-ni 
+12. 2(barig) a-ba-x-na 
+13. 2(barig) lugal-nesag#-e 
+14. 2(barig) a-la2-he2#-sa6 
+15. 2(barig) ur-nigar{gar} 
+16. 2(barig) da-gu-la-mu 
+17. 2(barig) u3-ma-ni 
+18. 2(barig) la-qi3-ip 
+19. 1(barig) lu2-{d}en-lil2-la2 
+20. ($ blank space $) 4(asz) 4(barig) 
+21. nam lugal-nesag-e 
+$ blank space 
+22. szunigin 1(u) 5(asz) 3(barig) i3-dub-ta erin2-e szu ti-a 
+23. ugula ur-{d}a-szar2 
+24. nu-banda3 lugal-ku3-zu 
+@left 
+1. iti ezem-{d}szul-gi 
+# some text moved to next line 
+2. <mu> na-ru2-a-mah ba-du3
+```
+
+### Tentative translation
+```
+Obv. 1. 3 barig of barley received by the workers:
+2. Ur-Halmuša;
+3. 3 barig: Ur-Iškur;
+4. 3 barig: Lugal-zagesi;
+5. 3 barig: Ur-nigar;
+6. 2 barig: Ur-ee;
+7. 2 barig: Lugal-ušur;
+8. 2 barig: Lu-dingira;
+9. 2 barig: Aya-gina;
+10. 2 barig: Ur-Emah;
+11. 2 barig: Lugal-massu;
+12. 2 barig: Šara-kam;
+13. 2 barig: Ur-gigir.
+14. (Subtotal:) 5 gur 3 barig,
+15. under the responsibility of (?) Ur-nigar.
+16. 3 barig: Huba;
+17. 3 barig: Ur-Suen;
+18. 3 barig: Abba-gina;
+19. (no quantity): Ur-Lisi;
+20. 3 barig: Lugal-nesage;
+21. 3 barig: Ur-Ašar;
+Rev. 1. 3 barig: Ur-mes;
+2. 2 barig: Ur-Halmuša;
+3. 2 barig: Abba-gina, the second;
+4. 2 barig: Mahhašum;
+5. 2 barig: Lu-sa-izu;
+6. […] Abba-gina.
+7. (Subtotal:) 5 gur 1 barig,
+8. under the responsibility of (?) Huba.
+9. 3 barig: Ur-Suen;
+10. 3 barig: Šara-kam;
+11. 3 barig: Namhani;
+12. 2 barig: Aba-…na;
+13. 2 barig: Lugal-nesage;
+14. 2 barig: Ala-hesa;
+15. 2 barig: Ur-nigar;
+16. 2 barig: Da-gulamu;
+17. 2 barig: Umani;
+18. 2 barig: Laqip;
+19. 1 barig: Lu-Enlilla.
+20. (Subtotal:) 4 gur 4 barig,
+21. under the responsibility of (?) Lugal-nesage.
+22. Total: 15 gur 3 barig received by the workers from the granary.
+23. Foreman: Ur-Ašar.
+24. Captain: Lugal-kuzu.
+Left edge 1. Month: Ezem-Šulgi.
+2. <Year:> the magnificent stele was erected.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P108847.html). CDLI links BDTNS 028427; not consulted. No ETCSL parallel (administrative tablet).
+
+Obv. 1 gives the first quantity before the introductory clause sze erin2-e szu ba-ti, "barley: the workers received (it)"; the amount belongs to Ur-Halmuša in obv. 2. erin2 "people, troops/workers"; erin2-e is ergative. CDLI marks indented positions before the subtotals and two entries with blank-space notation.
+nam + personal name closes each section. ORACC labels nam an administrative term; here it identifies the person associated with the preceding group. Each such person also occurs among that group's recipients. I render it tentatively "under the responsibility of (?)" (Low-Medium).
+Rev. 3: min "two" (ORACC) distinguishes a second man named Abba-gina. Obv. 19 has a name with no quantity; Rev. 6 has an unreadable quantity mark x.
+Rev. 22: szunigin "total"; i3-dub-ta "from the granary" (ePSD2 idub); szu ti-a non-finite "received". ugula "foreman"; nu-banda3 "overseer, captain" (ePSD2).
+
+**Arithmetic.** Ur III Umma capacity system (metrology.md): 1 barig = 60 sila3; 5 barig = 1 gur = 300 sila3. The subtotals omit sze gur, but the asz numerals are gur.
+- Section 1, obv. 1-13: 4 × 3 + 8 × 2 = **28 barig = 5 gur 3 barig**. Agrees with obv. 14.
+- Section 2, obv. 16-rev. 6: 6 × 3 + 4 × 2 = **26 barig = 5 gur 1 barig**. Agrees with rev. 7. Therefore the two entries without a legible quantity, obv. 19 and rev. 6, contribute nothing to the recorded subtotal.
+- Section 3, rev. 9-19: 3 × 3 + 7 × 2 + 1 = **24 barig = 4 gur 4 barig**. Agrees with rev. 20.
+- Grand total: 28 + 26 + 24 = **78 barig = 15 gur 3 barig = 4,680 sila3**. Agrees with rev. 22.
+
+**Date.** Left edge 2 reads in full `<mu> na-ru2-a-mah ba-du3`, "<Year:> the magnificent stele was erected"; CDLI supplies the omitted mu. Short passive form of CDLI wiki year_names_shu-suen **6b** (alternative **6a**); **7a** prefixes `mu us2-sa`. Agrees with CDLI Šū-Suen 6 = **2030 BC (MC)**.
+**Month discrepancy:** left edge 1 is `iti ezem-{d}szul-gi`. CDLI gives **.07**. In the CDLI Ur III Month Names table (refs/ur3months.html), this month is **10 at Umma**, **7 at Girsu** (after Šulgi 12), and **7 at Drehem** before the Šu-Suen reform (it became month 8 there from Šu-Suen 4; year-names.md). CDLI's month 7 is therefore not the local Umma numbering, although CDLI assigns the tablet to Umma. I keep the provincial attribution as given and leave the calendar discrepancy unresolved.
+
+The photo shows a long, densely written tablet; the reverse has a wider blank space before the grand total. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P290727 — BPOA 07, 2223
+- CDLI: https://cdli.earth/artifacts/290727 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/290727)
+- One-line description: Undated Umma memorandum of wool and garments issued as rations to female workers and children stationed at Ur.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: NBC 03415 (Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 60.0 x 46.0 x 20.0 mm (H x W x T)
+- Date (CDLI): 00.00.00.00
+- Publications: CBCY 3 p. 150, NBC 03415 (citation); BPOA 7 2223 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P290727/P290727.jpg, /workspace/sumerian-tablets/batch18/P290727/P290727_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 6, plain random draw (seed 2026622818)
+- **Category: Accounts & Inventories**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+8 talents 17½ minas of siki-gi wool, 81 garments:, garment rations wool rations of the female workers children stationed at Ur.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P290727 = BPOA 7, 2223 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 8(asz) gu2 1(u) 7(disz) 1/2(disz) ma-na siki-gi 
+2. 1(gesz2) 2(u) 1(disz) tug2 
+3. tug2-ba siki-ba geme2 dumu uri5{ki}-ma gub-ba 
+@reverse 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. 8 talents 17½ minas of siki-gi wool;
+2. 81 garments:
+3. garment rations (and) wool rations of the female workers (and) children stationed at Ur.
+Rev. (blank).
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P290727.html). CDLI links BDTNS 076586; not consulted. No ETCSL parallel (administrative tablet).
+
+siki-gi is kept untranslated as a wool category, following /workspace/cuneiform-reference/lexicon.md; the ePSD2 gloss refers to the wool of a particular kind of sheep. tug2-ba "garment ration" and siki-ba "wool ration" (ePSD2 tugba, sikiba) are asyndetic. geme2 dumu uri5{ki}-ma gub-ba: geme2 "female worker", dumu "child"; the participial gub-ba "stationed, present" most naturally modifies both nouns. Alternatively it may be read "female workers (who are) natives of Ur". The reading "female workers and children" is preferred because the two items are parallel in the ration context, but neither is separated by a conjunction (Medium).
+ORACC's lemma display for the place name does not give a useful English gloss; uri5{ki}-ma is Ur.
+
+**Arithmetic.** Ur III weight system (metrology.md): 1 gu2 (talent) = 60 ma-na; 1 ma-na = 60 gin2. 8 gu2 17 1/2 ma-na = **497½ ma-na**. Sexagesimal count of garments: 1(gesz2) 2(u) 1(disz) = 60 + 20 + 1 = **81 garments**. The text records no total.
+
+**Date.** No date is preserved because the reverse is blank; CDLI 00.00.00.00. Only the general Ur III period applies.
+
+The photo shows the three-line obverse, the blank reverse and the edges, with a crack near one end. The original downloaded JPEG is a few bytes short; the CDLI derivative image P290727_d.jpg was viewed instead. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P291674 — BPOA 06, 1451
+- CDLI: https://cdli.earth/artifacts/291674 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/291674)
+- One-line description: Umma shipment of bread, barley flour, beer and oil to Uruk, conveyed by the scribe Lu-Enlilla.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: NBC 01370 (Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 44.0 x 37.0 x 18.0 mm (H x W x T)
+- Date (CDLI): 00.00.11.00
+- Publications: CBCY 3 p. 057, NBC 01370 (citation); BPOA 6 1451 (primary)
+- Images: /workspace/sumerian-tablets/batch18/P291674/P291674.jpg, /workspace/sumerian-tablets/batch18/P291674/P291674_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: wave 6, plain random draw (seed 2026622818)
+- **Category: Receipts & Transactions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+… 1 royal gur of gagarum-bread, 1 gur of barley semolina, 2 barig of fine beer, 2 gur of ordinary beer, 1 vessel of sesame oil:, to Uruk, to Nin-turtura, Conveyor: Lu-Enlilla, the scribe, Month: Ezem-pa'ue.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P291674 = BPOA 6, 1451 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [...] 1(asz) ninda ga-ga-ru-um gur lugal 
+2. 1(asz) dabin gur 
+3. 2(barig) kasz saga 
+4. 2(asz) kasz du gur 
+5. 1(disz) dug i3-gesz 
+@reverse 
+1. unu{ki}-sze3 
+2. ki nin9-tur-tur-ra-sze3 
+3. giri3 lu2-{d}en-lil2-la2 dub-sar 
+4. iti ezem pa5-u2-e
+```
+
+### Tentative translation
+```
+Obv. 1. […] 1 royal gur of gagarum-bread;
+2. 1 gur of barley semolina;
+3. 2 barig of fine beer;
+4. 2 gur of ordinary beer;
+5. 1 vessel of sesame oil:
+Rev. 1. to Uruk,
+2. to Nin-turtura.
+3. Conveyor: Lu-Enlilla, the scribe.
+4. Month: Ezem-pa'ue.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC ePSD2 Ur III lemmatization, fetched live (refs/oracc_P291674.html). CDLI links BDTNS 075622; not consulted. No ETCSL parallel (administrative tablet).
+
+ninda ga-ga-ru-um: ePSD2 gagartum, "a bread", an Akkadian loanword. dabin: ePSD2 "semolina, barley grits"; Attinger 2023, s.v. dabin, gives barley semolina or coarse barley flour. kasz saga "fine beer"; kasz du "ordinary beer": ORACC lemmatizes du as "to go", but here it designates the beer quality in contrast to saga (as in earlier entries of this batch). i3-gesz "sesame oil" (ORACC); the vessel's capacity is not stated.
+Rev. 1-2: two terminative phrases, unu{ki}-sze3 "to Uruk" and ki ... -sze3 "to (the person)"; the second names the recipient Nin-turtura. giri3 "via, conveyor" (ORACC); dub-sar "scribe".
+
+**Metrology.** Ur III capacity system: 5 barig = 1 gur = 300 sila3. gur lugal "royal gur" in obv. 1. Bread: 300 sila3; barley semolina: 300 sila3; beer: 120 + 600 = **720 sila3**, plus oil in an unmeasured vessel. The text gives no total, and the beginning of obv. 1 is lost, so the first quantity may have been larger.
+
+**Date.** No year name. Rev. 4 `iti ezem pa5-u2-e`: CDLI Ur III Month Names table lists pa4/5-u2-e as **Umma month 11** throughout the Ur III periods tabulated, agreeing with CDLI 00.00.11.00.
+
+The photo shows both faces and the edges; the upper left corner of the obverse and the lower left area are damaged. Writing also appears on the right edge of both views; CDLI's ATF does not transcribe separate edge lines. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+## P232257 — RIME 3/1.01.06.04, ex. 440
+- CDLI: https://cdli.earth/artifacts/232257 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/232257)
+- One-line description: Clay cone of Ur-Baba (Ur-Bau) of Lagaš recording the building and restoration of Ninĝirsu's Eninnu temple.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: CBS 09185 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Ur-Baba.00.00.00
+- Publications: RIME 3/1 01.06.04, ex. 440 (primary); FAOS 9/1 p. 145, Urbaba 7 O [1991] (history)
+- Images: /workspace/sumerian-tablets/batch19/P232257/P232257.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 1 (seed 2026122819)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ninĝirsu, the mighty warrior, of Enlil, Ur-Baba, ruler, of Lagaš, the child born, of Ninagal, made an everlasting thing (or: fitting things) appear for him:, his Eninnu of the White Anzud, he built for him, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P232257 = RIME 3/1.01.06.04, ex. 440 
+#atf: lang sux 
+# reconstruction 
+@object cone 
+@surface a 
+@column 1 
+1. {d}nin-gir2-su 
+2. ur-sag kal-ga 
+3. {d}en-lil2-la2-ra 
+4. ur-{d}ba-ba6 
+5. ensi2 
+6. lagasz{ki} 
+7. dumu tu-da 
+8. {d}nin-a2-gal-ka-ke4 
+9. nig2-du7-e pa mu-na-e3 
+@column 2 
+1. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+2. mu-na-du3 
+3. ki-be2 mu-na-gi4
+```
+
+### Tentative translation
+```
+Column 1
+1. For Ninĝirsu,
+2. the mighty warrior
+3. of Enlil,
+4. Ur-Baba (Ur-Bau),
+5. ruler (ensi₂)
+6. of Lagaš,
+7. the child born
+8. of Ninagal,
+9. made an everlasting thing (or: fitting things) appear for him:
+Column 2
+1. his Eninnu of the White Anzud
+2. he built for him,
+3. (and) restored it for him.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000884, Ur-Bau 04 (RIME 3/1.01.06.04 composite), linked by CDLI (refs/etcsri_Q000884.html). ETCSRI translates: "For Ninĝirsu, the powerful warrior of Enlil, Ur-Bau, ruler of Lagaš, the child born to Ninagala, made an eternal thing appear: he built and restored his E-ninnu-anzud-babbar." No ETCSL literary parallel.
+
+CDLI's ATF carries the comment '# reconstruction'. The translation is therefore of CDLI's reconstructed text of this exemplar; which signs, if any, are actually missing on this cone is [not verified].
+
+- Col. 1, 1-3 (High): the dative is written once, at the end of the phrase: {d}en-lil2-la2-ra = Enlil + genitive -ak + dative -ra (grammar.md G4; ETCSRI Q000884).
+- Col. 1, 4 (High for identity): CDLI writes **ur-{d}ba-ba6**, ETCSRI **ur-{d}ba-u₂**. These are two readings of the same divine sign name, hence the English forms Ur-Baba and Ur-Bau (CDLI ATF; ETCSRI Q000884). This is a difference of reading convention, not of person.
+- Col. 1, 5-8: CDLI separates lagasz{ki} without a case ending; ETCSRI reads the same. The case marking is collected at the end of the ruler's description: {d}nin-a2-gal-ka-ke4. tu-da = utud "to give birth, bear a child" (ePSD2 utud).
+- **Scholarly disagreement (col. 1, 9):** CDLI reads 'nig2-du7-e pa mu-na-e3', "he made fitting things appear for him". ETCSRI reads the same sign as niŋ₂-ul-e, "an everlasting thing". Both values belong to one sign (lexicon.md). Following methodology.md G, ETCSRI's reading is given first.
+- Col. 2, 1: CDLI anzu2{muszen} = ETCSRI anzud₂{mušen}; the temple is the Eninnu (ePSD2: Eninnu, temple name).
+- Grammar: mu-na-du3 and mu-na-gi4 are ventive + dative + past (ḫamṭu) stems du "build" and gi "turn" (ETCSRI lemmas; grammar.md G2-G3).
+
+**Arithmetic.** Lagaš II, Girsu. No numerals or measures; ninnu occurs only within the temple name. No totals.
+
+**Date.** No year name. The ruler named is Ur-Baba, agreeing with CDLI Ur-Baba.00.00.00. CDLI period: Lagash II (ca. 2200-2100 BC). Absolute regnal dates [not verified].
+
+The photo shows a clay cone in several views, marked "9185", with columns of cuneiform and a separate view of the flat base. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P100341 — Aleppo 009
+- CDLI: https://cdli.earth/artifacts/100341 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/100341)
+- One-line description: Sealed record of three lost reed objects supplied by Lu-igisasa during the bala duty, sealed by the scribe Ur-Šulpae.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: NMSA 3666 (National Museum of Syria, Aleppo, Syria)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.46.01.00 (Reichskalender)
+- Publications: Aleppo 009 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P100341/P100341.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 1 (seed 2026122819)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+3 reed, from Lu-igisasa, during the bala (rotating provincial duty), sealed document of Ur-Šulpae, Month Maš-da-gu ("gazelle-eating"), Year: Kimaš was destroyed, scribe, son of Lugal-kugani.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P100341 = Aleppo 009 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 3(disz) {gi}[...] 
+2. ki lu2-igi-sa6-sa6-ta 
+3. sza3 bala-a 
+4. kiszib3 ur-{d}szul-pa-e3 
+@reverse 
+5. iti masz-da3-gu7 
+6. mu ki-masz{ki} ba-hul 
+@seal 1 
+1. ur-{d}szul-pa-e3 
+2. dub-sar 
+3. dumu lugal-ku3-ga-ni
+```
+
+### Tentative translation
+```
+Obv. 1. 3 reed [...]
+2. from Lu-igisasa,
+3. during the bala (rotating provincial duty);
+4. sealed document of Ur-Šulpae.
+Rev. 5. Month Maš-da-gu ("gazelle-eating").
+6. Year: Kimaš was destroyed.
+Seal 1. Ur-Šulpae,
+2. scribe,
+3. son of Lugal-kugani.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P100341 (refs/oracc_P100341.html), automatic lemmatization only, treated as a hint. BDTNS not consulted. No literary parallel.
+
+- Obv. 1 (Low for the object): '{gi}[...]' preserves only the reed determinative; the name of the object is lost (CDLI ATF). ORACC returns no lemma for this line. I do not restore it.
+- Obv. 2-4 (High): ki PN-ta "from PN"; kiszib3 "sealed document" (formulae.md). sza3 bala-a = "in the bala (rotating provincial service)" (lexicon.md, P211784). ORACC glosses bala as "turn".
+- ORACC lemmatizes ba-ḫul under hulu "bad"; in a year name ba-hul means "was destroyed", as the CDLI wiki translations show. The automatic gloss is rejected here.
+- Seal 3: lugal-ku3-ga-ni is taken as a personal name, following its position after dumu "son" (ORACC: Lugalkugani).
+
+**Arithmetic.** Ur III, CDLI provenience Umma. The only number is 3(disz), a unit count of discrete objects. No capacity or weight unit; no total.
+
+**Date.** Year: 'mu ki-masz{ki} ba-hul'. Identify with **Šulgi 46**, short form of **46b**, when Šulgi destroyed Kimaš, Hurti and their territories in a single day (CDLI wiki year_names_shulgi; year-names.md). CDLI agrees: Šulgi.46.01.00 (Reichskalender). Š46 = 2047 BC (MC). A less likely alternative is **Šulgi 48c**, 'mu ki-maš ki a-ra 2-kam ba-hul', "Kimaš was destroyed for the second time", which adds "for the second time"; Šulgi 47-48a begin with us₂-sa, which this tablet lacks.
+- Month: masz-da3-gu7 is the "Gazelle Feast". In the Drehem royal calendar before Šu-Suen 3 it is month 1; it is also the second month listed for Ur (CDLI wiki ur_iii_calendars; year-names.md). CDLI uses the Reichskalender numbering, month 1.
+- **Provenience note:** CDLI assigns the tablet to Umma, with the comment "20111230 corrected firth", but the month belongs to the royal Drehem/Ur calendar, not the local Umma calendar. Umma documents connected with the bala also use that calendar; I keep CDLI's Umma attribution and read the month as royal month 1 (Medium). Whether this particular tablet originated in Umma cannot be settled from the text alone [not verified].
+
+The photo shows a worn tablet with the upper right corner chipped; the reverse carries a clear seal impression. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P274206 — CDLI Literary 000343, ex. 009
+- CDLI: https://cdli.earth/artifacts/274206 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/274206)
+- One-line description: Four transcribed lines from the end of Inanna's Descent: the fly offers to reveal Inanna's man, and Inanna decrees its destiny in beer-houses.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Sippar-Yahrurum (mod. Tell Abu Habbah)
+- Genre: Literary
+- Museum no.: BM 109167 (British Museum, London, UK)
+- Dimensions: 66.0 x 86.0 x None mm (H x W x T)
+- Date (CDLI): 00.00.00.00
+- Publications: CT 58 11 (history)
+- Images: /workspace/sumerian-tablets/batch19/P274206/P274206.jpg, /workspace/sumerian-tablets/batch19/P274206/P274206_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 1 (seed 2026122819)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 1.4.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.4.1
+
+- **Confidence: Medium**
+
+### Plain English
+```
+The fly spoke to holy Inanna:, "If I reveal to you where your man is, what will you give me?", (CDLI gives no lines corresponding to composite 396-400), "In the beer-house, in the brewer's house, the children of the wise — may they live with you .".
+```
+
+### Transliteration (CDLI ATF)
+```
+&P274206 = CDLI Literary 000343, ex. 09 
+#atf lang sux 
+@tablet 
+@reverse 
+3. nim-e ku3 [{d}inanna-ra] gu3 mu-un-na-de2-e 
+>>Q000343 394 
+4. ga2-e ki [mu-lu-zu ma-ra]-an-pa3-de3-en a-na-am3 mu-un-ba-en 
+>>Q000343 395 
+5. e2-kasz-a-[ka] e2-lunga-na-ka 
+>>Q000343 401 
+6. dumu lu2-ku3-[zu]-kam# e2-ne-da he2-re-eb-ti-le-ne 
+>>Q000343 402
+```
+
+### Tentative translation
+```
+Rev. 3. The fly spoke to holy [Inanna]:
+4. "If I [reveal] to you where [your man] is, what will you give me?"
+   (CDLI gives no lines corresponding to composite 396-400)
+5. "In the beer-house, in the brewer's house,
+6. the children (?) of the [wise] — may they live with you (?)."
+```
+
+### Notes / uncertain words
+Parallel source: CDLI composite Q000343, Inanna's Descent, lines 394-395 and 401-402; ORACC epsd2/literary Q000343 (refs/literary_Q000343.txt); ETCSL 1.4.1 transliteration and translation, retrieved from the ETCSL reader copy at https://etcsl-reader.pages.dev/data/compositions/ (refs/etcsl/1.4.1_c.txt, 1.4.1_t.txt). The published copy CT 58, 11 was not consulted.
+
+**Coverage:** CDLI's ATF transcribes only four lines of the reverse. The photo and the line art show writing over much of both faces. Only the CDLI transcription is translated here; why CDLI gives only these lines is [not verified]. CDLI links reverse 3-4 to lines 394-395 and reverse 5-6 to 401-402.
+
+- Rev. 3 (High): nim "fly" (ePSD2 nim [FLY]); gu3 ... de2 "to call, speak" (ETCSL glosses gu3 "voice", de2 "to pour"). The surrounding ETCSL context identifies the speaker.
+- Rev. 4 (Medium): ki ... pa3 "to find" (ETCSL lemmas for 395). mu-lu is the Emesal word for "person", matching standard lu2 in the composite. ga2-e "I". The composite and ETCSL read 'a-na-am3 niŋ2-ba-ŋu10-um' ("what is my gift?"); this tablet writes 'a-na-am3 **mu-un-ba-en**', which I analyse as ba "to allot, give" with a 2nd-person ending: "what will you give (me)?" (Medium) [not verified by another edition]. The first clause is conditional from context, following ETCSL: "If I show you where your man is, what will be my reward?"
+- Rev. 5 (High): e2-kasz-a-[ka] "in the beer-house"; e2-lunga-na-ka "in the brewer's house" (ePSD2 elungak "brewery", lungak "brewer"). The second phrase is a **variant**: ETCSL and ORACC have a damaged line mentioning bronze drinking objects. BI is read kaš, following ePSD2 (scholarship-review.md box 4).
+- Rev. 6 (Low): ETCSL translates the composite as "You will live (?) like the sons of the wise", with its own question mark. This manuscript differs: dumu lu2-ku3-[zu]-kam e2-ne-da he2-re-eb-ti-le-ne. -kam is genitive + copula; he2- ... ti-le-ne is a precative with plural -ene, from til "to live, dwell" (ePSD2 til [LIVE]), with what appears to be a 2nd-person element -re-. e2-ne-da could be "with their house(s)" or an unusual writing related to e-ne-da "with him"; neither is secure. The English is a guess at the overall sense [not verified].
+- Textual variants above are differences between manuscripts; I found no explicit scholarly discussion of this manuscript's readings [not verified].
+
+**Grammar.** Rev. 3 mu-un-na-de2-e: ventive + dative "to her"; the form is marû in a narrative and translated as past with ETCSL. Rev. 6 he2-: precative (grammar.md §6).
+
+**Arithmetic.** Old Babylonian literary text, Sippar-Yahrurum. No numerals or measures. The numbers after >>Q000343 are CDLI cross-references, not ancient text.
+
+**Date.** No year name; CDLI date field 00.00.00.00. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows both faces of a tablet bearing the modern number 109167, with a gap in the surface of one face; the line art confirms the same layout. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P142779 — AAICAB 1/1, pl. 052, 1912-1157
+- CDLI: https://cdli.earth/artifacts/142779 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/142779)
+- One-line description: Receipt for two royal gur of barley, a New Year grain ration from the mill, received by Lugal-šunirre.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: Ashm 1912-1157 (Ashmolean Museum, Oxford, UK)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.30.07.00
+- Publications: AAICAB 1/1 pl. 052, 1912-1157 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P142779/P142779.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 1 (seed 2026122819)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+2 royal gur of barley, New Year grain ration, from the mill, Lugal-šunirre, received, the temple of Ninura, A-abbani, Month Min-eš, Year: the governor of Anšan took in marriage the king's child.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P142779 = AAICAB 1/1, pl. 052, 1912-1157 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(asz) sze gur lugal 
+2. sze-ba za3-mu 
+3. e2-kikken-ta 
+4. lugal-szu-nir-re 
+5. szu ba-ti 
+@reverse 
+1. e2 {d}nin-ur4-ra 
+2. ki a-ab-ba-ni 
+3. iti min-esz3 
+4. mu dumu-lugal ensi2 an-sza-[an]{ki}-ke4 ba-an-[tuku]-a 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. 2 royal gur of barley,
+2. New Year grain ration,
+3. from the mill,
+4. Lugal-šunirre
+5. received.
+Rev. 1. (Of/at) the temple of Ninura,
+2. (at/from) A-abbani.
+3. Month Min-eš.
+4. Year: the governor of Anša[n] [took in marriage] the king's child.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P142779 (refs/oracc_P142779.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Obv. 1-2 (High): gur lugal "royal gur"; sze-ba = šeba "grain-ration" (lexicon.md); za3-mu = zagmuk "new year; beginning of a cycle?" (ePSD2 zagmuk). The New Year ration is recorded in Umma month 7; I translate the label as written and do not infer when the festival itself was held.
+- Obv. 3-5 (High): e2-kikken-ta "from the mill" (lexicon.md ekinkin); szu ba-ti "received" (formulae.md). The final -e of lugal-szu-nir-re is taken as the ergative ending on the name Lugal-šunir (Medium); ORACC treats the whole as the name Lugal.šu.nir.re.
+- Rev. 1-2 (Medium): 'e2 {d}nin-ur4-ra / ki a-ab-ba-ni' has no ablative ending. ORACC reads the temple of Ninura and the personal name Abbani. A parallel Umma tablet, P106496, has 'ki a-ab-ba-ni-ta', "from A-abbani", beside animals of Ninura. I therefore take A-abbani as the same person or as a related official (Medium), but leave the relation of these two lines open. Literally: "house of Ninura, place of A-abbani".
+
+**Arithmetic.** Ur III capacity system, Umma: 1 gur = 5 barig = 30 ban₂ = 300 sila₃ (metrology.md). 2(asz) = 2 gur = 600 sila₃ ≈ 600 litres. No total is written.
+
+**Date.** Year: 'mu dumu-lugal ensi2 an-sza-[an]{ki}-ke4 ba-an-[tuku]-a'. = **Šulgi 30a**, 'mu dumu-munus lugal ensi₂ an-ša-an{ki}-ke₄ ba-an-tuku', "The governor of Anšan took the king's daughter into marriage" (CDLI wiki year_names_shulgi). This tablet writes only dumu-lugal "king's child"; "daughter" comes from the fuller wiki form. 30b uses ba-an-du; Šulgi 31a is the year after and begins mu us₂-sa. The verb's ending is partly restored by CDLI. CDLI date Šulgi.30.07.00 agrees. Š30 = 2063 BC (MC).
+- Month min-esz3 = Umma month 7 before Amar-Suen 7 (CDLI wiki ur_iii_calendars; year-names.md).
+
+The photo shows both faces; the reverse has a worn patch and cracking, consistent with CDLI's bracketed signs in the year name. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P234278 — RIME 3/1.01.07.041, ex. 352
+- CDLI: https://cdli.earth/artifacts/234278 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/234278)
+- One-line description: Clay cone of Gudea of Lagaš recording the building and restoration of Ninĝirsu's Eninnu, the temple of the White Anzud.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Official or display
+- Museum no.: BM 090888 (was BM 012016) (British Museum, London, UK)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: RIME 3/1 .01.07.041, ex. 352 (primary); Fs Owen p.143-158 p. 152-156 (citation)
+- Images: /workspace/sumerian-tablets/batch19/P234278/P234278.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 1 (seed 2026122819)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ninĝirsu, the mighty warrior, of Enlil, his master, Gudea, ruler, of Lagaš, made an everlasting thing (or: fitting things) appear for him:, his Eninnu of the White Anzud, he built for him, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P234278 = RIME 3/1.01.07.041, ex. 352 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nin-gir2-su# 
+2. ur-sag kal-ga 
+3. {d}en-lil2-la2 
+4. lugal-a-ni 
+5. gu3-de2-a 
+6. ensi2 
+7. lagasz#{ki}-ke4# 
+8. nig2-du7#-e# pa mu#-na-e3 
+9. e2-ninnu anzu2{muszen#}-babbar2-ra-ni 
+10. mu-na-du3 
+11. ki-be2 mu-na-gi4 
+$ blank space
+```
+
+### Tentative translation
+```
+1. For Ninĝirsu,
+2. the mighty warrior
+3. of Enlil,
+4. his master,
+5. Gudea,
+6. ruler (ensi₂)
+7. of Lagaš,
+8. made an everlasting thing (or: fitting things) appear for him:
+9. his Eninnu of the White Anzud
+10. he built for him,
+11. (and) restored it for him.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000911, Gudea 041 (RIME 3/1.01.07.041 composite), linked by CDLI (refs/etcsri_Q000911.txt). Another exemplar of the same inscription is a different object, batch 16 P232879; the same building formula under Ur-Baba is P232257 in this batch. No ETCSL literary parallel.
+
+This cone agrees with the ETCSRI composite word for word, apart from reading conventions. Unlike P232879, line 5 preserves the full name **gu3-de2-a**, and line 7 writes lagasz#{ki}-ke4.
+
+- Lines 1-4 (High): Ninĝirsu, ursaŋ kalag "mighty warrior" of Enlil, lugal-a-ni "his master" (ETCSRI Q000911 lemmas). No dative ending is written; ETCSRI understands the phrase as the recipient "for Ninĝirsu", resumed by -na- in the verbs.
+- Lines 5-7 (High): lagasz{ki}-ke4 = Lagaš + genitive -ak + ergative -e (grammar.md G4).
+- **Scholarly disagreement (line 8):** CDLI reads nig2-du7#-e#, "fitting things"; ETCSRI reads the same sign as niŋ₂-ul-e, "an everlasting thing" (lexicon.md). ETCSRI is followed first, as methodology.md G gives royal inscriptions to RIME/ETCSRI.
+- Lines 9-11 (High): CDLI anzu2{muszen} = ETCSRI anzud₂{mušen}. mu-na-du3 and ki-be2 mu-na-gi4: ventive + dative, past stems du "build" and gi "turn, restore" (ETCSRI; grammar.md G2-G3).
+
+**Arithmetic.** Lagaš II; CDLI provenience uncertain. No numerals or measures. ninnu is only part of the temple name Eninnu. No totals.
+
+**Date.** No year name. Gudea is named, agreeing with CDLI Gudea.00.00.00. CDLI period: Lagash II (ca. 2200-2100 BC). Absolute regnal dates [not verified].
+
+The photo shows a white cone with a broad circular head, marked "90888", in several views; the shaft bears several columns or panels of writing. CDLI transcribes a single sequence of 11 lines. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P104668 — AUCT 3, 460
+- CDLI: https://cdli.earth/artifacts/104668 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/104668)
+- One-line description: Record of 39 woolly ewes and 10 woolly rams, dead or collected, from Ur-Ištaran, under Dadaga's seal; the impressed seal names the scribe Lu-duga.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: AUAM 73.1917 (Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.44.00.00
+- Publications: AUCT 3 460 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P104668/P104668.jpg, /workspace/sumerian-tablets/batch19/P104668/P104668_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 1 (seed 2026122819)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+39 woolly ewes, 10 woolly rams, dead (collected carcasses), from Ur-Ištaran, sealed document of Dadaga, Year: Simurrum and Lullubu were destroyed for the ninth time, scribe, son of Ur-niĝar.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P104668 = AUCT 3, 460 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(u) la2 1(disz) u8 bar-gal2 
+2. 1(u) udu-nita2 bar-gal2 
+3. ri-ri-ga 
+4. ki ur-{d}isztaran-ta 
+5. kiszib3 da-da-ga 
+@reverse 
+1. mu si-mu-ru-um lu-lu-bu a-ra2 1(u) la2 1(disz)-kam-asz ba-hul 
+@seal 1 
+1. lu2-du10-ga 
+2. dub-sar 
+3. dumu ur-nigar{gar}
+```
+
+### Tentative translation
+```
+Obv. 1. 39 woolly ewes,
+2. 10 woolly rams,
+3. dead (collected carcasses),
+4. from Ur-Ištaran;
+5. sealed document of Dadaga.
+Rev. 1. Year: Simurrum and Lullubu were destroyed for the ninth time.
+Seal 1. Lu-duga,
+2. scribe,
+3. son of Ur-niĝar.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P104668 (refs/oracc_P104668.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Obv. 1-2 (High for animals): u8 "ewe", udu-nita2 "ram" (ORACC). bar-gal2 = barŋal, "a designation of sheep, with fleece" (ePSD2 barŋal).
+- **Obv. 3, differing interpretations:** ri-ri-ga = deg; ePSD2 gives both "to gather up, collect" and "to die", and ORACC glosses it only "collect". Attinger 2023, s.v. de₅-g, gives the basic meaning "collecter, ramasser" and distinguishes this verb from ri (local sources-pdf/attinger2023.txt). In livestock accounts the term commonly denotes dead animals (cf. batch 10 P134217, a Girsu herding account). Here I translate "dead (collected carcasses)", following the livestock context, but the tablet itself does not use ba-usz2, so "collected" cannot be excluded (Medium).
+- Obv. 4-5 (High): ki PN-ta "from PN"; kiszib3 "sealed document" (formulae.md).
+- **Seal:** the text names Dadaga as the person whose sealed document it is, but the impressed seal belongs to **Lu-duga, scribe, son of Ur-niĝar** (CDLI ATF). Both are translated as written; the reason for the difference is not stated [not verified]. CDLI's ur-nigar{gar} is kept verbatim; ORACC reads Urniŋarak.
+
+**Arithmetic.** Ur III, Umma; discrete animal counts. 4(u) la2 1(disz) = 40 − 1 = 39 (la2 "less"); + 1(u) = 10. Combined count = 49 sheep. The tablet itself gives no total. The same subtraction writes 9 in the year name.
+
+**Date.** Year: 'mu si-mu-ru-um lu-lu-bu a-ra2 1(u) la2 1(disz)-kam-asz ba-hul' = **Šulgi 44b** (CDLI wiki year_names_shulgi: "Simurrum and Lullubum were destroyed for the ninth time"). This tablet omits the place determinatives given in the wiki form. CDLI Šulgi.44.00.00 agrees. Š44 = 2049 BC (MC). No month.
+
+The photo shows a well-preserved tablet; the first line shows four large tens and a smaller unit, and the reverse has a long year line with a seal impression above it. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P411917 — CDLI Literary 000482, ex. 069
+- CDLI: https://cdli.earth/artifacts/411917 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/411917)
+- One-line description: Round Old Babylonian school tablet repeating on both faces the closing doxology of Lipit-Eštar B.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: uncertain (mod. uncertain)
+- Genre: Literary
+- Museum no.: CUNES 53-02-131 (Department of Near Eastern Studies, Cornell University, Ithaca, New York, USA)
+- Dimensions: 82.0 x 82.0 x 30.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: CUSAS 42 632 (primary); Gadotti, Alhena, & Kleinerman, Alexandra, forthcoming (history)
+- Images: /workspace/sumerian-tablets/batch19/P411917/P411917.jpg, /workspace/sumerian-tablets/batch19/P411917/P411917_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 1 (seed 2026122819)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: High**
+
+### Plain English
+```
+Of Enlil, Lipit-Eštar, be praised!, of Enlil, Lipit-Eštar, be praised!
+```
+
+### Transliteration (CDLI ATF)
+```
+&P411917 = CDLI Literary 000482, ex. 69 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ blank space 
+1. {d#}en-lil2#-[la2] 
+>>Q000482 062 
+2-3. {d#}li#-pi2#-it-esz18-dar za3-mi2 
+>>Q000482 063 
+$ blank space 
+@reverse 
+$ blank space 
+1. {d#}en#-lil2#-la2 
+>>Q000482 062 
+2-3. {d#}li#-pi2#-it-esz18-dar za3-mi2 
+>>Q000482 063 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. (blank space)
+1. of Enlil [...]
+2-3. Lipit-Eštar, be praised!
+   (blank space)
+Rev. (blank space)
+1. of Enlil,
+2-3. Lipit-Eštar, be praised!
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/literary Q000482, Lipit-Eštar B, lines 62-63 (refs/literary_Q000482.txt); ETCSL 2.5.5.2 translation (refs/etcsl/2.5.5.2_t.txt, via etcsl-reader.pages.dev). CDLI identifies the exercise as Lipit-Eštar B lines 62-63, Tetrad no. 1; published as CUSAS 42, 632 (not consulted). Batch 16 P411176 is a different lentil with line 33 of the same poem.
+
+- Line 1 of each face: CDLI transcribes only **{d}en-lil2-[la2]** / **{d}en#-lil2#-la2**, the genitive "of Enlil" (grammar.md G4). The composite line 62 is 'sipad gu₂-tuku šul dumu {d}en-lil₂-la₂', translated by ETCSL "Perfect shepherd, youthful son of Enlil". CDLI records no bracketed loss before the divine name. Whether the earlier words were erased, left unwritten or omitted from the transcription is [not verified]; I translate only what CDLI gives.
+- Lines 2-3 (High): za3-mi2 = zamin "praise; lyre" (ePSD2 zamin). ETCSL translates the closing formula "Lipit-Eštar, be praised!", which I follow.
+- Both faces repeat the same text. CDLI dar = ORACC tar₂ in the name Lipit-Eštar; the same sign is meant in this conventional spelling (CDLI ATF; ORACC Q000482). No substantive disagreement found between the sources.
+
+**Arithmetic.** Old Babylonian literary school text; provenience uncertain. No numerals or measures. The numbers after >>Q000482 are CDLI's cross-references.
+
+**Date.** No year name; CDLI date field not listed. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The main photo is a high-contrast black-and-white image; the detail photo shows a round, worn lentil with ruled bands on both faces. Its shape and the repeated text indicate a scribal exercise (Medium). Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P124235 — OIP 121, 505
+- CDLI: https://cdli.earth/artifacts/124235 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124235)
+- One-line description: Drehem receipt: Šulgi-iri-mu received from Utamišaram one black suckling female lamb of Šimaški type that died at birth.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: OIM A05847 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: 34.0 x 28.0 x 15.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.05.01.15
+- Publications: OIP 121 505 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P124235/P124235.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 1 (seed 2026122819)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 black suckling female lamb, Šimaški, died during birth, day 15, via Epiri, from Utamišaram, Šulgi-iri-mu, received, Month Maš-da-gu, Year: En-unu2-gal was installed as en-priest of Inanna of Uruk.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124235 = OIP 121, 505 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. [1(disz)] kir11# ga ge6 szimaszgi 
+2. ba-usz2 sza3 u3-tu-da 
+3. u4 1(u) 5(disz)-kam 
+4. giri3 e-pi-ri 
+@reverse 
+1. ki u2-ta2-mi-szar-ra-am-ta 
+2. {d}szul-gi-iri-mu 
+3. szu# ba-ti 
+4. [iti] masz#-da3-gu7 
+5. [mu] en-unu2-[gal {d}]inanna unu{ki#} ba#-hun 
+@left 
+1. 1(disz)#
+```
+
+### Tentative translation
+```
+Obv. 1. [1] black suckling female lamb, Šimaški (breed),
+2. died during birth,
+3. day 15,
+4. via Epiri;
+Rev. 1. from Utamišaram,
+2. Šulgi-iri-mu
+3. received.
+4. [Month] Maš-da-gu.
+5. [Year:] En-unu₂-[gal was installed as en-priest(ess) of] Inanna of Uruk.
+Left edge 1. 1
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P124235 (refs/oracc_P124235.html), automatic lemmas treated as hints. An ORACC corpus search finds the phrase 'ba-uš₂ ša₃ u₃-tu-da' in 12 Ur III records, all from Puzriš-Dagan (refs/search_ur3_ba-uš2_ša3_u3-tu-da.html). BDTNS not consulted.
+
+- Obv. 1 (Medium-High): kir11 "female lamb" (ORACC kir [lamb]); ga after a young animal = suckling (lexicon.md: sila4 ga "suckling lamb"); ge6 "black" (ORACC); szimaszgi = šimaški, "a designation of sheep and goats" (ePSD2 šimaški).
+- Obv. 2 (Medium): ba-usz2 "died" (formulae.md), middle ba- (grammar.md G2). sza3 u3-tu-da: ePSD2 utuda "a newborn, offspring". Literally "in the midst of birth/newborns"; I translate "during birth". A rendering "among the newborn" is also possible.
+- Obv. 3 (High): u4 1(u) 5(disz)-kam = the 15th day.
+- Obv. 4-rev. 3 (High): giri3 "via" (ePSD2 ŋiri); ki ... -ta "from"; szu ba-ti "received" (formulae.md). ORACC normalizes {d}szul-gi-iri-mu as Šulgiririŋu; I keep Šulgi-iri-mu.
+- Rev. 5: CDLI writes **en-unu2-[gal ...]**, with unu2; the wiki uses en-unu6-gal-an-na. CDLI's reading is kept verbatim. ORACC lemmatizes it as the en-priest's name and hun as "hire"; in year names ba-hun is "was installed" (CDLI wiki).
+
+**Arithmetic.** Ur III, Puzriš-Dagan; discrete animal count. Obv. 1 restores [1(disz)]; the left edge has 1(disz)#, which supports that restoration. 1 = 1.
+
+**Date.** Year: '[mu] en-unu2-[gal {d}]inanna unu{ki#} ba#-hun' = **Amar-Suen 5b**, 'mu en-unu₆-gal-an-na ... en-{d}inanna unu{ki}-ga ba-hun' (CDLI wiki amar-suen_year-names). Amar-Suen 6a is the following year and begins mu us₂-sa. CDLI Amar-Suen.05.01.15 agrees. AS5 = 2040 BC (MC).
+- Month masz-da3-gu7 = Drehem month 1 before Šu-Suen 3 (year-names.md).
+
+The photo shows a small tablet with the upper edge damaged on one face and a damaged strip along the left side of the other face, consistent with CDLI's restorations. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P460990 — RIME 3/1.01.07.037, ex. add1437
+- CDLI: https://cdli.earth/artifacts/460990 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/460990)
+- One-line description: Inscribed brick of Gudea of Lagaš recording the building and restoration of Ninĝirsu's Eninnu temple.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: FLP unn01 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch19/P460990/P460990.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 1 (seed 2026122819)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ninĝirsu, the mighty warrior, of Enlil, Gudea, ruler, of Lagaš, made an everlasting thing (or: fitting things) appear for him:, his Eninnu of the White Anzud, he built for him, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P460990 = RIME 3/1.01.07.037, ex. add1437 
+#atf: lang sux 
+@object brick 
+@surface a 
+@column 1 
+1. {d}nin-gir2-su 
+>>Q000908 001 
+2. ur-sag kal-ga 
+>>Q000908 002 
+3. {d}en-lil2-la2#-ra# 
+>>Q000908 003 
+4. gu3-de2#-[a] 
+>>Q000908 004 
+5. ensi2# 
+>>Q000908 005 
+6. lagasz{ki}-ke4 
+>>Q000908 006 
+@column 2 
+1. nig2-du7-e pa mu-na-e3 
+>>Q000908 007 
+2. e2#-ninnu anzu2#{muszen#}-babbar2-ra-ni 
+>>Q000908 008 
+3. mu#-na-du3 
+>>Q000908 009 
+4. ki#-be2 mu-na-gi4 
+>>Q000908 010 
+$ blank space
+```
+
+### Tentative translation
+```
+Column 1
+1. For Ninĝirsu,
+2. the mighty warrior
+3. of Enlil,
+4. Gude[a],
+5. ruler (ensi₂)
+6. of Lagaš,
+Column 2
+1. made an everlasting thing (or: fitting things) appear for him:
+2. his Eninnu of the White Anzud
+3. he built for him,
+4. (and) restored it for him.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000908, Gudea 037 (RIME 3/1.01.07.037 composite), linked by CDLI (refs/etcsri_Q000908.txt). Another exemplar is batch 16 P235783; batch 5 P417436 is also this inscription. No ETCSL literary parallel.
+
+- Col. 1 (High): unlike Gudea 041 (P234278), this version writes the dative explicitly, {d}en-lil2-la2#-ra#, and omits lugal-a-ni "his master" (CDLI ATF; ETCSRI Q000908). lagasz{ki}-ke4 = Lagaš + genitive + ergative (grammar.md G4). The final sign of Gudea's name is restored by CDLI.
+- **Scholarly disagreement (col. 2, 1):** CDLI nig2-du7-e "fitting things" versus ETCSRI niŋ₂-ul-e "an everlasting thing", two readings of the same sign (lexicon.md). ETCSRI is followed first (methodology.md G).
+- Col. 2, 2-4 (High): CDLI anzu2{muszen} = ETCSRI anzud₂{mušen}. Verbs: ventive mu- + dative -na- + past stems du "build" and gi "turn, restore" (ETCSRI lemmas; grammar.md G2-G3).
+
+**Arithmetic.** Lagaš II; CDLI lists no provenience. No numerals or measures. The numbers after >>Q000908 are CDLI cross-references.
+
+**Date.** No year name. Gudea is named, agreeing with CDLI Gudea.00.00.00. CDLI period: Lagash II (ca. 2200-2100 BC). Absolute regnal dates [not verified].
+
+CDLI catalogs the object as a brick and lists no publication. The photo shows a round object with a central hole and an inscribed panel in two columns on one face; the other face is uninscribed. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P499790 — JCSSS 5, 070
+- CDLI: https://cdli.earth/artifacts/499790 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/499790)
+- One-line description: Su'en-hili received 434 gur of barley from Arad-mu as grain rations for (the people of) Šimanum, on account of the administrator of Ninurta.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Du-Enlila (mod. uncertain)
+- Genre: Administrative
+- Museum no.: IM — (National Museum of Iraq, Baghdad, Iraq)
+- Dimensions: not listed
+- Date (CDLI): Ibbi-Suen.04.03.01
+- Publications: JCSSS 5 70 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P499790/P499790.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 1 (seed 2026122819)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+434 gur of barley, grain ration for Šimanum, on account of the administrator of Ninurta, from Arad-mu, Su'en-hili, received, Gur ; delivery, the field of Nin-kala, Month Sig-ga, 1 day had passed, Year: En-amgal was installed as en-priest of Inanna.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P499790 = WTC 1, 070 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 7(gesz2) 1(u) 4(disz) sze gur 
+2. sze-ba si-ma-num2{ki#}-ma-sze3 
+3. mu szabra {d#}nin-urta-sze3 
+4. ki ARAD2-mu-ta# 
+@reverse 
+1. {d}suen#-hi-li# 
+2. szu ba-ti 
+3. gur# mu-kux(DU) 
+4. a-sza3 nin9-kal-la# 
+5. iti sig4-ga 
+6. u4 1(disz) ba-zal 
+7. mu en#-am-gal en {d}inanna ba-hun#
+```
+
+### Tentative translation
+```
+Obv. 1. 434 gur of barley,
+2. grain ration for Šimanum,
+3. on account of the administrator (šabra) of Ninurta,
+4. from Arad-mu,
+Rev. 1. Su'en-hili
+2. received.
+3. Gur (measure); delivery
+4. (of/at) the field of Nin-kala.
+5. Month Sig-ga.
+6. 1 day had passed.
+7. Year: En-amgal was installed as en-priest(ess) of Inanna.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P499790 (refs/oracc_P499790.html), automatic lemmas treated as hints. CDLI genre comment: "Receipt for a delivery of grain rations for men of Šimanum." The catalogue designation is JCSSS 5, 070; the ATF header reads WTC 1, 070. BDTNS not consulted.
+
+- Obv. 2 (High): sze-ba "grain-ration" (lexicon.md); -sze3 terminative "for". The tablet says "ration for Šimanum"; the people are understood, as in CDLI's comment.
+- Obv. 3 (Medium): mu ... -sze3 "on account of"; szabra = šabra "chief administrator of a temple or other household" (ePSD2 šabra). ORACC glosses mu here as "name", which I do not follow in this construction.
+- Obv. 4-rev. 2 (High): ARAD2-mu = Aradmu (ORACC), normalized Arad-mu following ePSD2 arad; Attinger reads urdu (sign-readings.md). szu ba-ti "received" (formulae.md).
+- Rev. 3-4 (Low-Medium): **gur# mu-kux(DU) / a-sza3 nin9-kal-la#**. ORACC reads gur "unit" and mu.DU "delivery". The phrase 'gur mu-kux(DU)' recurs in the same archive (ORACC search: JCSSS 5, 010 'gur mu-kuₓ(DU)-ta'; JCSSS 5, 068; 142). I take it as classifying the grain as a delivery associated with the Nin-kala field. The field occurs repeatedly in JCSSS 5 texts (ORACC search nin9-kal-la). ORACC normalizes nin9-kal-la as Ninkala; the sign is nin9 "sister".
+- **Scholarly disagreement (DU):** the delivery word is transliterated mu-túm, mu-DU or mu-kux(DU) by different editions; ePSD2 uses mu.DU "delivery" (scholarship-review.md box 3). I keep CDLI's reading and ePSD2's gloss.
+
+**Arithmetic.** Ur III capacity system, Du-Enlila near Nippur (CDLI provenience comment): 1 gur = 300 sila₃ (metrology.md). 7(gesz2) = 420, + 1(u) = 10, + 4(disz) = 4; total **434 gur** = 130,200 sila₃ ≈ 130,200 litres. CDLI writes no separate asz units here; gur identifies the capacity unit. No additional total.
+
+**Date.** Year: 'mu en#-am-gal en {d}inanna ba-hun#' = **Ibbi-Suen 4b**, 'mu en-am-gal-an-na en-{d}inanna ba-hun' (CDLI wiki year_names_ibbi-suen). 4a is a different name for the same year ("year after Simurrum was destroyed"). CDLI Ibbi-Suen.04.03.01 agrees. IS4 = 2023 BC (MC).
+- Month sig4-ga = Nippur month 3 (CDLI wiki ur_iii_calendars). u4 1(disz) ba-zal = one day having passed (formulae.md).
+
+The photo shows both faces of a reassembled tablet with a horizontal break across the upper face; the large numerals of obverse 1 are visible. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P142225 — YOS 04, 161
+- CDLI: https://cdli.earth/artifacts/142225 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/142225)
+- One-line description: Umma record: Šara-amu took charge of one worker, Lu-Abu, from the forest as an additional laborer, from the tenth day of month Pa-u'e.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: YBC 00601 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Ibbi-Suen.01.11.10
+- Publications: ENES 0644 (seal) (history); YOS 4 161 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P142225/P142225.jpg, /workspace/sumerian-tablets/batch19/P142225/P142225_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 2 (seed 2026122919)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 person: Lu-Abu, son of Lugal-kuzu, son of Zanzani, From the month Pa-u'e, after 10 days had passed, from the forest, as an additional worker, Šara-amu took in charge, Sealed document of Šeš-ani, Year: Ibbi-Suen king, scribe, son of Dada.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P142225 = YOS 04, 161 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) ug3 lu2-{d}ab-u2 
+2. dumu lugal-ku3-zu dumu za-an-za-ni 
+3. iti pa4-u2-e-ta 
+4. u4 1(u)-am3 ba-ra-zal-la-ta 
+@reverse 
+1. tir-ta 
+2. erin2 diri-sze3 
+3. {d}szara2-a-mu i3-dab5 
+4. kiszib3 szesz-a-ni 
+$ blank space 
+5. mu {d}i-bi2-{d}suen# lugal 
+@seal 1 
+1. szesz-a-ni 
+2. dub-sar 
+3. dumu da-da
+```
+
+### Tentative translation
+```
+Obv. 1. 1 person: Lu-Abu,
+2. son of Lugal-kuzu, son of Zanzani.
+3. From the month Pa-u'e,
+4. after 10 days had passed,
+Rev. 1. from the forest,
+2. as an additional worker,
+3. Šara-amu took (him) in charge.
+4. Sealed document of Šeš-ani.
+   (blank space)
+5. Year: Ibbi-Suen (became) king.
+Seal 1. Šeš-ani,
+2. scribe,
+3. son of Dada.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P142225 (refs/oracc_P142225.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Obv. 1 (High): ug3 = uŋ "people, person" (ePSD2 uŋ). lu2-{d}ab-u2 is a personal name (ORACC LuʾAbuk).
+- Obv. 2 (Medium): 'dumu lugal-ku3-zu dumu za-an-za-ni'. The second dumu can make Zanzani the father of Lugal-kuzu (and Lu-Abu's grandfather) or repeat the affiliation of Lu-Abu. The first reading is the usual linear chain; I keep the literal wording.
+- Obv. 3-4 (High): iti ... -ta u4 1(u)-am3 ba-ra-zal-la-ta, "from the month, after ten days had passed" (formulae.md; ORACC zal). -am3 is the copula (grammar.md G5).
+- Rev. 1-2 (Medium): tir "forest, wood" (ePSD2 tir); erin2 "people, workers" (ORACC) + diri "surplus, additional" (ePSD2 dirig). erin2 diri-sze3 occurs in two other Umma texts in ORACC (NYPL 388 and TCNU 703), also attached to named persons. Whether the man himself came from forest work or was only collected there is not stated.
+- Rev. 3-4 (High): i3-dab5 "took charge of" (formulae.md), i3- finite marker (grammar.md G2). szesz-a-ni is a personal name, Šeš-ani, confirmed by the seal; not "his brother". Attinger reads šeš as ses (sign-readings.md); the word is the same.
+
+**Arithmetic.** Ur III, Umma; discrete counts. 1(disz) = 1 person; 1(u) = 10 days. No capacity or weight units; no total.
+
+**Date.** Year: 'mu {d}i-bi2-{d}suen# lugal' = **Ibbi-Suen 1b** (CDLI wiki year_names_ibbi-suen). Ibbi-Suen 2a would add uš/us₂-sa before the name. CDLI Ibbi-Suen.01.11.10 agrees. IS1 = 2026 BC (MC).
+- Month pa4-u2-e = Umma month 11 (year-names.md).
+
+The photo shows a tablet heavily covered by rolled seal impressions on both faces and edges; the edge is marked "160" and another edge "601". Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P405514 — RIME 4.04.01.03, ex. add384
+- CDLI: https://cdli.earth/artifacts/405514 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/405514)
+- One-line description: Clay cone of Sîn-kāšid of Uruk recording the building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: WML 1973.4.304 (World Museum Liverpool, Liverpool, UK)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch19/P405514/P405514.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 2 (seed 2026122919)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnānum, provider of the Eanna, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P405514 = RIME 4.04.01.03, ex. add384 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a e2-an-na 
+6. e2-gal 
+7. nam-lugal-la-ka-ni 
+8. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnānum,
+5. provider of the Eanna,
+6. the palace
+7. of his kingship
+8. built.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240, Sin-kašid 03 (RIME 4.04.01.03 composite), linked by CDLI (refs/etcsri_Q002240.txt). Another exemplar, a different object, is batch 14 P415779. No ETCSL literary parallel.
+
+- Line 1 (High): CDLI {d}suen-ga-szi-id; ETCSRI {d}suen-ka₃-ši-id. These are alternative spellings/readings of Sîn-kāšid's name, retaining CDLI's form here. Whether CDLI's ga reflects the actual spelling on this cone was not collated.
+- Lines 2-5 (High): nita kalag "mighty male"; king of Uruk and of Amnānum; u2-a "provisioner" of Eanna (ETCSRI Q002240 lemmas).
+- Lines 6-8 (High): e2-gal nam-lugal-la-ka-ni, "the palace of his kingship", with genitive -ak and possessive -ani (grammar.md G4). mu-du3: ventive + past "built" (grammar.md G2-G3).
+- This cone's eight-line division matches the ETCSRI composite exactly; batch 14 P415779 splits line 5 into two lines.
+
+**Arithmetic.** Early Old Babylonian; CDLI provenience not listed. No numerals or measures.
+
+**Date.** No year name. Sîn-kāšid is named, agreeing with CDLI Sin-kashid.00.00.00. CDLI period: Early Old Babylonian (ca. 2000-1900 BC). Absolute regnal dates [not verified].
+
+The photo shows a reddish clay cone, its flat base marked "1973.4 304", with worn writing around the body. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P356420 — CDLI Literary 000365, ex. 075
+- CDLI: https://cdli.earth/artifacts/356420 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356420)
+- One-line description: Fragment of Gilgameš and Ḫuwawa A from Nippur: Gilgameš tells Enkidu he will seek renown in the mountains; later he finds the cedar.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: ZA 80 (pp. 165-203) 201 (history)
+- Images: /workspace/sumerian-tablets/batch19/P356420/P356420.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 2 (seed 2026122919)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 1.8.1.5, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.8.1.5
+
+- **Confidence: Medium**
+
+### Plain English
+```
+Enkidu, since a young man cannot pass beyond life to its final end, let me enter, let me establish my name, let me set up my name, the gods, (unknown number of lines broken), he found the cedar of his heart, he did not inquire; he did not seek.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356420 = 3N-T0917,366
+#atf: lang sux
+#link: def A = Q000365 = Gilgamesh and Huwawa, version A
+@tablet
+@obverse
+1. [x x]-du10 murgu gurusz til-la sag ti-li-bi / la-ba-ra-an-e3
+>>A 4
+2. [x x] ga#-an#-ku4 mu-gu10 ga-an-gar
+>>A 5
+3. [...] x mu-gu10 ga-bi2-ib#-gub#
+>>A 6
+4. [...] digir#-re#-[...]
+>>A 7
+$ n lines broken
+@reverse
+$ n lines broken
+1. [...]-ba / {gisz#}eren sza3#-[x]-na# mu-ni-pa3
+>>A 62
+2. [x x]-tar KAR nu-kin
+>>A 63
+```
+
+### Tentative translation
+```
+Obv. 1. [Enki]du, since a young man cannot pass beyond (his) life to its final end (?),
+2. [...] let me enter, let me establish my name.
+3. [...] let me set up my name.
+4. [...] the god[s ...]
+   (unknown number of lines broken)
+Rev. (unknown number of lines broken)
+1. [...] he found the cedar of his heart.
+2. [... he did not] inquire; he did not seek.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/literary Q000365, Gilgameš and Ḫuwawa A (refs/literary_Q000365.txt); ETCSL 1.8.1.5 transliteration and translation (refs/etcsl/1.8.1.5_c.txt, 1.8.1.5_t.txt). CDLI links the lines to Q000365 through the alias '#link: def A = Q000365', lines 4-7 and 62-63. CDLI lists ZA 80, pp. 165-203, as publication history; that edition was not consulted.
+
+- Obv. 1 (Medium): [-du10] ends the name Enkidu in the composite. CDLI reads 'murgu gurusz til-la sag ti-li-bi / la-ba-ra-an-e3'; ETCSL has 'murgu ŋuruš-e til₃-la saŋ til₃-le-bi-še₃ la-ba-ra-an-e₃-a'. ETCSL translates: "since a man cannot pass beyond the final end of life".**Variant writing:** this manuscript writes til-la in the first place and ti-li-bi in the second, where ETCSL has til₃-la and til₃-le; ETCSL glosses these as "to live" and "to complete". I follow ETCSL's overall sense but retain the conditional wording. murgu literally "back, shoulder" (ePSD2 murgu), here "behind, beyond".
+- Obv. 2-3 (High): ga- marks the 1st-person wish "let me"; ku4/kur₉ "enter"; mu "name"; gar "to place"; gub "to set up" (ETCSL glosses).
+- Obv. 4 (Medium for the restoration): only digir#-re#-[...] remains. Composite line 7: 'ki mu nu-gub-bu-ba-am₃ mu diŋir-re-e-ne ga-bi₂-ib-gub', "where no renown can be established there, I shall establish the renown of the gods" (ETCSL).
+- Rev. 1 (Medium-High): {gisz}eren "cedar"; sza3-[x]-na, composite šag₄-ga-ni "his heart"; mu-ni-pa3 "he found". ETCSL translates the phrase as "his intuition led him to find the cedars" and gives alternative renderings for the preceding lines ("the cedars did not catch his attention"). I translate this manuscript more literally.
+- Rev. 2 (Low-Medium): '[x x]-tar KAR nu-kin'; composite and ETCSL 'en₃ nu-un-tar ki nu-un-kiŋ₂', "He did not need to ask, nor did he have to search any further." CDLI's **KAR** stands where the composite has **ki**; KAR and KI are different signs. The CDLI reading is kept verbatim and may need collation. The negative meaning follows the parallels.
+
+**Arithmetic.** Old Babylonian literary text, Nippur. The preserved ATF contains no numerals. The seventh mountain range is supplied only by the composite and is lost on this fragment.
+
+**Date.** No year name; CDLI date field 00.00.00.00. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows a small broken fragment marked "3N-T917 366", inscribed on both faces, consistent with CDLI's broken lines. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P129689 — SET 279
+- CDLI: https://cdli.earth/artifacts/129689 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/129689)
+- One-line description: Umma sealed record of two minas of goat hair for the oxen of Gula, from Ur-Šulpae, under the seal of Ur-lugal.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: RC 1051 (Rosicrucian Egyptian Museum, San Jose, California, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.02.00.00
+- Publications: ASJ 15, p.193-264 p. 253 (collation); SET 279 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P129689/P129689.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 2 (seed 2026122919)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+2 minas of goat hair, for the ox of Gula, from Ur-Šulpae, sealed document of Ur-lugal, Year: the barge of Enki was caulked, scribe, son of Da-agi.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P129689 = SET 279 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(disz) ma-na siki-ud5 
+2. gu4 {d}gu-la-sze3 
+3. ki ur-{d}szul-pa-e3-ta 
+4. kiszib3 ur-{d}lugal 
+@reverse 
+1. mu ma2-gur8 {d}en-ki ba-ab-du8 
+@seal 1 
+1. ur-lugal 
+2. dub-sar 
+3. dumu da-a-gi4
+```
+
+### Tentative translation
+```
+Obv. 1. 2 minas of goat hair,
+2. for the ox(en) of Gula,
+3. from Ur-Šulpae;
+4. sealed document of Ur-(divine)lugal.
+Rev. 1. Year: the barge of Enki was caulked.
+Seal 1. Ur-lugal,
+2. scribe,
+3. son of Da-agi.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P129689 (refs/oracc_P129689.html), automatic lemmas treated as hints. CDLI lists a collation in ASJ 15, p. 253; it was not consulted. BDTNS not consulted.
+
+- Obv. 1 (High): siki-ud5 = hair/wool + female goat (ORACC siki, uzud).
+- Obv. 2 (Medium): gu4 {d}gu-la-sze3, "for the ox(en) of (the goddess) Gula" (ORACC gud, Gula). The purpose for which the oxen needed goat hair is not stated.
+- Obv. 3-4 (High): ki PN-ta "from PN"; kiszib3 "sealed document" (formulae.md).
+- **Name spelling:** obverse 4 writes **ur-{d}lugal** with the divine determinative; the seal writes **ur-lugal** without it. Both are kept verbatim. Since the seal is on the same tablet, I take them as the same person (Medium).
+
+**Arithmetic.** Ur III weight system, Umma: 1 ma-na = 60 gin₂ ≈ 500 g (metrology.md). 2(disz) ma-na = 120 gin₂ ≈ 1 kg. No total.
+
+**Date.** Year: 'mu ma2-gur8 {d}en-ki ba-ab-du8'. CDLI dates it Šū-Suen.02.00.00. The nearest CDLI wiki entry is **Šu-Suen 2b**, 'mu {d}šu-{d}suen lugal uri₂{ki}-ma-ke₄ ma₂ dara₃-abzu {d}en-ki in-dim₂ mu-du₈'. 
+- **Scholarly disagreement:** year-names.md records the same problem for P122896 and P142229: the passive wording **ba-ab-du8** matches **Šu-Suen 3a**, 'mu us₂-sa ma₂ dara₃-abzu {d}en-ki ba-ab-du₈ ba-dim₂'. This tablet has no mu us₂-sa. I follow CDLI and the conventional identification as Šu-Suen 2 = 2034 BC (MC), marking it Medium; Šu-Suen 3 (2033 BC MC) remains possible if a shortened form dropped us₂-sa.
+- ORACC glosses ba-ab-du8 as "spread"; the CDLI wiki translates the verb in this year name as "made / caulked", which I follow.
+- No month.
+
+The photo shows a tablet covered with seal impressions on both faces and edges, marked "RC 1051"; the year line remains visible on the reverse. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P226834 — RIME 3/2.01.01.11, ex. 048
+- CDLI: https://cdli.earth/artifacts/226834 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226834)
+- One-line description: Foundation cone from Ur recording Ur-Namma's building of the Etemenniĝuru for Nanna.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Official or display
+- Museum no.: BM 119019 (British Museum, London, UK)
+- Dimensions: not listed
+- Date (CDLI): Ur-Namma.00.00.00
+- Publications: RIME 3/2 01.01.11, ex. 048 (primary); UET 8 /2, 0046 (history); Fs Owen p.143-158 p. 152-156 (citation)
+- Images: /workspace/sumerian-tablets/batch19/P226834/P226834.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 2 (seed 2026122919)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Nanna, the fierce calf of An, firstborn son, of Enlil, his master, Ur-Namma, mighty man, king of Ur, his Etemenniĝuru, built for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226834 = RIME 3/2.01.01.11, ex. 048
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nanna 
+2. amar banda3{da} an-na 
+3. dumu-sag 
+4. {d}en-lil2-la2 
+5. lugal-a-ni 
+6. ur-{d}namma 
+7. nita kal-ga 
+8. lugal uri5{ki}-ma-ke4 
+9. e2-temen-ni2-gur3-ni 
+10. mu-na-du3
+```
+
+### Tentative translation
+```
+1. For Nanna,
+2. the fierce calf of An,
+3. firstborn son
+4. of Enlil,
+5. his master,
+6. Ur-Namma,
+7. mighty man,
+8. king of Ur,
+9. his Etemenniĝuru
+10. built for him.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000939, Ur-Namma 11 (RIME 3/2.01.01.11 composite), linked by CDLI (refs/etcsri_Q000939.html). ETCSRI translates: "For Nanna, the fierce calf of An, the firstborn child of Enlil, his master, Ur-Namma, the powerful man, king of Urim, built his E-temen-ni-guru." No ETCSL literary parallel.
+
+- Line 2: amar "calf" + banda (ePSD2: "junior; child; wild, fierce"). CDLI writes **banda3{da}**; ETCSRI writes **ban₃-da**. ePSD2 lists both spellings under banda [JUNIOR]. ETCSRI's translation chooses "fierce"; I follow it.
+- Lines 1-5 (High): dumu-sag "firstborn" of Enlil; lugal-a-ni "his master" (ETCSRI). No dative ending is written, but -na- in line 10 marks the recipient.
+- Lines 6-8 (High): CDLI uri5{ki}-ma-ke4 = ETCSRI urim₅{ki}-ma-ke₄; genitive + ergative (grammar.md G4).
+- Lines 9-10 (High): CDLI e2-temen-ni2-gur3-ni = ETCSRI e₂-temen-ni₂-guru₃-ni, the temple name Etemenniĝuru + "his". mu-na-du3: ventive + dative + past "built" (grammar.md G2-G3).
+
+**Arithmetic.** Ur III, Ur. No numerals or measures.
+
+**Date.** No year name. Ur-Namma is named, agreeing with CDLI Ur-Namma.00.00.00. Ur-Namma reigned 2110-2093 BC (MC) (scholarship-review.md §5).
+
+The photo shows a complete clay cone in several views, marked "119019", with the inscription around the upper body and a rounded base. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P210537 — BPOA 06, 0765
+- CDLI: https://cdli.earth/artifacts/210537 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/210537)
+- One-line description: Drehem disbursement of two gazelle fawns to the Euzga, authorized by the rider Ninlil-ama-mu, from the account of Inta'ea.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: YBC 14499 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.09.12d.07 (intercalated)
+- Publications: BPOA 6 765 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P210537/P210537.jpg, /workspace/sumerian-tablets/batch19/P210537/P210537_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 2 (seed 2026122919)
+- **Category: Administrative & Economic**
+- **Confidence: High**
+
+### Plain English
+```
+2 gazelle fawns, the Euzga, Ninlil-ama-mu, the rider, the authorizing official, Day 7, Disbursed from Inta'ea, Intercalary month Še-sag-ku (barley harvest), Year: the en-priestess of Nanna of Karzida was installed, mighty man, king of Ur, king of the four quarters:, Ur-Šulpae, scribe, son of Ur-Ḫaya, is your servant.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P210537 = BPOA 6, 0765
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) amar masz-da3
+2. e2-uz-ga
+3. {d}nin-lil2-ama-mu ra2-gaba maszkim
+4. u4 7(disz)-kam
+@reverse
+1. ki in-ta-e3-a-ta ba-zi
+2. iti diri sze-sag11-ku5
+3. mu en {d}nanna kar-zi-da ba-hun
+@seal 1
+1. {d}amar-{d}suen
+2. nita kal-ga
+3. lugal uri5{ki}-ma
+4. lugal an-ub-da limmu2-ba
+5. ur-{d}szul-pa-e3
+6. dub-sar
+7. dumu ur-{d}ha-ia3
+8. ARAD2-zu
+```
+
+### Tentative translation
+```
+Obv. 1. 2 gazelle fawns;
+2. (for) the Euzga;
+3. Ninlil-ama-mu, the rider, (was) the authorizing official.
+4. Day 7.
+Rev. 1. Disbursed from Inta'ea.
+2. Intercalary month Še-sag-ku (barley harvest).
+3. Year: the en-priestess of Nanna of Karzida was installed.
+Seal 1. Amar-Suen,
+2. mighty man,
+3. king of Ur,
+4. king of the four quarters:
+5. Ur-Šulpae,
+6. scribe,
+7. son of Ur-Ḫaya,
+8. is your servant.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P210537 (refs/oracc_P210537.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Obv. 1 (High): amar "young animal" + mašda "gazelle" (ePSD2 amar; ORACC).
+- Obv. 2 (Medium): e2-uz-ga, a building at the Drehem court, often understood as a cultic kitchen (lexicon.md). No case ending is written; "for" is contextual.
+- Obv. 3 (High): ra2-gaba "rider, messenger" (lexicon.md, ePSD2); maszkim "an administrator" (ePSD2). I use "authorizing official" for the Drehem function (Medium for the English nuance).
+- Rev. 1 (High): ki PN-ta ba-zi "disbursed from PN" (formulae.md). ORACC treats in-ta-e3-a as the personal name Intaʾeʾa, which fits the position; literally the name means "he came out".
+- Seal (High): standard royal servant seal. ARAD2-zu "your servant" addresses the king (ORACC arad). The seal belongs to Ur-Šulpae, who is not named in the body of the tablet.
+
+**Arithmetic.** Ur III, Puzriš-Dagan; discrete counts. 2(disz) = 2 animals; u4 7(disz)-kam = day 7. The seal's limmu2 "four" is part of the royal title. No total.
+
+**Date.** Year: 'mu en {d}nanna kar-zi-da ba-hun' = **Amar-Suen 9c**, short form of 'mu en-{d}nanna-{d}amar-{d}suen-ki-ag₂-ra en-{d}nanna ga-eš{ki} / kar-zi-da{ki}-ka a-ra₂ 3(diš)-kam ba-hun' (CDLI wiki amar-suen_year-names). The seal of Amar-Suen supports this reign. CDLI Amar-Suen.09.12d.07 (intercalated) agrees. AS9 = 2036 BC (MC).
+- Month iti diri sze-sag11-ku5: diri = extra, intercalary month (CDLI wiki ur_iii_calendars). sze-sag11-ku5 is Drehem month 12 before Šu-Suen 3 (year-names.md). CDLI numbers it 12d, the intercalary month after month 12.
+
+The photo shows a small tablet almost entirely covered by a cylinder-seal impression with standing figures; the tablet's own text is difficult to distinguish beneath it in this view. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P275512 — N 0256
+- CDLI: https://cdli.earth/artifacts/275512 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/275512)
+- One-line description: Small literary fragment from Nippur mentioning a prayer and Enki, followed by a word for rejoicing.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 0256 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch19/P275512/P275512.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 2 (seed 2026122919)
+- **Category: Literature & School Texts**
+- **Confidence: Low**
+
+### Plain English
+```
+(beginning broken), A prayer ... Enki, rejoicing, heart.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P275512 = N 0256 
+#atf: lang sux 
+@tablet 
+@obverse 
+# uncertain which is obverse 
+$ beginning broken 
+1'. [...] x [...] 
+@reverse 
+1. szud3 {d}en-ki-ke4 mu-[...] 
+2. hul2-hul2-e sza3#? [...] 
+3. x [...] 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. (beginning broken)
+1'. [...] ... [...]
+Rev. 1. A prayer ... Enki [...]
+2. rejoicing, heart (?) [...]
+3. ... [...]
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: CDLI links no composite and lists no publication; its genre comment is "Literary ?;3 lines". Searches of the local ORACC literary and ETCSRI corpora for szud3 together with en-ki-ke4 found no match. No ETCSL identification could be made.
+
+- Rev. 1 (Medium for individual words): szud3 = šudu₃-d "prière", prayer or blessing (Attinger 2023, s.v. šudu₃-d). {d}en-ki-ke4 = Enki + genitive -ak or a spelling of the ergative; -ke4 can represent -ak-e (grammar.md G4). Either "Enki (did) a prayer ..." or "the prayer of Enki ..." is possible. mu-[...] is probably the beginning of a verb with ventive mu-, but the rest is lost.
+- Rev. 2 (Medium): hul2-hul2-e, reduplicated hul "to rejoice, joy" (ePSD2 hul [REJOICE]). sza3#? is marked damaged and uncertain by CDLI; if correct, šag "heart".
+- The obverse preserves no readable word. CDLI notes that it is uncertain which face is the obverse.
+
+**Arithmetic.** Old Babylonian literary fragment, Nippur. No numerals or measures.
+
+**Date.** No year name; CDLI date field not listed. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows a small fragment with the edge marked "N256"; one face preserves parts of three lines, and the other face is badly damaged. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P106316 — BIN 03, 509
+- CDLI: https://cdli.earth/artifacts/106316 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/106316)
+- One-line description: Drehem record of a fattened goat, two lambs and five cattle disbursed from Nasa for various cultic and kitchen purposes.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: NBC 06695 (Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.47.05.10 (us2 year)
+- Publications: BIN 3 509 (primary); CBCY 3 211, NBC 06695 (citation)
+- Images: /workspace/sumerian-tablets/batch19/P106316/P106316.jpg, /workspace/sumerian-tablets/batch19/P106316/P106316_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 2 (seed 2026122919)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 fattened adult male goat, Šimaški :, delivery of Ṣilluš-Dagān, 1 lamb: the Euzga, Ur-Baba the authorizing official, 1 lamb: the protective goddess of the king, Nanše-GIR2@g?-gal the authorizing official, Delivery of the zabar-dab official, 3 oxen, 2 cows:, šu-gid animals; the kitchen, on account of the soldiers, Arad-mu the authorizing official, Day 10, Disbursed from Nasa, Month of the festival of Ninazu, Year after the year: Kimaš was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P106316 = BIN 03, 509 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) masz2-gal niga szimaszgi 
+2. mu-kux(DU) s,e-lu-usz-{d}da-gan 
+3. 1(disz) sila4 e2-uz-ga 
+4. ur-{d}ba-ba6 maszkim 
+5. 1(disz) sila4 {d}lamma lugal 
+6. {d}nansze-GIR2@g?-gal maszkim 
+7. mu-kux(DU) zabar-dab5 
+@reverse 
+1. 3(disz) gu4 2(disz) ab2 
+2. szu-gid2 e2-muhaldim mu aga3-us2-e-ne-sze3 
+3. ARAD2-mu maszkim 
+4. u4 1(u)-kam 
+5. ki na-sa6-ta ba-zi 
+6. iti ezem-{d}nin-a-zu 
+7. mu us2-sa ki-masz{ki} ba-hul
+```
+
+### Tentative translation
+```
+Obv. 1. 1 fattened adult male goat, Šimaški (breed):
+2. delivery of Ṣilluš-Dagān.
+3. 1 lamb: (for) the Euzga;
+4. Ur-Baba (was) the authorizing official.
+5. 1 lamb: (for) the protective goddess of the king;
+6. Nanše-GIR₂@g?-gal (was) the authorizing official.
+7. Delivery of the zabar-dab official.
+Rev. 1. 3 oxen, 2 cows:
+2. šu-gid animals; (for) the kitchen, on account of the soldiers;
+3. Arad-mu (was) the authorizing official.
+4. Day 10.
+5. Disbursed from Nasa.
+6. Month of the festival of Ninazu.
+7. Year after the year: Kimaš was destroyed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P106316 (refs/oracc_P106316.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Obv. 1-2 (High): masz2-gal niga "fattened adult male goat"; szimaszgi = šimaški animal designation (ePSD2 šimaški); s,e-lu-usz = Ṣe-lu-uš, normalized by ORACC as Ṣilluš-Dagān.
+- Obv. 3-7 (Medium for grouping): e2-uz-ga, Drehem court building (lexicon.md); {d}lamma lugal, ORACC Lammarlugalak, "the protective goddess of the king"; zabar-dab5 "an official" (lexicon.md). Line 7 stands after the second lamb entry; I take it as referring to that lamb, but it could refer to both lambs [not verified].
+- Obv. 6: CDLI writes **{d}nansze-GIR2@g?-gal**, with an uncertain sign; ORACC normalizes Nanšeʾulgal. CDLI's uncertain reading is kept verbatim.
+- Rev. 2: **šu-gid2** — ePSD2 šugid "designation of animals, unfit for work?"; ORACC leaves it as an animal designation. Earlier batch 14 (P212060) noted another interpretation, animals withdrawn as a levy [not verified]. I leave the term untranslated. e2-muhaldim "kitchen"; mu ... -sze3 "on account of"; aga3-us2-e-ne "soldiers", plural (ORACC agaʾus).
+- Rev. 5 (High): ki na-sa6-ta ba-zi "disbursed from Nasa" (formulae.md).
+- **Scholarly disagreement (DU):** readings of mu-DU vary between mu-túm, mu-DU and mu-kux(DU) (scholarship-review.md box 3); here ePSD2 mu.DU "delivery".
+
+**Arithmetic.** Ur III, Puzriš-Dagan; discrete animal counts, all with disz or u. Small livestock: 1 + 1 + 1 = 3. Cattle: 3 oxen + 2 cows = 5. Total my calculation: 8 animals. The tablet itself writes no total. u4 1(u)-kam = day 10.
+
+**Date.** Year: 'mu us2-sa ki-masz{ki} ba-hul' = **Šulgi 47a**, the year after Kimaš was destroyed (CDLI wiki year_names_shulgi). Šulgi 48a adds 'mu us₂-sa-a-bi', absent here. CDLI Šulgi.47.05.10 (us2 year) agrees. Š47 = 2046 BC (MC).
+- Month ezem-{d}nin-a-zu = Drehem month 5 before Šu-Suen 3 (year-names.md).
+
+The photo shows a well-preserved tablet with writing on both faces and on the edges; the edge is marked "6695". CDLI transcribes no separate edge text. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P356404 — CDLI Literary 000751, ex. 040
+- CDLI: https://cdli.earth/artifacts/356404 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356404)
+- One-line description: Nippur fragment of the Keš Temple Hymn comparing the temple to barges, the boat of heaven, and a roaring ox.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: IM — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: SLFN 41, 3N-T916,350 (history)
+- Images: /workspace/sumerian-tablets/batch19/P356404/P356404.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 2 (seed 2026122919)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 4.80.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.4.80.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+(beginning broken), first house?, Good house, good, House ... built in a good place, Like a princely barge, floating in heaven, Like a holy barge, a gate, Like the boat of heaven, Like a, House ... like an ox, (broken).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356404 = CDLI Literary 000751, ex. 040 
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1'. x 1(disz)-[...] 
+>>Q000751 021 
+2'. e2#-du10 di-du10 [...] 
+>>Q000751 022 
+3'. e2# x x ki#-du10-ga# [...] 
+>>Q000751 023 
+4'. ma2-gur8#-nun#-gin7# an#-[...] 
+>>Q000751 024 
+5'. ma2#-gur8-ku3-gin7 ka2# [...] 
+>>Q000751 025 
+6'. ma2#-an#-na#-gin7# x [...] 
+>>Q000751 026 
+7'. x x x-gin7# x x [...] 
+>>Q000751 027 
+8'. e2 gu4-gin7# x-sza4# [...] 
+>>Q000751 028 
+9'. [...] x [...] 
+>>Q000751 029 
+$ rest broken 
+@reverse 
+$ broken
+```
+
+### Tentative translation
+```
+Obv. (beginning broken)
+1'. ... first [house?] ...
+2'. Good house, good ... [...]
+3'. House ... [built in] a good place [...]
+4'. Like a princely barge, [floating in] heaven [...]
+5'. Like a holy barge, (with) a gate [...]
+6'. Like the boat of heaven [...]
+7'. Like a ... [...]
+8'. House ... like an ox [...]
+9'. [...]
+   (rest broken)
+Rev. (broken)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/literary Q000751 (refs/literary_Q000751.txt); ETCSL 4.80.2 transliteration and translation (refs/etcsl/4.80.2_c.txt, 4.80.2_t.txt). CDLI identifies the fragment as Keš Temple Hymn, Decad no. 6, lines 21-29, published in SLFN 41 (not consulted). Attinger 2023, s.v. Keš Hy., cites the editions of Gragg 1969 and Biggs 1971; those were not consulted either.
+
+- 1' (Medium): 1(disz)-[...] corresponds to composite line 21 'e₂ 1-kam-ma', ETCSL "The first house.", the heading of a section.
+- 2' (Low-Medium): CDLI reads **e2#-du10 di-du10 [...]**. Both ETCSL and ORACC have 'e₂ dug₃ ki dug₃-ga du₃-a', "Good house, built in a good location". CDLI's **di** differs from the composite's **ki**; the following line 3' has ki#-du10-ga#, "good place". I keep CDLI verbatim and do not emend di to ki. It needs collation.
+- 4'-6' (Medium-High): -gin7 "like"; ma2-gur8 "processional barge, boat"; nun "prince"; ku3 "holy, shining"; ma2-an-na "boat of heaven" (ETCSL glosses). CDLI ka2 = ETCSL kan₄ "gate", the same word in different reading conventions. The bracketed continuations follow the composite.
+- 8' (Medium): 'e2 gu4-gin7# x-sza4# [...]'; composite 'e₂ gud-gin₇ mur ša₄ ...', ETCSL "House roaring like an ox".
+
+**Arithmetic.** Old Babylonian literary text, Nippur. The only numeral is 1(disz)-[...] in 1', restored contextually as the ordinal "first". No measures or totals.
+
+**Date.** No year name; CDLI date field not listed. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows a damaged fragment with broken, fairly densely written lines on one face; the other face carries the excavation number 3N-T916 350 and no transcribed text. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P144998 — SAT 3, 1798
+- CDLI: https://cdli.earth/artifacts/144998 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/144998)
+- One-line description: Drehem record of cattle, sheep and goats under three officials' seals, taken in charge by Ur-Baba from Ur-šugalamma.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: YBC 01615 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.07.10.00
+- Publications: SAT 3 1798 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P144998/P144998.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 2 (seed 2026122919)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 fattened ox, 2 oxen:, sealed document of Aya-mu, 30 sheep, 15 goats:, sealed document of Ur-Lamma, 4 sheep, x goats:, sealed document of Ka-amu, 12 sheep, x goats, 7 female goats, 3 lambs:, house of ... ... of heaven, From Ur-šugalamma, Ur-Baba took in charge, Month of the lofty festival, Year: he destroyed the land of Zabšali.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P144998 = SAT 3, 1798 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) gu4 niga 
+2. 2(disz) gu4 
+3. kiszib3 a-a-mu 
+4. 3(u) udu 1(u) 5(disz) masz2 
+5. kiszib3 ur-{d}lamma 
+6. 4(disz) udu [x] masz2 
+7. kiszib3 ka5-a-mu 
+@reverse 
+1. 1(u) 2(disz) udu [x] masz2 
+2. 7(disz) ud5 3(disz) sila4 
+3. e2-[...] ur2 an-na 
+4. ki ur-szu-ga-lam-ma-ta 
+5. ur-{d}ba-ba6 i3-dab5 
+6. iti ezem-mah 
+7. mu ma-da za-ab-sza-li{ki} mu-hul
+```
+
+### Tentative translation
+```
+Obv. 1. 1 fattened ox,
+2. 2 oxen:
+3. sealed document of Aya-mu.
+4. 30 sheep, 15 goats:
+5. sealed document of Ur-Lamma.
+6. 4 sheep, [x] goats:
+7. sealed document of Ka-amu.
+Rev. 1. 12 sheep, [x] goats,
+2. 7 female goats, 3 lambs:
+3. house of [...] ... of heaven (?)
+4. From Ur-šugalamma,
+5. Ur-Baba took (them) in charge.
+6. Month of the lofty festival.
+7. Year: he destroyed the land of Zabšali.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P144998 (refs/oracc_P144998.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Animal terms (High): gu4 niga "fattened ox", udu "sheep", masz2 "goat", ud5 "female goat", sila4 "lamb" (ORACC; lexicon.md).
+- kiszib3 "sealed document"; ki PN-ta "from PN"; i3-dab5 "took in charge" (formulae.md). i3- is the finite marker (grammar.md G2).
+- Names: ORACC normalizes a-a-mu as Ayaŋu and ka5-a-mu as Kaŋu; I keep names close to CDLI's spelling.
+- Rev. 3 (Low): **e2-[...] ur2 an-na**. ORACC treats e2-[...] as an unknown building and glosses ur2 "root" and an-na "sky". The line is too damaged to restore; I leave it uninterpreted.
+- Rev. 1-3 have no sealing official of their own. Whether they form a separate group or belong with the destination in rev. 3 is unclear.
+
+**Arithmetic.** Ur III, Puzriš-Dagan; discrete animal counts. Cattle 1 + 2 = 3. Sheep 30 + 4 + 12 = 46. Goats 15 + unknown + unknown. Female goats 7 + lambs 3 = 10. Readable quantities sum to 3 + 46 + 15 + 7 + 3 = **74 animals**, plus the two lost goat counts. No total is written on the tablet.
+
+**Date.** Year: 'mu ma-da za-ab-sza-li{ki} mu-hul' = **Šu-Suen 7b**, short form (CDLI wiki year_names_shu-suen: Šu-Suen destroyed the land of Zabšali). This tablet has mu-hul "he destroyed"; year-names.md notes an irregular mu-kux(DU) in P102992 for the same year. CDLI Šū-Suen.07.10.00 agrees. ŠS7 = 2029 BC (MC).
+- Month ezem-mah = Drehem month 10 from Šu-Suen 4 onward (month 9 before the reform) (year-names.md), agreeing with CDLI's month 10.
+
+The photo shows a worn tablet with surface damage, marked "1615" on the reverse; the reverse is somewhat clearer. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P234637 — RIME 3/1.01.07.090, ex. 01
+- CDLI: https://cdli.earth/artifacts/234637 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/234637)
+- One-line description: Dark stone votive vessel dedicated by Nin-alla to the goddess Baba for the life of Gudea and for her own life.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: AO 29931 (Louvre Museum, Paris, France)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: SMEA 30 (pp. 267-273) pl. 4a (history); Revue du Louvre 1, p. 14-17 (history); RIME 3/1 .01.07.090, ex. 01 (primary); AnOr 29, p. 3, no. 24 (citation); Iraq 40 (pp. 61-65) 64 (history); Scheil, Vincent, RA 024, 109 (history); FAOS 9/1 p. 257, Gudea 3 (1991) (history); FAOS 9/1 p. 257 (Gudea 3) (citation); RLA 3, 686, 5b, no. 8 (citation)
+- Images: /workspace/sumerian-tablets/batch19/P234637/P234637.jpg, /workspace/sumerian-tablets/batch19/P234637/P234637_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 3 (seed 2026123019)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+To Baba, the good woman, her lady, for the life, of Gudea, ruler, of Lagaš, and for her life, Nin-alla, his wife, dedicated.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P234637 = RIME 3/1.01.07.090, ex. 01 
+#atf: lang sux 
+@object bowl 
+@surface a 
+1. {d}ba-ba6 
+>>Q001522 001 
+2. munus sa6-ga 
+>>Q001522 002 
+3. nin-a-ni 
+>>Q001522 003 
+4. nam-ti 
+>>Q001522 004 
+5. gu3-de2-a 
+>>Q001522 005 
+6. ensi2 
+>>Q001522 006 
+7. lagasz{ki}-ka-sze3 
+>>Q001522 007 
+8. u3 nam-ti-la-ni-sze3 
+>>Q001522 008 
+9. nin-al-la 
+>>Q001522 009 
+10. dam-ni 
+>>Q001522 010 
+11. a mu-na-ru 
+>>Q001522 011
+```
+
+### Tentative translation
+```
+1. To Baba,
+2. the good woman,
+3. her lady,
+4. for the life
+5. of Gudea,
+6. ruler (ensi₂)
+7. of Lagaš,
+8. and for her (own) life,
+9. Nin-alla,
+10. his wife,
+11. dedicated (this).
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001522, Gudea 090 (RIME 3/1.01.07.090 composite), linked by CDLI (refs/etcsri_Q001522.html). ETCSRI translates: "To Bau, the kind woman, her lady, Ninala, (Gudea's) spouse, dedicated this (bowl) for the well-being of Gudea, ruler of Lagaš, and for her own well-being." No ETCSL literary parallel.
+
+- Lines 1-3 (High): CDLI {d}ba-ba6 = ETCSRI {d}ba-u₂, reading conventions for the same goddess. munus sa6-ga = ETCSRI munus sag₉-ga "good woman". nin-a-ni: Sumerian does not mark the gender of the possessive; ETCSRI takes it as "her lady", referring to Nin-alla.
+- Lines 4-8 (High): nam-ti ... lagasz{ki}-ka-sze3 = "for the life of Gudea, ruler of Lagaš", with the terminative at the end of the chain; u3 nam-ti-la-ni-sze3 "and for her own life" (grammar.md G4). CDLI nam-ti = ETCSRI nam-til₃.
+- Lines 9-10 (High): **dam-ni** in CDLI, **dam-ne₂** in ETCSRI. Both mean "his spouse"; the difference is one of reading convention for the possessive. ETCSRI calls her Ninala; I write Nin-alla.
+- Line 11 (High): a mu-na-ru, compound verb arua "to dedicate" (lexicon.md), with ventive and dative -na- (grammar.md G2). ETCSRI splits it into lemmas a "water" and ru; the compound is the relevant unit.
+
+**Arithmetic.** Lagaš II, Girsu. No numerals or measures.
+
+**Date.** No year name. Gudea is named, agreeing with CDLI Gudea.00.00.00. CDLI period: Lagash II (ca. 2200-2100 BC). Absolute regnal dates [not verified].
+
+The main photo shows a dark stone vessel with a broad rim or base and a narrow waist, lying on its side; an inscribed panel is visible on the body. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P201416 — Princeton 2, 416
+- CDLI: https://cdli.earth/artifacts/201416 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/201416)
+- One-line description: Umma list of ten people under the overseer Lu-Inanna, each receiving one barig of an unnamed commodity, totaling two gur.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: PTS 1327 (Princeton Theological Seminary, Princeton, New Jersey, USA)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.02.05.00
+- Publications: Princeton 2 416 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P201416/P201416.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 3 (seed 2026123019)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+1 barig: Lugal-melam, 1 barig: Lu-diŋira, 1 barig: Utu-mu, 1 barig: Ur-mes, 1 barig: Niĝ-urum, 1 barig: Lugal-iti, 1 barig: Nin-ĝipar, 1 barig: Ur-Ašar, 1 barig: Manšum, 1 barig: Anne-abdu, Total: 2 gur, Overseer: Lu-Inanna, Month Dal, Year: Šašrum was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P201416 = Princeton 2, 416 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(barig) lugal-me-lam2 
+2. 1(barig) lu2-dingir-ra 
+3. 1(barig) {d}utu-mu 
+4. 1(barig) ur-mes 
+5. 1(barig) nig2-u2-rum 
+6. 1(barig) lugal-i-ti 
+@reverse 
+1. 1(barig) nin-ge6-par4 
+2. 1(barig) ur-{d}a-szar2 
+3. 1(barig) ma-an-szum2 
+4. 1(barig) an-ne2-ab-du7 
+5. szunigin 2(asz) gur 
+6. ugula lu2-{d}inanna 
+7. iti dal 
+# some text moved to next line 
+8. mu <<an>> sza-asz-szu2-ru <ba>-hul
+```
+
+### Tentative translation
+```
+Obv. 1. 1 barig: Lugal-melam
+2. 1 barig: Lu-diŋira
+3. 1 barig: Utu-mu
+4. 1 barig: Ur-mes
+5. 1 barig: Niĝ-urum
+6. 1 barig: Lugal-iti
+Rev. 1. 1 barig: Nin-ĝipar
+2. 1 barig: Ur-Ašar
+3. 1 barig: Manšum
+4. 1 barig: Anne-abdu
+5. Total: 2 gur.
+6. Overseer: Lu-Inanna.
+7. Month Dal.
+8. Year: Šašrum was destroyed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P201416 (refs/oracc_P201416.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- The ten entries are personal names without titles (ORACC). The commodity is **not named** anywhere in CDLI's ATF; the capacity units show that it is a dry or liquid measure, most likely grain, but I do not insert a commodity into the translation.
+- Rev. 5-6 (High): szunigin "total"; ugula "overseer" (formulae.md; ORACC).
+- Rev. 8: CDLI notes that some text moved to the next line. Its ATF marks an extra sign, <<an>>, as superfluous and supplies <ba> before hul; both editorial marks are retained in the transliteration.
+
+**Arithmetic.** Ur III capacity system, Umma: 5 barig = 1 gur; 1 barig = 6 ban₂ = 60 sila₃ (metrology.md). 10 × 1(barig) = 10 barig = 2(asz) gur. The written total checks out (High). Each share ≈ 60 litres; total 600 sila₃ ≈ 600 litres.
+
+**Date.** Year: 'mu <<an>> sza-asz-szu2-ru <ba>-hul' = "Year: Šašrum was destroyed".
+- **Disagreement with CDLI:** CDLI's date field is **Šū-Suen.02.05.00**, but Šu-Suen 2 is the year of Enki's boat (CDLI wiki year_names_shu-suen 2a-2b). The tablet names Šašrum. Following methodology.md E, I trust the tablet. The best match is **Šulgi 42b**, 'mu lugal-e ša-aš-ru-um{ki} mu-hul' = 2051 BC (MC). A second possibility is **Amar-Suen 6b**, when Amar-Suen destroyed Šašrum for the second time (2039 BC MC); the full form adds "for the second time". ORACC search shows the spelling ša-aš-šu₂-ru is common at Umma. Why CDLI assigns Šu-Suen 2 is unknown [not verified].
+- Month dal = Umma month 5 (year-names.md), agreeing with CDLI's month number.
+
+The photo shows a tablet with worn lines; the reverse has a double ruling above the total line. The edge is marked "PTS 1327". Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P276912 — Letters 130
+- CDLI: https://cdli.earth/artifacts/276912 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/276912)
+- One-line description: Nippur fragment of a literary letter to Enlil-massu, praising the addressee and lamenting the sender's distress.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 1793 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Ali letters 130 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P276912/P276912.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 3 (seed 2026123019)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 3.3.9, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.3.3.9
+
+- **Confidence: Medium**
+
+### Plain English
+```
+To Enlil-massu, expresses counsel, the honey-mouthed one, (who makes) speech elaborate, say:, to the son who stands of his god, who respects his father and mother, add :, my protective spirit and guardian deity, my precious god, of pleasing form and stature, the ornament of the scribal art, My heart sank; thirst and my hunger I wasted away, I am consumed by your status; I am crushed by your complaints.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P276912 = N 1793 (Ali 1964, pl. xxxiii)
+#atf: lang sux
+#link: def A = Q000581 = Letter from Lugal-nesage to Enlil-massu
+@tablet
+@obverse
+1. [{disz}]{d}en-lil2-mas-su dimma ad gi4 za 
+>>A 1
+2. ka# lal3 inim gun3-gun3-nu-ra u3#-na-a-du11
+>>A 1
+3. [dumu] dingir-ra-ni-ir gub-ba a-a ama-ni# ir? ni2# te-ge26-ra u3-na-de3-tah#
+>>A 2
+>>A 3
+4. [{d}]alad# {d}lamma dingir kal-la#-[mu] ulutim2# alan zil2#-[zil2-i]
+>>A 4
+5. [me-te] nam-dub#-[sar-ra]
+>>A 5
+6. [x x x]
+>>A 6
+7. [sza3-mu mu-da-szub enmen2 sza3-gar-mu] ba-tur
+>>A 11
+8. [nam-zu] ib2-gu7-en [i-si-isz-zu ib2-si-ge-en]
+>>A 12
+```
+
+### Tentative translation
+```
+Obv. 1. To Enlil-massu, (who) expresses(?) counsel ... 
+2. the honey-mouthed one, (who makes) speech elaborate, say:
+3. to the [son] who stands (in service) of his god, who respects his father and mother, add (this):
+4. [my] protective spirit and guardian deity, [my] precious god, of pleasing form and stature,
+5. [the ornament] of the scribal art,
+6. [...]
+7. [My heart sank; (because of) thirst and my hunger] I wasted away.
+8. I am consumed by [your status]; [I am crushed by your complaints.]
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/literary Q000581 (refs/literary_Q000581.txt); ETCSL 3.3.09 (refs/etcsl/3.3.09_c.txt, 3.3.09_t.txt). CDLI's ATF identifies the letter as from Lugal-nesaŋe to Enlil-massu; CDLI's genre comment instead says "Lugalmurub to Enlilmassu". The sender's name is not preserved in this transcription. Primary publication: Ali letters, 130 (not consulted).
+
+- Lines 1-2 (Medium): u3-na-a-du11 "say to him", the letter formula (formulae.md). dimma "thought, reasoning"; ad gi4 "to advise"; ka lal3 "honey mouth"; inim gun3-gun3 "multicoloured/elaborate speech" (ETCSL glosses). This manuscript has **dimma ad gi4 za**, without the sag₉ found in the composite; za is retained as written.
+- Line 3 (Medium): CDLI writes ama-ni# **ir?** ni2# te-ge26-ra; the composite omits ir. ni2 teŋ is "to respect" in ETCSL's translation. u3-na-de3-tah "add to him".
+- Lines 4-5 (Medium-High): alad and lamma, protective deities; ulutim2 alan "form and stature"; nam-dub-sar-ra "scribal art" (ORACC; ETCSL).
+- Line 7 (Low-Medium): **[sza3-mu mu-da-szub enmen2 sza3-gar-mu] ba-tur**. ETCSL translates "my heart sank and thirst and hunger wasted me away". enmen2 = immen "thirst" (ePSD2 immen). ORACC glosses tur "small"; ba-tur could literally be "became small", but following ETCSL I understand the writer as diminished by thirst and hunger.
+- Line 8 (Medium): mostly restored by CDLI; only ib2-gu7-en "I am consumed" is transcribed outside the brackets. ETCSL: "Your status consumes me, your complaints crush me". ETCSL word glosses for i-si-iš vary ("tears"); I follow its continuous translation.
+- Much of lines 4-8 is restored by CDLI; brackets in the translation reflect those restorations.
+
+**Arithmetic.** Old Babylonian literary letter, Nippur. No numerals or measures.
+
+**Date.** No year name; CDLI date field not listed. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows a broken tablet with several written lines on one face; the other face shows a few lines above a broad blank area. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P124435 — Ontario 1, 022
+- CDLI: https://cdli.earth/artifacts/124435 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124435)
+- One-line description: Drehem record of eight small livestock delivered by Ṣilluš-Dagān, the governor of Apiak, and several officials.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: ROM 925.062.247 (Royal Ontario Museum of Archaeology, Toronto, Ontario, Canada)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.46.08.00
+- Publications: Ontario 1 22 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P124435/P124435.jpg, /workspace/sumerian-tablets/batch19/P124435/P124435_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 3 (seed 2026123019)
+- **Category: Administrative & Economic**
+- **Confidence: High**
+
+### Plain English
+```
+1 fattened female goat, Šimaški :, Ṣilluš-Dagān, 2 fattened sheep, 1 lamb:, the governor of Apiak, 1 goat: Ḫun-gilaḫ, the overseer, 1 goat: Ipiq-Nanum, the overseer, 1 lamb: Bukušum, the rider, 1 female kid:, Ur-niĝar, the granary supervisor, Deliveries; month Šu-ešša, Year: Kimaš and Ḫurti were destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124435 = Ontario 1, 022 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) ud5 niga szimaszgi2 
+2. s,e-lu-usz-{d}da-gan 
+3. 2(disz) udu niga 1(disz) sila4 
+4. ensi2 a-pi2-ak{ki} 
+5. 1(disz) masz2 hu-un-gi4-la-ah nu-banda3 
+6. 1(disz) masz2 i-pi5-iq-na-nu-um nu-banda3 
+@reverse 
+1. 1(disz) sila4 bu-ku-[szum] ra2-[gaba] 
+# uncertain copy 
+2. 1(disz) {munus}asz2-gar3 
+3. ur-nigar{gar} ka-guru7 
+$ 1 line blank 
+4. mu-kux(DU) iti szu-esz-sza 
+5. mu ki-masz{ki} u3 hu-ur5-ti{ki} ba-hul 
+@left 
+1. u4 3(disz)-kam
+```
+
+### Tentative translation
+```
+Obv. 1. 1 fattened female goat, Šimaški (breed):
+2. Ṣilluš-Dagān.
+3. 2 fattened sheep, 1 lamb:
+4. the governor of Apiak.
+5. 1 goat: Ḫun-gilaḫ, the overseer.
+6. 1 goat: Ipiq-Nanum, the overseer.
+Rev. 1. 1 lamb: Buku[šum], the ri[der].
+2. 1 female kid:
+3. Ur-niĝar, the granary supervisor.
+   (blank line)
+4. Deliveries; month Šu-ešša.
+5. Year: Kimaš and Ḫurti were destroyed.
+Left edge 1. Day 3.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P124435 (refs/oracc_P124435.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- The animals are listed with a person or official after each entry; rev. 4 labels the whole as mu-kux(DU), "delivery" (formulae.md). No case endings distinguish giver and recipient; Drehem mu-DU lists normally name the deliverer (Medium).
+- Obv. 1: szimaszgi2, a variant writing of šimaški, a designation of sheep and goats (ePSD2 šimaški). Same deliverer Ṣilluš-Dagān as in P106316.
+- Titles (High): ensi2 "governor"; nu-banda3 "overseer" (ORACC); ra2-gaba "rider, messenger" (lexicon.md); ka-guru7 = kaguruk "granary supervisor" (ePSD2 kaguruk).
+- Rev. 1: CDLI adds the comment '# uncertain copy' after this line, in which the personal name and title are partly restored.
+- Rev. 2: {munus}asz2-gar3 = ašgar "female kid" (ePSD2 ašgar).
+- **Scholarly disagreement (DU):** mu-túm / mu-DU / mu-kux(DU) are competing transliterations of the delivery term (scholarship-review.md box 3); I follow ePSD2 mu.DU "delivery".
+
+**Arithmetic.** Ur III, Puzriš-Dagan; discrete animal counts. 1 + (2 + 1) + 1 + 1 + 1 + 1 = **8 animals**. The tablet writes no total. u4 3(disz)-kam = day 3.
+
+**Date.** Year: 'mu ki-masz{ki} u3 hu-ur5-ti{ki} ba-hul' = **Šulgi 46b**, short form (CDLI wiki year_names_shulgi). CDLI Šulgi.46.08.00 agrees on year and month, but gives no day; the tablet's left edge gives day 3. Š46 = 2047 BC (MC).
+- Month szu-esz-sza = šu-eš5-ša, Drehem month 8 before Šu-Suen 3 (CDLI wiki ur_iii_calendars; year-names.md).
+
+The photo shows a worn tablet with writing on both faces and edges; the reverse is especially worn in its upper part, consistent with CDLI's uncertain reading there. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P432772 — RIME 4.04.01.02, ex. add133
+- CDLI: https://cdli.earth/artifacts/432772 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/432772)
+- One-line description: Foundation tablet of Sîn-kāšid of Uruk recording the building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: MM 1207 (Montserrat Museum, Barcelona, Spain)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: AuOr 15, p.69-98 p. 79 MM 1207 (history)
+- Images: /workspace/sumerian-tablets/batch19/P432772/P432772.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 3 (seed 2026123019)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnānum, the palace, of his kingship, built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P432772 = RIME 4.04.01.02, ex. add133 
+#atf: lang sux 
+@tablet  
+@obverse  
+1. {d}suen-ga-szi-id# 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. e2-gal 
+@reverse 
+2. nam#-lugal-la-ka-ni# 
+3. mu-du3#  
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnānum,
+5. the palace
+Rev. 2. of his kingship
+3. built.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002239, Sin-kašid 02 (RIME 4.04.01.02 composite), linked by CDLI (refs/etcsri_Q002239.txt). Batch 16 P469756 is another exemplar. The closely related longer inscription RIME 4.04.01.03 adds "provider of the Eanna" (P405514 in this batch). No ETCSL literary parallel.
+
+- Obv. 1-4 (High): CDLI {d}suen-ga-szi-id# = ETCSRI {d}suen-ka₃-ši-id, Sîn-kāšid; king of Uruk and of Amnānum (ETCSRI Q002239).
+- Obv. 5-rev. 3 (High): e2-gal nam-lugal-la-ka-ni "the palace of his kingship"; mu-du3 ventive + past "built" (grammar.md G2-G4).
+- CDLI numbers the reverse lines **2.** and **3.**; there is no reverse line 1 in the ATF. The photo shows written traces at the top of the reverse. All seven lines of the composite are nevertheless present, so nothing of the text appears to be missing. Numbering kept verbatim.
+
+**Arithmetic.** Early Old Babylonian; CDLI provenience not listed. No numerals or measures.
+
+**Date.** No year name. Sîn-kāšid is named, agreeing with CDLI Sin-kashid.00.00.00. CDLI period: Early Old Babylonian (ca. 2000-1900 BC). Absolute regnal dates [not verified].
+
+The photo shows a well-preserved rectangular tablet, its edge marked with the museum number, with a mostly blank lower reverse. CDLI catalogs it as a tablet. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P136592 — UET 3, 0275
+- CDLI: https://cdli.earth/artifacts/136592 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/136592)
+- One-line description: Ur account of nineteen sheep, lambs and goats delivered as mašdarea payments of the temple administrators, with totals that check out.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Ur (mod. Tell Muqayyar)
+- Genre: Administrative
+- Museum no.: UM 47-29-063 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.09.00.00
+- Publications: UET 3 275 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P136592/P136592.jpg, /workspace/sumerian-tablets/batch19/P136592/P136592_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 3 (seed 2026123019)
+- **Category: Administrative & Economic**
+- **Confidence: High**
+
+### Plain English
+```
+4 fattened sheep, 1 lamb:, Ur-Šulpae, 2 fattened sheep, 1 goat:, Namzi-tara, 2 fattened sheep, 1 lamb:, Nūrzu, 2 sheep, 1 lamb: Šu-Iškur, 2 fattened sheep, 2 grass-fed sheep, 1 goat:, Puzur-Su'en, Total: 10 fattened sheep, 4 grass-fed sheep, Total: 3 lambs, Total: 2 goats, mašdarea payment of the administrators, delivery, Year: the en-priestess of Ga'eš was installed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P136592 = UET 3, 0275 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(disz) udu niga 1(disz) sila4 
+2. ur-{d}szul-pa-e3 
+3. 2(disz) udu niga 1(disz) masz2 
+4. nam-zi-tar-ra 
+5. 2(disz) udu niga 1(disz) sila4 
+6. nu-ur2-zu 
+@reverse 
+1. 2(disz) udu 1(disz) sila4 szu-{d}iszkur 
+2. 2(disz) udu niga 2(disz) udu u2 1(disz) masz2 
+3. puzur4-{d}suen 
+4. szunigin 1(u) udu niga 4(disz) udu u2 
+5. szunigin 3(disz) sila4 
+6. szunigin 2(disz) masz2 
+7. masz2-da-re-a szabra 
+8. mu-kux(DU) 
+9. mu en ga-esz{ki} ba-hun
+```
+
+### Tentative translation
+```
+Obv. 1. 4 fattened sheep, 1 lamb:
+2. Ur-Šulpae.
+3. 2 fattened sheep, 1 goat:
+4. Namzi-tara.
+5. 2 fattened sheep, 1 lamb:
+6. Nūrzu.
+Rev. 1. 2 sheep, 1 lamb: Šu-Iškur.
+2. 2 fattened sheep, 2 grass-fed sheep, 1 goat:
+3. Puzur-Su'en.
+4. Total: 10 fattened sheep, 4 grass-fed sheep.
+5. Total: 3 lambs.
+6. Total: 2 goats.
+7. mašdarea payment of the (temple) administrators;
+8. delivery.
+9. Year: the en-priestess of Ga'eš was installed.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P136592 (refs/oracc_P136592.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- udu niga "fattened sheep"; udu u2 sheep qualified by u2 "grass" (ORACC), rendered "grass-fed" (Medium for the precise animal category).
+- Rev. 7 (Medium): masz2-da-re-a = mašdarea "a payment" (ePSD2 mašdarea); szabra = šabra "chief administrator of a temple or other household" (ePSD2 šabra). Whether šabra is singular or plural is not written; five people are listed, so I use the plural.
+- Rev. 8: mu-kux(DU) = mu.DU "delivery". **Scholarly disagreement (DU):** competing transliterations mu-túm, mu-DU and mu-kux(DU) (scholarship-review.md box 3); ePSD2's agnostic lemma is followed.
+
+**Arithmetic.** Ur III, Ur; discrete animal counts.
+- Fattened sheep: 4 + 2 + 2 (obv.) + 2 (rev. 2) = **10**, matching rev. 4.
+- Grass-fed sheep: 2 unqualified sheep in rev. 1 + 2 udu u2 in rev. 2 = **4**, matching rev. 4. The total shows that the two unqualified sheep of rev. 1 are counted as udu u2 (High).
+- Lambs: 1 + 1 + 1 = **3**, matching rev. 5.
+- Goats: 1 + 1 = **2**, matching rev. 6.
+- All animals: 10 + 4 + 3 + 2 = 19; the tablet writes separate totals only.
+
+**Date.** Year: 'mu en ga-esz{ki} ba-hun' = **Amar-Suen 9c**, short form for the installation of the en-priestess of Nanna of Ga'eš/Karzida (CDLI wiki amar-suen_year-names; year-names.md). CDLI Amar-Suen.09.00.00 agrees. AS9 = 2036 BC (MC). No month.
+
+The photo shows a relatively well-preserved tablet with both faces inscribed; the edge bears the excavation number U. 3926. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P231683 — CDLI Literary 000482, ex. 025
+- CDLI: https://cdli.earth/artifacts/231683 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/231683)
+- One-line description: Nippur school lentil repeating Lipit-Eštar B line 20: Nisaba sets your fingers straight on the clay.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 07876 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: AfO 29/30 (pp. 18-45) 027 (history); JCS 30 (pp. 33-61) 059 (Fig. S5) (history)
+- Images: /workspace/sumerian-tablets/batch19/P231683/P231683.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 3 (seed 2026123019)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: Medium**
+
+### Plain English
+```
+She set your fingers? straight on the clay.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P231683 = CDLI Literary 000482, ex. 25 
+#atf: lang sux 
+@tablet 
+@obverse 
+1-2. [si?]-zu im-ma si# ba-ni-in-sa2 
+>>Q000482 020 
+3-4. [si?]-zu im-ma [si] ba#-ni-in-sa2 
+>>Q000482 020 
+@reverse 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv. 1-2. She set your [fingers?] straight on the clay.
+3-4. She set your [fingers?] [straight] on the clay.
+Rev. (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/literary Q000482, Lipit-Eštar B 20 (refs/literary_Q000482.txt); ETCSL 2.5.5.2 (refs/etcsl/2.5.5.2_c.txt, 2.5.5.2_t.txt). ETCSL translates in context: "Nisaba ... guides your fingers on the clay". Other manuscripts of the same poem in this batch: P411917 (lines 62-63); batch 16 P411176 (line 33).
+
+- Both copies write the same line. The initial sign is restored by CDLI with a query, **[si?]**, in both copies; the restoration is supported by the composite 'si-zu im-ma si ba-ni-in-sa₂'.
+- **Interpretation of si:** ORACC and ETCSL's word glosses give si as "horn". Attinger 2023, s.v. si, lists "horn" and, citing this line (Lipit-Eštar B 20), suggests an abbreviation of šu-si "finger(?)", written with a question mark. ETCSL's continuous translation similarly has "your fingers". I follow this contextual interpretation, with medium confidence.
+- im-ma "on the clay"; si ... sa2 "to make straight, set in order" (ORACC and ETCSL lemmas: sa "equal"). ba-ni-in-sa2: middle ba- + locative + 3rd-person subject, past (grammar.md G2-G3). ETCSL renders the passage in the present; the form itself is preterite, so I use the past. The subject is Nisaba from the preceding lines of the poem.
+
+**Arithmetic.** Old Babylonian literary school text, Nippur. No numerals or measures. The labels "1-2." and "3-4." are CDLI line groupings.
+
+**Date.** No year name; CDLI date field not listed. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows a round lentil with four ruled bands on the obverse, divided in pairs; the reverse is blank except for the modern number 7876. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P234253 — RIME 3/1.01.07.041, ex. 327
+- CDLI: https://cdli.earth/artifacts/234253 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/234253)
+- One-line description: Fragmentary clay cone from Girsu with Gudea's inscription on building and restoring Ninĝirsu's Eninnu.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: CBS 09093 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: RIME 3/1 .01.07.041, ex. 327 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P234253/P234253.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 3 (seed 2026123019)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ninĝirsu, the mighty warrior, of Enlil, his master, Gudea, ruler, of Lagaš, made an everlasting thing (or: fitting things) appear for him:, his Eninnu of the White Anzud, he built for him, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P234253 = RIME 3/1.01.07.041, ex. 327 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. [{d}]nin#-gir2-su 
+2. [ur]-sag# kal-ga 
+3. [{d}en]-lil2-la2 
+4. lugal#-a-ni 
+5. [gu3]-de2#-a 
+6. ensi2# 
+7. lagasz#{ki}-ke4 
+8. nig2#-du7-e pa mu-na-e3 
+9. [e2]-ninnu# anzu2{muszen}-babbar2#-ra-ni 
+10. [mu]-na#-du3 
+11. [ki-be2] mu#-na-gi4
+```
+
+### Tentative translation
+```
+1. [For] Ninĝirsu,
+2. the mighty warrior
+3. of Enlil,
+4. his master,
+5. [Gu]dea,
+6. ruler (ensi₂)
+7. of Lagaš,
+8. made an everlasting thing (or: fitting things) appear for him:
+9. his Eninnu of the White Anzud
+10. [he] built for him,
+11. (and) [restored] it for him.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000911, Gudea 041 (RIME 3/1.01.07.041 composite), linked by CDLI (refs/etcsri_Q000911.txt). Other exemplars, each a different object: P234278 in this batch and P232879 in batch 16. No ETCSL literary parallel.
+
+- The beginnings of most lines are lost and restored by CDLI from the standard inscription (CDLI ATF; ETCSRI Q000911). The surviving signs agree with the composite.
+- **Scholarly disagreement (line 8):** CDLI nig2#-du7-e "fitting things" versus ETCSRI niŋ₂-ul-e "an everlasting thing"; the same sign (lexicon.md). ETCSRI is followed first (methodology.md G).
+- Lines 7 and 10-11: lagasz#{ki}-ke4 = Lagaš + genitive + ergative; [mu]-na#-du3 and mu#-na-gi4 = ventive + dative + past verbs "built" and "turned, restored" (ETCSRI lemmas; grammar.md G2-G4).
+
+**Arithmetic.** Lagaš II, Girsu. No numerals or measures.
+
+**Date.** No year name. The restored name is Gudea, agreeing with CDLI Gudea.00.00.00. CDLI period: Lagash II (ca. 2200-2100 BC). Absolute regnal dates [not verified].
+
+The photo shows a broken section of a clay cone, broken at both ends, with several inscribed panels; it is marked 9093. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P124644 — Orient 16, 044 16
+- CDLI: https://cdli.earth/artifacts/124644 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124644)
+- One-line description: Drehem record of ten sheep, goats and lambs associated with several named people, delivered by Šulgi-simti and taken in charge by Šulgi-ili.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: WML 51.63.135 (World Museum Liverpool, Liverpool, UK)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.47.09.13 (us2 year)
+- Publications: Orient 16 (pp. 1-110) p. 44 16 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P124644/P124644.jpg, /workspace/sumerian-tablets/batch19/P124644/P124644_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 3 (seed 2026123019)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+2 goats:, Me-Eštar, 2 fattened sheep, ox-following, 1 fattened adult male goat, ox-following :, Ikūnum, 1 goat:, Šarrum-ilī, 1 grass-fed sheep, 1 goat:, Nir-idaĝal, 1 lamb: the en-priest of Inanna, 1 lamb: Adda-tur, 13 days of the month had passed, Delivery of Šulgi-simti, Šulgi-ilī took in charge, Month of the lofty festival.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124644 = Orient 16, 044 16 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(disz) masz2 
+2. me-esz18?-dar? 
+3. 2(disz) udu niga gu4-e-us2-sa 
+4. 1(disz) masz2-gal niga gu4-e-us2-sa 
+5. i-ku-nu-um 
+6. 1(disz) masz2 
+@reverse 
+1. szar-ru-um-i3-li2 
+2. 1(disz) udu u2 1(disz) masz2 
+3. nir-i3-da-gal2 
+4. 1(disz) sila4 en {d}inanna 
+5. 1(disz) sila4 ad-da-tur 
+6. iti-ta u4 1(u) 3(disz) ba-ra-zal 
+7. mu-kux(DU) {d}szul-gi-si2-im-ti 
+8. {d}szul-gi-i3-li2 i3-dab5 
+9. iti ezem-mah 
+@left 
+1. mu us2-sa ki-masz{ki} [ba-hul]
+```
+
+### Tentative translation
+```
+Obv. 1. 2 goats:
+2. Me-Eštar (?).
+3. 2 fattened sheep, ox-following (grade),
+4. 1 fattened adult male goat, ox-following (grade):
+5. Ikūnum.
+6. 1 goat:
+Rev. 1. Šarrum-ilī.
+2. 1 grass-fed sheep, 1 goat:
+3. Nir-idaĝal.
+4. 1 lamb: the en-priest(ess) of Inanna.
+5. 1 lamb: Adda-tur.
+6. 13 days of the month had passed.
+7. Delivery of Šulgi-simti.
+8. Šulgi-ilī took (them) in charge.
+9. Month of the lofty festival.
+Left edge 1. Year after the year: Kimaš [was destroyed].
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P124644 (refs/oracc_P124644.html), automatic lemmas treated as hints. BDTNS not consulted.
+
+- Obv. 2: CDLI marks the name uncertain, **me-esz18?-dar?**; kept as written.
+- **Differing glosses (obv. 3-4):** gu4-e-us2-sa is glossed here by ORACC as "drover", whereas the same lemma in ORACC P390102 is "a qualification of sheep, lowest quality of grain-fed sheep" (lexicon.md). Since the phrase follows fattened sheep and a goat, I take it as the animal grade and reject "drover" here.
+- The names after the animals carry no case endings. Rev. 7 attributes the whole delivery to Šulgi-simti (mu-kux(DU)); whether the preceding persons are the ultimate recipients or original suppliers is not explicit (Medium).
+- Rev. 6-8 (High): iti-ta u4 N ba-ra-zal "N days of the month had passed"; i3-dab5 "took in charge" (formulae.md).
+
+**Arithmetic.** Ur III, Puzriš-Dagan; discrete counts. Goats: 2 + 1 + 1 + 1 = 5. Sheep: 2 + 1 = 3. Lambs: 1 + 1 = 2. Total **10 animals**; no total is written. Date: 1(u) 3(disz) = 13 days.
+
+**Date.** Year: 'mu us2-sa ki-masz{ki} [ba-hul]' = **Šulgi 47a** (CDLI wiki year_names_shulgi). CDLI Šulgi.47.09.13 (us2 year) agrees. Š47 = 2046 BC (MC).
+- Month ezem-mah = Drehem month 9 before Šu-Suen 3 (year-names.md).
+
+The photo shows a tablet with a dark damaged area at the bottom of the obverse and writing continuing over the edges; the left edge, as CDLI indicates, has a partially lost year name. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P235474 — USC 6663
+- CDLI: https://cdli.earth/artifacts/235474 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/235474)
+- One-line description: Umma sealed record of glue and a further damaged quantity from Akala the leatherworker(?), under Diŋir-ra's seal, referring to two consecutive years.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: USC 6663 (Archaeological Research Collection, University of Southern California, Los Angeles, California, USA)
+- Dimensions: 40.0 x 41.0 x 14.0 mm (H x W x T)
+- Date (CDLI): Amar-Suen.04.00.00, Amar-Suen.05.08.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch19/P235474/P235474.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random draw, Ur III administrative, wave 3 (seed 2026123019)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+4 minas of glue:, year: En-maḫgal-ana was installed, 20 ... ... barley, from Akala, the leatherworker, sealed document of Diŋir-ra, Month E-iti-6, Year: En-unugal of Inanna was installed, scribe, son of Luga.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P235474 = USC 6663 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 4(disz) ma-na sze-gin2 
+2. mu en-mah-gal-an-na ba-hun 
+3. 2(u)# [...]-x sze# x 
+@reverse 
+1. ki a#-kal-la aszgab#?-ta 
+2. kiszib3 dingir-ra 
+3. iti e2-iti-6(disz) 
+$ seal impression 
+4. mu# en-unu6-gal# {d}inanna ba-hun 
+@seal 1 
+1. dingir-ra 
+2. dub-sar 
+3. dumu lu2-ga
+```
+
+### Tentative translation
+```
+Obv. 1. 4 minas of glue:
+2. year: En-maḫgal-ana was installed.
+3. 20 [...] ... barley (?) ...
+Rev. 1. from Akala, the leatherworker (?);
+2. sealed document of Diŋir-ra.
+3. Month E-iti-6.
+   (seal impression)
+4. Year: En-unugal of Inanna was installed.
+Seal 1. Diŋir-ra,
+2. scribe,
+3. son of Luga.
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/admin/ur3 P235474 (refs/oracc_P235474.html), automatic lemmas treated as hints. CDLI lists no publication. BDTNS not consulted.
+
+- Obv. 1 (High): sze-gin2 = šegin "glue; paint" (ePSD2 šegin); Attinger 2023, s.v. še-gin₂, "colle, glu". Despite the element sze, it is not plain barley; CDLI's genre comment "grain" may refer to the damaged third line.
+- Obv. 3 (Low): **2(u)# [...]-x sze# x**. The unit is lost; the remaining sze may be barley or another occurrence of sze-gin2. I do not restore it.
+- Rev. 1-2 (High for the formulae): ki PN-ta "from PN"; aszgab "leatherworker", marked uncertain by CDLI; kiszib3 "sealed document" (formulae.md). ORACC lemmatizes **dingir-ra** as diŋir "deity"; here it is the personal name Diŋir-ra, confirmed by the seal "Diŋir-ra, scribe, son of Luga".
+
+**Arithmetic.** Ur III weight system, Umma: 4(disz) ma-na = 240 gin₂ ≈ 2 kg (metrology.md). Obv. 3 begins with 2(u) = 20 of an unknown unit. The two quantities cannot be added; no total is written.
+
+**Date.** Two year names are written:
+- Obv. 2: 'mu en-mah-gal-an-na ba-hun' = **Amar-Suen 4b**, short form (CDLI wiki amar-suen_year-names; year-names.md), 2041 BC (MC).
+- Rev. 4: 'mu# en-unu6-gal# {d}inanna ba-hun' = **Amar-Suen 5b**, 2040 BC (MC).
+CDLI gives both dates and an accounting period from Amar-Suen 4 to Amar-Suen 5, month 8, which agrees with the tablet. The first year evidently identifies when the glue originated or was issued (Medium).
+- Month e2-iti-6(disz) = Umma month 8 (year-names.md).
+
+The photo shows a pale tablet; the lower obverse is damaged, corresponding to CDLI's broken third line, and the reverse has a seal impression between the month and the final year. Modern labels "K95" and "6663" are visible. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P222360 — RIME 1.09.01.03, ex. 01
+- CDLI: https://cdli.earth/artifacts/222360 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/222360)
+- One-line description: Early Dynastic perforated relief plaque of Ur-Nanše of Lagaš, recording the building of Ninĝirsu's temple, with captions naming other figures.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Official or display
+- Museum no.: AO 02345 (Louvre Museum, Paris, France)
+- Dimensions: not listed
+- Date (CDLI): Ur-Nanshe.00.00.00
+- Publications: Amiet, Art fig. 326 (history); RISA p. 18-19 Ur-Nina 10  (history); J. Boese, Altmesop. Weihplatten, pl. XVIII N 8 (transliteration) p. 198-99 T 6 and pl. XXX no. 1 (study, drawing) [1971] (history); HSAO 3 p. 308 W 2  (history); SARI 1 p. 23 La 1.3  (history); RIME 1 09.01.03, ex. 01 (primary); Moortgat Kunst pl. 112 (photo) [1967] (history); Tello Vingt Campagnes p. 61 no. 5 and fig 15 (top) no. 5 (study, findspot) p. 91-92 Relief b (study) (history); DecChald 1 p. 171 (history); DecChaldée 2 p. XXXVII (partial copy) and pl. 2bis no. 2  (history); CIRPL Urn 21 (history); FAOS 5/2 pl. 3 (photo) [1982] (history); FAOS 5/1 Urn 21 (history); SAKI p. 8-9 Ur-nina n (edition) [1907] (history); SuAK p. 74 no. 6  (history); Zervos, L'art p. 82  (history)
+- Images: /workspace/sumerian-tablets/batch19/P222360/P222360.jpg, /workspace/sumerian-tablets/batch19/P222360/P222360_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 4 (seed 2026123119)
+- **Category: History & Royal Inscriptions**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+Ur-Nanše, king, of Lagaš, son of Gunidu, the temple of Ninĝirsu, built, Lugal-ezen, Gula, Anita, Akurgal, son, Bara-sagnudi.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P222360 = RIME 1.09.01.03, ex. 01 
+#atf: lang sux 
+@object plaque 
+@surface a 
+1. ur-{d}nansze 
+>>Q001022a 001 
+2. lugal 
+>>Q001022a 002 
+3. lagasz 
+>>Q001022a 003 
+4. dumu gu-ni-DU 
+>>Q001022a 004 
+5. e2 nin-gir2-su2 
+>>Q001022a 005 
+6. mu-du3 
+>>Q001022a 006 
+@surface b 
+1. lugal-ezem 
+>>Q001022b 001 
+2. gu-la 
+>>Q001022b 002 
+@surface c 
+1. a2-ni-ta 
+>>Q001022c 001 
+2. a-kur-gal dumu 
+>>Q001022c 002 
+3. bara2-{sa}sag7-nu-di 
+>>Q001022c 003
+```
+
+### Tentative translation
+```
+Surface a
+1. Ur-Nanše,
+2. king
+3. of Lagaš,
+4. son of Gunidu,
+5. the temple of Ninĝirsu
+6. built.
+Surface b (upper captions)
+1. Lugal-ezen.
+2. Gula.
+Surface c (lower captions)
+1. Anita.
+2. Akurgal, (his) son.
+3. Bara-sagnudi.
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001022, Ur-Nanše 03 (RIME 1.09.01.03 composite), linked by CDLI (refs/etcsri_Q001022.html). ETCSRI translates the main inscription: "Ur-Nanše, king of Lagaš, child of Gunidu, built the temple of Ninĝirsu." It labels CDLI's surfaces b and c as upper and lower captions. No ETCSL literary parallel.
+
+- a 1-6 (High): early orthography leaves most grammatical endings unwritten: lugal lagasz = "king of Lagaš", e2 nin-gir2-su2 = "temple of Ninĝirsu" (grammar.md §6, G4). mu-du3 is translated as past on the basis of the royal building formula (interpretation; grammar.md §6).
+- a 4: CDLI **gu-ni-DU**; ETCSRI **gu-NI-DU**, translated Gunidu. The reading of the DU sign in this personal name is not settled by either source.
+- a 5: nin-gir2-su2 is written without the divine determinative, kept verbatim.
+- b-c: ETCSRI treats all five captions as personal names. gu-la could also mean "great" as an adjective modifying Lugal-ezen; I follow ETCSRI in taking it as the name Gula (Medium).
+- c 2: CDLI **a-kur-gal dumu**; ETCSRI **aya₂-kur-gal dumu**. I use the conventional form Akurgal and keep CDLI's text. "(his)" is supplied from context; the text only says dumu "child".
+
+**Arithmetic.** ED IIIb, Girsu. No numerals or measures; no metrological conversion needed.
+
+**Date.** No year name. Ur-Nanše, king of Lagaš, is named, agreeing with CDLI Ur-Nanshe.00.00.00. CDLI period: ED IIIb (ca. 2500-2340 BC). Absolute dates [not verified].
+
+The photo shows a stone plaque with a central perforation and two registers of carved figures, surrounded by short lines of inscription. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P275001 — CDLI Literary 000343, ex. 027
+- CDLI: https://cdli.earth/artifacts/275001 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/275001)
+- One-line description: Nippur fragment of Inanna's Descent describing Ereškigala lying in distress and the lament over her heart.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: N 0983 + N 7710 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: BPOA 9 031 (N 7710) (history); Sladek diss. N 0983 (history)
+- Images: /workspace/sumerian-tablets/batch19/P275001/P275001.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 4 (seed 2026123119)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 1.4.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.1.4.1
+
+- **Confidence: Low-Medium**
+
+### Plain English
+```
+(broken), (beginning broken), bowl, her ..., like a copper pickaxe, her ..., like leeks, on her head, your heart ... said, said.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P275001 = CDLI Literary 000343, ex. 27 
+#atf lang sux 
+@tablet 
+@obverse 
+$ broken 
+@reverse 
+$ beginning broken 
+1'. [...] x [...] 
+>>Q000343 258 
+2'. [...] e [...] 
+>>Q000343 259 
+3'. [...] x bur [...] 
+>>Q000343 260 
+4'. [...]-ni {uruda}lul-bi-gin7 an#?-[...] 
+>>Q000343 261 
+5'. [...]-ni# ga-rasz{szar}-gin7 sag-[...] 
+>>Q000343 262 
+6'. [...]-a sza3-zu du11-x [...] 
+>>Q000343 263 
+7'. [...] x x du11-x [...] 
+>>Q000343 264 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. (broken)
+Rev. (beginning broken)
+1'. [...]
+2'. [...] ... [...]
+3'. [...] bowl [...]
+4'. [...] her [...], like a copper pickaxe(?) [...]
+5'. [...] her [...], like leeks, [on her] head [...]
+6'. [...] your heart ... said [...]
+7'. [...] said [...]
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: ORACC epsd2/literary Q000343, Inanna's Descent 258-264 (refs/literary_Q000343.txt); ETCSL 1.4.1 (refs/etcsl/1.4.1_c.txt, 1.4.1_t.txt). A different fragment of the same composition is P274206 in this batch.
+
+The composite supplies the context: Ereškigala lay (ill); her breasts were not full like a šagan vessel; her nails were like a copper pickaxe (?); her hair was gathered on her head like leeks; when she said "Oh my heart", they said "You are troubled, our mistress, oh your heart" (ETCSL 1.4.1 translation). The same description also occurs earlier in the poem (ORACC Q000343, lines 233-236); CDLI places this fragment at 258-264.
+
+- 3' (Medium): bur "bowl" (ETCSL gloss for line 260).
+- 4' (Low-Medium): CDLI **{uruda}lul-bi-gin7**; ORACC and ETCSL **{urud}lub-bi-gin₇**. LUL and LUB are readings of the same sign here; ETCSL glosses it as a type of axe and translates "pickaxe (?)", with its own question mark.
+- 5' (Medium-High): ga-rasz{szar}-gin7 "like leeks" (ETCSL); sag-[...] begins "head".
+- 6' (Low): **sza3-zu du11-x [...]**, "your heart ... said". The composite line 263 is 'u₃-u₈-a **šag₄-ŋu₁₀** dug₄-ga-ni', "Oh **my** heart". "Your heart" occurs in composite line 264, šag₄-zu. This manuscript may therefore divide or phrase the lament differently. CDLI is kept verbatim.
+- Only traces remain in 1', 2' and 7'.
+
+**Arithmetic.** Old Babylonian literary text, Nippur. No numerals or measures.
+
+**Date.** No year name; CDLI date field not listed. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows one face of a joined fragment, with the upper part broken away and several damaged lines preserved below. Not collated sign by sign.
+
+**Overall confidence: Low-Medium.**
+
+
+## P124730 — Orient 16, 081 117
+- CDLI: https://cdli.earth/artifacts/124730 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/124730)
+- One-line description: Girsu messenger text recording issues of beer, bread and oil to officers, messengers and couriers.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: WML 51.63.026 (World Museum Liverpool, Liverpool, UK)
+- Dimensions: not listed
+- Date (CDLI): 00.00.--.--
+- Publications: Orient 16 (pp. 1-110) p. 81 117 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P124730/P124730.jpg, /workspace/sumerian-tablets/batch19/P124730/P124730_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 4 (seed 2026123119)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+8 sila of beer, 2 ban 2 sila of bread, 5 sila of fine beer, 5 sila of ..., 1 ban of bread, 5 shekels of oil: Lu-Baba, 5 sila of beer, 5 sila of bread, 4 shekels of oil:, Dannum-mangi'at, weapon-bearer, 1 ban of beer, 1 ban of bread, 10 shekels of oil:, messenger of Niršare, the general, 5 sila of beer, 5 sila of bread, 4 shekels of oil:, Ilī-dan, weapon-bearer, 2 sila of beer, 2 sila of bread, ... shekels of oil: Dingirra-, 1 ban of beer, 1 ban of bread, 4 shekels of oil:, they are couriers, sealed tablet of the grand vizier, 2 sila of beer, 2 sila of bread, 2 shekels of oil:, Anati, 4 sila of beer, 4 sila of bread, 4 shekels of oil:, messenger of Dada, 2 sila of bread: Šār-ilī, conveyor: Ur-Nigar, the scribe, 2 sila of bread: Giri-Baba-idab?, 2 sila of bread: Ki, 1 sila of, month of the festival of, 2 barig 3 ban 7 sila; 2 barig 11 sila.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P124730 = Orient 16, 081 117 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 8(disz) sila3 kasz x [...] 
+2. 2(ban2) 2(disz) sila3 ninda [...] 
+3. 5(disz) sila3 kasz saga 5(disz) sila3 [x] 1(ban2) ninda 5(disz) gin2 i3 lu2-{d}ba-[ba6] 
+4. 5(disz) sila3 kasz 5(disz) sila3 ninda 4(disz) gin2 i3 
+5. dan-num2-ma-an-gi-at lu2 {gesz}tukul-gu-la 
+6. 1(ban2) kasz 1(ban2) ninda 1(u) gin2 i3 
+7. lu2 kin-gi4-a nir-sza-re szagina# 
+8. 5(disz) sila3 kasz 5(disz) sila3 ninda 4(disz) gin2 i3 
+9. dingir-dan lu2 {gesz}tukul-gu-la 
+10. 2(disz) sila3 kasz 2(disz) sila3# [ninda x] gin2 i3 dingir-ra-[...]-USZ 
+@reverse 
+1. 1(ban2) kasz 1(ban2) ninda 4(disz) gin2 i3 
+2. lu2 kas4-me 
+3. kiszib3 sukkal-mah 
+4. 2(disz) sila3 kasz 2(disz) sila3 ninda 2(disz) gin2 i3 
+5. a-na-ti 
+6. 4(disz) sila3 kasz 4(disz) sila3 ninda 4(disz) gin2 i3 
+7. lu2 kin-gi4-a da-da#? 
+8. 2(disz) sila3 ninda sza-ar-i3-li2 
+9. giri3 ur-nigar{gar} dub-sar 
+10. 2(disz) sila3 ninda giri3#?-{d}ba-ba6-[i3-dab5?] 
+11. 2(disz) sila3 ninda ki-x-x 
+12. 1(disz) sila3 x [...] 
+13. [...] 
+14. [...] 
+15. iti ezem-{d}[...] 
+@left 
+1. 2(barig) 3(ban2) 7(disz) sila3 2(barig) 1(u) 1(disz) [...]
+```
+
+### Tentative translation
+```
+Obv.
+1. 8 sila of beer ... [...]
+2. 2 ban 2 sila of bread [...]
+3. 5 sila of fine beer, 5 sila of [...], 1 ban of bread, 5 shekels of oil: Lu-Baba
+4. 5 sila of beer, 5 sila of bread, 4 shekels of oil:
+5. Dannum-mangi'at, weapon-bearer
+6. 1 ban of beer, 1 ban of bread, 10 shekels of oil:
+7. messenger of Niršare, the general
+8. 5 sila of beer, 5 sila of bread, 4 shekels of oil:
+9. Ilī-dan, weapon-bearer
+10. 2 sila of beer, 2 sila of [bread, ... ] shekels of oil: Dingirra-[...]
+Rev.
+1. 1 ban of beer, 1 ban of bread, 4 shekels of oil:
+2. they are couriers;
+3. sealed tablet of the grand vizier
+4. 2 sila of beer, 2 sila of bread, 2 shekels of oil:
+5. Anati
+6. 4 sila of beer, 4 sila of bread, 4 shekels of oil:
+7. messenger of Dada
+8. 2 sila of bread: Šār-ilī,
+9. conveyor: Ur-Nigar, the scribe
+10. 2 sila of bread: Giri-Baba-[idab?]
+11. 2 sila of bread: Ki...
+12. 1 sila of ... [...]
+13. [...]
+14. [...]
+15. month of the festival of [...]
+Left edge
+1. 2 barig 3 ban 7 sila; 2 barig 11 [sila ...]
+```
+
+### Notes / uncertain words
+Sources: CDLI P124730; ORACC epsd2/admin/ur3 P124730; publication Orient 16, p. 81 no. 117 (not consulted).
+
+- o3: kasz saga = fine beer (ORACC). The second item, 5 sila of [...], is lost; it may have been ordinary beer, but nothing is preserved to confirm this.
+- o5, o9, r8: several recipients have Akkadian names written in a Sumerian text: dan-num2-ma-an-gi-at, dingir-dan, sza-ar-i3-li2. ORACC tags dingir-dan strangely under "Lammar"; I read it as an Akkadian name meaning "the god is mighty" and normalize Šār-ilī as "breath of (my) god" [readings not verified].
+- o5, o9: lu2 {gesz}tukul-gu-la, literally "man of the great weapon"; ORACC glosses it as an officer. "Weapon-bearer" is a conventional rendering [not verified].
+- o7, r7: lu2 kin-gi4-a + PN = "messenger of PN"; o7 identifies Niršare as szagina "general". Alternatively the messenger himself could be the named person; the genitive reading is the more usual one [not verified].
+- r2: lu2 kas4-me = plur. "they are couriers". r3: kiszib3 sukkal-mah. ePSD2 glosses sukkal-mah only as an official; "grand vizier" is the conventional title (lexicon.md).
+- r9 vs r10: giri3 in r9 stands alone before the scribe's name and means the conveyor. In r10 CDLI ties giri3#? into a personal name, Giri-Baba-[idab?], with uncertain and restored signs; ORACC lemmatizes it the same way.
+
+**Arithmetic** (Ur III capacity: 1 barig = 6 ban2 = 60 sila3; 1 ban2 = 10 sila3; 1 sila3 = 60 gin2).
+- Beer: 8 + 5 + (5 of uncertain commodity) + 5 + 10 + 5 + 2 + 10 + 2 + 4 = 51 sila3, or 56 sila3 if the uncertain o3 item is beer.
+- Bread: 22 + 10 + 5 + 10 + 5 + 2 + 10 + 2 + 4 + 2 + 2 + 2 = 76 sila3 = 1 barig 1 ban2 6 sila3.
+- Oil: 5 + 4 + 10 + 4 + 4 + 2 + 4 = 33 gin2, plus the lost amount in o10.
+- The left edge records 2 barig 3 ban2 7 sila3 = **157 sila3**, and 2 barig 11 [...] = **131 sila3** if the missing unit is sila3. These are probably totals of the two main commodities, but no commodity is named. The surviving beer and bread together are at most 56 + 76 = 132 sila3, and r12 adds 1 sila3 of an unidentified commodity. Neither edge figure matches a surviving subtotal; the damaged lines o1-o2 and r12-r14 prevent a check, so no agreement or discrepancy can be established.
+
+**Date.** Only a fragment of the month name survives: iti ezem-{d}[...], a Lagaš month beginning "festival of ...". No year name; CDLI date field 00.00.--.--. CDLI period: Ur III (ca. 2100-2000 BC).
+
+The photo shows both faces and the edges of a long tablet; the right edge of the upper face and the bottom of the reverse are damaged. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P131100 — TAD 58
+- CDLI: https://cdli.earth/artifacts/131100 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/131100)
+- One-line description: Puzriš-Dagan list of ten men, followed by a partially unclear statement about an oath.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: Ashm 1910-0747 (Ashmolean Museum, Oxford, UK)
+- Dimensions: not listed
+- Date (CDLI): 00.00.00.00
+- Publications: AAICAB 1/1 pl. 014, 1910-747 (history); TAD 58 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P131100/P131100.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 4 (seed 2026123119)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 : Ur-nig, 1 : Lugal-amar-kug, 1 : Ur-Šulpae, 1 : Nanna-maba, 1 : Ḫe-nalaḫ, 1 : Ibīzu, 1 : Ur-kugnuna, 1 : Bagari, 1 : Kilari, 1 : Lugal-abbamu, Concerning, its? oath is to be sworn?
+```
+
+### Transliteration (CDLI ATF)
+```
+&P131100 = TAD 58 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) ur-nig2 
+2. 1(disz) lugal-amar-ku3 
+3. 1(disz) ur-{d}szul-pa-e3 
+4. 1(disz) {d}nanna-ma-ba 
+5. 1(disz) he2-na-lah5 
+6. 1(disz) i-bi2-zu 
+7. 1(disz) ur-ku3-nun-na 
+8. 1(disz) ba-ga-ri2 
+9. 1(disz) ki-la-ri2#? 
+10. 1(disz) lugal-ab-ba-mu 
+@reverse 
+$ blank space 
+1. mu KU u2 gu x x x 
+2. nam-erim2 bi#? [ku5?]-dam 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv.
+1. 1 (man): Ur-nig
+2. 1 (man): Lugal-amar-kug
+3. 1 (man): Ur-Šulpae
+4. 1 (man): Nanna-maba
+5. 1 (man): Ḫe-nalaḫ
+6. 1 (man): Ibīzu
+7. 1 (man): Ur-kugnuna
+8. 1 (man): Bagari
+9. 1 (man): Kilari(?)
+10. 1 (man): Lugal-abbamu
+Rev. (blank space)
+1. Concerning(?) ... ... ...
+2. [its?] oath is [to be sworn?].
+   (blank space)
+```
+
+### Notes / uncertain words
+Sources: CDLI P131100; ORACC epsd2/admin/ur3 P131100; Zólyomi 2017, lesson 7, example 99. Publications TAD 58 and AAICAB 1/1, pl. 14 (1910-747) were not consulted.
+
+- The obverse lists personal names, each preceded by one vertical wedge. No occupation or purpose is stated; reading each entry as one person rests on the names themselves.
+- r1 (Low): mu KU u2 gu x x x. ORACC tags mu as "name"; mu can also introduce "on account of" or a sworn declaration (mu ... "by ..."). The remaining sequence is unread in part, and I leave the line untranslated.
+- r2 (Low-Medium): nam-erim2 bi#? [ku5?]-dam. nam-erim2 ku5 = "to swear (an oath)" (ePSD2, lexicon.md). Compare NG 209 (P134582): nam-erim2-be2 ku5-ru-dam, which Zólyomi renders "This is to be taken an oath about", analysing -ed-am as future/modal. The verb ku5 is only tentatively restored by CDLI, and bi is uncertain.
+
+**Arithmetic.** Ten entries × 1 = 10 men (sexagesimal count). The tablet gives no total and no units of measure.
+
+**Date.** No year name. The reverse begins with mu, but ORACC reads it with the oath statement, and its contents do not match a known year name [not checked exhaustively]; I do not treat it as a date. CDLI date field 00.00.00.00. CDLI period: Ur III (ca. 2100-2000 BC).
+
+The photo shows both faces and the edges. Ten ruled entries are visible on the obverse, and the reverse has two lines between blank areas; the museum number 1910 747 is inked on one edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P210110 — BPOA 06, 0039
+- CDLI: https://cdli.earth/artifacts/210110 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/210110)
+- One-line description: Puzriš-Dagan record of four cattle delivered by Ur-Ašgi and received by Nasa.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: YBC 13442 (Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: not listed
+- Date (CDLI): Šulgi.44.02m.00 (intercalated) =? Šulgi.45.02.00 
+- Publications: BPOA 6 39 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P210110/P210110.jpg, /workspace/sumerian-tablets/batch19/P210110/P210110_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 4 (seed 2026123119)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+3 mature cows, šu-gid, 1 large bull, from Ur-Ašgi:, delivered, Nasa took in charge, Second month of Sezda-gu (Piglet Feast), Year: Simurrum and Lullubum were destroyed for the ninth time.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P210110 = BPOA 6, 0039 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 3(disz) ab2-mah2 szu-gid2 
+2. 1(disz) gu4-gal 
+3. ki ur-{d}{asz}aszgi{gi4}-ta 
+4. mu-kux(DU) 
+5. na-sa6 i3-dab5 
+@reverse 
+1. iti zahx(SZESZ)-da-gu7 2(disz)-kam
+2. mu si-mu-ru-um{ki} u3 lu-lu-bu{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul
+```
+
+### Tentative translation
+```
+Obv.
+1. 3 mature cows, šu-gid
+2. 1 large bull,
+3. from Ur-Ašgi:
+4. delivered (animals).
+5. Nasa took (them) in charge.
+Rev.
+1. Second month of Sezda-gu (Piglet Feast)
+2. Year: Simurrum and Lullubum were destroyed for the ninth time.
+```
+
+### Notes / uncertain words
+Sources: CDLI P210110; ORACC epsd2/admin/ur3 P210110; CDLI wiki year_names_shulgi and ur_iii_calendars; Zólyomi 2017, lesson 13, example 362. Publication BPOA 6, 39 not consulted.
+
+- o1: ab2-mah2 "mature cow" (ORACC). **Differing interpretations of szu-gid2:** ePSD2 šugid = "designation of animals, unfit for work?"; Zólyomi 2017 translates gud šu-gid2 in AUCT 1, 328 as "supply", in a delivery to the kitchen. Another interpretation mentioned in earlier batches is animals withdrawn as a levy [not verified]. I leave the term untranslated. It follows the cows; whether it also applies to the bull in o2 is not stated.
+- o3: CDLI writes the divine name **{d}{asz}aszgi{gi4}** within ur-...-ta; normalized Ur-Ašgi. ki PN-ta "from PN".
+- o4-5: mu-kux(DU) "delivery"; i3-dab5 "took in charge" (formulae.md).
+- r1: the month's first sign is transcribed zahx(SZESZ) by CDLI and ses by ORACC. The CDLI wiki glosses ses-da-gu7 as "Piglet Feast". The suffix 2(disz)-kam marks a repeated, intercalary month. The CDLI wiki lists this month for both Drehem and Ur; CDLI numbers it month 2 here.
+
+**Arithmetic.** Discrete count: 3 cows + 1 bull = **4 cattle**; no total is written. Year formula: 1(u) la2 1(disz) = 10 − 1 = 9.
+
+**Date.** 'mu si-mu-ru-um{ki} u3 lu-lu-bu{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul'. CDLI wiki Šulgi **44b** has lu-lu-bu-um/bum2 and the same "ninth time"; Šulgi **45c** is 'mu si-mu-ru-um{ki} lu-lu-bu{ki} a-ra2 9-kam ba-hul', without u3 and with "ninth" written additively. CDLI date field: Šulgi.44.02m.00 (intercalated) =? Šulgi.45.02.00. The present spelling, with u3 and the subtractive numeral, is closer to 44b, but the two formulae express the same event, so the year remains ambiguous. Šulgi 44 = 2049 BC (MC); Šulgi 45 = 2048 BC (MC).
+
+The photo shows the small tablet from several sides; the date continues around the edges. The surface appears largely intact. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P303479 — BPOA 07, 2707
+- CDLI: https://cdli.earth/artifacts/303479 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/303479)
+- One-line description: Puzriš-Dagan receipt by Ur-Nigar of six dead sheep and goats from Nalu.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: NCBT 01430 (Newell Collections of Babylonian Tablets, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 25.0 x 23.0 x 12.0 mm (H x W x T)
+- Date (CDLI): Šulgi.48.01.18
+- Publications: BPOA 7 2707 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P303479/P303479.jpg, /workspace/sumerian-tablets/batch19/P303479/P303479_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 4 (seed 2026123119)
+- **Category: Administrative & Economic**
+- **Confidence: High**
+
+### Plain English
+```
+1 sheep, 1 ewe, 1 fat-tailed ewe, 1 adult male goat, 2 suckling lambs, died, Day 18, From Nalu, Ur-Nigar, received, Month of the Gazelle Feast, Year: Ḫarši and Kimaš were destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P303479 = BPOA 7, 2707 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(disz) udu 
+2. 1(disz) u8 
+3. 1(disz) u8 gukkal 
+4. 1(disz) masz2-gal 
+5. 2(disz) sila4 ga 
+6. ba-usz2 
+@reverse 
+1. u4 1(u) 8(disz)-kam 
+2. ki na-lu5-ta 
+3. ur-nigar{gar} 
+4. szu ba-ti 
+5. iti masz-da3-gu7 
+6. mu ha-ar-szi{ki} u3 ki-masz{ki} ba-hul
+```
+
+### Tentative translation
+```
+Obv.
+1. 1 sheep
+2. 1 ewe
+3. 1 fat-tailed ewe
+4. 1 adult male goat
+5. 2 suckling lambs
+6. died.
+Rev.
+1. Day 18.
+2. From Nalu,
+3. Ur-Nigar
+4. received (them).
+5. Month of the Gazelle Feast.
+6. Year: Ḫarši and Kimaš were destroyed.
+```
+
+### Notes / uncertain words
+Sources: CDLI P303479; ORACC epsd2/admin/ur3 P303479; CDLI wiki year_names_shulgi and ur_iii_calendars. Publication BPOA 7, 2707 not consulted.
+
+- o3: gukkal "fat-tailed sheep" (ePSD2); Attinger reads the word as kuĝgala-n(?), a difference in reading rather than meaning (scholarship-review.md).
+- o4-5: masz2-gal "adult male goat"; sila4 ga, literally "lamb of milk", suckling lamb.
+- o6: ba-usz2 "died" applies to all the preceding animals. The animals received on the reverse are therefore understood as carcasses.
+- r2-4: ki PN-ta ... szu ba-ti "from PN, (PN) received" (formulae.md).
+- r5: masz-da3-gu7 "Gazelle Feast" in the Drehem calendar (CDLI wiki); CDLI counts it as month 1.
+
+**Arithmetic.** Discrete count: 1 + 1 + 1 + 1 + 2 = **6 animals** (5 sheep including lambs, 1 goat); no total is written. Day: 1(u) 8(disz) = 18.
+
+**Date.** 'mu ha-ar-szi{ki} u3 ki-masz{ki} ba-hul' = **Šulgi 48**, a short form of CDLI wiki Šulgi **48b** ('mu ha-ar-ši{ki} ki-maš{ki} hu-ur5-ti{ki} u3 ma-da-bi u4 1-bi ba-hul', "Year: Harshi, Kimaš, Hurti and their territories were destroyed in a single day"). Agrees with CDLI date field Šulgi.48.01.18. = **2045 BC (MC)**. Amar-Suen 1b begins 'mu us2-sa ...', "year after", which this tablet does not have.
+
+The photo shows the small intact tablet from several sides, with the end of the year name wrapping onto an edge. The modern label 1430 is inked on another edge. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P104763 — Babyloniaca 07, 075 05
+- CDLI: https://cdli.earth/artifacts/104763 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/104763)
+- One-line description: Puzriš-Dagan record of 24 sheep and goats expended for the kitchen and for offerings in Nippur when the king entered.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: TMA 13.501 (Toledo Museum of Art, Toledo, Ohio, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.05.12.20
+- Publications: Babyloniaca 07 (pp. 67-80) 075 05 (primary); RA 79, 17-41, 22 8 (history)
+- Images: /workspace/sumerian-tablets/batch19/P104763/P104763.jpg, /workspace/sumerian-tablets/batch19/P104763/P104763_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 4 (seed 2026123119)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+9 fattened sheep, 1 sheep, 1 ewe a lamb, nu'a:, the kitchen, 1 fattened sheep: the place of libations, 1 male goat: Nuska, 1 male goat: Ninurta, 1 lamb: Šulgi, 1 lamb: Enlil, 1 lamb: Ḫursaĝgalamma, 1 lamb: the throne of Enlil, in the temple of Enlil, 2 lambs: Ninlil, 1 sheep, 1 lamb: Nanna, in the temple of Ninlil, the king entered, 1 lamb: Enlil, 1 lamb: Nin-, Maštur, the cupbearer, was the commissioner, Total: 10 fattened sheep, Total: 2 sheep, Total: 1 ewe a lamb, nu'a, Total: 9 lambs, Total: 2 male goats, Expenditure of day 20, and Ur-Šugalamma, palace scribe, Month of the Harvest, Year: Enunugal was installed of Inanna.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P104763 = Babyloniaca 07, 75 05 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(u) la2 1(disz) udu niga 1(disz) udu 
+2. 1(disz) u8 sila4 nu2-a 
+3. e2-muhaldim 
+4. 1(disz) udu niga ki-a-nag 
+5. 1(disz) masz2 {d}nusku 
+6. 1(disz) masz2 {d}nin-urta 
+7. 1(disz) sila4 {d}szul-gi 
+8. 1(disz) sila4 {d}en-lil2 
+9. 1(disz) sila4 hur-sag-ga-lam-ma 
+10. 1(disz) sila4 gu#-za# {d}en-lil2-la2 
+11. sza3 e2 {d}en-lil2-la2 
+12. 2(disz) sila4 {d}nin-lil2 
+13. 1(disz) udu 1(disz) sila4 [{d}]nanna 
+14. sza3 e2 {d}[nin]-lil2 
+15. lugal kux(KWU147)-ra 
+16. 1(disz) sila4 {d}en-lil2 
+@reverse 
+1. 1(disz) sila4 {d}nin-[x] 
+2. BI ad [x] ga [x] 
+3. masz-tur sagi [maszkim] 
+4. szunigin 1(u) udu niga 
+5. szunigin 2(disz) udu 
+6. szunigin 1(disz) u8 sila4 nu2-a 
+7. szunigin 1(u) la2 1(disz) sila4 
+8. szunigin 2(disz) masz2 
+9. zi-ga u4 2(u)-kam 
+10. bala ($ blank space $) 
+11. giri3 ($ blank space $) 
+12. u3 ur-szu-ga-lam-ma dub-sar e2-gal 
+13. iti sze-sag11-ku5 
+14. mu en-unu6-gal {d}inanna ba-hun
+```
+
+### Tentative translation
+```
+Obv.
+1. 9 fattened sheep, 1 sheep,
+2. 1 ewe (with) a lamb, nu'a:
+3. the kitchen.
+4. 1 fattened sheep: (for) the place of libations;
+5. 1 male goat: Nuska;
+6. 1 male goat: Ninurta;
+7. 1 lamb: (divine) Šulgi;
+8. 1 lamb: Enlil;
+9. 1 lamb: Ḫursaĝgalamma;
+10. 1 lamb: the throne(?) of Enlil;
+11. in the temple of Enlil.
+12. 2 lambs: Ninlil;
+13. 1 sheep, 1 lamb: Nanna;
+14. in the temple of [Nin]lil;
+15. (when) the king entered.
+16. 1 lamb: Enlil;
+Rev.
+1. 1 lamb: Nin-[...];
+2. ... ... ...
+3. Maštur, the cupbearer, [was the commissioner(?)].
+4. Total: 10 fattened sheep
+5. Total: 2 sheep
+6. Total: 1 ewe (with) a lamb, nu'a
+7. Total: 9 lambs
+8. Total: 2 male goats
+9. Expenditure of day 20.
+10. Bala (rotating obligation): (blank)
+11. Conveyor: (blank)
+12. and Ur-Šugalamma, palace scribe.
+13. Month of the Harvest.
+14. Year: Enunugal was installed (as en-priest) of Inanna.
+```
+
+### Notes / uncertain words
+Sources: CDLI P104763; ORACC epsd2/admin/ur3 P104763; ePSD2; CDLI wiki amar-suen year names and ur_iii_calendars. Publications Babyloniaca 7, p. 75 no. 5, and RA 79, p. 22 no. 8, were not consulted.
+
+- o2, r6: u8 sila4 nu2-a. ePSD2 glosses nua only as "a designation of ewes or nanny goats". I take the line as a ewe accompanied by a lamb, which is counted as a single unit in the total [not verified].
+- o4: ki-a-nag, literally "place where water is drunk", a place of funerary or commemorative libations [not verified]; ORACC tags it as a location.
+- o9: hur-sag-ga-lam-ma is written without the divine determinative; ORACC treats it as a name. It is a known sanctuary or divine designation here left untranslated [not verified].
+- o10: CDLI **gu#-za# {d}en-lil2-la2**, "throne of Enlil", with both signs marked damaged. ORACC instead prints "ni-x-x-den-lil₂-la₂". CDLI is followed as the base text.
+- o15: lugal kux(KWU147)-ra "when the king entered" (ORACC kur "enter"). Most naturally it dates all the preceding temple offerings, o4-14; the following lines o16-r3 begin another group.
+- r2 (Low): BI ad [x] ga [x] is damaged and left untranslated; ORACC's glosses "bead" and "milk" do not yield a coherent sense.
+- r3: [maszkim] is CDLI's restoration; "commissioner" is a conventional rendering of the administrative official.
+- r10-12: the tablet leaves blank spaces after bala and giri3, evidently where the scribe intended to add names. r12 begins with u3 "and", which would join a second conveyor to the missing first one.
+
+**Arithmetic.** Discrete counts; the animal categories are checked separately.
+- Fattened sheep: o1 9 + o4 1 = **10**, agreeing with r4. Both 9 in o1 and 9 in r7 are written subtractively as 1(u) la2 1(disz) = 10 − 1.
+- Sheep: o1 1 + o13 1 = **2**, agreeing with r5.
+- Ewes: o2 = **1**, agreeing with r6.
+- Lambs: o7-10 = 4; o12 = 2; o13 = 1; o16 = 1; r1 = 1; total **9**, agreeing with r7.
+- Goats: o5 + o6 = **2**, agreeing with r8.
+- Grand total not written: 10 + 2 + 1 + 9 + 2 = **24** recorded units. Day: 2(u) = 20.
+
+**Date.** 'mu en-unu6-gal {d}inanna ba-hun' = **Amar-Suen 5b** (CDLI wiki full form: 'mu en-unu6-gal-an-na / en-u3-nu-gal-an-na en-{d}inanna unu{ki}-ga ba-hun', "Enunugalanna was installed as en-priest of Inanna in Uruk"). After his death Šulgi appears here with the divine determinative (o7), consistent with Amar-Suen's reign. Agrees with CDLI date field Amar-Suen.05.12.20. = **2040 BC (MC)**. Month sze-sag11-ku5 "Harvest", month 12 before Šu-Suen 3 (CDLI wiki).
+
+The photo shows both faces and the edges. The obverse has worn areas; the reverse shows a blank band near the top and separates the totals from the preceding entry. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P356436 — CDLI Literary 000782, ex. 056
+- CDLI: https://cdli.earth/artifacts/356436 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/356436)
+- One-line description: Nippur school fragment preserving the ends of lines 128-138 of the Instructions of Šuruppak.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: Penn — (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: SLFN 66, 3N-T917,382 (history)
+- Images: /workspace/sumerian-tablets/batch19/P356436/P356436.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 4 (seed 2026123119)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 5.6.1, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.5.6.1
+
+- **Confidence: Low-Medium**
+
+### Plain English
+```
+(beginning broken), precious = 128, you multiply = 129, shines = 130, at the time of harvest = 131, gather!, eat like a princess = 132, gather like ..., eat like a princess ... it is indeed so = 133, splits = 134, = 135, tears ... = 136, raises = 137, a herb a sick stomach = 138.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P356436 = CDLI Literary 000782, ex. 056
+#atf: lang sux 
+@tablet 
+@obverse 
+$ beginning broken 
+1. [...]-kal-la 
+>>Q000782 128 
+2. [...]-lu-lu-un 
+>>Q000782 129 
+3. [...]-im#-da#-pa#-an-mul 
+>>Q000782 130 
+4. [...] u4 buru14-sze3 
+>>Q000782 131 
+5. [...]-ga#-ab egi-gim gu7-a 
+>>Q000782 132 
+6. [...] ri egi-gim gu7-a [...]-nam-ma-am3 
+>>Q000782 133 
+@reverse 
+1. [...]-dar 
+>>Q000782 134 
+2. [...]-ra 
+>>Q000782 135 
+3. [...]-bir7-re 
+>>Q000782 136 
+4. [...]-il2 
+>>Q000782 137 
+5. [...] u2#-lipisz gig-ga 
+>>Q000782 138 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. (beginning broken)
+1. [...] precious [= 128]
+2. [...] you multiply(?) [= 129]
+3. [...] ... shines(?) [= 130]
+4. [...] at the time of harvest [= 131]
+5. [...] gather!(?), eat like a princess [= 132]
+6. [...] gather like(?) ..., eat like a princess [...] it is indeed so(?) [= 133]
+Rev.
+1. [...] splits [= 134]
+2. [...] ... [= 135]
+3. [...] tears [...] [= 136]
+4. [...] raises [= 137]
+5. [...] a herb (for) a sick stomach [= 138]
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel sources: ORACC epsd2/literary Q000782, Instructions of Šuruppak 128-138; ETCSL 5.6.1, lines 128-138 (refs/etcsl/5.6.1_c.txt, 5.6.1_t.txt). The older publication SLFN 66 was not consulted. Bracketed numbers are the CDLI line assignments. Where the fragment preserves only a final syllable, the translation follows the composite and is correspondingly uncertain.
+
+- o1-2: composite an su3-ud-dam ki kal-kal-la-am3 / an-da niŋ2 im-da-lu-lu-un: "Heaven is far, earth is most precious, but it is with heaven that you multiply your goods" (ETCSL).
+- o3: this fragment ends **-im#-da#-pa#-an-mul**, whereas ORACC and ETCSL have ši-im-da-pa-an-pa / ci-im-da-pa-an-pa, glossed "to breathe" (ETCSL: "all foreign lands breathe under it"). CDLI marks the first signs as damaged. The final sign is transcribed **mul** "to shine"; it may be a variant or a reading issue. I do not emend CDLI.
+- o4-6: buru14 "harvest". ETCSL renders lines 131-133: at harvest time, collect like a slave girl and eat like a queen. CDLI writes **egi-gim**, while ORACC and ETCSL write **egir₂-gin₇**; these represent the same equative word, with different conventions for the equative sign. egi/ereš is "princess", translated "queen" by ETCSL. o5 [...]-ga#-ab corresponds to deg-ga-ab "collect!".
+- r1-5 (Low for r1-4): only final verb elements survive. ETCSL: an insult can hurt only the skin; greedy eyes can kill; the liar tears up his garments; insults bring (?) advice to the wicked; arrogant speech is like an abscess, a herb that makes the stomach sick. Its question marks remain attached to those renderings. r5 u2#-lipisz gig-ga matches composite "u₂ lipiš gig-ga", lipiš glossed "inner body".
+
+**Arithmetic.** Old Babylonian literary text, Nippur. No numerals or measures.
+
+**Date.** No year name; CDLI date field absent. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows both faces of a fragment; the excavation number 3N-T917 382 is inked on an edge. Only the right-hand ends of the lines are preserved, and the surfaces are worn. Not collated sign by sign.
+
+**Overall confidence: Low-Medium.**
+
+
+## P269129 — CDLI Literary 000482, ex. 028
+- CDLI: https://cdli.earth/artifacts/269129 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/269129)
+- One-line description: Nippur school extract of the praise poem Lipit-Eštar B, giving the opening epithets of the king and the description of Nisaba.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: CBS 14134 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: OIP 16 078 (history); JCS 30 (pp. 33-61) 054 (history)
+- Images: /workspace/sumerian-tablets/batch19/P269129/P269129.jpg, /workspace/sumerian-tablets/batch19/P269129/P269129_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 4 (seed 2026123119)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: Medium-High**
+
+### Plain English
+```
+Divine Lipit-Eštar, king with head held high, prince of the dais, fitting ornament, offshoot of kingship, who goes like Utu, radiance of the Land, lofty for princeliness, riding upon the great divine powers, who has settled the people in the four quarters, favoured one of Enlil, beloved by Ninlil, true young man with multicoloured eyes, suitable for the dais, on whose head the diadem and true crown are seemly, who holds the sceptre over the black-headed people, (beginning broken), bestowed as a gift, Nisaba, the woman radiant with joy, the true woman, the scribe, <the lady> who knows everything.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P269129 = CDLI Literary 000482, ex. 28 
+#atf: lang sux 
+@tablet 
+@obverse 
+1-2. [{d}]li-pi2-it-esz18-dar lugal [sag] il2 nun bara2-ga 
+>>Q000482 001 
+3. [he2]-du7 {gesz}isimu2{sar} nam-lugal-la 
+>>Q000482 002 
+4. [{d}]utu-gin7 du sze-er-zi kalam-ma 
+>>Q000482 003 
+5. nam#-nun-sze3 mah me gal-la u5 
+>>Q000482 004 
+6. ub#-da limmu2 ug3 ki gar-ra-asz 
+>>Q000482 005 
+7. sze#-ga {d}en-lil2-la2 {d}nin-lil2-le ki ag2# 
+>>Q000482 006 
+8. szul# zi igi gun3 bara2-ga tum2#-[ma] 
+>>Q000482 007 
+9. men aga zi# [sag me-te-gal2] 
+>>Q000482 008 
+# aga erased after men 
+10. sibir# [szu du8 sag-ge6-ga] 
+>>Q000482 009 
+@reverse 
+$ beginning broken 
+1'. sa12-e#-esz# [rig7-ga] 
+>>Q000482 017 
+2'. {d}nisaba munus ul-la gun3#-[a] 
+>>Q000482 018 
+3'. munus zi dub-sar <nin> nig2-nam zu# 
+>>Q000482 019 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv.
+1-2. [Divine] Lipit-Eštar, king with [head] held high, prince of the dais,
+3. [fitting] ornament, offshoot of kingship,
+4. who goes like Utu, radiance of the Land,
+5. lofty for princeliness, riding upon the great divine powers,
+6. who has settled the people in the four quarters,
+7. favoured one of Enlil, beloved by Ninlil,
+8. true young man with multicoloured eyes, suitable for the dais,
+9. [on whose head] the diadem and true crown [are seemly],
+10. [who holds] the sceptre [over the black-headed people],
+Rev. (beginning broken)
+1'. [bestowed] as a gift;
+2'. Nisaba, the woman radiant with joy,
+3'. the true woman, the scribe, <the lady> who knows everything.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel sources: ORACC epsd2/literary Q000482, Lipit-Eštar B; ETCSL 2.5.5.2. CDLI identifies the composition as the first text of the Nippur school scribal "Tetrad". Older publications OIP 16, 78 and JCS 30, p. 54 were not consulted.
+
+- The whole obverse is a chain of epithets; ETCSL likewise translates them as a single address. Lines 10-16 of the composite are omitted on this extract tablet, which resumes at line 17.
+- o1-2: CDLI joins the first composite line, written over two physical lines of this tablet. The king's name is spelled li-pi2-it-esz18-dar here and li-pi₂-it-eš₄-tar₂ in ORACC.
+- o4: du "who goes"; with Utu, who walks across the sky.
+- o5-6 (Medium): me = divine powers; ETCSL "lofty in nobility, riding on the great divine powers". o6 ends **gar-ra-asz**, a terminative not present in the composite gar-ra; the difference does not clearly change the meaning.
+- o8: igi gun3, literally "multicoloured eyes"; ETCSL translates "with shining eyes".
+- o9-10: CDLI notes that **aga** was written and then erased after men; the text also has aga later in the same line. The ends of o9-10 are restored by CDLI from the composite. o10 lacks or has lost the final du7 "perfect" found in ORACC; ETCSL's translation records two alternative understandings of this line, holding the sceptre or being perfect with the sceptre.
+- r1': **sa12-e#-esz#** = saješ, the first element of saješ ... rig "to bestow as a gift". The composite supplies Enki as giver of broad wisdom to the king.
+- r3': CDLI inserts **<nin>**, "lady", as an omission by the ancient scribe; it is present in the composite.
+
+**Arithmetic.** Old Babylonian literary text, Nippur. The only numeral is limmu2 "four", in ub-da limmu2 "the four quarters". No measures.
+
+**Date.** No year name; CDLI date field absent. The manuscript is catalogued as Old Babylonian (ca. 1900-1600 BC); the poem praises Lipit-Eštar of Isin.
+
+The photo shows both faces. The obverse is broken at the lower right; the reverse preserves three lines above a large blank area with a raised lump of clay. The museum number 14134 is inked on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P391972 — RIME 4.04.01.03, ex. add271
+- CDLI: https://cdli.earth/artifacts/391972 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/391972)
+- One-line description: Clay cone fragment of Sîn-kāšid of Uruk recording the building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A05814 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch19/P391972/P391972.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 4 (seed 2026123119)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnānum, provider of the Eanna, built the palace of his kingship.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P391972 = RIME 4.04.01.03, ex. add271 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a e2-an-na 
+6. e2-gal 
+7. nam-lugal-la-ka-ni# 
+8. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+Surface a
+1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnānum,
+5. provider of the Eanna,
+6-8. built the palace of his kingship.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240, Sin-kašid 03 (RIME 4.04.01.03 composite), linked by CDLI (refs/etcsri_Q002240.txt). Other copies of the same inscription on different objects include P405514 and P432772 in this batch; each is a separate CDLI object.
+
+- Line 1: CDLI **{d}suen-ga-szi-id**; ETCSRI **{d}suen-ka₃-ši-id**. Both denote Sîn-kāšid. CDLI's transliteration is retained.
+- Lines 2-5: nita kal-ga "mighty man"; king of Uruk and of the Amnānum; u2-a e2-an-na "provider of the Eanna", the temple of Inanna in Uruk (ETCSRI glosses).
+- Lines 6-8: e2-gal nam-lugal-la-ka-ni = palace + kingship + genitive -ak + possessive -ani, "the palace of his kingship"; mu-du3 "he built". Except for the spelling of the royal name and CDLI's damaged final sign in line 7, this copy agrees with the composite.
+
+**Arithmetic.** Early Old Babylonian; CDLI provenience not listed. No numerals or measures.
+
+**Date.** No year name. Sîn-kāšid is named, agreeing with CDLI date field Sin-kashid.00.00.00. CDLI period: Early Old Babylonian (ca. 2000-1900 BC). Absolute regnal dates [not verified].
+
+The photo shows several views of a broken clay cone with multiple lines of cuneiform; a broad damaged strip crosses part of the inscribed surface. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P460978 — RIME 3/1.01.07.037, ex. add1430
+- CDLI: https://cdli.earth/artifacts/460978 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/460978)
+- One-line description: Clay cone of Gudea of Lagaš recording the building and restoration of Ninĝirsu's Eninnu temple.
+- Period: Lagash II (ca. 2200-2100 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: FLP 2649.05 (Free Library of Philadelphia, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Gudea.00.00.00
+- Publications: none listed by CDLI
+- Images: /workspace/sumerian-tablets/batch19/P460978/P460978.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 5 (seed 2026123219)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+For Ninĝirsu, the mighty warrior, of Enlil, Gudea, ruler, of Lagaš, made an everlasting thing (or: fitting things) appear for him:, he built for him his Eninnu of the White Anzud, restored it for him.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P460978 = RIME 3/1.01.07.037, ex. add1430 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}nin-gir2-su 
+>>Q000908 001 
+2. ur#-sag kal-ga 
+>>Q000908 002 
+3. {d}en-lil2-la2-ra 
+>>Q000908 003 
+4. gu3-de2-a 
+>>Q000908 004 
+5. ensi2 
+>>Q000908 005 
+6. lagasz{ki}-ke4 
+>>Q000908 006 
+7. nig2-du7-e pa mu-na-e3 
+>>Q000908 007 
+8. e2-ninnu anzu2{muszen}-babbar2-ra-ni 
+>>Q000908 008 
+9. mu-na-du3 
+>>Q000908 009 
+10. ki-be2 mu-na-gi4 
+>>Q000908 010 
+$ blank space
+```
+
+### Tentative translation
+```
+Surface a
+1. For Ninĝirsu,
+2. the mighty warrior
+3. of Enlil,
+4. Gudea,
+5. ruler (ensi₂)
+6. of Lagaš,
+7. made an everlasting thing (or: fitting things) appear for him:
+8-9. he built for him his Eninnu of the White Anzud,
+10. (and) restored it for him.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000908, Gudea 037 (RIME 3/1.01.07.037 composite), linked by CDLI (refs/etcsri_Q000908.txt). The same inscription is preserved on a different object, P460990 in this batch, and on batch 16 P235783 and batch 5 P417436. Frayne's RIME 3/1 edition was not consulted directly.
+
+- Lines 1-6: the dative ending on {d}en-lil2-la2-ra closes the recipient phrase "for Ninĝirsu, the mighty warrior of Enlil". lagasz{ki}-ke4 = Lagaš + genitive + ergative, marking Gudea as subject.
+- **Differing readings (line 7):** CDLI **nig2-du7-e**, "fitting things", versus ETCSRI **niŋ₂-ul-e**, "an everlasting thing"; these are two readings of the same sign (lexicon.md). As in P460990, ETCSRI is listed first (methodology.md G). pa ... e3 = "to make appear, make manifest".
+- Lines 8-10: CDLI anzu2{muszen} = ETCSRI anzud₂{mušen}. mu-na-du3 "he built for him"; ki-be2 mu-na-gi4, literally "he returned it to its place for him", i.e. restored it. This cone writes the text in a single sequence of ten lines.
+
+**Arithmetic.** Lagaš II; CDLI lists no provenience. No numerals or measures.
+
+**Date.** No year name. Gudea is named, agreeing with CDLI date field Gudea.00.00.00. CDLI period: Lagash II (ca. 2200-2100 BC). Absolute regnal dates [not verified].
+
+The photo shows a nearly complete cone from several sides, with the inscription written in ruled sections around the body; FLP 2649.5 is inked on the flat base. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P222877 — RIME 1.14.17.01, ex. 08
+- CDLI: https://cdli.earth/artifacts/222877 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/222877)
+- One-line description: Two joined fragments of a stone bowl from Nippur with Enšakušana's inscription about Kiš and Akšak.
+- Period: ED IIIb (ca. 2500-2340 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Official or display
+- Museum no.: CBS 09297 + CBS 09298 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): Enshakushanna.00.00.00
+- Publications: RIME 1 14.17.01, ex. 08 (primary); FAOS 5/2 Enshakushanna 1, H (history)
+- Images: /workspace/sumerian-tablets/batch19/P222877/P222877.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 5 (seed 2026123219)
+- **Category: History & Royal Inscriptions**
+- **Confidence: Low-Medium**
+
+### Plain English
+```
+The king of Kiš, he captured, The man of Akšak, the man of Kiš, when the city ... was destroyed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P222877 = RIME 1.14.17.01, ex. 08
+#atf: lang sux
+@object bowl 
+@surface a 
+$ beginning broken
+1'. lugal# [kisz{ki}] 
+2'. mu#-[dab5] 
+3'. lu2 akszak#[{ki}-ka-ke4] 
+4'. lu2 kisz[{ki}-ke4] 
+5'. iri# na-ga-hul#-[a] 
+6'. [x]-ga# 
+$ rest broken
+```
+
+### Tentative translation
+```
+Surface a (beginning broken)
+1'. the king of [Kiš]
+2'. he [captured].
+3'. The man of Akšak,
+4'. the man of Kiš,
+5'. when(?) the city ... was destroyed [...],
+6'. [...]...
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel sources: ETCSRI Q001362, En-ša₃-kuš₂-an-na 1 (RIME 1.14.17.01 composite), linked by CDLI (refs/etcsri_Q001362.txt). Frayne, RIME 1, E1.14.17.1, and Steible, FAOS 5/2, Enšakusa(n)na 1, are listed by CDLI; neither edition was consulted directly.
+
+- The preserved fragment corresponds to composite lines 11-16. The composite begins: for Enlil, king of all the lands, Enšakušana, lord of Sumer, king of the Land, when the gods spoke to him, destroyed Kiš and captured Enbi-Eštar, king of Kiš. The subject of 2' is therefore Enšakušana, and the king captured is Enbi-Eštar; neither name survives on this fragment.
+- 1'-2': CDLI restores [kisz{ki}] and [dab5] from other exemplars.
+- 3'-5' (Low): lu2 GN-ke4 "the man/ruler of GN", with ergative ending. iri na-ga-hul#-[a]: composite **iri na-ga-hul-a**. A secondary online rendering takes these lines as the leaders of Kiš and Akšak when both their cities were destroyed. ETCSRI provides only individual glosses here. The prefix chain na-ga- is uncertain to me, and na-ga- could be an Early Dynastic form; I leave this element untranslated [not verified].
+- 6': [x]-ga# cannot be translated. After a lacuna, the composite ends with statues, precious metals and lapis, and property being dedicated to Enlil at Nippur.
+
+**Arithmetic.** Early Dynastic IIIb, Nippur. No numerals or measures.
+
+**Date.** No year name. CDLI date field Enshakushanna.00.00.00; CDLI period ED IIIb (ca. 2500-2340 BC). The attribution of this fragment to Enšakušana depends on its identification with the composite inscription.
+
+The photo shows two joined dark stone fragments, marked 9297 and 9298, inscribed on one side; the other side is uninscribed. Not collated sign by sign.
+
+**Overall confidence: Low-Medium.**
+
+
+## P226682 — RIME 3/2.01.03.01, ex. 16
+- CDLI: https://cdli.earth/artifacts/226682 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226682)
+- One-line description: Fragment of a stamped brick of Amar-Suen from Eridu, preserving the beginning of the king's titles.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Eridu (mod. Abu Shahrain)
+- Genre: Official or display
+- Museum no.: BM 090349 (British Museum, London, UK)
+- Dimensions: 121.0 x 121.0 x None mm (H x W x T)
+- Date (CDLI): Amar-Suen.00.00.00
+- Publications: RIME 3/2 01.03.01, ex. 16 (primary); CBI 023 (citation)
+- Images: /workspace/sumerian-tablets/batch19/P226682/P226682.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 5 (seed 2026123219)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Divine Amar-Suen, in Nippur, named by Enlil, constant caretaker, of the temple of Enlil.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226682 = RIME 3/2.01.03.01, ex. 16
+#atf: lang sux 
+@object brick 
+@surface a 
+1. {d}amar-{d}suen# 
+>>Q000981 001 
+2. nibru{ki}-[a] 
+>>Q000981 002 
+3. {d}en#-lil2#-[le] 
+>>Q000981 003 
+4. mu pa3#-[da] 
+>>Q000981 004 
+5. sag-[us2] 
+>>Q000981 005 
+6. e2# [...] 
+>>Q000981 006 
+$ rest broken
+```
+
+### Tentative translation
+```
+Surface a
+1. Divine Amar-Suen,
+2. [in] Nippur
+3-4. named by Enlil,
+5. constant [caretaker]
+6. of the temple [of Enlil],
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q000981, Amar-Suena 01 (RIME 3/2.01.03.01 composite), linked by CDLI (refs/etcsri_Q000981.txt). Frayne, RIME 3/2, E3/2.1.3.1, was not consulted directly.
+
+- Lines 2-4: nibru{ki}-[a] {d}en#-lil2#-[le] mu pa3#-[da], "named by Enlil in Nippur"; mu pad is literally "to find/call a name" (ETCSRI glosses mu "name", pad "find"), meaning to choose.
+- Lines 5-6: sag-[us2] = "constant, supporter"; ETCSRI glosses "constant". The composite continues e₂ {d}en-lil₂-ka, "of the house of Enlil".
+- The lost lines 7-9 of the composite read: "mighty man, king of Ur, king of the four quarters". They are not preserved on this brick.
+
+**Arithmetic.** Ur III, Eridu. No numerals or measures survive; the lost final line mentions the four quarters.
+
+**Date.** No year name. Amar-Suen is named, agreeing with CDLI date field Amar-Suen.00.00.00. Amar-Suen ruled 2044-2036 BC (MC). CDLI period: Ur III.
+
+The photo shows a broken brick with the left part of a framed stamp, six ruled lines, and modern ink numbers around it. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P301472 — ZA 101, 064 6N-T0385
+- CDLI: https://cdli.earth/artifacts/301472 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/301472)
+- One-line description: Nippur record of barley groats and fine groats withdrawn from a sealed storeroom, including an issue for the Ki'ana.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Administrative
+- Museum no.: NBC 10546 (Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA)
+- Dimensions: 40.0 x 33.0 x 15.0 mm (H x W x T)
+- Date (CDLI): Ibbi-Suen.06.06.18
+- Publications: CBCY 3 p. 235, NBC 10546 (citation); ZA 101 (pp.1-71) p. 64 6N-T0385 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P301472/P301472.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 5 (seed 2026123219)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+1 barig of barley groats:, the Ki'ana, 1 ban of barley groats:, distributions for people of various requisitions, 3 sila of fine groats, It was withdrawn from the sealed storeroom, Month of Kin-Inanna, 18 days had passed, Year: the great wall of Nippur was built.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P301472 = ZA 101, 064 6N-T0385 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(barig) dabin 
+2. ki an-na 
+3. 1(ban2) dabin 
+4. nig2-hal-hal lu2 nig2-dab5 didli 
+5. 3(disz) sila3 nig2-ar3-ra saga 
+@reverse 
+1. e2-kiszib3-ba-ta 
+2. ba-zi 
+3. iti kin-{d}inanna 
+4. u4 1(u) 8(disz) ba-zal 
+5. mu bad3-gal nibru{ki} ba-du3
+```
+
+### Tentative translation
+```
+Obv.
+1. 1 barig of barley groats:
+2. (for) the Ki'ana.
+3. 1 ban of barley groats:
+4. distributions (?) for people of various requisitions.
+5. 3 sila of fine groats.
+Rev.
+1-2. It was withdrawn from the sealed storeroom.
+3. Month of Kin-Inanna.
+4. 18 days had passed.
+5. Year: the great wall of Nippur was built.
+```
+
+### Notes / uncertain words
+Sources: CDLI P301472; ORACC epsd2/admin/ur3 P301472; ePSD2; CDLI wiki year_names_ibbi-suen and ur_iii_calendars. Publication ZA 101, p. 64, 6N-T0385, not consulted.
+
+- o1, o3: dabin = "semolina, barley grits" (ePSD2); ORACC here "semolina". o5: nig2-ar3-ra saga "fine groats" (ORACC). The different terms denote processed grain products; their exact distinction is uncertain.
+- o2: ki an-na = kiʾana, "a cultic location; a rite" (ePSD2). Left as a name.
+- o4 (Low): nig2-hal-hal lu2 nig2-dab5 didli. hal = "to divide, deal out, distribute", also "to sieve" or "a qualification of grain" (ePSD2); a later lexical form niŋhal is "share". nig2-dab5 = "requisitions" and didli = "several" (ORACC). The phrase could instead describe flour of a particular quality. No case endings mark the syntax.
+- r1-2: e2-kiszib3-ba-ta ba-zi "withdrawn from the sealed storeroom".
+- r3-4: kin-{d}inanna "Work of Inanna", the sixth month of the Nippur calendar (CDLI wiki, in sequence); u4 ... ba-zal "N days had passed".
+
+**Arithmetic.** Ur III capacity: 1 barig = 6 ban2 = 60 sila3; 1 ban2 = 10 sila3.
+- dabin: 60 + 10 = **70 sila3** = 1 barig 1 ban2.
+- Fine groats: **3 sila3**.
+- All products combined: 60 + 10 + 3 = **73 sila3** ≈ 73 litres. No total is written.
+- Day: 1(u) 8(disz) = 18.
+
+**Date.** 'mu bad3-gal nibru{ki} ba-du3' = **Ibbi-Suen 6**, short form of CDLI wiki **6b**, 'mu {d}i-bi2-{d}suen lugal uri2{ki}-ma-ke4 nibru{ki} uri2{ki}-ma-ke4 bad3 gal-bi mu-du3', "Year: Ibbi-Suen, the king of Ur, built for Nippur and Ur their great walls". The following year adds mu us2-sa, which is absent here. Agrees with CDLI date field Ibbi-Suen.06.06.18. = **2021 BC (MC)**.
+
+The photo shows both faces and the edges, with parts of a seal impression crossing the text; the seal legend is not transcribed by CDLI. The excavation number is inked on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P135113 — TRU 349
+- CDLI: https://cdli.earth/artifacts/135113 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/135113)
+- One-line description: Sealed Puzriš-Dagan record of 17 sheep expended for a sacrifice for a new boat at Šuruppak.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: ICP 0349 (Institut Catholique, Paris, France)
+- Dimensions: 46.0 x 38.0 x 15.0 mm (H x W x T)
+- Date (CDLI): Šū-Suen.01.06.00
+- Publications: TRU 349 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P135113/P135113.jpg, /workspace/sumerian-tablets/batch19/P135113/P135113_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 5 (seed 2026123219)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+17 sheep:, sacrifice of the new boat, "Beloved of Ur", in Šuruppak, Conveyor: Ur-Eanna, the messenger, Aradmu was the commissioner, It was withdrawn from Duga, Month of Akiti, Year: divine Šu-Suen king, Divine Šu-Suen, mighty king, king of Ur:, Ur-Eanna, the messenger, son of Lu-du, is your servant.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P135113 = TRU 349 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(u) 7(disz) udu 
+2. siskur2 ma2 bil2-la2 
+3. uri5{ki}-e ki-ag2 
+4. sza3 szuruppak{ki}-ga 
+5. giri3 ur-e2-an-na sukkal 
+@reverse 
+1. ARAD2-mu maszkim 
+2. ki du11-ga-ta 
+3. ba-zi 
+4. iti a2-ki-ti 
+5. mu {d}szu-{d}suen lugal 
+@seal 1 
+@column 1 
+1. {d}szu-{d}suen 
+2. lugal kal-ga 
+3. lugal uri5{ki}-ma 
+@column 2 
+1. ur-e2-an-na sukkal 
+2. dumu lu2-du10-[x] 
+3. ARAD2-zu
+```
+
+### Tentative translation
+```
+Obv.
+1. 17 sheep:
+2. sacrifice of the new boat
+3. "Beloved of Ur"(?),
+4. in Šuruppak.
+5. Conveyor: Ur-Eanna, the messenger.
+Rev.
+1. Aradmu was the commissioner.
+2-3. It was withdrawn from Duga.
+4. Month of Akiti.
+5. Year: divine Šu-Suen (became) king.
+Seal 1, col. i
+1. Divine Šu-Suen,
+2. mighty king,
+3. king of Ur:
+Seal 1, col. ii
+1. Ur-Eanna, the messenger,
+2. son of Lu-du[...],
+3. is your servant.
+```
+
+### Notes / uncertain words
+Sources: CDLI P135113; ORACC epsd2/admin/ur3 P135113; ePSD2; CDLI wiki year_names_shu-suen and ur_iii_calendars. Publication TRU 349 not consulted.
+
+- o2 (Medium): siskur2 = "offering, sacrifice" (ePSD2; ORACC here glosses the lemma "prayer"). **ma2 bil2-la2**: ORACC tags bil₂ as "burn", but ePSD2 also lists bil₂-la₂ under gibil, "(to be) new; to renew". "New boat" fits a cultic sacrifice better; "burnt boat" is less likely. The choice is not certain.
+- o3 (Low): **uri5{ki}-e ki-ag2**, literally "Ur ... love". ORACC analyses the whole line as a single name, oddly labelled Lugalurimekiʾaŋa, although no lugal is transcribed. I tentatively take it as the name or description of the boat, "beloved of Ur" [not verified].
+- o5, r1: sukkal is glossed "secretary" by ORACC; "messenger" or "courier" is another conventional rendering. maszkim "commissioner" (ORACC "administrator"). ARAD2-mu is normalized Aradmu.
+- Seal: the conveyor Ur-Eanna sealed the tablet with a seal naming the same king as the year formula. The father's name is broken: lu2-du10-[x].
+
+**Arithmetic.** Discrete count: 1(u) 7(disz) = **17 sheep**. No other numerals.
+
+**Date.** 'mu {d}szu-{d}suen lugal' = **Šu-Suen 1**, variant of CDLI wiki **1b** 'mu {d}šu-{d}suen lugal-am3', "Šu-Suen is king". Agrees with CDLI date field Šū-Suen.01.06.00. = **2035 BC (MC)**. Month a2-ki-ti: sixth month before Šu-Suen 3 (CDLI wiki).
+
+The photo shows a reddish tablet with a worn obverse; the reverse is partly covered by seal impressions. The number 349 is inked on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P120405 — MVN 21, 168
+- CDLI: https://cdli.earth/artifacts/120405 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/120405)
+- One-line description: Sealed Umma receipt of 3,600 reed bundles by the scribe Ur-Ištaran from Lugal-igi-alim.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Umma (mod. Tell Jokha)
+- Genre: Administrative
+- Museum no.: Erm 14615 (State Hermitage Museum, St. Petersburg, Russian Federation)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.04.00.00
+- Publications: MVN 21 168 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P120405/P120405.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 5 (seed 2026123219)
+- **Category: Administrative & Economic**
+- **Confidence: Medium-High**
+
+### Plain English
+```
+3,600 reed bundles, in their bales of 10 bundles each, from Lugal-igi-alim, Ur-Ištaran, received, Year: the Amorite wall was built, Ur-Ištaran, scribe, son of Ur-ešbarra, servant of Lu-Šara.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P120405 = MVN 21, 168 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 1(szar2) sa gi 
+2. gu-nigin2-ba 1(u) sa-ta 
+3. ki lugal-igi-alim-ta 
+@reverse 
+1. ur-{d}isztaran 
+2. szu ba-an-ti 
+3. mu bad3 mar-tu ba-du3 
+@seal 1 
+1. ur-{d}isztaran 
+2. dub-sar 
+3. dumu ur-esz3-bar-ra? 
+4. ARAD2 lu2-{d}szara2
+```
+
+### Tentative translation
+```
+Obv.
+1. 3,600 reed bundles,
+2. in their bales of 10 bundles each,
+3. from Lugal-igi-alim,
+Rev.
+1. Ur-Ištaran
+2. received.
+3. Year: the Amorite wall was built.
+Seal 1
+1. Ur-Ištaran,
+2. scribe,
+3. son of Ur-ešbarra(?),
+4. servant of Lu-Šara.
+```
+
+### Notes / uncertain words
+Sources: CDLI P120405; ORACC epsd2/admin/ur3 P120405; CDLI wiki year_names_shu-suen. Publication MVN 21, 168 not consulted.
+
+- o1-2: sa gi "reed bundle" (lexicon.md); gu-nigin2 "bale" (ORACC). gu-nigin2-ba = bale + possessive -bi + locative; distributive -ta on 1(u) sa-ta = "10 bundles each". gi here is the material reed, not the unit of length.
+- r1-2 and seal: the receiver Ur-Ištaran is identified by his seal as a scribe, son of Ur-ešbarra(?), and servant of Lu-Šara.
+- **Seal line 3, differing readings:** CDLI **ur-esz3-bar-ra?**, with uncertain final ra; ORACC **ur-eš₃-bar ⸢ugula?⸻**, taking the last sign as ugula "overseer". CDLI is followed here, but the photo was not used to decide between them.
+
+**Arithmetic.** Sexagesimal count: 1(szar2) = 60 × 60 = **3,600** reed bundles. At 10 bundles per bale: 3,600 ÷ 10 = **360 bales**. The tablet does not state the number of bales. Assumptions: szar2 has its regular counting value of 3,600, and the bale is the unit containing ten bundles.
+
+**Date.** 'mu bad3 mar-tu ba-du3' = **Šu-Suen 4**, short passive form of CDLI wiki **4b**, 'mu {d}šu-{d}suen lugal uri2{ki}-ma-ke4 bad3 mar-tu mu-ri-iq ti-id-ni-im mu-du3', "Year: Šu-Suen, the king of Ur, built the Amorite wall (called) 'Muriq-Tidnim'". Agrees with CDLI date field Šū-Suen.04.00.00. = **2032 BC (MC)**. No month is given.
+
+The photo shows both faces and the edges; the reverse is covered mainly by the seal impression below a short line of text, and the seal also appears on the edges. Not collated sign by sign.
+
+**Overall confidence: Medium-High.**
+
+
+## P103474 — AUCT 1, 629
+- CDLI: https://cdli.earth/artifacts/103474 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/103474)
+- One-line description: Puzriš-Dagan record of two aslum sheep received by Taḫišatal from Abba-saga.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Puzriš-Dagan (mod. Drehem)
+- Genre: Administrative
+- Museum no.: AUAM 73.1532 (Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA)
+- Dimensions: not listed
+- Date (CDLI): Amar-Suen.08.10.16
+- Publications: AUCT 1 629 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P103474/P103474.jpg, /workspace/sumerian-tablets/batch19/P103474/P103474_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 5 (seed 2026123219)
+- **Category: Administrative & Economic**
+- **Confidence: High**
+
+### Plain English
+```
+2 aslum sheep, day 16, from Abba-saga, Taḫišatal, took in charge, Month of the Festival of Heaven, Year: the en-priest of Eridu was installed.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P103474 = AUCT 1, 629 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 2(disz) udu a-lum 
+2. u4 1(u) 6(disz)-kam 
+3. ki ab-ba-sa6-ga-ta 
+4. tah-sza-tal 
+5. i3-dab5 
+@reverse 
+1. iti ezem-an-na 
+2. mu en eridu{ki} ba-hun 
+@left 
+1. 2(disz)
+```
+
+### Tentative translation
+```
+Obv.
+1. 2 aslum sheep,
+2. day 16,
+3. from Abba-saga,
+4. Taḫišatal
+5. took in charge.
+Rev.
+1. Month of the Festival of Heaven.
+2. Year: the en-priest(ess) of Eridu was installed.
+Left edge
+1. 2.
+```
+
+### Notes / uncertain words
+Sources: CDLI P103474; ORACC epsd2/admin/ur3 P103474; ePSD2; CDLI wiki amar-suen year names and ur_iii_calendars. Publication AUCT 1, 629 not consulted.
+
+- o1: udu a-lum = aslum, "a sheep" (ePSD2), a particular type of sheep whose precise breed is not specified there.
+- o3-5: ki PN-ta ... i3-dab5 "from PN, (PN) took in charge" (formulae.md). taḫišatal is normalized Taḫišatal following ORACC.
+- r1: ezem-an-na "Festival of Heaven" (CDLI wiki); CDLI counts it as month 10.
+- Left edge: the numeral repeats the quantity, probably as an archival label.
+
+**Arithmetic.** Discrete count: 2 sheep. The left-edge numeral 2 agrees with o1. Day: 1(u) 6(disz) = 16.
+
+**Date.** 'mu en eridu{ki} ba-hun' = **Amar-Suen 8b** (CDLI wiki: 'mu en-nun-gal-an-na / en-nun-e-{d}amar-{d}suen ki-ag2 en eridu{ki} ba-hun', "Ennungalanna / Ennune-kiag-Amar-Suen was installed as en-priestess of (Enki in) Eridu"). The CDLI wiki translates en here as "en-priestess"; the short formula itself does not specify gender, so my translation leaves both open. Other reigns also record installation of an en of Eridu (Šulgi 28, Ibbi-Suen 11), with fuller wording. Agrees with CDLI date field Amar-Suen.08.10.16. = **2037 BC (MC)**.
+
+The photo shows both faces and the edges. Two horizontal wedges are visible on the left edge, and seal impressions cover the right edge; CDLI does not transcribe a seal legend. The reverse is blank above the two date lines. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P109107 — DAS 395
+- CDLI: https://cdli.earth/artifacts/109107 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/109107)
+- One-line description: Sealed Girsu document of the scribe Kuda for nine talents of wool from Lu-ušgina.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Girsu (mod. Tello)
+- Genre: Administrative
+- Museum no.: AO 27563 (Louvre Museum, Paris, France)
+- Dimensions: not listed
+- Date (CDLI): Šū-Suen.07.00.00
+- Publications: DAS 395 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P109107/P109107.jpg, /workspace/sumerian-tablets/batch19/P109107/P109107_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: plain random Ur III administrative draw, wave 5 (seed 2026123219)
+- **Category: Administrative & Economic**
+- **Confidence: Medium**
+
+### Plain English
+```
+9 talents of wool, ... sag-cloth, from Lu-ušgina:, sealed document of Kuda, Confirmed as to declaration, Year: the land of Zabšali was destroyed, Kuda, scribe, son of Ur-Šara, overseer of the household.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P109107 = DAS 395 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. 9(asz) gu2 siki x sag-tug2 
+2. ki lu2-usz-gi-na-ta 
+3. kiszib3 ku5-da 
+@reverse 
+1. ka-ga gi-na 
+$ blank space 
+# seal impression 
+2. mu# ma#-da za-ab-sza-li{ki} ba#-hul# 
+@seal 1 
+1. ku5-da 
+2. dub-sar 
+3. dumu ur-{d}szara2? 
+4. ugula e2?
+```
+
+### Tentative translation
+```
+Obv.
+1. 9 talents of wool, ... sag-cloth,
+2. from Lu-ušgina:
+3. sealed document of Kuda.
+Rev.
+1. Confirmed as to (its) declaration(?).
+   (blank space; seal impression)
+2. Year: the land of Zabšali was destroyed.
+Seal 1
+1. Kuda,
+2. scribe,
+3. son of Ur-Šara(?),
+4. overseer of the household(?).
+```
+
+### Notes / uncertain words
+Sources: CDLI P109107; ORACC epsd2/admin/ur3 P109107; ePSD2; CDLI wiki year_names_shu-suen. Publication DAS 395 not consulted.
+
+- o1 (Low for the qualification): siki "wool". The following sign is unread, and sag-tug2 is not lemmatized by ORACC. Literally sag "head, first" + tug2 "cloth"; it may describe the wool's intended use or quality. Left untranslated.
+- o3: kiszib3 ku5-da. ku5-da is a personal name, Kuda, as the seal confirms; it is not the verb "to cut".
+- r1 (Low): **ka-ga gi-na**. ORACC glosses ka "mouth" and gin "firm". I suggest a statement that the transaction was confirmed by declaration, but this is uncertain [not verified].
+- Seal 3-4: Ur-Šara and "household" follow CDLI's uncertain signs. ugula e2? = "overseer of the house"; it most likely describes the father, the nearer person, but could describe Kuda.
+
+**Arithmetic.** Ur III weight: 1 gu2 (talent) = 60 ma-na ≈ 30 kg. 9 gu2 = **540 ma-na ≈ 270 kg**. CDLI writes the numeral as 9(asz); no fractional units follow. Only one quantity is recorded.
+
+**Date.** 'mu# ma#-da za-ab-sza-li{ki} ba#-hul#' = **Šu-Suen 7**, passive short form of CDLI wiki **7b**, 'mu {d}šu-{d}suen lugal uri2{ki}-ma-ke4 lugal an ub-da 4-ba ma-da za-ab-ša-li{ki} mu-hul', "Year: Šu-Suen, the king of Ur, king of the four quarters, destroyed the land of Zabšali". Agrees with CDLI date field Šū-Suen.07.00.00. = **2029 BC (MC)**. No month is given.
+
+The photo shows a worn tablet with a substantially abraded surface. The lower face (reverse) has a short line at the top, seal marks in the middle, and the date below, consistent with CDLI. AO 27563 is inked on an edge. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P228765 — CDLI Literary 000482, ex. 011
+- CDLI: https://cdli.earth/artifacts/228765 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/228765)
+- One-line description: Nippur school fragment with one line of Lipit-Eštar B on the obverse and a list of personal names beginning with Nin- on the reverse.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Lexical; Literary
+- Museum no.: UM 29-16-540 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: 69.0 x 55.0 x 32.0 mm (H x W x T)
+- Date (CDLI): not listed
+- Publications: BPOA 9 176 (history)
+- Images: /workspace/sumerian-tablets/batch19/P228765/P228765.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 5 (seed 2026123219)
+- **Category: Literature & School Texts**
+- Parallel source: ETCSL composition 2.5.5.2, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.5.2
+
+- **Confidence: Low-Medium**
+
+### Plain English
+```
+(beginning broken), pleasant shade to the people, letting rest, (broken), (beginning broken), Nin-dada, Nin-ibda, Nin-, (beginning broken), Nin-.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P228765 = CDLI Literary 000482, ex. 11 
+#atf: lang sux 
+@tablet 
+@obverse 
+@column 1 
+$ beginning broken 
+1'-2'. gissu# du10-ga# ug3#-e ni2 dub2#-bu 
+>>Q000482 011 
+$ rest broken 
+@column 2 
+$ broken 
+@reverse 
+@column 1 
+$ beginning broken 
+1'. nin-da-da 
+2'. nin-ib2-da# 
+3'. nin-x-[x] 
+4'. nin#-[x-x] 
+$ rest broken 
+@column 2 
+$ beginning broken 
+1'. nin#-[...] 
+2'. nin#-[...] 
+$ rest broken
+```
+
+### Tentative translation
+```
+Obv. col. i (beginning broken)
+1'-2'. (giving) pleasant shade to the people, letting (them) rest(?)
+   (rest broken)
+Obv. col. ii (broken)
+
+Rev. col. i (beginning broken)
+1'. Nin-dada
+2'. Nin-ibda(?)
+3'. Nin-...
+4'. Nin-[...]
+   (rest broken)
+Rev. col. ii (beginning broken)
+1'. Nin-[...]
+2'. Nin-[...]
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel sources: ORACC epsd2/literary Q000482, Lipit-Eštar B line 11; ETCSL 2.5.5.2 line 11. CDLI classifies the fragment as both literary and lexical. Publication BPOA 9, 176 not consulted. P269129 in this batch is another witness to the same poem, but its preserved lines do not overlap with this one.
+
+- **Obv. variant:** this manuscript has **gissu# du10-ga# ug3#-e ni2 dub2#-bu**. The ORACC composite has 'uŋ₃ lah₅-lah₅-e ŋissu dug₃-ga ud IŠ-e ni₂ dub₂-bu'. This copy puts "pleasant shade" first, adds an ending -e to ug3 "people", and lacks lah5-lah5-e and ud IŠ-e. CDLI's text is retained.
+- ni2 dub2: ETCSL glosses the elements separately as "self" and "to tremble", but translates the composite line as the king leading the people to let them rest in pleasant shade. I follow that contextual sense, with a question mark.
+- Reverse: a scribal exercise listing personal names, each beginning with nin "lady, lord" (CDLI catalogue). The readable names are given as names without translating them.
+
+**Arithmetic.** Old Babylonian school tablet, Nippur. No numerals or measures. CDLI's catalogue lists two columns of four lines on the reverse, but its transliteration records four lines in the first reverse column and two in the second.
+
+**Date.** No year name; CDLI date field absent. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows both faces of a small fragment, with 29-16-540 inked on an edge. The reverse preserves several name lines starting with the repeated sign NIN. Not collated sign by sign.
+
+**Overall confidence: Low-Medium.**
+
+
+## P228566 — CDLI Literary 000796, ex. 090
+- CDLI: https://cdli.earth/artifacts/228566 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/228566)
+- One-line description: Nippur school fragment of a bilingual Sumerian-Akkadian lexical list describing disabled or unfortunate people.
+- Period: Old Babylonian (ca. 1900-1600 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary; Wisdom or proverb
+- Museum no.: UM 29-13-449 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): not listed
+- Publications: Alster Proverbs 044 (history); MSL 12 200 A' (history)
+- Images: /workspace/sumerian-tablets/batch19/P228566/P228566.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 5 (seed 2026123219)
+- **Category: Literature & School Texts**
+- **Confidence: Low**
+
+### Plain English
+```
+(beginning broken), paralysed person = Akkadian: impoverished person, person fallen against/with a wall = Akkadian: struck ... master of the roof, person lying in his excrement = Akkadian: one who is mixed/soiled in his excrement, paralysed person = Akkadian: bound/disabled person, (broken).
+```
+
+### Transliteration (CDLI ATF)
+```
+&P228566 = MSL 12, 200 A' 
+#atf: use lexical
+#link: def A = Q000302 = Lu-azlag B and C
+# UM 29-13-449 = Frag I 3-6
+@tablet
+@obverse
+1'. lu2# hum#-hum# = %a lu#-up#-pu?#-nu-um#
+>>A Seg.10, 3
+2'. lu2 gar8-da szub-ba = %a ma-ah-s,a-am be-el# u2-ri-im
+>>A Seg.10, 4
+3'. lu2 mur7-ba nu2-a = %a sza i-na# ta-ba-asz-ta-ni-[szu] bu#-lu#-lu
+>>A Seg.10, 5
+4'. lu2# szu# la2-a = %a u2#-s,u2#-lum
+>>A Seg.10, 6
+$ broken
+```
+
+### Tentative translation
+```
+Obv. (beginning broken)
+1'. paralysed(?) person = Akkadian: impoverished(?) person
+2'. person fallen against/with a wall(?) = Akkadian: struck ... master of the roof(?)
+3'. person lying in his(?) excrement = Akkadian: one who is mixed/soiled in [his] excrement(?)
+4'. paralysed(?) person = Akkadian: bound/disabled(?) person
+   (broken)
+```
+
+### Notes / uncertain words
+Sources: CDLI P228566; ORACC DCCLT P228566, which has the same four lines; ePSD2. CDLI links the obverse to Q000302, Lu-azlag B and C, segment 10, lines 3-6. MSL 12, p. 200 A', and Alster, Proverbs, p. 44, were not consulted.
+
+- **Language:** CDLI catalogues the object as Sumerian. The ATF is marked lexical, and each line pairs a Sumerian expression with an Akkadian equivalent (%a). Both columns are translated. The fragment was drawn from the literary pool because CDLI also classifies it as literary.
+- The CDLI catalogue describes the reverse as Proverbs Collection 2, proverbs 5-8, but the current CDLI transliteration contains only the obverse. The reverse is therefore not translated here.
+- 1': hum-hum "to paralyze" (ePSD2). Akkadian luppunum is taken as related to lapānu "to be poor" [not verified]. If both are right, the two columns describe different aspects of the person's condition.
+- 2' (Low): gar8-da szub-ba. gar8 is best known as part of e2-gar8 "wall" (ePSD2 egar); szub "to fall". Akkadian maḫṣam suggests "struck" (maḫāṣu), and bēl ūrim could mean "master of the roof"; the syntax is unclear to me [not verified].
+- 3': mur7 = murgu "excrement" (ePSD2); nu2-a "lying". The ending -ba is read as locative with a possessive. Akkadian tabaštānu "excrement" and bullulu "mixed" are suggested only from context [not verified].
+- 4': ePSD2 gives szu la2 as "to paralyze" and "to defile", and another lemma šulaʾa is "a type of consignment". Given the list's other entries I choose "paralysed". Akkadian uṣṣulum may be from eṣēlu "to bind" [not verified].
+
+**Arithmetic.** Old Babylonian lexical text, Nippur. No numerals or measures.
+
+**Date.** No year name; CDLI date field absent. CDLI period: Old Babylonian (ca. 1900-1600 BC).
+
+The photo shows a cracked fragment. The upper face has four bilingual lines separated into two columns; the lower face preserves traces of a few lines along its left side. The museum number is inked on an edge. Not collated sign by sign.
+
+**Overall confidence: Low.**
+
+
+## P392593 — RIME 4.04.01.03, ex. 114
+- CDLI: https://cdli.earth/artifacts/392593 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/392593)
+- One-line description: Clay cone of Sîn-kāšid of Uruk recording the building of his royal palace.
+- Period: Early Old Babylonian (ca. 2000-1900 BC)
+- Provenience: not listed
+- Genre: Official or display
+- Museum no.: OIM A35256 (Institute for the Study of Ancient Cultures West Asia & North Africa Museum, Chicago, Illinois, USA)
+- Dimensions: not listed
+- Date (CDLI): Sin-kashid.00.00.00
+- Publications: RIME 4 04.01.03, ex. 114 (primary); StLouis 026 (history); BiOr 18 (pp. 4-14) p. 11, no. 4 (history)
+- Images: /workspace/sumerian-tablets/batch19/P392593/P392593.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 6 (seed 2026123319)
+- **Category: History & Royal Inscriptions**
+- **Confidence: High**
+
+### Plain English
+```
+Sîn-kāšid, mighty man, king of Uruk, king of Amnānum, provider of the Eanna, built the palace of his kingship.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P392593 = RIME 4.04.01.03, ex. add309 
+#atf: lang sux 
+@object cone 
+@surface a 
+1. {d}suen-ga-szi-id 
+2. nita kal-ga 
+3. lugal unu{ki}-ga 
+4. lugal am-na-nu-um 
+5. u2-a 
+6. e2-an-na 
+7. e2-gal 
+8. nam-lugal-la-ka-ni 
+9. mu-du3 
+$ blank space
+```
+
+### Tentative translation
+```
+Surface a
+1. Sîn-kāšid,
+2. mighty man,
+3. king of Uruk,
+4. king of Amnānum,
+5-6. provider of the Eanna,
+7-9. built the palace of his kingship.
+   (blank space)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q002240, Sin-kašid 03 (RIME 4.04.01.03 composite), linked by CDLI (refs/etcsri_Q002240.txt). The same inscription occurs on other objects in this batch: P405514, P432772 and P391972. Frayne, RIME 4, E4.04.1.3, was not consulted directly.
+
+- This cone divides u2-a / e2-an-na, "provider / of the Eanna", over lines 5 and 6, giving nine lines; the composite and P391972 combine them into one line. The wording is otherwise the same.
+- Line 1: CDLI **{d}suen-ga-szi-id**; ETCSRI **{d}suen-ka₃-ši-id**, alternative renderings of the same royal name. CDLI is retained.
+- Lines 7-9: e2-gal nam-lugal-la-ka-ni "the palace of his kingship" (genitive -ak, possessive -ani); mu-du3 "he built" (ETCSRI glosses).
+- CDLI's two labels differ: the catalogue gives RIME 4.04.01.03, **ex. 114**, while the ATF header gives **ex. add309**. The catalogue lists the object type as **tablet**, while the ATF and the photo show a **cone**.
+
+**Arithmetic.** Early Old Babylonian; CDLI provenience not listed. No numerals or measures.
+
+**Date.** No year name. Sîn-kāšid is named, agreeing with CDLI date field Sin-kashid.00.00.00. CDLI period: Early Old Babylonian (ca. 2000-1900 BC). Absolute regnal dates [not verified].
+
+The photo shows a broken cone with somewhat worn writing around its body; 35256 is inked on the base. Not collated sign by sign.
+
+**Overall confidence: High.**
+
+
+## P226533 — RIME 3/2.01.06.1007, ex. 01
+- CDLI: https://cdli.earth/artifacts/226533 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/226533)
+- One-line description: Fragments of an unattributed Ur III stela from Nippur, preserving part of a curse against anyone who erases an inscription.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Official or display
+- Museum no.: Ist EŞEM 00453 + Ist EŞEM 00454 + Ist EŞEM 00455 (cast: CBS 04928a + CBS 04929a + CBS 04935a ?) (Eski Şark Eserleri Müzesi, Arkeoloji Müzeleri, Istanbul, Turkey)
+- Dimensions: not listed
+- Date (CDLI): --.00.00.00
+- Publications: RIME 3/2 01.06.1007, ex. 01 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P226533/P226533.jpg, /workspace/sumerian-tablets/batch19/P226533/P226533_d.jpg  (_l = lineart, _d = detail photo)
+- Selected by: royal inscription draw, wave 6 (seed 2026123319)
+- **Category: History & Royal Inscriptions**
+- **Confidence: Medium**
+
+### Plain English
+```
+Fragment 1, surface a (beginning broken), Fragment 2, surface a, on its inscription, erases, and his name.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P226533 = RIME 3/2.01.06.1007, ex. 02
+#atf: lang sux 
+@object stele 
+@fragment 1 
+@surface a 
+$ beginning broken 
+1'. [...]-ba 
+$ rest broken 
+@fragment 2 
+@surface a 
+1. mu-sar-ra-ba 
+2. [szu bi2-ib2]-ur3-a# 
+3. [mu]-ni# 
+$ rest broken
+```
+
+### Tentative translation
+```
+Fragment 1, surface a (beginning broken)
+1'. [...] ...
+   (rest broken)
+
+Fragment 2, surface a
+1. (Whoever) ... on its inscription
+2. [erases] (it),
+3. and his [name] ...
+   (rest broken)
+```
+
+### Notes / uncertain words
+Parallel source: ETCSRI Q001007, Unattributed Ur III 1007 (RIME 3/2.01.06.1007 composite), linked by CDLI (refs/etcsri_Q001007.txt). Frayne, RIME 3/2, E3/2.1.6.1007, was not consulted directly.
+
+- Fragment 1 preserves only the final syllable **-ba**.
+- Fragment 2, 1: mu-sar-ra-ba = mu-sar "inscription" + possessive -bi + locative -a, "on its inscription" (ETCSRI musara "inscription").
+- Fragment 2, 2: **[szu bi2-ib2]-ur3-a#**; ETCSRI **šu bi₂-ib₂-uru₁₂-a**, the same signs with different reading conventions. ETCSRI glosses šu "hand" and ur "drag"; the compound is the standard expression for erasing an inscription in curse formulae [not independently verified here]. Most of the verb is restored by CDLI. The final -a makes the clause subordinate, hence "(whoever) erases".
+- Fragment 2, 3: [mu]-ni# "his name"; the following verb, presumably something like "writes", is lost.
+- CDLI labels differ: catalogue **ex. 01**, ATF header **ex. 02**. CDLI lists three Istanbul fragments and tentatively associated casts.
+
+**Arithmetic.** Ur III, Nippur. No numerals or measures.
+
+**Date.** No year name; no ruler's name survives. CDLI date field --.00.00.00; CDLI period Ur III (ca. 2100-2000 BC). ETCSRI classifies it as an unattributed Ur III inscription.
+
+The first photo shows three pale fragments, apparently casts (marked 4928a and 4935a), with carved figures and one clear line reading mu-sar-ra-ba. The second photo shows two dark stone fragments, one with faint traces of wedges. Not collated sign by sign.
+
+**Overall confidence: Medium.**
+
+
+## P121337 — NATN 639
+- CDLI: https://cdli.earth/artifacts/121337 (old URL https://cdli.mpiwg-berlin.mpg.de/artifacts/121337)
+- One-line description: Ur III tablet from Nippur catalogued as a hymn to the temple of Nisaba, mentioning a temple administrator and barley of Enlil and Ninlil.
+- Period: Ur III (ca. 2100-2000 BC)
+- Provenience: Nippur (mod. Nuffar)
+- Genre: Literary
+- Museum no.: UM 29-15-803 (Penn Museum, Philadelphia, Pennsylvania, USA)
+- Dimensions: not listed
+- Date (CDLI): --.--.00.00
+- Publications: NATN 639 (primary)
+- Images: /workspace/sumerian-tablets/batch19/P121337/P121337.jpg, /workspace/sumerian-tablets/batch19/P121337/P121337_d.jpg, /workspace/sumerian-tablets/batch19/P121337/P121337_l.jpg  (_l = lineart, _d = detail photo)
+- Selected by: literary draw, wave 6 (seed 2026123319)
+- **Category: Literature & School Texts**
+- **Confidence: Low**
+
+### Plain English
+```
+It lived/approached with it, The temple of Nisaba, incomparable, the temple administrator, the barley of Enlil, may he measure for Ninlil, eye, on the wall.
+```
+
+### Transliteration (CDLI ATF)
+```
+&P121337 = NATN 639 
+#atf: lang sux 
+@tablet 
+@obverse 
+1. ba-ab-da-ti 
+2. e2 {d}nisaba 
+3. sag2 nu-DI 
+4. x x sanga 
+5. AN-DISZ-nun-me 
+6. sze {d}en-lil2-la2 
+7. he2-ag2 {d}nin-lil2-la2 
+@reverse 
+1. [...] IGI 
+2. [...] bad3-a 
+3. x x BI 
+$ blank space
+```
+
+### Tentative translation
+```
+Obv.
+1. It lived/approached with it(?).
+2. The temple of Nisaba,
+3. incomparable(?);
+4. ... ... the temple administrator,
+5. ... 
+6. the barley of Enlil,
+7. may he measure (it) for Ninlil(?).
+Rev.
+1. [...] eye(?)
+2. [...] on the wall
+3. ... ...
+   (blank space)
+```
+
+### Notes / uncertain words
+Sources: CDLI P121337; ePSD2. CDLI links no composite, and no ORACC lemmatization or ETCSL parallel was found. Publication NATN 639 not consulted.
+
+- CDLI describes this tablet as "Hymn to temple of Nisaba; 8x3 lines", but its transliteration contains seven obverse lines and three reverse lines. The photo also appears to show seven ruled lines on the upper face. The mention of barley, a temple administrator and measuring could instead suggest a short administrative or incantatory text; I cannot settle its genre.
+- o1 (Low): ba-ab-da-ti. ti can represent several verbs, including "to approach" and "to live"; no object or complement identifies which. Left with question marks.
+- o2 (High): e2 {d}nisaba "temple of Nisaba".
+- o3 (Low): **sag2 nu-DI**. ePSD2 records divine and personal names containing sag2-nu-di. I tentatively understand "unrivalled, incomparable", taking DI as di [not verified].
+- o4: sanga "temple administrator"; two preceding signs are unread.
+- o5: **AN-DISZ-nun-me**, written in CDLI with undetermined sign values; not translated.
+- o6-7 (Low): sze "barley"; ag2 "to measure" (ePSD2); he2- is precative. Both divine names have -la2, genitive "of Enlil", "of Ninlil". Another possibility is that he2-ag2 describes measured barley belonging to Ninlil.
+- r1: IGI, possibly igi "eye", is transcribed by CDLI as an undetermined sign. r2: bad3-a "on/in the wall".
+
+**Arithmetic.** Ur III, Nippur. Although barley is mentioned, no quantity is given. No numerals or measures.
+
+**Date.** No year name; CDLI date field --.--.00.00. CDLI period: Ur III (ca. 2100-2000 BC).
+
+The photo shows both faces and the edges. The surface is cracked and worn, and the museum number is inked across the obverse. The reverse is mostly blank below a few damaged lines. Not collated sign by sign.
+
+**Overall confidence: Low.**

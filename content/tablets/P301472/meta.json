@@ -1,0 +1,33 @@
+{
+ "designation": "ZA 101, 064 6N-T0385",
+ "museum_no": "NBC 10546",
+ "excavation_no": "6N-T0385",
+ "height": "40.0",
+ "width": "33.0",
+ "thickness": "15.0",
+ "dates_referenced": "Ibbi-Suen.06.06.18",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CBCY 3",
+   "p. 235, NBC 10546",
+   "citation"
+  ],
+  [
+   "ZA 101 (pp.1-71)",
+   "p. 64 6N-T0385",
+   "primary"
+  ]
+ ]
+}

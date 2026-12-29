@@ -1,0 +1,64 @@
+{
+ "designation": "RIME 3/1.01.07.090, ex. 01",
+ "museum_no": "AO 29931",
+ "dates_referenced": "Gudea.00.00.00",
+ "period": "Lagash II (ca. 2200-2100 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Official or display",
+   "witness votive inscription"
+  ]
+ ],
+ "collections": [
+  "Louvre Museum, Paris, France"
+ ],
+ "type": "bowl",
+ "pubs": [
+  [
+   "SMEA 30 (pp. 267-273)",
+   "pl. 4a",
+   "history"
+  ],
+  [
+   "Revue du Louvre 1, p. 14-17",
+   null,
+   "history"
+  ],
+  [
+   "RIME 3/1",
+   ".01.07.090, ex. 01",
+   "primary"
+  ],
+  [
+   "AnOr 29, p. 3, no. 24",
+   null,
+   "citation"
+  ],
+  [
+   "Iraq 40 (pp. 61-65)",
+   "64",
+   "history"
+  ],
+  [
+   "Scheil, Vincent, RA 024, 109",
+   null,
+   "history"
+  ],
+  [
+   "FAOS 9/1",
+   "p. 257, Gudea 3 (1991)",
+   "history"
+  ],
+  [
+   "FAOS 9/1",
+   "p. 257 (Gudea 3)",
+   "citation"
+  ],
+  [
+   "RLA 3, 686, 5b, no. 8",
+   null,
+   "citation"
+  ]
+ ]
+}

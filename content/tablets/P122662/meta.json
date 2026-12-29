@@ -1,0 +1,32 @@
+{
+ "designation": "NYPL 126",
+ "museum_no": "NYPLC 211",
+ "height": "34.0",
+ "width": "30.0",
+ "thickness": "14.0",
+ "dates_referenced": "Amar-Suen.05.04.11",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "New York Public Library, New York, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "AOS 32",
+   "H06",
+   "history"
+  ],
+  [
+   "NYPL",
+   "126",
+   "primary"
+  ]
+ ]
+}

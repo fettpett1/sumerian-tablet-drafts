@@ -1,0 +1,32 @@
+{
+ "designation": "RIME 3/2.01.03.01, ex. 16",
+ "museum_no": "BM 090349",
+ "height": "121.0",
+ "width": "121.0",
+ "dates_referenced": "Amar-Suen.00.00.00",
+ "provenience_comments": "Excavated by John George Taylor; Acquired by the British Museum in 1859.",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Eridu (mod. Abu Shahrain)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "brick",
+ "pubs": [
+  [
+   "RIME 3/2",
+   "01.03.01, ex. 16",
+   "primary"
+  ],
+  [
+   "CBI",
+   "023",
+   "citation"
+  ]
+ ]
+}

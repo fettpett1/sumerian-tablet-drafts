@@ -1,0 +1,27 @@
+{
+ "designation": "Fs Lenoble 170, no. 45",
+ "museum_no": "AUB 35.37/5111",
+ "height": "45.0",
+ "width": "42.0",
+ "thickness": "17.0",
+ "dates_referenced": "Amar-Suen.08.12.01",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "American University of Beirut Archaeological Museum, Beirut, Lebanon"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Fs Lenoble (pp. 155-181)",
+   "170, no. 45",
+   "primary"
+  ]
+ ]
+}

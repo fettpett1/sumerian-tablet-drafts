@@ -1,0 +1,30 @@
+{
+ "designation": "CDLI Literary 000482, ex. 011",
+ "museum_no": "UM 29-16-540",
+ "height": "69.0",
+ "width": "55.0",
+ "thickness": "32.0",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "ETCSL 2.05.05.02 Lipit-Ishtar B ('Tetrad no. 1') (witness) School exercise Lipit-Eshtar B; rev: personal names--nin; 2x4 lines"
+  ],
+  [
+   "Literary",
+   "ETCSL 2.05.05.02 Lipit-Ishtar B ('Tetrad no. 1') (witness) School exercise Lipit-Eshtar B; rev: personal names--nin; 2x4 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BPOA 9",
+   "176",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "designation": "Aleppo 479",
+ "museum_no": "NMSA 3861",
+ "dates_referenced": "Šulgi.34.00.00, Šulgi.35.00.00 (us2 year)",
+ "accounting_period": "Šulgi.34.00.00 to Šulgi.35.00.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   null
+  ]
+ ],
+ "collections": [
+  "National Museum of Syria, Aleppo, Syria"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Aleppo",
+   "479",
+   "primary"
+  ]
+ ]
+}

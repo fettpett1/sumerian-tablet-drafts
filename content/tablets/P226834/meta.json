@@ -1,0 +1,36 @@
+{
+ "designation": "RIME 3/2.01.01.11, ex. 048",
+ "museum_no": "BM 119019",
+ "excavation_no": "U 02648a",
+ "dates_referenced": "Ur-Namma.00.00.00",
+ "provenience_comments": "Excavated by Sir Leonard Woolley; Acquired by the British Museum in 1927.",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "cone",
+ "pubs": [
+  [
+   "RIME 3/2",
+   "01.01.11, ex. 048",
+   "primary"
+  ],
+  [
+   "UET 8",
+   "/2, 0046",
+   "history"
+  ],
+  [
+   "Fs Owen p.143-158",
+   "p. 152-156",
+   "citation"
+  ]
+ ]
+}

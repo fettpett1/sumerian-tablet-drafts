@@ -1,0 +1,29 @@
+{
+ "designation": "YOS 04, 161",
+ "museum_no": "YBC 00601",
+ "dates_referenced": "Ibbi-Suen.01.11.10",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ENES",
+   "0644 (seal)",
+   "history"
+  ],
+  [
+   "YOS 4",
+   "161",
+   "primary"
+  ]
+ ]
+}

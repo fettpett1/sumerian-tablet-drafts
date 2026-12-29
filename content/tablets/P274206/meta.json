@@ -1,0 +1,26 @@
+{
+ "designation": "CDLI Literary 000343, ex. 009",
+ "museum_no": "BM 109167",
+ "height": "66.0",
+ "width": "86.0",
+ "dates_referenced": "00.00.00.00",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Sippar-Yahrurum (mod. Tell Abu Habbah)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.04.01 Inanna's Descent (witness) "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CT 58",
+   "11",
+   "history"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "designation": "BIN 03, 509",
+ "museum_no": "NBC 06695",
+ "dates_referenced": "Šulgi.47.05.10 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BIN 3",
+   "509",
+   "primary"
+  ],
+  [
+   "CBCY 3",
+   "211, NBC 06695",
+   "citation"
+  ]
+ ]
+}

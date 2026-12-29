@@ -1,0 +1,22 @@
+{
+ "designation": "USC 6663",
+ "museum_no": "USC 6663",
+ "height": "40.0",
+ "width": "41.0",
+ "thickness": "14.0",
+ "dates_referenced": "Amar-Suen.04.00.00, Amar-Suen.05.08.00",
+ "accounting_period": "Amar-Suen.04.00.00 to Amar-Suen.05.08.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   "grain "
+  ]
+ ],
+ "collections": [
+  "Archaeological Research Collection, University of Southern California, Los Angeles, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": []
+}

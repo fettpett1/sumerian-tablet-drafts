@@ -1,0 +1,29 @@
+{
+ "designation": "Aegyptus 17, 058 119",
+ "museum_no": "MAT 233",
+ "dates_referenced": "Amar-Suen.02.11.20",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Museo di Antichità di Torino, Turin, Italy"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TCND",
+   "233",
+   "history"
+  ],
+  [
+   "Aegyptus 17, p.52-60",
+   "p. 58 119",
+   "primary"
+  ]
+ ]
+}

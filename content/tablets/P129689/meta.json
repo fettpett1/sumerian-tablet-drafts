@@ -1,0 +1,29 @@
+{
+ "designation": "SET 279",
+ "museum_no": "RC 1051",
+ "dates_referenced": "Šū-Suen.02.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Rosicrucian Egyptian Museum, San Jose, California, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ASJ 15, p.193-264",
+   "p. 253",
+   "collation"
+  ],
+  [
+   "SET",
+   "279",
+   "primary"
+  ]
+ ]
+}

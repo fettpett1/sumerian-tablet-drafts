@@ -1,0 +1,27 @@
+{
+ "designation": "TRU 349",
+ "museum_no": "ICP 0349",
+ "height": "46.0",
+ "width": "38.0",
+ "thickness": "15.0",
+ "dates_referenced": "Šū-Suen.01.06.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institut Catholique, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TRU",
+   "349",
+   "primary"
+  ]
+ ]
+}

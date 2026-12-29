@@ -1,0 +1,27 @@
+{
+ "designation": "TCBI 2/1, 15",
+ "museum_no": "BdI D 23",
+ "height": "37.0",
+ "width": "36.0",
+ "thickness": "18.0",
+ "dates_referenced": "00.07.12.00",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Zabalam (mod. Tall Ibzaīykh)",
+ "genres": [
+  [
+   "Administrative",
+   " sze sum-ma"
+  ]
+ ],
+ "collections": [
+  "Banca d'Italia, Rome, Italy"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "TCBI 2/1",
+   "I-15",
+   "primary"
+  ]
+ ]
+}

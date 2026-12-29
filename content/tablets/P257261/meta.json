@@ -1,0 +1,24 @@
+{
+ "designation": "CDLI Literary 000347, ex. 044",
+ "museum_no": "UM 55-21-369",
+ "excavation_no": "3N-T0657",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.04.03 Dumuzi’s Dream (witness) Dumuzi's Dream; 7 lines; 4.1x6.1"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Alster, Dumuzi",
+   "046 z, pl. XV",
+   "history"
+  ]
+ ]
+}

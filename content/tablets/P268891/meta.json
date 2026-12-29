@@ -1,0 +1,28 @@
+{
+ "designation": "CDLI Literary 000351, ex. 032",
+ "museum_no": "CBS 13876",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.06.02 Ninurta’s Exploits (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 15",
+   "044",
+   "history"
+  ],
+  [
+   "Lugale",
+   "2 (1983) 014 U",
+   "history"
+  ]
+ ]
+}

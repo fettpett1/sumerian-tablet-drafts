@@ -1,0 +1,30 @@
+{
+ "designation": "RIME 1.14.17.01, ex. 08",
+ "museum_no": "CBS 09297 + CBS 09298",
+ "dates_referenced": "Enshakushanna.00.00.00",
+ "cdli_comments": "P222877 leadP222877 lead",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "bowl",
+ "pubs": [
+  [
+   "RIME 1",
+   "14.17.01, ex. 08",
+   "primary"
+  ],
+  [
+   "FAOS 5/2",
+   "Enshakushanna 1, H",
+   "history"
+  ]
+ ]
+}

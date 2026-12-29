@@ -1,0 +1,29 @@
+{
+ "designation": "BE 03/1, 049",
+ "museum_no": "CBS 03388",
+ "dates_referenced": "Šū-Suen.05.03.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Hattori diss.",
+   "p. 269 (seal)",
+   "history"
+  ],
+  [
+   "BE 3/1",
+   "49",
+   "primary"
+  ]
+ ]
+}

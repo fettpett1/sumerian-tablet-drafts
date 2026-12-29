@@ -1,0 +1,32 @@
+{
+ "designation": "MVN 18, 424",
+ "museum_no": "MM 0618",
+ "height": "40.0",
+ "width": "38.0",
+ "thickness": "14.0",
+ "dates_referenced": "Amar-Suen.02.--.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Montserrat Museum, Barcelona, Spain"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "MVN 18",
+   "424",
+   "primary"
+  ],
+  [
+   "AuOr. Suppl. 11",
+   "424",
+   "history"
+  ]
+ ]
+}

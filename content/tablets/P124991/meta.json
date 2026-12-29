@@ -1,0 +1,29 @@
+{
+ "designation": "OrSP 47-49, 102",
+ "museum_no": "VAT 06956",
+ "dates_referenced": "Amar-Suen.07.02.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ASJ 18, p.103-168",
+   "p. 106 no. 4",
+   "history"
+  ],
+  [
+   "OrSP 47-49",
+   "102",
+   "primary"
+  ]
+ ]
+}

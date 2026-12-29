@@ -1,0 +1,29 @@
+{
+ "designation": "TUT 019",
+ "museum_no": "VAT 02217",
+ "dates_referenced": "00.00.02.23",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "SVS 1/1",
+   "19",
+   "history"
+  ],
+  [
+   "TUT",
+   "019",
+   "primary"
+  ]
+ ]
+}

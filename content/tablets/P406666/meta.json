@@ -1,0 +1,27 @@
+{
+ "designation": "Nisaba 22, 156",
+ "museum_no": "SM 1909.05.575",
+ "height": "35.0",
+ "width": "23.0",
+ "thickness": "14.0",
+ "dates_referenced": "Šū-Suen.03.05.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " SM catalogue: distribution of beer, bread and oil to men with the rank lu2-geš-tukul--weapon holders"
+  ]
+ ],
+ "collections": [
+  "Harvard Museum of the Ancient Near East, Harvard University, Cambridge, Massachusetts, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Nisaba 22",
+   "156",
+   "primary"
+  ]
+ ]
+}

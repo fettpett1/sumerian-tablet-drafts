@@ -1,0 +1,32 @@
+{
+ "designation": "TRU 346",
+ "museum_no": "ICP 0346",
+ "height": "45.0",
+ "width": "37.0",
+ "thickness": "18.0",
+ "dates_referenced": "Amar-Suen.07.05.30",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Institut Catholique, Paris, France"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ASJ 7, p.165-188",
+   "p. 181",
+   "collation"
+  ],
+  [
+   "TRU",
+   "346",
+   "primary"
+  ]
+ ]
+}

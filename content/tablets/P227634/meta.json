@@ -1,0 +1,28 @@
+{
+ "designation": "CDLI Lexical 000001, ex. 014",
+ "museum_no": "CBS 10777",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Lexical",
+   "OB Nippur Ura 03 (witness) Excavated by Haynes; Rev.random practice signs?; (Obv)9x(Rev)2 lines"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 11",
+   "255",
+   "history"
+  ],
+  [
+   "MSL 8/1",
+   "82 (V26)",
+   "history"
+  ]
+ ]
+}

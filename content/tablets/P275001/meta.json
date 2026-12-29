@@ -1,0 +1,28 @@
+{
+ "designation": "CDLI Literary 000343, ex. 027",
+ "museum_no": "N 0983 + N 7710",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.04.01 Inanna's Descent (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BPOA 9",
+   "031 (N 7710)",
+   "history"
+  ],
+  [
+   "Sladek diss.",
+   "N 0983",
+   "history"
+  ]
+ ]
+}

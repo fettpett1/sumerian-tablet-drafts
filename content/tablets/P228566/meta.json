@@ -1,0 +1,32 @@
+{
+ "designation": "CDLI Literary 000796, ex. 090",
+ "museum_no": "UM 29-13-449",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 6.01.02 Proverbs Collection 02 (witness) Obv: lú-ázlag = aszlaku (OB Lú bilingual); Rev: Proverb collection 2; Old Babylonian LU, unplaced frag; rev: SP coll. 2; 7x6 lines. Alster:  UM 29-13-449. Photographs: Pl. 10. Rev. = 5-8. Obv. lexical. OB Lu, MSL 12, 200 f. The left edge is preserved."
+  ],
+  [
+   "Wisdom or proverb",
+   "ETCSL 6.01.02 Proverbs Collection 02 (witness) Obv: lú-ázlag = aszlaku (OB Lú bilingual); Rev: Proverb collection 2; Old Babylonian LU, unplaced frag; rev: SP coll. 2; 7x6 lines. Alster:  UM 29-13-449. Photographs: Pl. 10. Rev. = 5-8. Obv. lexical. OB Lu, MSL 12, 200 f. The left edge is preserved."
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Alster Proverbs",
+   "044",
+   "history"
+  ],
+  [
+   "MSL 12",
+   "200 A'",
+   "history"
+  ]
+ ]
+}
