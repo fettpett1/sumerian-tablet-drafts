@@ -1,0 +1,29 @@
+{
+ "designation": "OTR 252",
+ "museum_no": "CULC 219",
+ "dates_referenced": "Šulgi.40.04.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Girsu (mod. Tello)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Columbia University Library, New York, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 16",
+   "56",
+   "history"
+  ],
+  [
+   "OTR",
+   "252",
+   "primary"
+  ]
+ ]
+}

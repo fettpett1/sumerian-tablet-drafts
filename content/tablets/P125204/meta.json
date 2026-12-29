@@ -1,0 +1,29 @@
+{
+ "designation": "OrSP 47-49, 314",
+ "museum_no": "VAT 07166",
+ "dates_referenced": "Amar-Suen.01.00.00",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OrSP 47-49",
+   "314",
+   "primary"
+  ],
+  [
+   "OrAnt 17, p.35-59",
+   "p. 46",
+   "collation"
+  ]
+ ]
+}

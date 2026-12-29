@@ -1,0 +1,38 @@
+{
+ "designation": "CDLI Lexical 000039, ex. nn & Literary 000821, ex. 043",
+ "museum_no": "CBS 12666",
+ "period_comments": "*before 2000 B.C.",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 6.02.01 Proverbs from Nippur (witness) Rev: OB Hh1 (gisz: Hh 3-7); Obv. model text; rev. plants and objects of wood; (Obv)4x(Rev)5 lines Obv. proverbs or model contract: [ ]-ri-[ [ ] x-en-[ [l]ul-x [ ] ba-an-ug//5"
+  ],
+  [
+   "Wisdom or proverb",
+   "ETCSL 6.02.01 Proverbs from Nippur (witness) Rev: OB Hh1 (gisz: Hh 3-7); Obv. model text; rev. plants and objects of wood; (Obv)4x(Rev)5 lines Obv. proverbs or model contract: [ ]-ri-[ [ ] x-en-[ [l]ul-x [ ] ba-an-ug//5"
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "OIP 11",
+   "p.16 (unpub. dup.)",
+   "citation"
+  ],
+  [
+   "Veldhuis EEN",
+   "p. 298, CBS 12666",
+   "history"
+  ],
+  [
+   "JAOS 120 (pp. 383-399)",
+   "397",
+   "history"
+  ]
+ ]
+}

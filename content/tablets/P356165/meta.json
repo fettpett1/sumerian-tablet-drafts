@@ -1,0 +1,25 @@
+{
+ "designation": "CDLI Literary 000362, ex. 014",
+ "museum_no": "Penn —",
+ "excavation_no": "3N-T0902,094",
+ "dates_referenced": "00.00.00.00",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "Nippur (mod. Nuffar)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 1.08.01.02 Gilgamesh and Bull of Heaven (witness) "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "RA 87 (pp.97-129)",
+   "p. 101 Nf",
+   "history"
+  ]
+ ]
+}

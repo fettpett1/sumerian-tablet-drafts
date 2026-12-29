@@ -1,0 +1,29 @@
+{
+ "designation": "BIN 03, 285",
+ "museum_no": "NBC 02248",
+ "dates_referenced": "Amar-Suen.06.06.13",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "BIN 3",
+   "285",
+   "primary"
+  ],
+  [
+   "CBCY 3",
+   "095, NBC 02248",
+   "citation"
+  ]
+ ]
+}

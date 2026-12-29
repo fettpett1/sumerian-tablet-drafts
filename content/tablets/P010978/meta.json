@@ -1,0 +1,38 @@
+{
+ "designation": "WF 021",
+ "museum_no": "VAT 12439",
+ "period": "ED IIIa (ca. 2600-2500 BC)",
+ "provenience": "Shuruppak (mod. Fara)",
+ "genres": [
+  [
+   "Administrative",
+   " donkeys."
+  ]
+ ],
+ "collections": [
+  "Vorderasiatisches Museum, Berlin, Germany"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "WF",
+   "021",
+   "primary"
+  ],
+  [
+   "ZA 66, p.156-195",
+   "p. 183",
+   "citation"
+  ],
+  [
+   "EDATS p.",
+   "4 (18) no. 157",
+   "history"
+  ],
+  [
+   "WVDOG 143",
+   "077",
+   "history"
+  ]
+ ]
+}

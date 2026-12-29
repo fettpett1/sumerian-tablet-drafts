@@ -148,7 +148,25 @@ In this order, including categories that have no tablet yet:
 70. Wild animals
 71. Wisdom & Proverbs
 72. Women's household (e2-munus)
-73. Other
+73. Administrative & Economic
+74. Animals
+75. Grain & Rations
+76. Incantation
+77. Labor & Work Orders
+78. Lexical
+79. Lexical (drawn from the literary pool)
+80. Lexical, Sumerian-Akkadian (drawn from the literary pool)
+81. Literary (catalogue)
+82. Literary catalogue or liturgical list
+83. Literary letter
+84. Literary letters
+85. Literature & School Texts
+86. Loans & Legal
+87. Metal & Objects
+88. Royal inscription
+89. Royal/Votive Inscriptions
+90. administrative-style copy
+91. Other
 
 The list lives in `CATEGORIES` in `scripts/build.py`. Empty categories get a page that says “No tablets yet.” The home page can filter by the same list, and the header menu links to each category page.
 

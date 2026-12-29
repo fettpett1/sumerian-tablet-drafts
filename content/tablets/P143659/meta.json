@@ -1,0 +1,30 @@
+{
+ "designation": "SAT 2, 0459",
+ "museum_no": "YBC 01341",
+ "dates_referenced": "Šulgi.45.12.00, Šulgi.46.01.00 (us2 year)",
+ "accounting_period": "Šulgi.45.12.00 to Šulgi.46.01.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ENES",
+   "0667 (seal)",
+   "history"
+  ],
+  [
+   "SAT 2",
+   "459",
+   "primary"
+  ]
+ ]
+}

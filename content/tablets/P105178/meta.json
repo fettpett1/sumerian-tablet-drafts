@@ -1,0 +1,29 @@
+{
+ "designation": "BCT 1, 076",
+ "museum_no": "A.0634_1982",
+ "dates_referenced": "Amar-Suen.02.07.01",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Puzriš-Dagan (mod. Drehem)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Birmingham Museums and Art Gallery, Birmingham, UK"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "ASJ 13, p.409-417",
+   "p. 409",
+   "collation"
+  ],
+  [
+   "BCT 1",
+   "76",
+   "primary"
+  ]
+ ]
+}

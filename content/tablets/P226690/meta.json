@@ -1,0 +1,33 @@
+{
+ "designation": "RIME 3/2.01.01.35, ex. 06",
+ "museum_no": "BM 090722 + BM 090800",
+ "height": "325.0",
+ "width": "325.0",
+ "thickness": "75.0",
+ "dates_referenced": "Ur-Namma.00.00.00",
+ "provenience_comments": "Excavated by William Kennett Loftus; Acquired by the British Museum pre-1900.",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Larsa (mod. Tell as-Senkereh)",
+ "genres": [
+  [
+   "Official or display",
+   "witness "
+  ]
+ ],
+ "collections": [
+  "British Museum, London, UK"
+ ],
+ "type": "brick",
+ "pubs": [
+  [
+   "RIME 3/2",
+   "01.01.35, ex. 06",
+   "primary"
+  ],
+  [
+   "CBI",
+   "020",
+   "citation"
+  ]
+ ]
+}

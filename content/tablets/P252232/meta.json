@@ -1,0 +1,23 @@
+{
+ "designation": "CDLI Literary 000448, ex. 018",
+ "museum_no": "MS 3291",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "uncertain (mod. uncertain)",
+ "genres": [
+  [
+   "Literary",
+   "ETCSL 2.05.03.02 Iddin-Dagan B ('Tetrad no. 2') (witness) "
+  ]
+ ],
+ "collections": [
+  "Schøyen Collection, Oslo, Norway"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Volk, Konrad, forthcoming",
+   null,
+   "history"
+  ]
+ ]
+}

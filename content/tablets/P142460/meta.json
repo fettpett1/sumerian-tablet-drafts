@@ -1,0 +1,33 @@
+{
+ "designation": "YOS 18, 066",
+ "museum_no": "BC 002909",
+ "height": "45.0",
+ "width": "40.0",
+ "thickness": "15.0",
+ "dates_referenced": "Amar-Suen.09.08.11, Amar-Suen.09.08.14",
+ "accounting_period": "Amar-Suen.09.08.11 to Amar-Suen.09.08.14",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Umma (mod. Tell Jokha)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Yale Babylonian Collection, New Haven, Connecticut, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "Mayr SITU",
+   "p. 155 (seal only)",
+   "history"
+  ],
+  [
+   "YOS 18",
+   "66",
+   "primary"
+  ]
+ ]
+}

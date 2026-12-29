@@ -1,0 +1,31 @@
+{
+ "designation": "CDLI Literary 000482, ex. 066",
+ "museum_no": "CUNES 50-09-035",
+ "height": "93.0",
+ "width": "93.0",
+ "thickness": "22.0",
+ "period": "Old Babylonian (ca. 1900-1600 BC)",
+ "provenience": "uncertain (mod. uncertain)",
+ "genres": [
+  [
+   "Literary",
+   "CUSAS 42: Lipit-Eštar B l. 33 | ETCSL 2.05.05.02 Lipit-Ishtar B ('Tetrad no. 1') (witness)"
+  ]
+ ],
+ "collections": [
+  "Department of Near Eastern Studies, Cornell University, Ithaca, New York, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "CUSAS 42",
+   "623",
+   "primary"
+  ],
+  [
+   "Gadotti, Alhena, & Kleinerman, Alexandra, forthcoming",
+   null,
+   "history"
+  ]
+ ]
+}

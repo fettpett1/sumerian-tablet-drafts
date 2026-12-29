@@ -1,0 +1,29 @@
+{
+ "designation": "UET 2, supp 04",
+ "museum_no": "UM 37-07-088",
+ "excavation_no": "U 13658",
+ "period": "ED IIIb (ca. 2500-2340 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "StPohl SM 13",
+   "4",
+   "history"
+  ],
+  [
+   "UET 2",
+   "suppl. 4",
+   "primary"
+  ]
+ ]
+}

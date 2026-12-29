@@ -1,0 +1,25 @@
+{
+ "designation": "UET 3, 0305",
+ "museum_no": "UM 47-29-068",
+ "excavation_no": "U 04933",
+ "dates_referenced": "Šulgi.38.05.00 (us2 year)",
+ "period": "Ur III (ca. 2100-2000 BC)",
+ "provenience": "Ur (mod. Tell Muqayyar)",
+ "genres": [
+  [
+   "Administrative",
+   " "
+  ]
+ ],
+ "collections": [
+  "Penn Museum, Philadelphia, Pennsylvania, USA"
+ ],
+ "type": "tablet",
+ "pubs": [
+  [
+   "UET 3",
+   "305",
+   "primary"
+  ]
+ ]
+}
