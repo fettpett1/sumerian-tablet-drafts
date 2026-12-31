@@ -172,6 +172,43 @@ h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; margin: 0 0 0.6re
 h2 { font-size: 1.35rem; margin: 1.6rem 0 0.5rem; }
 h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
 
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0.4rem;
+  font-family: var(--sans);
+}
+.lang-switch button {
+  font: inherit;
+  font-size: 1.05rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--lapis);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] {
+  background: var(--lapis);
+  color: #f7f3ea;
+}
+.lang-switch a { font-size: 0.95rem; }
+.lang-note {
+  margin: 0.4rem 0 0.2rem;
+  color: var(--muted);
+}
+.language-note {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+.badge.bilingual {
+  background: #e7eef8;
+  color: #1d3f6e;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -413,7 +450,7 @@ dd { margin: 0; }
 .site-footer p { margin: 0.35rem 0; }
 
 @media print {
-  .site-header .nav, .filters, .skip, .sitewide-note { display: none; }
+  .site-header .nav, .filters, .lang-switch, .skip, .sitewide-note { display: none; }
   body { background: white; }
   .card, figure, .translit { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }

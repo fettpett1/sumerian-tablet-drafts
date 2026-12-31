@@ -58,7 +58,9 @@ The description field may be named `One-line description`. A confidence line may
 
     Notes in paragraphs. This is the place for uncertain signs and for anything a reader should not trust.
 
-`Categories` is a semicolon-separated list. Names must match the fixed list below. If the line is missing, or a name is not on the list, the tablet is filed under **Other**. A tablet may have more than one category.
+`Categories` is a semicolon-separated list. The build maps each old name to one of the nine topics below, so a draft can keep the category names it was written with. A tablet is filed under one topic, or two at most. If the line is missing, or a name cannot be mapped, the tablet is filed under **Other**. **Other** is hidden when no tablet needs it.
+
+Language is worked out at build time from the CDLI language list and the ATF. `#atf: lang akk`, or an inline `%a` / `%akk` switch, means the tablet has Akkadian content. The Language line on the page is Sumerian, Akkadian, or Sumerian–Akkadian (bilingual). If a draft already has its own Language sentence, that sentence stays on the page under the filing label.
 
 `- Parallel source:` is optional. When a tablet’s English was guided by a published translation that CDLI does not carry, put that source on this line, name and URL together. The tablet page then shows a notice and credits that source alongside CDLI. Example: `ETCSL composition 2.5.4.11, https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.5.4.11`.
 
@@ -72,103 +74,25 @@ A `### Revised after review …` section after the notes is shown as a dated rev
 
 Rebuild with `python3 scripts/build.py`.
 
-## Categories
+## Topics
 
-In this order, including categories that have no tablet yet:
+In this order:
 
-1. Receipts & Transactions
+1. Receipts & Deliveries
 2. Accounts & Inventories
-3. Labor Records
-4. School Work
-5. Scholarly/Lexical Texts
-6. Religion & Mythology
-7. History & Royal Inscriptions
-8. Letters
-9. Legal Texts
-10. Royal & Votive Inscriptions
-11. Literary
-12. Offerings & Cult
-13. Livestock
-14. Textiles
-15. Metals
-16. Tools & Equipment
-17. Cereals & Foodstuffs
-18. Agriculture
-19. Agriculture (orchards)
-20. Agriculture (irrigation)
-21. Fish & Fishing (?)
-22. Letters & Orders
-23. Labor & Personnel
-24. Household Goods & Furniture
-25. Food & Provisions
-26. Lexical & School Texts
-27. Accounts
-28. Accounts & Balances
-29. Agriculture & Irrigation
-30. Agriculture (grain transport)
-31. Agriculture (land allotment)
-32. Agriculture (plow teams)
-33. Boats
-34. Building
-35. Building & Dedication
-36. Deliveries
-37. Deliveries (mu-kux)
-38. Expenditures
-39. Food & Provisions (barley)
-40. Grain & Flour
-41. Labor
-42. Labor & Wages
-43. Leather
-44. Legal Texts (sale)
-45. Legal/Administrative procedure
-46. Livestock (equids)
-47. Livestock (wild animals)
-48. Oaths
-49. Prosopography
-50. Rations & Allotments
-51. Rations (barley)
-52. Raw Materials
-53. Religion & Cult
-54. Religion & Cult (festivals)
-55. Religion & Cult (royal ancestor cult)
-56. Religion & Cult (temple household)
-57. Royal Household
-58. Royal Inscriptions
-59. Royal Inscriptions / Votive
-60. School & Scribal Life
-61. Seals
-62. Seals (envelope)
-63. Silver
-64. Slavery
-65. Temple administration
-66. Textiles (wool)
-67. Trade & Merchants
-68. Transport (boats)
-69. Travel
-70. Wild animals
-71. Wisdom & Proverbs
-72. Women's household (e2-munus)
-73. Administrative & Economic
-74. Animals
-75. Grain & Rations
-76. Incantation
-77. Labor & Work Orders
-78. Lexical
-79. Lexical (drawn from the literary pool)
-80. Lexical, Sumerian-Akkadian (drawn from the literary pool)
-81. Literary (catalogue)
-82. Literary catalogue or liturgical list
-83. Literary letter
-84. Literary letters
-85. Literature & School Texts
-86. Loans & Legal
-87. Metal & Objects
-88. Royal inscription
-89. Royal/Votive Inscriptions
-90. administrative-style copy
-91. Other
+3. Labor & Rations
+4. Agriculture & Livestock
+5. Religion & Mythology
+6. Royal Inscriptions & History
+7. Literature & Letters
+8. School & Scholarly
+9. Legal
 
-The list lives in `CATEGORIES` in `scripts/build.py`. Empty categories get a page that says “No tablets yet.” The home page can filter by the same list, and the header menu links to each category page.
+The mapping from older category names lives in `TOPIC_MAP` in `scripts/build.py`. The home page filters by language and by topic, and the header menu links to each topic page. Old category URLs redirect to the topic that replaced them.
+
+## Language
+
+`/language/sumerian/` and `/language/akkadian/` list tablets by language. A bilingual tablet appears on both pages with a bilingual badge. The home page has a Sumerian | Akkadian switch above the topic filters.
 
 ## Base path
 

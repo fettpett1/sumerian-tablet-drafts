@@ -1,27 +1,47 @@
 (function () {
-  var buttons = document.querySelectorAll("[data-filter]");
+  var topicButtons = document.querySelectorAll("[data-filter]");
+  var languageButtons = document.querySelectorAll("[data-language]");
   var cards = document.querySelectorAll("[data-categories]");
   var empty = document.getElementById("filter-empty");
-  if (!buttons.length || !cards.length) return;
+  var akkadianNote = document.getElementById("akkadian-note");
+  if (!cards.length || (!topicButtons.length && !languageButtons.length)) return;
 
-  function apply(name) {
+  var topic = "all";
+  var language = "all";
+
+  function apply() {
     var shown = 0;
     cards.forEach(function (card) {
       var cats = (card.getAttribute("data-categories") || "").split("|");
-      var ok = name === "all" || cats.indexOf(name) !== -1;
+      var langs = (card.getAttribute("data-languages") || "").split("|");
+      var topicOk = topic === "all" || cats.indexOf(topic) !== -1;
+      var languageOk = language === "all" || langs.indexOf(language) !== -1;
+      var ok = topicOk && languageOk;
       card.hidden = !ok;
       if (ok) shown += 1;
     });
     if (empty) empty.hidden = shown !== 0;
-    buttons.forEach(function (button) {
-      var on = button.getAttribute("data-filter") === name;
+    if (akkadianNote) akkadianNote.hidden = language !== "akkadian";
+    topicButtons.forEach(function (button) {
+      var on = button.getAttribute("data-filter") === topic;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    languageButtons.forEach(function (button) {
+      var on = button.getAttribute("data-language") === language;
       button.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
-  buttons.forEach(function (button) {
+  topicButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      apply(button.getAttribute("data-filter"));
+      topic = button.getAttribute("data-filter");
+      apply();
+    });
+  });
+  languageButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      language = button.getAttribute("data-language");
+      apply();
     });
   });
 })();
